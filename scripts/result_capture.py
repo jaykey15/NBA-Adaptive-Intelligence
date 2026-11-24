@@ -4,14 +4,16 @@ from records import leaves
 from providers import instant
 
 
-def official_result(g,box,pbp):
+def official_result(g,box,pbp,clock=None):
     b=box["payload"]["game"]
     a=pbp["payload"]["game"]["actions"]
     if b["gameId"]!=g["game_id"] or pbp["payload"]["game"]["gameId"]!=g["game_id"] or b["gameStatus"]!=3:
         raise ValueError("Need matching official Final box and play by play")
     start=next((x.get("timeActual") for x in a if x.get("actionType")=="jumpball" and x.get("period")==1 and x.get("timeActual")),None)
     end=next((x.get("timeActual") for x in reversed(a) if (x.get("actionType"),x.get("subType"))==("game","end")),None)
-    if not start or not end or instant(end)>instant(pbp["retrieved_at_utc"]):
+    if clock and not (start and end):
+        start,end=clock["start"],clock["end"]
+    if not start or not end or instant(end)>max(instant(pbp["retrieved_at_utc"]),instant((clock or pbp)["retrieved_at_utc"])):
         raise ValueError("Await verified jumpball and game end")
     sides=("home","away")
     periodmaps={}
@@ -53,5 +55,11 @@ def official_result(g,box,pbp):
                     retrieved_at_utc=e["retrieved_at_utc"],published_at_utc=None,applies_to=g["game_id"],covers=covers)
                     for key,e,title,covers in (("box",box,"NBA Final box score",["final_score","regulation_score","overtime_periods","period_scores","team_stats","final_lineups","player_actuals"]),
                                              ("pbp",pbp,"NBA play by play",["actual_tipoff_utc","final_at_utc","final_score"]))]
+    if clock:
+        result["actual_tipoff_utc"]=instant(start).isoformat().replace("+00:00","Z")
+        result["final_at_utc"]=instant(end).isoformat().replace("+00:00","Z")
+        result["source_references"].append(dict(source_id="secondary_clock",url=clock["source_url"],
+            title="ESPN wallclock matched to NBA jump and final events "+str(clock["ids"]),grade="corroborated",
+            retrieved_at_utc=clock["retrieved_at_utc"],published_at_utc=None,applies_to=g["game_id"],covers=["actual_tipoff_utc","final_at_utc"]))
     result["missing_data"]={path:"来源未明确提供该项。投篮及罚球率按官方计数计算。" for path,v in leaves(result) if v is None}
     return result

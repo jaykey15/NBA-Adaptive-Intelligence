@@ -1,20 +1,36 @@
 #!/usr/bin/env bash
-# Rerun against the newest ledger on a push conflict; no force pushes or shared checkouts.
-set -eu
+# Preserve original retrieval times if an inbox import publishes during capture.
+set -euo pipefail
+git fetch -q origin "$GITHUB_REF_NAME"
+git checkout -q --detach FETCH_HEAD
+args=(--burst-minutes "${BURST_MINUTES:-0}")
+if [ "${GITHUB_EVENT_NAME:-}" != "schedule" ]; then args+=(--probe); fi
+code=0
+python scripts/courtside.py "${args[@]}" || code=$?
+if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
+python scripts/nba.py check
+python scripts/check_courtside.py
+git add -A -- .
+if git diff --cached --quiet; then exit "$code"; fi
+git config user.name 'NBA research operations'
+git config user.email 'github-actions[bot]@users.noreply.github.com'
+git commit -qm "Record NBA schedule and observation batch from run $GITHUB_RUN_ID"
 for attempt in 1 2 3; do
+  if git push -q origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then exit "$code"; fi
   git fetch -q origin "$GITHUB_REF_NAME"
-  git checkout -q --detach FETCH_HEAD
-  code=0
-  args=(--burst-minutes "${BURST_MINUTES:-0}")
-  if [ "${GITHUB_EVENT_NAME:-}" != "schedule" ]; then args+=(--probe); fi
-  python scripts/courtside.py "${args[@]}" || code=$?
-  if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
-  test -f reports/automation/latest.json
+  if ! git merge --no-commit --no-ff FETCH_HEAD; then
+    while IFS= read -r -d '' file; do
+      case "$file" in
+        SYSTEM_STATE.json|calibration/latest.json|reports/context_index.json|reports/evaluation.json|reports/performance.json|reports/latest.md|reports/quality.json|reports/rule-trials.json|reports/independent-checks.json|daily/*|dashboard/*|jobs/????-??-??.json|live/evaluation/latest.json)
+          git checkout --ours -- "$file" && git add -- "$file" ;;
+        *) echo "Diverging source record requires reconciliation: $file" >&2; exit 1 ;;
+      esac
+    done < <(git diff --name-only --diff-filter=U -z)
+  fi
+  python scripts/reindex_courtside.py
   python scripts/nba.py check
   python scripts/check_courtside.py
   git add -A -- .
-  if git diff --cached --quiet; then exit "$code"; fi
-  git -c user.name='NBA research operations' -c user.email='github-actions[bot]@users.noreply.github.com' commit -qm "Record NBA schedule and observation batch from run $GITHUB_RUN_ID"
-  if git push -q origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then exit "$code"; fi
+  git commit -qm 'Reconcile private archive with concurrent changes'
 done
 exit 1

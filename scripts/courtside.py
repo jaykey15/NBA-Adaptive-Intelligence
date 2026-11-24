@@ -55,6 +55,20 @@ def game_feed(feed,kind,g,errors):
     return None
 
 
+def final_data(feed,g,box,pbp,issues):
+    from result_capture import official_result
+    try:
+        return official_result(g,box,pbp)
+    except ValueError as exc:
+        if "jumpball and game end" not in str(exc) or not g.get("espn_event_id"): raise
+        url="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event="+g["espn_event_id"]
+        secondary=fetch_optional(feed,url,15,issues)
+        from final_clock import game_clock_evidence
+        clock=game_clock_evidence(g,box,pbp,secondary)
+        if not clock: raise
+        return official_result(g,box,pbp,clock)
+
+
 def discover(root, day, cfg, stamp, feeds, errors):
     dest=root/"schedules"/(day+".json")
     old=existing(dest,{"games":{}})
@@ -69,6 +83,12 @@ def discover(root, day, cfg, stamp, feeds, errors):
                 return old
             book={"research_date":day,"timezone":cfg["timezone"],"games":reconciled,
                   "source_url":envelope["source_url"],"source_references":envelope.get("source_references",[envelope["source_url"]]),"retrieved_at_utc":envelope["retrieved_at_utc"]}
+            for gid,g in reconciled.items():
+                prior=old["games"].get(gid)
+                if prior and prior["scheduled_tipoff_utc"]!=g["scheduled_tipoff_utc"]:
+                    revision={"game_id":gid,"from_utc":prior["scheduled_tipoff_utc"],"to_utc":g["scheduled_tipoff_utc"],
+                              "source_url":book["source_url"],"retrieved_at_utc":book["retrieved_at_utc"]}
+                    save(root/"schedules/revisions"/gid/(ident(revision)+".json"),revision)
             save(dest,book)
             return book
         except (ValueError,KeyError,TypeError) as exc:
@@ -154,9 +174,8 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
             events=event_changes(gid,actions,prev_events,pbp)
             proposal=None
             if current["game_status"]==3 and box and pbp and any(d["game_id"]==gid for d,_ in preds):
-                from result_capture import official_result
                 try:
-                    proposal=official_result(g,box,pbp)
+                    proposal=final_data(feed,g,box,pbp,local)
                 except (ValueError,TypeError,KeyError) as exc:
                     local.append(f"{gid} pending final verification: {exc}")
             return current,events,local,proposal

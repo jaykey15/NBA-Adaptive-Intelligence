@@ -6,12 +6,15 @@ from providers import instant
 from records import read
 
 
-def evaluate(forecasts,results,observation_index):
+def evaluate(forecasts,results,observation_index,pregame=None):
     games={}
     for f in sorted(forecasts,key=lambda f:instant(f["generated_at_utc"])):
         gid=f["game_id"]
         if gid not in results: continue
         r=results[gid][0]
+        if pregame is not None:
+            source=pregame.get(f["pregame_prediction_id"])
+            if not source or instant(source[1])>=instant(r["actual_tipoff_utc"]): continue
         o=observation_index.get(f["current_observation_id"])
         if (not o or f["game_id"]!=o["game_id"] or
             not instant(r["actual_tipoff_utc"])<=instant(o["retrieved_at_utc"])<=instant(f["data_cutoff_utc"])<=instant(f["generated_at_utc"])<instant(r["final_at_utc"])):
@@ -45,7 +48,7 @@ def publish(root,books,ledger,latest,forecasts):
     alerts={}
     for e in rows(root/"live/events"):
         if "alert_id" in e: alerts.setdefault(e["game_id"],[]).append(e)
-    scored=evaluate(forecasts,ledger.rows["result"],obs)
+    scored=evaluate(forecasts,ledger.rows["result"],obs,ledger.rows["prediction"])
     save(root/"live/evaluation/latest.json",scored)
     performance=summarize(ledger,STAMP())
     pages=[]

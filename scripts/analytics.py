@@ -107,7 +107,7 @@ def outputs(ledger):
     from evaluation import evaluate
     from research import quality_report, recheck
     extended = evaluate(ledger,at)
-    s.update(prediction_schema="1.1", evaluation="reports/evaluation.json", quality="reports/quality.json",
+    s.update(operations_config="config/operations.json",research_dashboard="dashboard/README.md",operations_status="reports/automation/latest.json",live_evaluation="live/evaluation/latest.json",prediction_schema="1.1", evaluation="reports/evaluation.json", quality="reports/quality.json",
              trial_status="research_only")
     from governance import compare
     studies = {sid:compare(ledger,rec,at) for sid,(rec,_) in ledger.rows["study"].items()}

@@ -19,9 +19,9 @@ def replay(feed,g,root):
                 last[int(a["period"])]=[int(a["scoreHome"]),int(a["scoreAway"])]
         final=[game[s+"Team"].get("score") for s in ("home","away")]
         try:
-            from result_capture import official_result
+            from courtside import final_data
             from records import validator
-            candidate=official_result(g,box,pbp)
+            candidate=final_data(feed,g,box,pbp,errors)
             validator("result").validate(candidate)
             report.update(final_import_dry_run="passed",confirmed_tip=candidate["actual_tipoff_utc"],confirmed_end=candidate["final_at_utc"])
         except (ValueError,TypeError,KeyError) as exc:

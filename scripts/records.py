@@ -131,12 +131,15 @@ def path_for(kind, d):
     return base / d[KEYS[kind]]
 
 
-def validate_prediction(d, stamp, existing):
+def validate_prediction(d, stamp, existing, revisions=()):
     require(utc(d["data_cutoff_utc"]) <= utc(d["prediction_created_at_utc"]) <= utc(stamp)
             < utc(d["scheduled_tipoff_utc"]), "Pregame cutoff / creation / freeze / tipoff order")
     require(d["home_team"] != d["away_team"], "Duplicate teams")
     for other, oldstamp in existing:
-        require(all(d[k] == other[k] for k in ("home_team","away_team","scheduled_tipoff_utc")),
+        from slate import schedule_path
+        earlier,later=(other,d) if utc(oldstamp)<utc(stamp) else (d,other)
+        require(all(d[k] == other[k] for k in ("home_team","away_team")) and
+                schedule_path(revisions,earlier["scheduled_tipoff_utc"],later["scheduled_tipoff_utc"],max((stamp,oldstamp),key=utc)),
                 "Game identity changed between versions")
         require(utc(stamp) != utc(oldstamp), "Ambiguous freeze order")
     home, away = d["home_win_probability"], d["away_win_probability"]
@@ -244,7 +247,8 @@ class Ledger:
                 if (other["home_team"],other["away_team"],utc(other["scheduled_tipoff_utc"])) == (
                         d["home_team"],d["away_team"],utc(d["scheduled_tipoff_utc"])):
                     require(other["game_id"] == d["game_id"], "Duplicate fixture under another game ID")
-            validate_prediction(d, stamp, predictions)
+            revisions=[read(path) for path in (self.root/"schedules/revisions"/d["game_id"]).glob("*.json")]
+            validate_prediction(d, stamp, predictions,revisions)
             if "research" in d:
                 from research import validate_research
                 validate_research(d)

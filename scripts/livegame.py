@@ -153,7 +153,9 @@ def forecast(pred, obs, previous, generated):
         attempts=(sides[side]["shooting_statistics"] or {}).get("threePointersAttempted") if metric=="three_rate" else sides[side].get("estimated_possessions")
         if not hit or attempts is None or attempts<test["min_opportunities"]: continue
         prev_val=previous["sides"][side].get(metric) if previous else None
-        sustained=prev_val is not None and (prev_val<limit if test["direction"]=="below" else prev_val>=limit) and previous["period"]<p and not previous["data_quality"]
+        prev_side=previous["sides"][side] if previous else {}
+        prev_n=(prev_side.get("shooting_statistics") or {}).get("threePointersAttempted") if metric=="three_rate" else prev_side.get("estimated_possessions")
+        sustained=prev_n is not None and prev_n>=test["min_opportunities"] and prev_val is not None and (prev_val<limit if test["direction"]=="below" else prev_val>=limit) and previous["period"]<p and not previous["data_quality"]
         testing.append({"id":test["id"],"observed":val,"threshold":limit,"opportunities":attempts,
                         "state":"persistent_deviation" if sustained else "watch","rule_version":"checkpoint-1",
                         "evidence":[obs["observation_id"]]+([previous["observation_id"]] if sustained else [])})

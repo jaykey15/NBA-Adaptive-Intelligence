@@ -94,8 +94,13 @@ def jobs(games, at, predictions, reviews, finals, prior, statements):
             if stopped:
                 state, reason = "on_hold", str(stopped)
             elif phase == "review":
-                state = ("complete" if frozen and all(d["prediction_id"] in reviews for d,_ in frozen)
-                         else "due") if gid in finals else "awaiting_final"
+                ended=gid in finals or game.get("status_code")==3
+                if ended and not frozen:
+                    state,reason="no_pregame_record","no eligible version to review"
+                elif ended:
+                    state="complete" if all(d["prediction_id"] in reviews for d,_ in frozen) else "due"
+                else:
+                    state="awaiting_final"
             elif any((phase=="initial" or due is None or t>=due) and (not end or t<tip-timedelta(minutes=end)) for _,t in frozen):
                 state = "frozen"
             elif key in statements and statements[key]["action"] == "abstain":
@@ -111,3 +116,12 @@ def jobs(games, at, predictions, reviews, finals, prior, statements):
                           "last_change_utc":old.get("last_change_utc") if old.get("state")==state and
                           old.get("tipoff_utc")==utcstr(tip) else utcstr(at)}
     return tasks
+
+
+def schedule_path(revisions, before, after, cutoff):
+    """Connect two published tips using only revisions already observed at admission."""
+    visited={before}
+    for r in sorted(revisions,key=lambda v:instant(v["retrieved_at_utc"])):
+        if instant(r["retrieved_at_utc"])<=instant(cutoff) and r["from_utc"] in visited:
+            visited.add(r["to_utc"])
+    return after in visited
