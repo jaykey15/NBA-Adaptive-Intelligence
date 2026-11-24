@@ -48,7 +48,7 @@ def discover(root, day, cfg, stamp, feeds, errors):
             if reconciled==old["games"] and old.get("source_url")==envelope["source_url"]:
                 return old
             book={"research_date":day,"timezone":cfg["timezone"],"games":reconciled,
-                  "source_url":envelope["source_url"],"retrieved_at_utc":envelope["retrieved_at_utc"]}
+                  "source_url":envelope["source_url"],"source_references":envelope.get("source_references",[envelope["source_url"]]),"retrieved_at_utc":envelope["retrieved_at_utc"]}
             save(dest,book)
             return book
         except (ValueError,KeyError,TypeError) as exc:
@@ -80,18 +80,23 @@ def tick(root, cfg, feed, schedule_copy=None):
             raise ValueError("Expected dated official schedule envelope")
     else:
         envelopes=[]
-    def candidates():
+    def candidates(day):
         yield from envelopes
         if not schedule_copy:
             for url in SCHEDULE[len(envelopes):]:
                 e=fetch_optional(feed,url,1800,errors)
                 envelopes.append(e)
                 yield e
+            from dayfeed import daily
+            try:
+                yield daily(feed,day,cfg["timezone"])
+            except (KeyError,ValueError,TypeError,OSError) as exc:
+                errors.append(f"{day} NBA/ESPN reconciliation: {exc}")
     books={}
     # Yesterday is retained for final/corrections across midnight.
     for offset in (-1,0,1):
         day=(today+timedelta(days=offset)).isoformat()
-        books[day]=discover(root,day,cfg,stamp if schedule_copy else STAMP(),candidates(),errors)
+        books[day]=discover(root,day,cfg,stamp if schedule_copy else STAMP(),candidates(day),errors)
     ledger=Ledger(root)
     ledger.load()
     preds=list(ledger.rows["prediction"].values())

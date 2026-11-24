@@ -62,7 +62,7 @@ class Feed:
                     raw = response.read(16_000_001)
                 if len(raw) > 16_000_000:
                     raise ValueError("Feed too large")
-                if url == SCHEDULE[-1]:
+                if url.startswith("https://www.nba.com/"):
                     match = re.search(rb'<script[^>]+id="__NEXT_DATA__"[^>]*>(.*?)</script>', raw, re.S)
                     if not match:
                         raise ValueError("No structured NBA schedule")
