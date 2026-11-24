@@ -15,7 +15,7 @@ def protected(path):
     parts = path.split("/")
     if parts[0] in ("predictions","results","reviews"):
         return len(parts) >= 3
-    if parts[:2] == ["evolution","candidates"]:
+    if parts[:2] in (["evolution","candidates"],["evolution","studies"],["evolution","decisions"],["market","quotes"],["reports","source-audits"]):
         return len(parts) >= 4
     return parts[0] == "knowledge" and parts[1:2] in (["teams"],["players"],["tactics"]) and len(parts)>=5
 
@@ -28,6 +28,11 @@ def guard(base, admission=None):
         if not protected(name):
             continue
         require(mode=="A", f"Archived file changed: {name}")
+        if name.startswith("evolution/decisions/") and name.endswith("/data.json"):
+            from governance import verify_approval
+            verify_approval(read(Path(name)))
+        if admission and name.startswith("evolution/studies/") and name.endswith("/data.json"):
+            require(utc(admission)<utc(read(Path(name))["test_start_utc"]), "Late study registration")
         if admission and name.startswith("predictions/") and name.endswith("/data.json"):
             d = read(Path(name))
             require(utc(admission) < utc(d["scheduled_tipoff_utc"]), "New forecast reached CI after tipoff")

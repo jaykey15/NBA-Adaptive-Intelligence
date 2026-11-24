@@ -1,6 +1,6 @@
-# NBA Adaptive Intelligence · V1.0
+# NBA Adaptive Intelligence · V1.1
 
-联网 AI 负责当场研究，Git 私有仓库保存有版本的研究记录，Python 校验时间和证据、生成报告并统计误差。第一阶段的交付目标是一场比赛从赛前冻结到赛后复盘，再到下一场能读回经验。正式账本初始为零场。
+联网 AI 负责当场研究，Git 私有仓库保存有版本的研究记录，Python 校验时间和证据、生成报告并统计误差。第一阶段的交付目标是一场比赛从赛前冻结到赛后复盘，再到下一场能读回经验。最新正式记录数见 SYSTEM_STATE.json。
 
 ## 日常使用（无需在自己的电脑上运行 Python）
 
@@ -29,13 +29,13 @@ gh repo create NBA-Adaptive-Intelligence --private --source=. --remote=origin --
 ## 通过 GitHub 提交文件
 
 1. 按 schemas/ 或 tests/fixtures/ 的字段格式生成一份真实记录。fixtures 仅作形状参考。使用官方固定 game_id，需新版本时给新的 prediction_id，如 NBA-0022600001-v02。
-2. 在默认分支添加 inbox/<唯一名称>.json，外层仅有 kind 与 data 两键。kind 为 prediction、result、review、knowledge 或 candidate；data 值是符合相应 schema 的完整对象。JSON 标准不允许注释。预测的完整 Markdown 放入 analysis_markdown，冻结时自动生成可阅读的 .md 文件。
-3. 推送请求触发 **File import**；也可从 Actions 手动选择同一工作流，输入已存在的 inbox 文件名。对有依赖的记录按预测→结果→复盘→知识/候选顺序提交，等前一条入账，再提交下一条。批次内按文件名排序，可以用 01、02 等前缀表达依赖。推送请求和真正冻结是两个时点；为排队和校验留出时间。
+2. 在默认分支添加 inbox/<唯一名称>.json，外层仅有 kind 与 data 两键。kind 为 prediction、result、review、knowledge、candidate、audit、quote、study 或 decision；data 值是符合相应 schema 的完整对象。JSON 标准不允许注释。预测的完整 Markdown 放入 analysis_markdown，冻结时自动生成可阅读的 .md 文件。
+3. 推送请求触发 **File import**；也可从 Actions 手动选择同一工作流，输入已存在的 inbox 文件名。对有依赖的记录按预测→结果→复盘→知识/候选顺序提交，等前一条入账，再提交下一条。批次内先按记录依赖、再按文件名排序，可以用 01、02 等前缀表达依赖。推送请求和真正冻结是两个时点；为排队和校验留出时间。
 4. 检查默认分支的记录包及回执。相同内容重试幂等；同 ID 不同内容会被拒绝。修改 inbox 草稿不能更改冻结记录。Actions 排队、权限或并发推送冲突时先核对是否已有回执；缺失且仍在赛前则在默认分支最新提交上手动调度原文件。过时预测不可补记。严禁强推解决冲突。
 
 ## 本地或云端命令行
 
-Python 3.10+（已测试 3.12），Git，直接 Python 依赖 jsonschema。首次安装依赖需要软件包来源；安装后所有导入、验证、统计、上下文和演示均可断网运行。命令从项目根目录执行。
+Python 3.10+（已测试 3.12），Git，直接 Python 依赖 jsonschema。首次安装依赖需要软件包来源；安装后研究数据导入、统计、上下文和演示均可断网运行。正式规则决策导入另需联网核验所有者审批。命令从项目根目录执行。
 
 ```sh
 python -m pip install -r requirements.txt
@@ -66,13 +66,13 @@ python scripts/nba.py check
 
 | 位置 | 读写约定 |
 |---|---|
-| config、schemas、prompts、AGENTS.md | 版本、全套分类、五类输入 schema、三份工作提示词与操作规范 |
+| config、schemas、prompts、AGENTS.md | 版本、全套分类、版本化研究及审计 schema、三份工作提示词与操作规范 |
 | predictions/<prediction_id>/ | 冻结 JSON、Markdown 和 SHA-256 回执，按版本追加 |
 | results/<game_id>/、reviews/<prediction_id>/ | 最终赛果、每个版本的独立审计 |
 | knowledge/{teams,players,tactics}/<subject>/<entry_id>/ | 有来源、有效期和类型的观察或假设；teams 下另有30个球队入口 |
 | knowledge/rules/、evolution/{candidates,validated,rejected}/ | 当前正式规则、候选及未来受审升级记录 |
 | SYSTEM_STATE.json、reports/、calibration/ | 由原始记录重建；各指标单独记录有效分母 |
-| market/ | 预留历史研究数据；可在赛前记录当时市场快照 |
+| market/ | 历史盘口、可成交深度与纸面模拟输入 |
 | scripts/、tests/、.github/workflows/、inbox/ | CLI、离线验收、云端自动校验和文件入口 |
 
 所有时间使用带 Z 的 UTC ISO 8601。证据依次记录 source_id、URL、标题、发布时间、取证时间、适用场次或窗口、grade 和 covers（字段名数组）。没有公布精确发布时间时，published_at_utc 填 null 并注明原因，以实际检索时间作为最早可证实的已知时点。完整分析中再用 source_id 对应具体数字与判断。查不到数据以 null 和 missing_data 中的 JSON 路径说明，示例为 `"/team_form/home/last10": "官方接口不可用，备用来源只有赛季汇总"`。空数组表示有依据的空集合。未知首发不能用空列表伪装完整阵容。示例中的 example.invalid 与所有球队统计都属于合成数据。
@@ -84,7 +84,7 @@ python scripts/nba.py check
 - 只有 evidence published ≤ retrieved ≤ cutoff ≤ created ≤ recorded < scheduled tipoff 的赛前记录可进入账本。冻结时间由执行程序生成，CLI 无回填时钟选项。实际提前开球时按 actual_tipoff 再剔除迟到版本。每场只选剩余合格版本中最后冻结的一份，无合格版本的比赛不进入成绩。
 - 预测结果中包含 accuracy、二元 Brier（主队胜为1）、主客队得分 MAE、分差及总分 MAE。Brier 为 (p−y)² 的均值。每个预测区间单独检查命中，逐场保留球员区间中点误差。0.5 胜率保留 Brier、胜负弃判；缺失字段只影响相应指标分母。分箱为未经拟合的描述统计。
 - 分析人员逐一撰写复盘九项判断、每个假设及六种压力测试。score 命令提供可复现数值，定性归因需证据支持。程序检查项目完整、来源关联和数据一致性，人工负责核验网页真伪、自然语言结论及比分以外的战术判断。
-- 经验更新按同一 subject_type、subject、topic 追加新 entry_id，新记录可用 retired 显式废止旧判断。球队交易或教练变更时应标记相关条目；context 只选到查询时间为止最新且未过期的有效条目。历史案例仍可回看。候选仅存 Proposed，单独存放；V1.0 没有自动晋升正式规则的入口。
+- 经验更新按同一 subject_type、subject、topic 追加新 entry_id，新记录可用 retired 显式废止旧判断。球队交易或教练变更时应标记相关条目；context 只选到查询时间为止最新且未过期的有效条目。历史案例仍可回看。候选仅存 Proposed，单独存放；验证与审阅流程见下文。
 - 记录完整性采用目录原子发布、写锁、规范化 JSON、回执及 Git 历史差异检查。CI 检查新预测到达工作流的可信时间，已归档文件的修改和删除会报错。托管导入以 GitHub runner 时钟冻结，写入工作流自行运行整套校验。单机文件和自报来源时间本身不能独立证明预测早于比赛，保留远端提交与工作流运行作为外部记录。
 
 ## 排错与恢复
@@ -99,16 +99,30 @@ python scripts/nba.py check
 | GitHub 流程排队、权限拒绝或推送被拒 | 查看该运行和默认分支回执。可在最新分支手动调度指定请求；有冲突时重新读取最新记录，不覆盖。 |
 | NBA 数据服务故障 | 联网 AI 使用可核实的替代来源；无法核验的值留空。已取得来源的记录可离线导入。 |
 
-## MVP 验收与路线图
+## 1.1 研究、统计及复盘
 
-运行 tests 和 demo 即可复现。演示在临时目录的合成时钟中冻结、导入赛果、复盘、更新知识、登记候选并读取下一场上下文。演示主队预测112–106，实际110–108；胜负命中，篮板假设失败，Brier 0.09、分差绝对误差4分、总分误差0分。正式报表初始样本数为0。详见 reports/acceptance.md。
+- 新预测使用 schemas/prediction-1.1.schema.json，标记 schema_version=1.1、system_version=1.1.0。支持原无版本字段的1.0.0记录；按原渲染规则原样校验历史回执。正式研究规则仍为1.0.0。新版十部分、原始A–F与原有六类风险都在 prompts/pregame.md。
+- research.windows 的 ORB%、DRB%、eFG%、TS%、三分/篮下出手与终结等按小数记录；篮下要声明区域定义、二次进攻得分要声明每场或每百回合；对手强度需同时给出定义。每个窗口记录真实样本量。unknown 字段有逐项原因。
+- 写完十节后运行 `python scripts/nba.py render draft.json`，把输出存为 analysis_markdown。程序将主队胜率/比分和十节正文与结构化输入比对。其他自由文本的统计口径、因果解释和来源真实性仍由审阅者复查。
+- `python scripts/nba.py audit PREDICTION_ID` 显示来源与完整性。另以 audit 请求提交从第二份来源取得的观测值、URL、定位及取证时间；程序与冻结 JSON 路径逐字段比较，结果见 reports/independent-checks.json。区分不同来源、不同审阅人、同人复读；同一新闻转载和共同数据供应商并非独立证据。
+- `python scripts/nba.py status REQUEST_STEM` 或 reports/imports/ 可查成功/失败及原因。合并积压请求；重复成功请求幂等。文件或校验失败单独记录，其他合格记录继续。每次写冲突从最新远端状态重新验证，最多3次。单个失败重试可按文件名手动调度。受保护分支若拒绝写入，Actions 日志为准。
+- `python scripts/nba.py evaluate` 或 reports/evaluation.json 提供首版、开赛前60分钟时的最后一版、最终版、仅有更新的比赛四组成绩。每场每组最多一份，过实际开球和候选影子版本从正式成绩剔除。Brier、自然对数 Log Loss（概率边界裁剪至1e−15）、十等宽箱ECE、MAE/RMSE、得分与球员区间覆盖率均附分母。分层包括胜率、热门方、球队、版本、体能、伤停及节奏；未知单列。球员覆盖率按有匹配的球员×指标计。
+- 基准只使用截止时已入账的历史赛果或同份冻结资料。主场经验率、Elo（初始1500、主场60、K=20；双方必须有历史）、效率模型（双方攻防效率均值×平均pace，用13分标准差映射概率）、两侧十进制赔率比例去水。仅在各基准与AI均可用的同场次作配对；列出比赛ID、双方Brier与按UTC比赛日聚类重抽样的95%区间。稀疏账本上的主胜率和Elo反映本仓库覆盖的比赛；不是全联盟基准历史。空样本不产生排名。
+- 温度校准按开球日顺序60%/20%/20%切分，清除下一期最早预测截止时尚未入账的赛果；训练选择温度，验证和测试分别对比原始概率。各期至少60/20/20个有效案例且有两类结果，验证改善及测试区间改善才列 eligible_for_review。滚动报表仅用于研究，未自动启用任何校准器。正式版本声明需锁定未使用过的前瞻测试期。
+- 球队、球员与战术知识按观察增量写入，支持 applicability、observed_metrics、invalidation_triggers。交易、教练或角色变化后以新增 retired 条目使旧知识失效。context 读取有效记录及相关可追溯来源复核。
 
-| 版本 | 已有基础 | 后续交付 |
-|---|---|---|
-| V1.0 | 预测和复盘双格式、冻结、来源/时点验证、E01–E15、知识条目、候选、基础分箱和统计、上下文与云端工作流 | 部署后的首次真实冻结及官方赛果核验 |
-| V1.1 | 30队入口、球员/战术条目、错误计数 | 建立赛季与交易事件失效机制、积累可复用案例 |
-| V1.2 | 基础指标与固定版本选择 | 时间切分、主场/Elo/效率/市场去水基准、配对比较、Log Loss、ECE、RMSE、分层及独立校准 |
-| V1.3 | 可存赛前市场快照 | 逐时点报价、可成交量和费用，含价差、滑点、延迟及未成交的模拟 |
-| V2.0 | 有来源的候选登记 | 独立验证、同样本版本比较、审核升级与回滚 |
+## 受控规则研究
 
-没有配置定时预测或模型调用。自动化工作流接收已经完成研究的文件。真实的预测优势需要与预先固定的基准、独立样本作比较。
+candidate 提出问题，study 在测试期开球前登记开发样本、规则ID、旧/新模型标签、主要指标、容许副作用及最小配对数（真实研究至少30场）。challenger 预测使用 research.variant=challenger 和 candidate_rule_id；正式版使用 production。两份预测用同一证据截止时点，在开球前分别冻结。执行 `python scripts/nba.py trial STUDY_ID`。保留精确配对、未配对、独立期、按比赛日聚类的不确定区间及误差方向；未记录的比赛不会构成分母。分层错误表列出带该错误的已审场次以及同条件下未记该错误的场次，后者是反例线索。
+
+通过、拒绝、废止、回滚分别创建 decision。仓库所有者需在本仓库审阅PR时批准该具体决策，在已批准的 review 正文独立一行写入 `NBA-APPROVE <digest>`。digest 为去掉 approval_url 后用 records.encode 规范序列化的 JSON 字节的 SHA-256，可用下面的命令计算。decision 的 approval_url 指向该 review，previous_decision 指向上一事件。校验人、审批状态和摘要；正式规则激活仍需明确批准对应的规则文件变更，历史版本始终可读。状态见 reports/rule-trials.json。
+
+```sh
+python -c "import sys,hashlib;sys.path.insert(0,'scripts');from records import read,encode;d=read('decision.json');d.pop('approval_url',None);print(hashlib.sha256(encode(d)).hexdigest())"
+```
+
+## 历史价格研究
+
+quote 请求存入 market/quotes，含 game_id、market_id、观测时间、节次/本节剩余秒数、比分、犯规、球员状态、两队方向的 bid/ask、挂单量、费用和滑点。book、indicative、trade 三类分开。已结算赛果从 results 取得。用 UTC 预先指定入场/退出时点，执行 `python scripts/nba.py paper GAME MARKET home START_UTC --end EXIT_UTC --quantity 1 --delay 2 --max-wait 15`；省略 --end 即对比持有至结算。只有延迟后窗口中足量、费用及滑点齐全的订单簿才可模拟成交；未成交与持仓未结算单列。此版本假设标的为两方胜负、每张赔付1且结算无额外费用，缺少队列/撤单历史时只能做假设性回放。未连接账户或执行交易。
+
+验收记录见 reports/acceptance.md；版本差异见 CHANGELOG.md。

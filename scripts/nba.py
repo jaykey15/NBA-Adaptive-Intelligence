@@ -2,7 +2,7 @@
 import argparse
 import sys
 from analytics import context, refresh, scorecard
-from records import KEYS, POLICY, Ledger, encode, read, utc
+from records import KEYS, POLICY, Ledger, encode, read, utc, now, require
 
 
 def main():
@@ -22,6 +22,19 @@ def main():
     ctx.add_argument("--as-of")
     sc = commands.add_parser("score")
     sc.add_argument("prediction_id")
+    for name in ("audit","status","trial"):
+        cmd = commands.add_parser(name)
+        cmd.add_argument("id")
+    paper = commands.add_parser("paper")
+    for arg in ("game","market","side","start"):
+        paper.add_argument(arg)
+    paper.add_argument("--end")
+    paper.add_argument("--quantity",type=float,default=1)
+    paper.add_argument("--delay",type=float,default=2)
+    paper.add_argument("--max-wait",type=float,default=15)
+    commands.add_parser("evaluate")
+    report = commands.add_parser("render")
+    report.add_argument("file")
     for name in ("check","refresh"):
         commands.add_parser(name)
     args = parser.parse_args()
@@ -34,7 +47,28 @@ def main():
         print("OK")
     else:
         ledger.load()
-        if args.command == "show":
+        if args.command == "render":
+            from research import narrative
+            print(narrative(read(args.file)))
+            return
+        elif args.command == "evaluate":
+            from evaluation import evaluate
+            value = evaluate(ledger,now())
+        elif args.command == "trial":
+            from governance import compare
+            value = compare(ledger,ledger.rows["study"][args.id][0],now())
+        elif args.command == "audit":
+            from research import quality_report
+            value = quality_report(ledger.rows["prediction"][args.id][0])
+        elif args.command == "status":
+            import re
+            require(re.fullmatch(r"[a-zA-Z0-9_-]+",args.id),"Expected inbox filename stem")
+            target = ledger.root/"reports/imports"/(args.id+".json")
+            value = read(target) if target.is_file() else {"status":"pending_or_unknown"}
+        elif args.command == "paper":
+            from market import simulate
+            value = simulate(ledger,args.game,args.market,args.side,args.start,args.end,args.quantity,args.delay,args.max_wait)
+        elif args.command == "show":
             value = ledger.rows[args.kind][args.id][0]
         elif args.command == "context":
             value = context(ledger,args.teams,args.players,args.topics,args.limit,args.as_of)

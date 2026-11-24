@@ -558,6 +558,158 @@
         "additionalProperties": false
       },
       "minItems": 0
+    },
+    "original_scenario_checks": {
+      "type": "object",
+      "properties": {
+        "A_normal": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "enum": [
+                "supported",
+                "mixed",
+                "missed",
+                "unknown"
+              ]
+            },
+            "finding": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "verdict",
+            "finding"
+          ],
+          "additionalProperties": false
+        },
+        "B_favorite_cold": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "enum": [
+                "supported",
+                "mixed",
+                "missed",
+                "unknown"
+              ]
+            },
+            "finding": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "verdict",
+            "finding"
+          ],
+          "additionalProperties": false
+        },
+        "C_favorite_paint": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "enum": [
+                "supported",
+                "mixed",
+                "missed",
+                "unknown"
+              ]
+            },
+            "finding": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "verdict",
+            "finding"
+          ],
+          "additionalProperties": false
+        },
+        "D_star_limited": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "enum": [
+                "supported",
+                "mixed",
+                "missed",
+                "unknown"
+              ]
+            },
+            "finding": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "verdict",
+            "finding"
+          ],
+          "additionalProperties": false
+        },
+        "E_role_breakout": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "enum": [
+                "supported",
+                "mixed",
+                "missed",
+                "unknown"
+              ]
+            },
+            "finding": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "verdict",
+            "finding"
+          ],
+          "additionalProperties": false
+        },
+        "F_pace": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "enum": [
+                "supported",
+                "mixed",
+                "missed",
+                "unknown"
+              ]
+            },
+            "finding": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "verdict",
+            "finding"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "A_normal",
+        "B_favorite_cold",
+        "C_favorite_paint",
+        "D_star_limited",
+        "E_role_breakout",
+        "F_pace"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

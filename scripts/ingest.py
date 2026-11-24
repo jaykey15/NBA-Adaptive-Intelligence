@@ -1,35 +1,54 @@
-"""Import immutable inbox requests on the default branch, using the runner clock."""
+"""Drain pending immutable inbox requests; expose outcomes without blocking unrelated games."""
+import hashlib
 import os
 import re
-import subprocess
+import sys
 from pathlib import Path
+
 from analytics import refresh
-from records import KEYS, Ledger, read, require
+from records import KEYS, Ledger, encode, read, require
+
+ORDER = {name:i for i,name in enumerate(("prediction","result","review","knowledge","candidate","study","decision","quote","audit"))}
 
 
 def run():
     name = os.environ.get("REQUEST_FILE")
-    event = read(os.environ["GITHUB_EVENT_PATH"])
     if name:
-        files = ["inbox/"+name]
-    else:
-        before = event["before"]
-        if not before.strip("0"):
-            # First push can include many seed files; process only inbox JSON.
-            files = subprocess.check_output(["git","ls-tree","-r","--name-only",event["after"],"inbox/"]).decode().splitlines()
-        else:
-            files = subprocess.check_output(["git","diff","--diff-filter=AM","--name-only",before,event["after"],"--","inbox/"]).decode().splitlines()
-        files = [f for f in files if f.endswith(".json")]
+        require(re.fullmatch(r"[a-zA-Z0-9_-]+\.json",name),"Invalid request filename")
+    files = [Path("inbox")/name] if name else sorted(Path("inbox").glob("*.json"))
     ledger = Ledger()
-    for file in sorted(files):
-        require(re.fullmatch(r"inbox/[a-zA-Z0-9_-]+\.json",file), "Expected inbox/<name>.json")
-        path = Path(file)
-        require(path.is_file() and not path.is_symlink(), "Missing request file")
-        request = read(path)
-        require(set(request)=={"kind","data"} and request["kind"] in KEYS,"Invalid request envelope")
-        print(ledger.put(request["kind"],request["data"]))
+    jobs,errors = [],[]
+    reports = ledger.root/"reports/imports"
+    reports.mkdir(parents=True,exist_ok=True)
+    for path in files:
+        require(path.is_file() and not path.is_symlink(),"Invalid inbox file")
+        target = reports/(path.stem+".json")
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        old = read(target) if target.is_file() else {}
+        if old.get("digest")==digest and (old.get("status")=="success" or not name):
+            continue
+        row = {"request":path.name,"digest":digest,"run_id":os.environ.get("GITHUB_RUN_ID")}
+        try:
+            request = read(path)
+            require(set(request)=={"kind","data"} and request["kind"] in KEYS,"Invalid request envelope")
+            jobs.append((ORDER[request["kind"]],path.name,request,row,target))
+        except (KeyError,ValueError,TypeError) as exc:
+            row.update(status="failed",error=str(exc))
+            target.write_bytes(encode(row))
+            errors.append(path.name)
+    for _,filename,request,row,target in sorted(jobs,key=lambda j:j[:2]):
+        try:
+            bundle = ledger.put(request["kind"],request["data"])
+            row.update(status="success",bundle=bundle.relative_to(ledger.root).as_posix(),
+                       receipt=read(bundle/"receipt.json"))
+        except (ValueError,OSError,KeyError,TypeError) as exc:
+            row.update(status="failed",error=str(exc))
+            errors.append(filename)
+        target.write_bytes(encode(row))
+        print(filename,row["status"],row.get("error",""))
     refresh(ledger)
+    return errors
 
 
-if __name__ == "__main__":
-    run()
+if __name__=="__main__":
+    sys.exit(1 if run() else 0)

@@ -41,7 +41,8 @@ def summarize(ledger, asof):
             for k,entries in ledger.rows.items()}
     by_game = defaultdict(list)
     for d,t in rows["prediction"]:
-        by_game[d["game_id"]].append((d,t))
+        if d.get("research",{}).get("variant","production")=="production":
+            by_game[d["game_id"]].append((d,t))
     cards, late = [], []
     for result,_ in sorted(rows["result"],key=lambda pair:(pair[0]["actual_tipoff_utc"],pair[0]["game_id"])):
         valid = []
@@ -103,7 +104,26 @@ def outputs(ledger):
         lines.append(f"| {key} | {m['n']} | {val} |")
     lines += ["","错误分类按比赛去重，限正式计分版本。","",str(report["error_game_counts"]),
               "","独立样本验证尚未完成。逐场记录见 performance.json。"]
-    return {"SYSTEM_STATE.json":encode(s),"reports/performance.json":encode(report),
+    from evaluation import evaluate
+    from research import quality_report, recheck
+    extended = evaluate(ledger,at)
+    s.update(prediction_schema="1.1", evaluation="reports/evaluation.json", quality="reports/quality.json",
+             trial_status="research_only")
+    from governance import compare
+    studies = {sid:compare(ledger,rec,at) for sid,(rec,_) in ledger.rows["study"].items()}
+    decisions = sorted((t,d) for d,t in ledger.rows["decision"].values())
+    rule_status = {key:{"status":"Proposed"} for key in ledger.rows["candidate"]}
+    for sid,(study,_) in ledger.rows["study"].items():
+        rule_status[study["rule_id"]] = {"status":"Testing","study":sid}
+    for t,d in decisions:
+        rule = ledger.rows["study"][d["study_id"]][0]["rule_id"]
+        label = {"validate":"Validated","reject":"Rejected","deprecate":"Deprecated","rollback":"RolledBack"}[d["action"]]
+        rule_status[rule] = {"status":label,"decision":d["decision_id"],"recorded_at":t}
+    return {"reports/rule-trials.json":encode({"studies":studies,"candidates":rule_status}),
+            "reports/independent-checks.json":encode([recheck(ledger,d,t) for d,t in ledger.rows["audit"].values()]),
+            "reports/evaluation.json":encode(extended),
+            "reports/quality.json":encode([quality_report(d) for d,t in ledger.rows["prediction"].values()]),
+            "SYSTEM_STATE.json":encode(s),"reports/performance.json":encode(report),
             "reports/latest.md":("\n".join(lines)+"\n").encode(),
             "calibration/latest.json":encode({"status":"unfitted","sample_games":report["sample_games"],
                 "population":"home win probability; equal-width bins, upper endpoint belongs to next bin except 1",
@@ -153,7 +173,14 @@ def context(ledger, teams, players=(), topics=(), limit=5, asof=None):
     ordered = {}
     for _,__,case in sorted(cases,key=lambda row:(row[0],row[1]),reverse=True):
         ordered.setdefault(case["game_id"],case)
-    return {"as_of_utc":at,"state":state(ledger,at),"rules":(PROJECT/"knowledge/rules/v1.0.0.md").read_text(encoding="utf-8"),
+    from research import recheck
+    audits = []
+    for d,stamp in sorted(ledger.rows["audit"].values(),key=lambda item:utc(item[1]),reverse=True):
+        if utc(stamp)<=utc(at):
+            p,_ = ledger.rows["prediction"][d["prediction_id"]]
+            if {p["home_team"],p["away_team"]} & set(teams):
+                audits.append(recheck(ledger,d,stamp))
+    return {"source_audits":audits[:limit],"as_of_utc":at,"state":state(ledger,at),"rules":(PROJECT/"knowledge/rules/v1.0.0.md").read_text(encoding="utf-8"),
             "teams":{t:(PROJECT/f"knowledge/teams/{t}.md").read_text(encoding="utf-8") for t in teams},
             "knowledge":current[:limit*3],"similar_reviewed_games":list(ordered.values())[:limit],
             "performance":report["metrics"],"calibration":{"status":"unfitted","bins":report["reliability_bins"]}}

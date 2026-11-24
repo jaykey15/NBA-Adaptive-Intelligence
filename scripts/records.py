@@ -13,8 +13,12 @@ from jsonschema import Draft202012Validator, FormatChecker
 PROJECT = Path(__file__).resolve().parents[1]
 PATHS = {"prediction":"predictions", "result":"results", "review":"reviews",
          "knowledge":"knowledge", "candidate":"evolution/candidates"}
+PATHS.update(audit="reports/source-audits",quote="market/quotes",study="evolution/studies",decision="evolution/decisions")
 KEYS = {"prediction":"prediction_id","result":"game_id","review":"prediction_id",
         "knowledge":"entry_id","candidate":"rule_id"}
+
+
+KEYS.update(audit="audit_id",quote="quote_id",study="study_id",decision="decision_id")
 
 
 def require(condition, message):
@@ -74,10 +78,21 @@ def leaves(value, path=""):
 
 
 def common(kind, d, stamp, synthetic):
-    err = next(validator(kind).iter_errors(d), None)
+    require(isinstance(d,dict),"Expected a JSON object")
+    schema = kind
+    if kind == "prediction":
+        version = d.get("schema_version","1.0")
+        require(version in ("1.0","1.1"), "Unknown prediction schema version")
+        if version == "1.1":
+            schema = "prediction-1.1"
+        else:
+            require(d.get("system_version")=="1.0.0", "V1.1 predictions require the versioned research schema")
+    err = next(validator(schema).iter_errors(d), None)
     if err:
         raise ValueError(f"{kind} schema: {err.json_path}: {err.message}")
     require(d["synthetic"] is synthetic, "Dataset mismatch: synthetic/production")
+    if kind in ("study","decision","audit"):
+        return
     nulls = set()
     for path, val in leaves(d):
         if val is None:
@@ -85,6 +100,10 @@ def common(kind, d, stamp, synthetic):
         if isinstance(val, float):
             require(math.isfinite(val), f"Non-finite: {path}")
     require(nulls == set(d["missing_data"]), f"Missing reasons must match null paths: {sorted(nulls)}")
+    if kind == "quote":
+        from market import validate_quote
+        validate_quote(d,stamp)
+        return
     refs = d["source_references"]
     require(len({s["source_id"] for s in refs}) == len(refs), "Duplicate source IDs")
     datefield = {"prediction":"data_cutoff_utc","review":"reviewed_at_utc",
@@ -209,6 +228,16 @@ class Ledger:
         common(kind, d, stamp, self.synthetic)
         key = d[KEYS[kind]]
         require(key not in self.rows[kind], f"Duplicate {kind} ID: {key}")
+        if kind == "audit":
+            from research import recheck
+            recheck(self,d,stamp)
+            return
+        if kind in ("study","decision"):
+            from governance import validate_entry
+            validate_entry(self,kind,d,stamp)
+            return
+        if kind == "quote":
+            return
         predictions = [v for v in self.rows["prediction"].values() if v[0]["game_id"] == d["game_id"]]
         if kind == "prediction":
             for other,_ in self.rows["prediction"].values():
@@ -216,6 +245,11 @@ class Ledger:
                         d["home_team"],d["away_team"],utc(d["scheduled_tipoff_utc"])):
                     require(other["game_id"] == d["game_id"], "Duplicate fixture under another game ID")
             validate_prediction(d, stamp, predictions)
+            if "research" in d:
+                from research import validate_research
+                validate_research(d)
+                candidate = d["research"]["candidate_rule_id"]
+                require((candidate is not None) == (d["research"]["variant"]=="challenger"), "Challenger rule link mismatch")
         elif kind == "result":
             validate_result(d, stamp, predictions)
         else:
@@ -226,6 +260,9 @@ class Ledger:
                 require(utc(d["reviewed_at_utc"]) >= utc(result[0]["final_at_utc"])
                         and utc(stamp) >= utc(result[1]), "Review predates final or result import")
                 require(set(d["hypothesis_checks"]) == {h["id"] for h in pred[0]["key_matchup_hypotheses"]}, "Unreviewed hypothesis")
+                if "research" in pred[0]:
+                    require(set(d.get("original_scenario_checks",{}))==set(pred[0]["research"]["original_scenarios"]),
+                            "Review all six original scenarios")
                 ids = {s["source_id"] for s in d["source_references"]}
                 require(all(set(e["source_ids"]) <= ids for e in d["errors"]), "Unknown error source")
             else:
@@ -261,7 +298,11 @@ class Ledger:
                         f"Unrecognized archive file: {rel}")
                 if kind == "knowledge":
                     require(rel.parts[0] in ("teams","players","tactics"), "Unknown subject type")
-            for bundle in sorted(root.glob(depth)):
+            bundles = sorted(root.glob(depth))
+            if kind == "decision":
+                bundles = sorted((b for b in bundles if b.is_dir() and not b.name.startswith(".")),
+                                 key=lambda b:utc(read(b/"receipt.json")["recorded_at_utc"]))
+            for bundle in bundles:
                 if not bundle.is_dir() or bundle.name.startswith("."):
                     continue
                 if kind == "knowledge" and bundle.relative_to(root).parts[0] not in ("teams","players","tactics"):
@@ -289,8 +330,13 @@ class Ledger:
                 require(encode(old[0]) == encode(d), f"Frozen ID conflict: {key}")
                 return self.root/path_for(kind,d)
             if kind == "prediction":
-                require(d["system_version"] == POLICY["system_version"] and d["rule_version"] == POLICY["rule_version"], "Inactive version")
+                require(d["system_version"] in POLICY["readable_prediction_versions"] and d["rule_version"] == POLICY["rule_version"], "Inactive version")
                 require(d["game_id"] not in self.rows["result"], "Game already completed")
+            if kind == "decision" and not self.synthetic:
+                from governance import verify_approval
+                verify_approval(d)
+            if kind == "prediction" and d.get("research",{}).get("variant")=="challenger":
+                require(d["research"]["candidate_rule_id"] in self.rows["candidate"],"Unregistered rule variant")
             self.validate(kind, d, stamp)
             target = self.root / path_for(kind,d)
             target.parent.mkdir(parents=True, exist_ok=True)

@@ -11,6 +11,7 @@ on:
         type: string
 permissions:
   contents: write
+  pull-requests: read
 concurrency:
   group: research-archive-writer
   cancel-in-progress: false
@@ -26,18 +27,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
-      - name: Validate inputs and build records
+      - run: python -m unittest discover -s tests -q
+      - name: Import pending requests and publish receipts
         env:
           REQUEST_FILE: ${{ inputs.filename }}
-        run: |
-          python -m unittest discover -s tests -q
-          python scripts/ingest.py
-          python scripts/nba.py check
-      - name: Publish verified bundles and indexes
-        run: |
-          git add -- predictions results reviews knowledge evolution/candidates reports calibration SYSTEM_STATE.json
-          if git diff --cached --quiet; then exit 0; fi
-          git config user.name 'NBA archive'
-          git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git commit -m "Archive verified research records from run $GITHUB_RUN_ID"
-          git push origin "HEAD:$GITHUB_REF_NAME"
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/cloud_import.sh

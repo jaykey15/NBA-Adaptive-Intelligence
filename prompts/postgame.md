@@ -7,3 +7,5 @@
 按 schema 的 winner、score、margin、total、players、quarters、tactics、injuries、pressure 九项分别记录 supported、mixed、missed 或 unknown，并解释。核验篮板、护筐、效率、轮换等因果解释是否有直接证据。对无法核验的结论使用 unknown。每项错误标 E01–E15、证据 ID 与性质，区分赛前遗漏、赛前未知、可能系统性偏差、随机波动和证据不足。
 
 按 prediction_id 保存 review，原预测保持冻结。需要提炼经验时另外提交 knowledge 请求，保留来源、有效期、球队和主题。若有可检验改进则另提 candidate；不要把原因不明的偏差直接写成正式规则。确认 reports/latest.md、逐场 performance.json 和 context 索引均已更新，分别向用户报告胜负、战术与数据缺口。
+
+V1.1 预测还须填写 original_scenario_checks，对 A–F 分别写 verdict 与可核实观察。用同一官方回合时间线区分实开与计划开球，核查每节及护筐/篮板分母；打开 reports/imports 的成功回执后再导入依赖记录。来源无法确认时记录 unknown。用下一场 context 回读知识并贴出 entry_id。

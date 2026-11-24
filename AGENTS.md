@@ -20,3 +20,6 @@
 - Require explicit human approval for major rule changes. Preserve version history and rollback paths.
 - Prefer minimal dependencies, validated manual/file import and reproducible tests. No real-money connections or automatic orders; market analysis is historical or paper research only.
 - Never commit secrets or sensitive personal data. Do not publish user-specific records to a public repository without explicit authorization.
+
+## V1.1
+使用新研究格式时保留十部分和A–F，以及已有六类压力测试。写入前逐路径核验事实、统计窗口与单位，并通过 render 生成正文；独立取得的新证据以 audit 单独归档。训练、验证、测试按时点分离；影子预测不得进入正式成绩。首次正式数据和未来复盘要分别核实云端回执。数据导入失败和未经匹配的样本都要披露。重大规则决策要求通过评估、核验所有者的具体审批并保存回滚链。
