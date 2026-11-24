@@ -49,6 +49,12 @@ def publish(root,books,ledger,latest,forecasts):
     save(root/"live/evaluation/latest.json",scored)
     performance=summarize(ledger,STAMP())
     pages=[]
+    def display(value):
+        return "—" if value is None else str(value).replace("|","／").replace("\n"," ")
+    md=["# NBA 比赛研究", "", "比分均按主队在前。时钟与比分对应最近一次采集。", "",
+        f"正式完赛样本 {performance['sample_games']} 场 · 胜负准确率 {display(performance['metrics']['accuracy']['value'])} · Brier {display(performance['metrics']['brier']['value'])}。",
+        "", "[累计成绩](../reports/latest.md) · [赛中独立评价](../live/evaluation/latest.json) · [最新采集时间与异常](../reports/automation/latest.json)"]
+
     def cell(x):
         return escape("待核实" if x is None else str(x))
     for day,b in sorted(books.items()):
@@ -84,7 +90,17 @@ def publish(root,books,ledger,latest,forecasts):
               "completed_reviews":sum(s["jobs"]["review"]=="complete" for s in summary),"games":summary}
         save(root/"daily"/(day+".json"),info)
         pages.append(f"<h2>{day} · 北京时间</h2><p>官方赛程 {cell(info['scheduled_count'])} 场，已冻结 {info['with_frozen_prediction']} 场，已复盘 {info['completed_reviews']} 场。</p>")
+        md.extend(["",f"## {day} · 北京时间","",f"覆盖 {info['coverage']}，赛程 {display(info['scheduled_count'])} 场，已冻结 {info['with_frozen_prediction']} 场，已复盘 {info['completed_reviews']} 场。",
+                   "", "| 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 赛中主胜率（探索） | 复盘 |",
+                   "|---|---|---:|---|---|---|---:|---|"])
         for s in summary:
+            ids=s["prediction_ids"]
+            match=("["+s["teams"]+"](../predictions/"+ids[-1]+"/report.md)") if ids else s["teams"]
+            def pair(ps): return "–".join(map(display,ps)) if any(x is not None for x in ps) else "—"
+            def pct(p): return f"{p:.0%}" if p is not None else "—"
+            md.append("| "+" | ".join([match,s["tip"][11:16],pct(s["home_win_probability"]),pair(s["pregame_home_away"]),
+                        pair(s["score_home_away"]),display(s["status"] or s["schedule_status"]),
+                        pct((s["latest_live_forecast"] or {}).get("current_home_probability")),display(s["jobs"]["review"])])+" |")
             def score(pair):
                 return " / ".join(cell(n) for n in pair)
             pages.append(f"<details open><summary>{cell(s['teams'])} · {cell(s['tip'][11:16])} · {cell(s['status'] or s['schedule_status'])}</summary>"
@@ -98,3 +114,4 @@ def publish(root,books,ledger,latest,forecasts):
     path=root/"dashboard/index.html"
     path.parent.mkdir(exist_ok=True)
     path.write_text(body,encoding="utf-8")
+    (path.parent/"README.md").write_text("\n".join(md)+"\n",encoding="utf-8")

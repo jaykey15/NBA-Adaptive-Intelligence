@@ -140,6 +140,16 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
         pbp=game_feed(feed,"pbp",g,local)
         try:
             current=observe(g,board.get(gid),box,pbp,STAMP(),cfg["stale_seconds"])
+            if current["game_status"]==2 and "unknown_or_stale_event_time" in current["data_quality"] and g.get("espn_event_id"):
+                url="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event="+g["espn_event_id"]
+                summary=fetch_optional(feed,url,15,local)
+                if summary:
+                    from clock_source import align
+                    current=observe(g,board.get(gid),box,pbp,STAMP(),cfg["stale_seconds"])
+                    if align(current,summary,g):
+                        if current["lag_seconds"]<=cfg["stale_seconds"]:
+                            current["data_quality"].remove("unknown_or_stale_event_time")
+                        current["observation_id"]=ident([current["observation_id"],current["clock_evidence"],current["data_quality"]])
             actions=pbp["payload"]["game"]["actions"] if pbp else None
             events=event_changes(gid,actions,prev_events,pbp)
             proposal=None

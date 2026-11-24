@@ -55,6 +55,7 @@ def parse_schedule(envelope, day, zone):
                        venue_time=tip.astimezone(ZoneInfo(tz)).isoformat() if tz else None,
                        venue_timezone=tz, status_text=status, status_code=g.get("gameStatus"),
                        research_date=local.date().isoformat())
+            if g.get("espn_event_id"): row["espn_event_id"]=g["espn_event_id"]
             if gid in all_games and all_games[gid] != row:
                 raise ValueError(f"Conflicting duplicate game {gid}")
             all_games[gid] = row

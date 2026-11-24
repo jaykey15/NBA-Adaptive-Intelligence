@@ -62,7 +62,7 @@ def daily(feed,target,zone):
                     raise ValueError(f"{gid} conflicting tipoff times")
             arena=comp.get("venue",{})
             status=comp.get("status",event.get("status",{})).get("type",{})
-            games.append({"gameId":gid,"gameDateTimeUTC":comp["date"],"homeTeam":{"teamTricode":h},"awayTeam":{"teamTricode":a},
+            games.append({"gameId":gid,"espn_event_id":str(comp["id"]),"gameDateTimeUTC":comp["date"],"homeTeam":{"teamTricode":h},"awayTeam":{"teamTricode":a},
                           "gameStatus":{"pre":1,"in":2,"post":3}.get(status.get("state")),
                           "gameStatusText":status.get("description"),"arenaName":node.get("arenaName") or arena.get("fullName"),
                           "isNeutral":comp.get("neutralSite"),"gameLabel":node.get("gameLabel") or node.get("gameLabelText") or node.get("gameSubtype") or next((n["headline"] for n in comp.get("notes",[]) if n.get("headline")),None)})
