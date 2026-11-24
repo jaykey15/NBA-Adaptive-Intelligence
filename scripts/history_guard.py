@@ -1,0 +1,37 @@
+"""Compare Git trees to reject edits/deletions of archived records (including reports)."""
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+from records import read, require, utc
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args])
+
+
+def protected(path):
+    parts = path.split("/")
+    if parts[0] in ("predictions","results","reviews"):
+        return len(parts) >= 3
+    if parts[:2] == ["evolution","candidates"]:
+        return len(parts) >= 4
+    return parts[0] == "knowledge" and parts[1:2] in (["teams"],["players"],["tactics"]) and len(parts)>=5
+
+
+def guard(base, admission=None):
+    if set(base) == {"0"}:
+        base = subprocess.check_output(["git","hash-object","-t","tree","--stdin","-w"],input=b"").decode().strip()
+    parts = git("diff","--no-renames","--name-status","-z",base,"HEAD").decode().split("\0")
+    for mode,name in zip(parts[::2],parts[1::2]):
+        if not protected(name):
+            continue
+        require(mode=="A", f"Archived file changed: {name}")
+        if admission and name.startswith("predictions/") and name.endswith("/data.json"):
+            d = read(Path(name))
+            require(utc(admission) < utc(d["scheduled_tipoff_utc"]), "New forecast reached CI after tipoff")
+
+
+if __name__ == "__main__":
+    guard(sys.argv[1],os.getenv("RUN_CREATED_UTC"))

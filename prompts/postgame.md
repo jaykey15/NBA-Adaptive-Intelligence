@@ -1,0 +1,9 @@
+# 赛后复盘
+
+读取实际比赛 ID 对应的所有冻结版本、回执和原始 Markdown。核对实际开球与完赛时间。先找官方最终 box score、分节比分、轮换及 play-by-play，保留结果来源和取证时间，按 result schema 导入。区分常规时间、每个加时和最终比分。
+
+使用 score 子命令或冻结 JSON 做逐项对账。输出主队与客队误差、分差和总分的有符号误差，正号表示高估。检查球员区间与实际得分/篮板/助攻/分钟；无匹配记录说明原因，禁止把未出场或缺失行默认为零。把每节原预测与该节实际比分、比赛状态对照，逐条核实每个对位假设与六种压力路径。
+
+按 schema 的 winner、score、margin、total、players、quarters、tactics、injuries、pressure 九项分别记录 supported、mixed、missed 或 unknown，并解释。核验篮板、护筐、效率、轮换等因果解释是否有直接证据。对无法核验的结论使用 unknown。每项错误标 E01–E15、证据 ID 与性质，区分赛前遗漏、赛前未知、可能系统性偏差、随机波动和证据不足。
+
+按 prediction_id 保存 review，原预测保持冻结。需要提炼经验时另外提交 knowledge 请求，保留来源、有效期、球队和主题。若有可检验改进则另提 candidate；不要把原因不明的偏差直接写成正式规则。确认 reports/latest.md、逐场 performance.json 和 context 索引均已更新，分别向用户报告胜负、战术与数据缺口。

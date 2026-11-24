@@ -1,0 +1,576 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "review",
+  "type": "object",
+  "properties": {
+    "game_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "source_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://[^\\s/]+",
+            "format": "uri"
+          },
+          "title": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1
+          },
+          "published_at_utc": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "Z$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "retrieved_at_utc": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$"
+          },
+          "applies_to": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1
+          },
+          "grade": {
+            "enum": [
+              "official",
+              "corroborated",
+              "single_source",
+              "synthetic"
+            ]
+          },
+          "covers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "source_id",
+          "url",
+          "title",
+          "published_at_utc",
+          "retrieved_at_utc",
+          "applies_to",
+          "grade",
+          "covers"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "missing_data": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "\\S",
+        "minLength": 1
+      }
+    },
+    "prediction_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+    },
+    "reviewed_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "assessment": {
+      "type": "object",
+      "properties": {
+        "winner": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "enum": [
+                "supported",
+                "mixed",
+                "missed",
+                "unknown"
+              ]
+            },
+            "finding": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "verdict",
+            "finding"
+          ],
+          "additionalProperties": false
+        },
+        "score": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "enum": [
+                "supported",
+                "mixed",
+                "missed",
+                "unknown"
+              ]
+            },
+            "finding": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "verdict",
+            "finding"
+          ],
+          "additionalProperties": false
+        },
+        "margin": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "enum": [
+                "supported",
+                "mixed",
+                "missed",
+                "unknown"
+              ]
+            },
+            "finding": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "verdict",
+            "finding"
+          ],
+          "additionalProperties": false
+        },
+        "total": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "enum": [
+                "supported",
+                "mixed",
+                "missed",
+                "unknown"
+              ]
+            },
+            "finding": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "verdict",
+            "finding"
+          ],
+          "additionalProperties": false
+        },
+        "players": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "enum": [
+                "supported",
+                "mixed",
+                "missed",
+                "unknown"
+              ]
+            },
+            "finding": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "verdict",
+            "finding"
+          ],
+          "additionalProperties": false
+        },
+        "quarters": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "enum": [
+                "supported",
+                "mixed",
+                "missed",
+                "unknown"
+              ]
+            },
+            "finding": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "verdict",
+            "finding"
+          ],
+          "additionalProperties": false
+        },
+        "tactics": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "enum": [
+                "supported",
+                "mixed",
+                "missed",
+                "unknown"
+              ]
+            },
+            "finding": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "verdict",
+            "finding"
+          ],
+          "additionalProperties": false
+        },
+        "injuries": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "enum": [
+                "supported",
+                "mixed",
+                "missed",
+                "unknown"
+              ]
+            },
+            "finding": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "verdict",
+            "finding"
+          ],
+          "additionalProperties": false
+        },
+        "pressure": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "enum": [
+                "supported",
+                "mixed",
+                "missed",
+                "unknown"
+              ]
+            },
+            "finding": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "verdict",
+            "finding"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "winner",
+        "score",
+        "margin",
+        "total",
+        "players",
+        "quarters",
+        "tactics",
+        "injuries",
+        "pressure"
+      ],
+      "additionalProperties": false
+    },
+    "hypothesis_checks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "verdict": {
+            "enum": [
+              "supported",
+              "mixed",
+              "missed",
+              "unknown"
+            ]
+          },
+          "finding": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "verdict",
+          "finding"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "scenario_checks": {
+      "type": "object",
+      "properties": {
+        "availability": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "enum": [
+                "supported",
+                "mixed",
+                "missed",
+                "unknown"
+              ]
+            },
+            "finding": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "verdict",
+            "finding"
+          ],
+          "additionalProperties": false
+        },
+        "rebounding": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "enum": [
+                "supported",
+                "mixed",
+                "missed",
+                "unknown"
+              ]
+            },
+            "finding": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "verdict",
+            "finding"
+          ],
+          "additionalProperties": false
+        },
+        "perimeter": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "enum": [
+                "supported",
+                "mixed",
+                "missed",
+                "unknown"
+              ]
+            },
+            "finding": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "verdict",
+            "finding"
+          ],
+          "additionalProperties": false
+        },
+        "pace_turnovers": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "enum": [
+                "supported",
+                "mixed",
+                "missed",
+                "unknown"
+              ]
+            },
+            "finding": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "verdict",
+            "finding"
+          ],
+          "additionalProperties": false
+        },
+        "fatigue_rotation": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "enum": [
+                "supported",
+                "mixed",
+                "missed",
+                "unknown"
+              ]
+            },
+            "finding": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "verdict",
+            "finding"
+          ],
+          "additionalProperties": false
+        },
+        "late_game": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "enum": [
+                "supported",
+                "mixed",
+                "missed",
+                "unknown"
+              ]
+            },
+            "finding": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "verdict",
+            "finding"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "availability",
+        "rebounding",
+        "perimeter",
+        "pace_turnovers",
+        "fatigue_rotation",
+        "late_game"
+      ],
+      "additionalProperties": false
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "enum": [
+              "E01",
+              "E02",
+              "E03",
+              "E04",
+              "E05",
+              "E06",
+              "E07",
+              "E08",
+              "E09",
+              "E10",
+              "E11",
+              "E12",
+              "E13",
+              "E14",
+              "E15"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "available_but_missed",
+              "unavailable_pregame",
+              "systematic_candidate",
+              "random_variation",
+              "uncertain"
+            ]
+          },
+          "finding": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "code",
+          "kind",
+          "finding",
+          "source_ids"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "game_id",
+    "synthetic",
+    "source_references",
+    "missing_data",
+    "prediction_id",
+    "reviewed_at_utc",
+    "assessment",
+    "hypothesis_checks",
+    "scenario_checks",
+    "errors"
+  ],
+  "additionalProperties": false
+}

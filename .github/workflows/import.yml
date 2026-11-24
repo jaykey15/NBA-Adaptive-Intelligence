@@ -1,0 +1,43 @@
+name: File import
+on:
+  push:
+    paths:
+      - 'inbox/*.json'
+  workflow_dispatch:
+    inputs:
+      filename:
+        description: 'Existing inbox filename, including .json'
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: research-archive-writer
+  cancel-in-progress: false
+jobs:
+  ingest:
+    if: github.event.repository.private && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Validate inputs and build records
+        env:
+          REQUEST_FILE: ${{ inputs.filename }}
+        run: |
+          python -m unittest discover -s tests -q
+          python scripts/ingest.py
+          python scripts/nba.py check
+      - name: Publish verified bundles and indexes
+        run: |
+          git add -- predictions results reviews knowledge evolution/candidates reports calibration SYSTEM_STATE.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'NBA archive'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git commit -m "Archive verified research records from run $GITHUB_RUN_ID"
+          git push origin "HEAD:$GITHUB_REF_NAME"
