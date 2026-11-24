@@ -78,12 +78,16 @@ def jobs(games, at, predictions, reviews, finals, prior, statements):
     tasks = {}
     for gid, game in games.items():
         tip = instant(game["scheduled_tipoff_utc"])
-        frozen = [(d,instant(stamp)) for d,stamp in predictions if d["game_id"]==gid and instant(stamp)<tip]
+        frozen = [(d,instant(stamp)) for d,stamp in predictions if d["game_id"]==gid and d.get("research",{}).get("variant")!="challenger" and instant(stamp)<tip]
         stopped = game.get("disposition") or next((s for s in ("postpon","cancel","suspend")
                                                    if s in game["status_text"].lower()),None)
         for phase, minutes, end in (("initial",None,0),("injury",120,60),("lineup",60,0),("review",0,0)):
             key = f"{gid}-{phase}"
             due = tip-timedelta(minutes=minutes or 0) if minutes is not None else None
+            if phase=="initial":
+                local=datetime.fromisoformat(game["research_time"])
+                due=(local-timedelta(days=1)).replace(hour=18,minute=10,second=0,microsecond=0)
+                due=instant(due.isoformat())
             old = prior.get(key,{})
             reason = None
             if stopped:
@@ -91,7 +95,7 @@ def jobs(games, at, predictions, reviews, finals, prior, statements):
             elif phase == "review":
                 state = ("complete" if frozen and all(d["prediction_id"] in reviews for d,_ in frozen)
                          else "due") if gid in finals else "awaiting_final"
-            elif any((due is None or t>=due) and (not end or t<tip-timedelta(minutes=end)) for _,t in frozen):
+            elif any((phase=="initial" or due is None or t>=due) and (not end or t<tip-timedelta(minutes=end)) for _,t in frozen):
                 state = "frozen"
             elif key in statements and statements[key]["action"] == "abstain":
                 state,reason = "abstained", statements[key]["reason"]

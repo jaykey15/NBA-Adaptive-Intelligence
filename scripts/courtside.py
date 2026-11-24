@@ -74,7 +74,7 @@ def discover(root, day, cfg, stamp, feeds, errors):
         except (ValueError,KeyError,TypeError) as exc:
             errors.append(f"{day} {envelope.get('source_url')}: {exc}")
     errors.append(day+" no current schedule; retaining previous coverage")
-    return old
+    return dict(old,coverage_stale=True)
 
 
 def decisions(root):
@@ -195,7 +195,10 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
         completed=[g for g in all_games.values() if g["status_code"]==3]
         if completed:
             from replay_nba import replay
-            replay(feed,max(completed,key=lambda g:g["scheduled_tipoff_utc"]),root)
+            try:
+                replay(feed,max(completed,key=lambda g:g["scheduled_tipoff_utc"]),root)
+            except (ValueError,TypeError,KeyError,OSError) as exc:
+                errors.append(f"Historical replay: {exc}")
     stop=STAMP()
     for name,items in (("observations",newobs),("events",newevents),("forecasts",newfc)):
         batch(root/"live"/name,items,stop)
@@ -206,10 +209,19 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
         path=root/"jobs"/(day+".json")
         queue=jobs(b["games"],at,preds,ledger.rows["review"],finals,existing(path,{}),notices)
         save(path,queue)
+    from api_research import service
+    outcomes=service(root,ledger,books,cfg,feed)
+    if outcomes:
+        ledger.load()
+        for day,b in books.items():
+            if "source_url" not in b: continue
+            path=root/"jobs"/(day+".json")
+            save(path,jobs(b["games"],instant(STAMP()),list(ledger.rows["prediction"].values()),ledger.rows["review"],
+                           finals,existing(path,{}),decisions(root)))
     from court_report import publish
     publish(root,books,ledger,latest,fcs+newfc)
-    run={"checked_at_utc":stop,"run_id":os.getenv("GITHUB_RUN_ID"),"games_by_date":{k:len(v["games"]) if "source_url" in v else None for k,v in books.items()},
-         "active_games":len(active),"new_observations":len(newobs),"new_events":len(newevents),
+    run={"api_outcomes":outcomes,"checked_at_utc":STAMP(),"run_id":os.getenv("GITHUB_RUN_ID"),"games_by_date":{k:len(v["games"]) if "source_url" in v else None for k,v in books.items()},
+         "stale_dates":[k for k,v in books.items() if v.get("coverage_stale")],"active_games":len(active),"new_observations":len(newobs),"new_events":len(newevents),
          "new_forecasts":len(newfc),"issues":errors,"schedule_urls_attempted":[e["source_url"] for e in envelopes if e]}
     save(root/"reports/automation/latest.json",run)
     print(json.dumps(run,ensure_ascii=False))
@@ -229,7 +241,7 @@ def main():
         run=tick(PROJECT,cfg,feed,args.schedule_copy,args.probe)
         if not args.worker: break
         time.sleep(max(15,cfg["poll_seconds"]) if run["active_games"] else 300)
-    if any(v is None for v in run["games_by_date"].values()): raise SystemExit(2)
+    if run["stale_dates"] or any(v is None for v in run["games_by_date"].values()): raise SystemExit(2)
 
 
 if __name__=="__main__":

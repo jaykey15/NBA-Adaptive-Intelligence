@@ -42,7 +42,7 @@ def official_result(g,box,pbp):
     if n<4 or any(set(periodmaps[k])!=set(range(1,n+1)) for k in sides): raise ValueError("Incomplete periods")
     qs=[{s:periodmaps[s][i] for s in sides} for i in range(1,n+1)]
     final={s:b[s+"Team"]["score"] for s in sides}
-    score_event=next((v for v in reversed(a) if v.get("scoreHome") is not None and v.get("scoreAway") is not None),{})
+    score_event=next((v for v in reversed(a) if str(v.get("scoreHome")).isdigit() and str(v.get("scoreAway")).isdigit()),{})
     if [str(final[s]) for s in sides]!=[str(score_event.get(k)) for k in ("scoreHome","scoreAway")]:
         raise ValueError("Final PBP / box conflict")
     result=dict(game_id=g["game_id"],synthetic=False,home_team=g["home_team"],away_team=g["away_team"],

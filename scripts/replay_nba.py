@@ -15,7 +15,7 @@ def replay(feed,g,root):
         actions=pbp["payload"]["game"]["actions"]
         last={}
         for a in actions:
-            if a.get("period") and a.get("scoreHome") is not None and a.get("scoreAway") is not None:
+            if a.get("period") and str(a.get("scoreHome")).isdigit() and str(a.get("scoreAway")).isdigit():
                 last[int(a["period"])]=[int(a["scoreHome"]),int(a["scoreAway"])]
         final=[game[s+"Team"].get("score") for s in ("home","away")]
         report.update(sources=[e["source_url"] for e in (box,pbp)],events=len(actions),

@@ -78,7 +78,7 @@ def publish(root,books,ledger,latest,forecasts):
                             "period":o.get("period"),"clock":o.get("game_clock"),"retrieved":o.get("retrieved_at_utc"),
                             "event_lag_seconds_at_retrieval":o.get("lag_seconds"),"quality":o.get("data_quality"),
                             "players":players,"alerts":alerts.get(gid,[])[-10:],"latest_live_forecast":fc or None,"first_observed_margin_difference":first})
-        info={"research_date":day,"coverage":"published" if "source_url" in b else "unknown",
+        info={"research_date":day,"coverage":"retained_stale" if b.get("coverage_stale") else ("published" if "source_url" in b else "unknown"),
               "scheduled_count":len(summary) if "source_url" in b else None,
               "with_frozen_prediction":sum(bool(s["prediction_ids"]) for s in summary),
               "completed_reviews":sum(s["jobs"]["review"]=="complete" for s in summary),"games":summary}

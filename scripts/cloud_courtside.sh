@@ -8,6 +8,7 @@ for attempt in 1 2 3; do
   args=()
   if [ "${GITHUB_EVENT_NAME:-}" != "schedule" ]; then args+=(--probe); fi
   python scripts/courtside.py "${args[@]}" || code=$?
+  if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
   test -f reports/automation/latest.json
   python scripts/nba.py check
   git add -A -- .

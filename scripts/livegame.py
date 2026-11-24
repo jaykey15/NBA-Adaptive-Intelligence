@@ -88,7 +88,8 @@ def observe(game, board, box, pbp, retrieved, max_age):
     if not pbp: issues.append("pbp_unavailable")
     if lag is None or lag>max_age: issues.append("unknown_or_stale_event_time")
     p = b.get("period")
-    last = (actions or [{}])[-1]
+    last = next((a for a in reversed(actions or []) if str(a.get("scoreHome")).isdigit()
+                 and str(a.get("scoreAway")).isdigit()),{})
     if str(last.get("scoreHome")) not in ("None",str(b["homeTeam"].get("score"))) or str(last.get("scoreAway")) not in ("None",str(b["awayTeam"].get("score"))):
         issues.append("box_pbp_disagree")
     if board and box and any(board.get(k)!=b.get(k) for k in ("gameStatus","period")):

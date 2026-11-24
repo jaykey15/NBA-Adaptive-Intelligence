@@ -332,6 +332,17 @@ class Ledger:
             if kind == "prediction":
                 require(d["system_version"] in POLICY["readable_prediction_versions"] and d["rule_version"] == POLICY["rule_version"], "Inactive version")
                 require(d["game_id"] not in self.rows["result"], "Game already completed")
+                if not self.synthetic:
+                    from livegame import rows
+                    require(not any(o["game_id"]==d["game_id"] and o["game_status"] in (2,3)
+                                    for o in rows(self.root/"live/observations")), "Observed actual start")
+                    fixtures=[v for file in (self.root/"schedules").glob("*.json")
+                              if (v:=read(file)["games"].get(d["game_id"])) and not v.get("disposition")]
+                    for g in fixtures:
+                        require(g["status_code"] not in (2,3) and not any(x in g["status_text"].lower()
+                                for x in ("postpon","cancel","suspend")), "Game unavailable for pregame freeze")
+                        require(utc(g["scheduled_tipoff_utc"])==utc(d["scheduled_tipoff_utc"]) and
+                                (g["home_team"],g["away_team"])==(d["home_team"],d["away_team"]), "Schedule mismatch")
             if kind == "decision" and not self.synthetic:
                 from governance import verify_approval
                 verify_approval(d)
