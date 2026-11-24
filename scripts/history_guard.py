@@ -13,6 +13,8 @@ def git(*args):
 
 def protected(path):
     parts = path.split("/")
+    if parts[:2] in (["live","observations"],["live","events"],["live","forecasts"],["jobs","decisions"]):
+        return len(parts)>=3
     if parts[0] in ("predictions","results","reviews"):
         return len(parts) >= 3
     if parts[:2] in (["evolution","candidates"],["evolution","studies"],["evolution","decisions"],["market","quotes"],["reports","source-audits"]):

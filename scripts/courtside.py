@@ -1,0 +1,184 @@
+"""Private cloud tick. Discovery also accepts timestamped copies of official feeds."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import timedelta
+from pathlib import Path
+import json
+import os
+import tempfile
+from zoneinfo import ZoneInfo
+
+from providers import BOARD, SCHEDULE, STAMP, Feed, endpoint, instant
+from slate import jobs, parse_schedule, reconcile
+from livegame import batch, event_changes, forecast, observe, rows
+from records import Ledger, PROJECT, encode, read
+
+
+def save(path, data):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    raw=encode(data)
+    if not path.exists() or raw!=path.read_bytes():
+        with tempfile.NamedTemporaryFile(dir=path.parent,delete=False) as out:
+            out.write(raw)
+        Path(out.name).replace(path)
+
+
+def existing(path, fallback):
+    return read(path) if path.exists() else fallback
+
+
+def fetch_optional(feed,url,ttl,errors):
+    try:
+        return feed.get(url,ttl)
+    except (ValueError,OSError,KeyError,TypeError) as exc:
+        errors.append(f"{url}: {exc}")
+        return None
+
+
+def discover(root, day, cfg, stamp, feeds, errors):
+    dest=root/"schedules"/(day+".json")
+    old=existing(dest,{"games":{}})
+    for envelope in feeds:
+        if envelope is None: continue
+        try:
+            if instant(envelope["retrieved_at_utc"])>instant(STAMP()):
+                raise ValueError("Future schedule retrieval")
+            games,all_games=parse_schedule(envelope,day,cfg["timezone"])
+            reconciled=reconcile(old["games"],games,all_games)
+            if reconciled==old["games"] and old.get("source_url")==envelope["source_url"]:
+                return old
+            book={"research_date":day,"timezone":cfg["timezone"],"games":reconciled,
+                  "source_url":envelope["source_url"],"retrieved_at_utc":envelope["retrieved_at_utc"]}
+            save(dest,book)
+            return book
+        except (ValueError,KeyError,TypeError) as exc:
+            errors.append(f"{day} {envelope.get('source_url')}: {exc}")
+    errors.append(day+" no current schedule; retaining previous coverage")
+    return old
+
+
+def decisions(root):
+    result={}
+    for f in (root/"jobs/decisions").glob("*.json"):
+        d=read(f)
+        if (f.stem!=f"{d['game_id']}-{d['phase']}" or d["phase"] not in ("initial","injury","lineup") or
+            d["action"]!="abstain" or not d["reason"].strip() or not d["gaps"]):
+            raise ValueError("Invalid abstention "+f.name)
+        result[f.stem]=d
+    return result
+
+
+def tick(root, cfg, feed, schedule_copy=None):
+    stamp=STAMP()
+    at=instant(stamp)
+    zone=ZoneInfo(cfg["timezone"])
+    today=at.astimezone(zone).date()
+    errors=[]
+    if schedule_copy:
+        envelopes=[read(schedule_copy)]
+        if envelopes[0]["source_url"] not in SCHEDULE or envelopes[0].get("synthetic"):
+            raise ValueError("Expected dated official schedule envelope")
+    else:
+        envelopes=[]
+    def candidates():
+        yield from envelopes
+        if not schedule_copy:
+            for url in SCHEDULE[len(envelopes):]:
+                e=fetch_optional(feed,url,1800,errors)
+                envelopes.append(e)
+                yield e
+    books={}
+    # Yesterday is retained for final/corrections across midnight.
+    for offset in (-1,0,1):
+        day=(today+timedelta(days=offset)).isoformat()
+        books[day]=discover(root,day,cfg,stamp if schedule_copy else STAMP(),candidates(),errors)
+    ledger=Ledger(root)
+    ledger.load()
+    preds=list(ledger.rows["prediction"].values())
+    all_games={gid:g for b in books.values() for gid,g in b["games"].items() if not g.get("disposition")}
+    known=list(rows(root/"live/observations"))
+    ev=list(rows(root/"live/events"))
+    fcs=list(rows(root/"live/forecasts"))
+    latest={o["game_id"]:o for o in known}
+    active=[g for gid,g in all_games.items() if
+            -timedelta(minutes=10)<=at-instant(g["scheduled_tipoff_utc"])<=timedelta(hours=cfg["correction_hours"])
+            and not any(x in g["status_text"].lower() for x in ("postpon","cancel")) and
+            (latest.get(gid,{}).get("game_status")!=3 or
+             at-instant(latest[gid]["retrieved_at_utc"])>=timedelta(hours=3))]
+    boardfeed=fetch_optional(feed,BOARD,15,errors) if active else None
+    board={str(g["gameId"]):g for g in ((boardfeed or {}).get("payload",{}).get("scoreboard",{}).get("games") or [])}
+    prev_events={e["event_id"]:e["revision"] for e in ev if "event_id" in e}
+    def capture(g):
+        local=[]
+        gid=g["game_id"]
+        box=fetch_optional(feed,endpoint("box",gid),15,local)
+        pbp=fetch_optional(feed,endpoint("pbp",gid),15,local)
+        try:
+            current=observe(g,board.get(gid),box,pbp,STAMP(),cfg["stale_seconds"])
+            actions=pbp["payload"]["game"]["actions"] if pbp else None
+            events=event_changes(gid,actions,prev_events,pbp)
+            return current,events,local
+        except (ValueError,KeyError,TypeError,IndexError) as exc:
+            return None,[],local+[f"{gid}: {exc}"]
+    newobs,newevents,newfc=[],[],[]
+    seen_checkpoints={(f["pregame_prediction_id"],f["period"]) for f in fcs}
+    with ThreadPoolExecutor(max_workers=cfg["max_workers"]) as pool:
+        for obs,events,issues in pool.map(capture,active):
+            errors.extend(issues)
+            newevents.extend(events)
+            if not obs: continue
+            gid=obs["game_id"]
+            prior=latest.get(gid,{})
+            if prior.get("observation_id")==obs["observation_id"]: continue
+            if prior.get("game_status")==3 and obs["game_status"]!=3:
+                errors.append(gid+" regressing status after final"); continue
+            obs["previous_observation_id"]=prior.get("observation_id")
+            newobs.append(obs)
+            latest[gid]=obs
+            eligible=[(d,t) for d,t in preds if d["game_id"]==gid and
+                      instant(t)<min(instant(all_games[gid]["scheduled_tipoff_utc"]),instant(obs["retrieved_at_utc"])) and
+                      d.get("research",{}).get("variant")!="challenger"]
+            if eligible:
+                d,_=max(eligible,key=lambda pair:instant(pair[1]))
+                prev=next((x for x in reversed(known) if x["game_id"]==gid and x["game_status"]==2 and
+                           x["period"]<obs["period"] and not x["data_quality"]),None) if obs["period"] else None
+                f=forecast(d,obs,prev,STAMP())
+                if f and (d["prediction_id"],f["period"]) not in seen_checkpoints:
+                    newfc.append(f)
+    stop=STAMP()
+    for name,items in (("observations",newobs),("events",newevents),("forecasts",newfc)):
+        batch(root/"live"/name,items,stop)
+    finals=set(ledger.rows["result"])|{gid for gid,o in latest.items() if o["game_status"]==3}
+    notices=decisions(root)
+    for day,b in books.items():
+        if "source_url" not in b: continue
+        path=root/"jobs"/(day+".json")
+        queue=jobs(b["games"],at,preds,ledger.rows["review"],finals,existing(path,{}),notices)
+        save(path,queue)
+    from court_report import publish
+    publish(root,books,ledger,latest,fcs+newfc)
+    run={"checked_at_utc":stop,"run_id":os.getenv("GITHUB_RUN_ID"),"games_by_date":{k:len(v["games"]) if "source_url" in v else None for k,v in books.items()},
+         "active_games":len(active),"new_observations":len(newobs),"new_events":len(newevents),
+         "new_forecasts":len(newfc),"issues":errors,"schedule_urls_attempted":[e["source_url"] for e in envelopes if e]}
+    save(root/"reports/automation/latest.json",run)
+    print(json.dumps(run,ensure_ascii=False))
+    return run
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--schedule-copy",type=Path)
+    p.add_argument("--worker",action="store_true")
+    args=p.parse_args()
+    cfg=read(PROJECT/"config/operations.json")
+    feed=Feed(Path(tempfile.gettempdir())/"nba-adaptive-feed",cfg["timeout_seconds"],cfg["request_spacing_seconds"])
+    import time
+    while True:
+        run=tick(PROJECT,cfg,feed,args.schedule_copy)
+        if not args.worker: break
+        time.sleep(max(15,cfg["poll_seconds"]) if run["active_games"] else 300)
+    if any(v is None for v in run["games_by_date"].values()): raise SystemExit(2)
+
+
+if __name__=="__main__":
+    main()
