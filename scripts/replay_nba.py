@@ -1,0 +1,26 @@
+"""Retrospective score path from an official completed game. Never writes live observations."""
+from collections import Counter
+from providers import STAMP,instant
+from courtside import game_feed, save
+
+
+def replay(feed,g,root):
+    errors=[]
+    box=game_feed(feed,"box",g,errors)
+    pbp=game_feed(feed,"pbp",g,errors)
+    report={"game_id":g["game_id"],"mode":"retrospective_official_revision","retrieved_at_utc":STAMP(),
+            "issues":errors,"eligible_for_live_or_pregame_scoring":False}
+    if box and pbp:
+        game=box["payload"]["game"]
+        actions=pbp["payload"]["game"]["actions"]
+        last={}
+        for a in actions:
+            if a.get("period") and a.get("scoreHome") is not None and a.get("scoreAway") is not None:
+                last[int(a["period"])]=[int(a["scoreHome"]),int(a["scoreAway"])]
+        final=[game[s+"Team"].get("score") for s in ("home","away")]
+        report.update(sources=[e["source_url"] for e in (box,pbp)],events=len(actions),
+                      unique_actions=len({a.get("actionNumber") for a in actions}),checkpoints=last,final=final,
+                      verified=bool(last and game.get("gameStatus")==3 and last[max(last)]==final))
+    else: report["verified"]=False
+    save(root/"reports/automation"/("replay-"+g["game_id"]+".json"),report)
+    return report

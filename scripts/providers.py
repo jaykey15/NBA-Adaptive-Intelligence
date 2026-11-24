@@ -62,12 +62,16 @@ class Feed:
                     raw = response.read(16_000_001)
                 if len(raw) > 16_000_000:
                     raise ValueError("Feed too large")
+                empty_message = False
                 if url.startswith("https://www.nba.com/"):
                     match = re.search(rb'<script[^>]+id="__NEXT_DATA__"[^>]*>(.*?)</script>', raw, re.S)
                     if not match:
                         raise ValueError("No structured NBA schedule")
+                    visible=re.sub(rb"<script\b[^>]*>.*?</script>",b"",raw,flags=re.S|re.I)
+                    empty_message=bool(re.search(rb"no (?:nba )?games (?:are )?(?:scheduled|available|found|to display)",visible,re.I))
                     raw = match[1]
                 result = {"source_url": url, "retrieved_at_utc": STAMP(), "payload": json.loads(raw)}
+                if empty_message: result["explicit_empty_message"]=True
                 tmp = key.with_suffix(".tmp")
                 tmp.write_text(json.dumps(result, separators=(",", ":")))
                 tmp.replace(key)

@@ -35,6 +35,26 @@ def fetch_optional(feed,url,ttl,errors):
         return None
 
 
+def game_feed(feed,kind,g,errors):
+    url=endpoint(kind,g["game_id"])
+    first=fetch_optional(feed,url,15,errors)
+    if first:
+        return first
+    from dayfeed import walk
+    suffix="box-score" if kind=="box" else "play-by-play"
+    slug=f"{g['away_team'].lower()}-vs-{g['home_team'].lower()}-{g['game_id']}"
+    page=fetch_optional(feed,"https://www.nba.com/game/"+slug+"/"+suffix,15,errors)
+    if page:
+        for node in walk(page["payload"]):
+            if str(node.get("gameId"))!=g["game_id"]:
+                continue
+            if (kind=="box" and all(k in node for k in ("homeTeam","awayTeam","gameStatus","period"))
+                    and "players" in node["homeTeam"]) or (kind=="pbp" and isinstance(node.get("actions"),list)):
+                return dict(page,payload={"game":node})
+        errors.append(f"{slug}: official page lacks {kind} detail")
+    return None
+
+
 def discover(root, day, cfg, stamp, feeds, errors):
     dest=root/"schedules"/(day+".json")
     old=existing(dest,{"games":{}})
@@ -68,7 +88,7 @@ def decisions(root):
     return result
 
 
-def tick(root, cfg, feed, schedule_copy=None):
+def tick(root, cfg, feed, schedule_copy=None, probe=False):
     stamp=STAMP()
     at=instant(stamp)
     zone=ZoneInfo(cfg["timezone"])
@@ -116,19 +136,37 @@ def tick(root, cfg, feed, schedule_copy=None):
     def capture(g):
         local=[]
         gid=g["game_id"]
-        box=fetch_optional(feed,endpoint("box",gid),15,local)
-        pbp=fetch_optional(feed,endpoint("pbp",gid),15,local)
+        box=game_feed(feed,"box",g,local)
+        pbp=game_feed(feed,"pbp",g,local)
         try:
             current=observe(g,board.get(gid),box,pbp,STAMP(),cfg["stale_seconds"])
             actions=pbp["payload"]["game"]["actions"] if pbp else None
             events=event_changes(gid,actions,prev_events,pbp)
-            return current,events,local
+            proposal=None
+            if current["game_status"]==3 and box and pbp and any(d["game_id"]==gid for d,_ in preds):
+                from result_capture import official_result
+                try:
+                    proposal=official_result(g,box,pbp)
+                except (ValueError,TypeError,KeyError) as exc:
+                    local.append(f"{gid} pending final verification: {exc}")
+            return current,events,local,proposal
         except (ValueError,KeyError,TypeError,IndexError) as exc:
-            return None,[],local+[f"{gid}: {exc}"]
+            return None,[],local+[f"{gid}: {exc}"],None
     newobs,newevents,newfc=[],[],[]
     seen_checkpoints={(f["pregame_prediction_id"],f["period"]) for f in fcs}
     with ThreadPoolExecutor(max_workers=cfg["max_workers"]) as pool:
-        for obs,events,issues in pool.map(capture,active):
+        for obs,events,issues,result in pool.map(capture,active):
+            if result:
+                gid=result["game_id"]
+                if gid not in ledger.rows["result"]:
+                    try:
+                        ledger.put("result",result)
+                        from analytics import refresh
+                        refresh(ledger)
+                    except (ValueError,KeyError,OSError) as exc:
+                        errors.append(f"{gid} final admission: {exc}")
+                elif result["final_score"]!=ledger.rows["result"][gid][0]["final_score"]:
+                    errors.append(f"{gid} official final correction: review required; original result retained")
             errors.extend(issues)
             newevents.extend(events)
             if not obs: continue
@@ -143,6 +181,7 @@ def tick(root, cfg, feed, schedule_copy=None):
             eligible=[(d,t) for d,t in preds if d["game_id"]==gid and
                       instant(t)<min(instant(all_games[gid]["scheduled_tipoff_utc"]),instant(obs["retrieved_at_utc"])) and
                       d.get("research",{}).get("variant")!="challenger"]
+            d=f=None
             if eligible:
                 d,_=max(eligible,key=lambda pair:instant(pair[1]))
                 prev=next((x for x in reversed(known) if x["game_id"]==gid and x["game_status"]==2 and
@@ -150,6 +189,13 @@ def tick(root, cfg, feed, schedule_copy=None):
                 f=forecast(d,obs,prev,STAMP())
                 if f and (d["prediction_id"],f["period"]) not in seen_checkpoints:
                     newfc.append(f)
+            from court_alerts import watches
+            newevents.extend(watches(obs,prior,d,f))
+    if probe:
+        completed=[g for g in all_games.values() if g["status_code"]==3]
+        if completed:
+            from replay_nba import replay
+            replay(feed,max(completed,key=lambda g:g["scheduled_tipoff_utc"]),root)
     stop=STAMP()
     for name,items in (("observations",newobs),("events",newevents),("forecasts",newfc)):
         batch(root/"live"/name,items,stop)
@@ -173,13 +219,14 @@ def tick(root, cfg, feed, schedule_copy=None):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--schedule-copy",type=Path)
+    p.add_argument("--probe",action="store_true")
     p.add_argument("--worker",action="store_true")
     args=p.parse_args()
     cfg=read(PROJECT/"config/operations.json")
     feed=Feed(Path(tempfile.gettempdir())/"nba-adaptive-feed",cfg["timeout_seconds"],cfg["request_spacing_seconds"])
     import time
     while True:
-        run=tick(PROJECT,cfg,feed,args.schedule_copy)
+        run=tick(PROJECT,cfg,feed,args.schedule_copy,args.probe)
         if not args.worker: break
         time.sleep(max(15,cfg["poll_seconds"]) if run["active_games"] else 300)
     if any(v is None for v in run["games_by_date"].values()): raise SystemExit(2)

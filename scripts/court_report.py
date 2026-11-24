@@ -42,6 +42,9 @@ def publish(root,books,ledger,latest,forecasts):
     from analytics import summarize
     from providers import STAMP
     obs={o["observation_id"]:o for o in rows(root/"live/observations")}
+    alerts={}
+    for e in rows(root/"live/events"):
+        if "alert_id" in e: alerts.setdefault(e["game_id"],[]).append(e)
     scored=evaluate(forecasts,ledger.rows["result"],obs)
     save(root/"live/evaluation/latest.json",scored)
     performance=summarize(ledger,STAMP())
@@ -74,7 +77,7 @@ def publish(root,books,ledger,latest,forecasts):
                             "status":o.get("status_text"),"score_home_away":[o.get("sides",{}).get(k,{}).get("score") for k in ("home","away")],
                             "period":o.get("period"),"clock":o.get("game_clock"),"retrieved":o.get("retrieved_at_utc"),
                             "event_lag_seconds_at_retrieval":o.get("lag_seconds"),"quality":o.get("data_quality"),
-                            "players":players,"latest_live_forecast":fc or None,"first_observed_margin_difference":first})
+                            "players":players,"alerts":alerts.get(gid,[])[-10:],"latest_live_forecast":fc or None,"first_observed_margin_difference":first})
         info={"research_date":day,"coverage":"published" if "source_url" in b else "unknown",
               "scheduled_count":len(summary) if "source_url" in b else None,
               "with_frozen_prediction":sum(bool(s["prediction_ids"]) for s in summary),
@@ -87,7 +90,7 @@ def publish(root,books,ledger,latest,forecasts):
             pages.append(f"<details open><summary>{cell(s['teams'])} · {cell(s['tip'][11:16])} · {cell(s['status'] or s['schedule_status'])}</summary>"
                          f"<p>主 / 客赛前 {score(s['pregame_home_away'])}　观测 {score(s['score_home_away'])}　节次 {cell(s['period'])}　计时 {cell(s['clock'])}</p>")
             values={"数据取得 UTC":s["retrieved"],"抓取时事件延迟（秒）":s["event_lag_seconds_at_retrieval"],
-                    "质量提示":s["quality"],"研究任务":s["jobs"],"重点球员":s["players"],"赛中探索性预测及偏差":s["latest_live_forecast"]}
+                    "质量提示":s["quality"],"研究任务":s["jobs"],"重点球员":s["players"],"最近异常及证据":s["alerts"],"赛中探索性预测及偏差":s["latest_live_forecast"]}
             import json
             pages.append("<dl>"+"".join("<dt>"+cell(k)+"</dt><dd><pre>"+cell(json.dumps(v,ensure_ascii=False,indent=2) if isinstance(v,(list,dict)) else v)+"</pre></dd>" for k,v in values.items())+"</dl></details>")
     body="<!doctype html><html lang='zh'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>NBA 每日研究</title><style>body{max-width:60rem;margin:2rem auto;padding:0 1rem;font:16px/1.55 system-ui;color:#152536}summary,h1{font-weight:700}details{border-top:1px solid #bbc6d0;padding:.6rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}dt{color:#37637a}dd{margin-left:1rem}</style><h1>NBA 每日研究</h1>"

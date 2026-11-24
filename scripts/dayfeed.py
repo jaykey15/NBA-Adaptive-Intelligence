@@ -65,7 +65,7 @@ def daily(feed,target,zone):
             games.append({"gameId":gid,"gameDateTimeUTC":comp["date"],"homeTeam":{"teamTricode":h},"awayTeam":{"teamTricode":a},
                           "gameStatus":{"pre":1,"in":2,"post":3}.get(status.get("state")),
                           "gameStatusText":status.get("description"),"arenaName":node.get("arenaName") or arena.get("fullName"),
-                          "isNeutral":comp.get("neutralSite"),"gameLabel":node.get("gameLabel")})
+                          "isNeutral":comp.get("neutralSite"),"gameLabel":node.get("gameLabel") or node.get("gameLabelText") or node.get("gameSubtype") or next((n["headline"] for n in comp.get("notes",[]) if n.get("headline")),None)})
             used.add((a,h))
         extras=set(matches)-used
         # Some NBA pages embed other dates' ancillary cards. Reject unresolved entries in the dated game list.
@@ -73,8 +73,11 @@ def daily(feed,target,zone):
             raise ValueError(f"{day} unmatched NBA teams {sorted(extras)}")
         if not events and not matches:
             fields=nba["payload"].get("props",{}).get("pageProps",{})
-            if not any(node.get(k)==[] for node in walk(fields) for k in ("games","cards")):
-                raise ValueError(f"{day} NBA empty slate not confirmed")
+            recognized=any(k in fields for k in ("gameCardFeed","games","scoreboard","gameCards"))
+            selected=nba["payload"].get("query",{}).get("date")==day
+            if not (nba.get("explicit_empty_message") or (recognized and selected) or
+                    any(node.get(k)==[] for node in walk(fields) for k in ("games","cards","modules","gameCards"))):
+                raise ValueError(f"{day} NBA empty slate not confirmed: {list(fields)}")
         usa+=timedelta(days=1)
     return {"source_url":refs[0],"source_references":refs,"retrieved_at_utc":max(times,key=instant),
             "payload":{"gameDates":[{"gameDate":target,"games":games}]}}
