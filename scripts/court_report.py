@@ -17,7 +17,7 @@ def evaluate(forecasts,results,observation_index):
             not instant(r["actual_tipoff_utc"])<=instant(o["retrieved_at_utc"])<=instant(f["data_cutoff_utc"])<=instant(f["generated_at_utc"])<instant(r["final_at_utc"])):
             continue
         home=r["final_score"]["home"]>r["final_score"]["away"]
-        games.setdefault(gid,{}).setdefault(f["period"],{
+        games.setdefault(gid,{}).setdefault(f.get("checkpoint",str(f["period"])),{
             "period":f["period"],"model_version":f["model_version"],"live_brier":(f["current_home_probability"]-home)**2,
             "baseline_brier":(f["score_time_baseline"]-home)**2,
             "pregame_brier":(f["original_home_probability"]-home)**2 if f["original_home_probability"] is not None else None,

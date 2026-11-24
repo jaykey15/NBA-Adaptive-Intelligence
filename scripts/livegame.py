@@ -45,22 +45,23 @@ def ratio(numerator,denominator):
 def event_changes(gid, actions, previous, envelope):
     if actions is None:
         return []
-    output, seen = [], set()
+    output, grouped = [], {}
     for a in actions:
-        num = a.get("actionNumber")
-        if num is None:
-            continue
-        key = f"{gid}:{num}"
-        if key in seen:
-            raise ValueError(f"Duplicate action {key} in feed")
-        seen.add(key)
-        t = a.get("timeActual")
+        num=a.get("actionNumber")
+        if num is None: num=a.get("actionId")
+        if num is None: continue
+        key=f"{gid}:{num}"
+        t=a.get("timeActual")
         if t and instant(t)>instant(envelope["retrieved_at_utc"]):
             raise ValueError("Future PBP event")
-        rev = ident(a)
+        grouped.setdefault(key,{})[ident(a)]=a
+    for key,versions in grouped.items():
+        alternatives=list(versions.values())
+        rev=ident(alternatives)
         if previous.get(key)!=rev:
             output.append({"game_id":gid,"event_id":key,"revision":rev,"supersedes":previous.get(key),
-                           "action":a,"source_url":envelope["source_url"],"retrieved_at_utc":envelope["retrieved_at_utc"]})
+                           "action":alternatives[-1],"same_fetch_variants":alternatives if len(alternatives)>1 else [],
+                           "source_url":envelope["source_url"],"retrieved_at_utc":envelope["retrieved_at_utc"]})
     # A truncated feed is insufficient evidence of an official deletion.
     return output
 
@@ -92,7 +93,8 @@ def observe(game, board, box, pbp, retrieved, max_age):
                  and str(a.get("scoreAway")).isdigit()),{})
     if str(last.get("scoreHome")) not in ("None",str(b["homeTeam"].get("score"))) or str(last.get("scoreAway")) not in ("None",str(b["awayTeam"].get("score"))):
         issues.append("box_pbp_disagree")
-    if board and box and any(board.get(k)!=b.get(k) for k in ("gameStatus","period")):
+    if board and box and (any(board.get(k)!=b.get(k) for k in ("gameStatus","period")) or
+                          any(board[s+"Team"].get("score")!=b[s+"Team"].get("score") for s in ("home","away"))):
         issues.append("board_box_disagree")
     obs = {"game_id":gid,"retrieved_at_utc":retrieved,"source_event_time_utc":latest,"period":p,
            "game_clock":b.get("gameClock"),"game_status":b.get("gameStatus"),"status_text":b.get("gameStatusText"),
@@ -124,10 +126,11 @@ def forecast(pred, obs, previous, generated):
     p,clock=obs["period"],seconds(obs["game_clock"])
     if obs["game_status"]!=2 or not p or clock is None or obs["data_quality"] or instant(generated)<instant(obs["retrieved_at_utc"]):
         return None
-    # One issuance per checkpoint/prediction. No interpolation of original quarter prose.
-    if clock!=0 or p>3 or not obs.get("source_event_time_utc"):
+    length=720 if p<=4 else 300
+    if not 0<=clock<=length or not obs.get("source_event_time_utc") or (p>=4 and clock==0):
         return None
-    rem=1-p/4
+    checkpoint=f"Q{p}_" + ("end" if clock==0 else "first_observed")
+    rem=((max(0,4-p)*720)+clock)/2880
     sides=obs["sides"]
     scores=[sides[k]["score"] for k in ("home","away")]
     prior=[pred.get("projected_"+k+"_score") for k in ("home","away")]
@@ -141,7 +144,7 @@ def forecast(pred, obs, previous, generated):
     changes, testing=[],[]
     contract=pred.get("live_contract",{})
     for test in contract.get("indicators",[]):
-        if p not in test["periods"]: continue
+        if clock!=0 or p not in test["periods"]: continue
         side, metric=test["side"],test["metric"]
         val=sides[side].get(metric)
         if val is None: continue
@@ -155,13 +158,13 @@ def forecast(pred, obs, previous, generated):
                         "state":"persistent_deviation" if sustained else "watch","rule_version":"checkpoint-1",
                         "evidence":[obs["observation_id"]]+([previous["observation_id"]] if sustained else [])})
     expected=contract.get("cumulative_scores",{}).get(f"Q{p}")
-    if expected:
+    if expected and clock==0:
         changes=[{"metric":"cumulative_score","home_delta":scores[0]-expected["home"],
                   "away_delta":scores[1]-expected["away"],"margin_delta":scores[0]-scores[1]-expected["home"]+expected["away"]}]
     return {"live_forecast_id":ident([pred["prediction_id"],obs["observation_id"],"checkpoint-1"]),
             "game_id":obs["game_id"],"pregame_prediction_id":pred["prediction_id"],
             "current_observation_id":obs["observation_id"],"data_cutoff_utc":obs["retrieved_at_utc"],
-            "generated_at_utc":generated,"period":p,"model_version":"checkpoint-1",
+            "generated_at_utc":generated,"period":p,"checkpoint":checkpoint,"model_version":"checkpoint-1",
             "original_home_probability":pred["home_win_probability"],"current_home_probability":sigmoid(margin),
             "score_time_baseline":sigmoid(scores[0]-scores[1]),"projected_final_score":dict(zip(("home","away"),projected)),
             "projected_final_margin":margin,"projected_final_total":sum(projected),

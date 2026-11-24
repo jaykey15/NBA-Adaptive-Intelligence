@@ -5,12 +5,13 @@ for attempt in 1 2 3; do
   git fetch -q origin "$GITHUB_REF_NAME"
   git checkout -q --detach FETCH_HEAD
   code=0
-  args=()
+  args=(--burst-minutes "${BURST_MINUTES:-0}")
   if [ "${GITHUB_EVENT_NAME:-}" != "schedule" ]; then args+=(--probe); fi
   python scripts/courtside.py "${args[@]}" || code=$?
   if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
   test -f reports/automation/latest.json
   python scripts/nba.py check
+  python scripts/check_courtside.py
   git add -A -- .
   if git diff --cached --quiet; then exit "$code"; fi
   git -c user.name='NBA research operations' -c user.email='github-actions[bot]@users.noreply.github.com' commit -qm "Record NBA schedule and observation batch from run $GITHUB_RUN_ID"

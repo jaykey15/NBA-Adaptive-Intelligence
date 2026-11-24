@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 
 from providers import BOARD, SCHEDULE, STAMP, Feed, endpoint, instant
 from slate import jobs, parse_schedule, reconcile
-from livegame import batch, event_changes, forecast, observe, rows
+from livegame import ident,batch, event_changes, forecast, observe, rows
 from records import Ledger, PROJECT, encode, read
 
 
@@ -153,7 +153,7 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
         except (ValueError,KeyError,TypeError,IndexError) as exc:
             return None,[],local+[f"{gid}: {exc}"],None
     newobs,newevents,newfc=[],[],[]
-    seen_checkpoints={(f["pregame_prediction_id"],f["period"]) for f in fcs}
+    seen_checkpoints={(f["pregame_prediction_id"],f.get("checkpoint",f["period"])) for f in fcs}
     with ThreadPoolExecutor(max_workers=cfg["max_workers"]) as pool:
         for obs,events,issues,result in pool.map(capture,active):
             if result:
@@ -172,7 +172,10 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
             if not obs: continue
             gid=obs["game_id"]
             prior=latest.get(gid,{})
-            if prior.get("observation_id")==obs["observation_id"]: continue
+            content_id=obs["observation_id"]
+            if prior.get("content_digest",prior.get("observation_id"))==content_id: continue
+            obs["content_digest"]=content_id
+            obs["observation_id"]=ident([content_id,prior.get("observation_id"),obs["retrieved_at_utc"]])
             if prior.get("game_status")==3 and obs["game_status"]!=3:
                 errors.append(gid+" regressing status after final"); continue
             obs["previous_observation_id"]=prior.get("observation_id")
@@ -187,7 +190,7 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
                 prev=next((x for x in reversed(known) if x["game_id"]==gid and x["game_status"]==2 and
                            x["period"]<obs["period"] and not x["data_quality"]),None) if obs["period"] else None
                 f=forecast(d,obs,prev,STAMP())
-                if f and (d["prediction_id"],f["period"]) not in seen_checkpoints:
+                if f and (d["prediction_id"],f["checkpoint"]) not in seen_checkpoints:
                     newfc.append(f)
             from court_alerts import watches
             newevents.extend(watches(obs,prior,d,f))
@@ -232,15 +235,18 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--schedule-copy",type=Path)
     p.add_argument("--probe",action="store_true")
+    p.add_argument("--burst-minutes",type=int,choices=range(0,16),default=0)
     p.add_argument("--worker",action="store_true")
     args=p.parse_args()
     cfg=read(PROJECT/"config/operations.json")
     feed=Feed(Path(tempfile.gettempdir())/"nba-adaptive-feed",cfg["timeout_seconds"],cfg["request_spacing_seconds"])
     import time
+    until=time.monotonic()+args.burst_minutes*60
     while True:
         run=tick(PROJECT,cfg,feed,args.schedule_copy,args.probe)
-        if not args.worker: break
-        time.sleep(max(15,cfg["poll_seconds"]) if run["active_games"] else 300)
+        if not args.worker and (time.monotonic()>=until or not run["active_games"]): break
+        delay=max(15,cfg["poll_seconds"]) if run["active_games"] else 300
+        time.sleep(delay if args.worker else min(delay,max(0,until-time.monotonic())))
     if run["stale_dates"] or any(v is None for v in run["games_by_date"].values()): raise SystemExit(2)
 
 
