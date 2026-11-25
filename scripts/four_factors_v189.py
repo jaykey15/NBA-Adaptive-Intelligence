@@ -7,6 +7,7 @@ from pace_efficiency import target
 from pace_efficiency_v187 import replay,EXCEPTIONS,MODELS
 from dynamic_ppp_v188 import weights,fit,make,metrics,pd,score_metrics
 from pace_diagnostics_v1871 import score_predictions,score
+from evaluation import paired_delta
 
 ADV=MODELS[2]
 FIELDS=("home_ppp","away_ppp","total","margin")
