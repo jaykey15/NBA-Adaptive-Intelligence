@@ -1,10 +1,9 @@
 """V1.9.0 isolated player data admission. No persistent player rows."""
-import io,hashlib,re,json
+import io,hashlib,re,json,urllib.request
 from collections import Counter,defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from records import read,require,now
 from historical_training import team
-from sdv_advanced_audit_v1868 import fetch
 from official_final_box_v1869 import get_pdf,dual,fitz_layout,NICKS,normalize
 from historical_quality import canonical_digest
 
@@ -30,7 +29,12 @@ def counts(row,fields):
 
 def load_asset(a,scope):
     import pyarrow.parquet as pq
-    raw=fetch(a["url"],a["bytes"]);require(len(raw)==a["bytes"] and hashlib.sha256(raw).hexdigest()==a["sha256"],"Pinned hash/size mismatch")
+    require(a in scope["assets"] and a["kind"] in ("player_game_logs","player_boxscores"),"Unexpected player asset")
+    expected=f'https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_{a["kind"]}/{a["kind"]}_{a["season"]+1}.parquet'
+    require(a["url"]==expected and 2021<=a["season"]<=2025,"Unexpected player URL")
+    req=urllib.request.Request(a["url"],headers={"User-Agent":"Static-Private-Player-Research/1.9.0"})
+    with urllib.request.urlopen(req,timeout=30) as resp:raw=resp.read(a["bytes"]+1)
+    require(len(raw)==a["bytes"] and hashlib.sha256(raw).hexdigest()==a["sha256"],"Pinned hash/size mismatch")
     f=pq.ParquetFile(io.BytesIO(raw));require(0<f.metadata.num_rows<50000,"Asset row cap")
     rows=f.read(columns=scope["columns"][a["kind"]]).to_pylist()
     rec=dict(kind=a["kind"],season=a["season"],sha256=a["sha256"],bytes=len(raw),source_rows=len(rows),schema=str(f.schema_arrow),status="verified")
