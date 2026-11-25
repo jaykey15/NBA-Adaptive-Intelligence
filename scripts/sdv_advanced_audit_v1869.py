@@ -8,7 +8,7 @@ from historical_quality import full_quality,sample_plan,canonical_digest
 from sdv_advanced_audit_v1868 import parse_rows,fetch
 from official_final_box_v1869 import compare,dual,get_pdf
 
-REPORT="reports/quantitative/sdv_advanced_audit_v1869.json"
+REPORT="reports/quantitative/sdv_advanced_audit_v1869_retry1.json"
 # Independently inspected official report field facts; tests are not extra random samples.
 # Order: min,fgm,fga,fg3m,fg3a,ftm,fta,orb,drb,tov,pts.
 SMOKE=[
@@ -55,6 +55,9 @@ def run(root=PROJECT):
     out["arithmetic_quality"]=full_quality(games,c["advanced"])
     idx={g["id"]:g for g in games}
     out["parser_real_report_smoke"]=smoke()
+    if not all(x["status"]=="matched" for x in out["parser_real_report_smoke"]):
+        out["status"]="real_pdf_smoke_failed_before_sample_retry"
+        save(root/REPORT,out);print(json.dumps(out));return
     # Keep the frozen 60, include anomalies and identified venue candidates separately.
     anomalies={x["id"] for x in oldaudit["diagnostic_anomalies"]}
     vrows=[]
