@@ -34,12 +34,21 @@ jobs:
         run: python scripts/market_benchmark.py
       - name: Publish aggregate reports
         run: |
-          git add reports/market
-          if git diff --cached --quiet; then exit 0; fi
-          git -c user.name='NBA market research' -c user.email='github-actions[bot]@users.noreply.github.com' commit -qm 'Publish market benchmark research'
+          # Only historical aggregate is unique to this job. Recompute prospective
+          # report from the latest remote ledger on every retry, never merge stale output.
+          tmp=$(mktemp -d)
+          if [ -f reports/market/historical.json ]; then cp reports/market/historical.json "$tmp/historical.json"; fi
           for attempt in 1 2 3; do
-            if git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then exit 0; fi
             git fetch origin "$GITHUB_REF_NAME"
-            git -c user.name='NBA market research' -c user.email='github-actions[bot]@users.noreply.github.com' rebase FETCH_HEAD
+            git reset --hard FETCH_HEAD
+            if [ -f "$tmp/historical.json" ]; then
+              mkdir -p reports/market
+              cp "$tmp/historical.json" reports/market/historical.json
+            fi
+            python scripts/market_benchmark.py
+            git add reports/market
+            if git diff --cached --quiet; then exit 0; fi
+            git -c user.name='NBA market research' -c user.email='github-actions[bot]@users.noreply.github.com' commit -qm 'Publish market benchmark research'
+            if git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then exit 0; fi
           done
           exit 1
