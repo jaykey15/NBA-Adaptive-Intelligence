@@ -1,4 +1,4 @@
-import sys,unittest
+import sys,unittest,importlib.util
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from pace_efficiency_v187 import ridge
@@ -6,6 +6,7 @@ from quantitative import fit_ridge
 from sdv_advanced_final_v187 import season_rows
 
 class TestV187(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec('numpy'), 'Optional offline numerical dependency')
     def test_ridge_equivalent(self):
         x=[[1,0],[0,1],[1,1],[0,0]];y=[3,5,7,2]
         ref=fit_ridge([dict(x=a,y=b) for a,b in zip(x,y)],"y",20)
