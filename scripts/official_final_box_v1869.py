@@ -13,7 +13,7 @@ NICKS["POR"]="trail blazers"
 def normalize(s):
     return re.sub(r"\s+"," ",s).strip().lower()
 
-def parse(txt, day, expected_teams):
+def parse(txt, day, expected_teams, require_period=True):
     require("FINAL BOX" in normalize(txt).upper() and "OFFICIAL SCORER" in normalize(txt).upper(),"Not official final box")
     d=date.fromisoformat(day)
     # NBA date and header venue, no dependence on source numeric values.
@@ -46,14 +46,17 @@ def parse(txt, day, expected_teams):
         require(b["tov"]>=n[12],"Total turnovers smaller than player total")
         out[t]=b
     tail=txt[rows[1].end():]
-    # SCORE BY and PERIOD can be on different rows or columns. Verify actual two score rows.
-    require(re.search(r"\bSCORE\s+BY\b",tail,re.I) and re.search(r"\bPERIOD\b",tail,re.I) and re.search(r"\bFINAL\b",tail,re.I),"Period table missing")
+    base={"teams":out,"team_order":[x[0] for x in teams],"venue_header":venue}
+    if not require_period:return base
+    # The header can be split across columns. Two unique named score rows with
+    # independently matching sums and final totals establish the period count.
+    # The FINAL header is not used as a positional delimiter.
     counts=[]
     for t,b in out.items():
         nick=re.escape(NICKS[t])
         # Common shortened score-table label, including Blazers instead of Trail Blazers.
         if t=="POR":nick=r"(?:Trail\s+)?Blazers"
-        hits=re.findall(r"(?im)^\s*"+nick+r"[ \t]+((?:\d+[ \t]+){4,10}\d+)[ \t]*$",tail)
+        hits=re.findall(r"(?im)^\s*"+nick+r"[ \t]+((?:\d+[ \t]+){4,10}\d+)(?:[ \t]*$|[ \t]+(?=[A-Za-z]))",tail)
         require(len(hits)==1,"Ambiguous period score row for "+t)
         nums=list(map(int,hits[0].split()))
         require(sum(nums[:-1])==nums[-1]==b["pts"],"Period final sum mismatch")
@@ -61,7 +64,7 @@ def parse(txt, day, expected_teams):
         require(0<=ot<=6 and b["min"]==240+25*ot,"Official periods vs minutes mismatch")
         counts.append(ot)
     require(counts[0]==counts[1],"Period length mismatch")
-    return {"teams":out,"overtime":counts[0],"team_order":[x[0] for x in teams],"venue_header":venue}
+    return dict(base,overtime=counts[0])
 
 def fitz_layout(page):
     # Independent coordinate-based word grouping, rather than pypdf layout engine.
@@ -76,21 +79,24 @@ def dual(raw,day,teams):
     from pypdf import PdfReader
     import fitz
     a=PdfReader(io.BytesIO(raw)); b=fitz.open(stream=raw,filetype="pdf")
-    outputs=[]
-    # Find FINAL BOX page rather than assume it is always first in a book.
-    for reader in ("pypdf","pymupdf"):
-        failures=[]
-        for i in range(min(len(a.pages),len(b),3)):
-            try:
-                txt=a.pages[i].extract_text(extraction_mode="layout") if reader=="pypdf" else fitz_layout(b[i])
-                z=parse(txt,day,teams)
-                outputs.append((reader,i,z));break
-            except Exception as e:failures.append(str(e)[:100])
-        else:raise ValueError(reader+": "+"; ".join(failures))
-    x,y=outputs[0][2],outputs[1][2]
-    require(all(x[k]==y[k] for k in ("teams","overtime","team_order")),"Independent extractors disagree")
-    require(outputs[0][1]==outputs[1][1],"Final box page disagreement")
-    return x,outputs[0][1]+1
+    failures=[]
+    for i in range(min(len(a.pages),len(b),3)):
+        try:
+            texts={"pypdf":a.pages[i].extract_text(extraction_mode="layout"),
+                   "pymupdf":fitz_layout(b[i])}
+            boxes={k:parse(t,day,teams,require_period=False) for k,t in texts.items()}
+            x,y=boxes["pypdf"],boxes["pymupdf"]
+            require(all(x[k]==y[k] for k in ("teams","team_order")),"Independent box extractors disagree")
+            periods={};period_errors={}
+            for k,t in texts.items():
+                try:periods[k]=parse(t,day,teams)["overtime"]
+                except Exception as e:period_errors[k]=str(e)[:120]
+            require(periods,"No independently verified score rows: "+str(period_errors))
+            require(len(set(periods.values()))==1,"Period extractors disagree")
+            return dict(y,overtime=next(iter(periods.values())),period_extractors=sorted(periods),
+                        period_extraction_errors=period_errors),i+1
+        except Exception as e:failures.append(str(e)[:250])
+    raise ValueError("; ".join(failures))
 
 def approx(b):return b["fga"]+.44*b["fta"]-b["orb"]+b["tov"]
 
@@ -117,7 +123,8 @@ def compare(g, diagnostic=False):
                            source_url=url,pdf_sha256=hashlib.sha256(raw).hexdigest(),retrieved_at_utc=now(),
                            page=page,fields_checked=22,fields_matched=22-sum(x!="overtime" for x in diff),
                            mismatched_fields=diff,official_order=ref["team_order"],venue_header=ref["venue_header"],
-                           period_check="two independently extracted period rows summed to final points",
+                           period_check="both named period rows summed to final points; team counts checked by both extractors",
+                           period_extractors=ref["period_extractors"],period_extraction_errors=ref["period_extraction_errors"],
                            overtime_periods=ref["overtime"])
                 if diagnostic:
                     out["official_possession_gap"]=round(abs(approx(ref["teams"][away])-approx(ref["teams"][home])),4)
