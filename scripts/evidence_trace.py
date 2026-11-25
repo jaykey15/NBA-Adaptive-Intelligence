@@ -52,10 +52,10 @@ def numeric_outcome(test,result):
 def validate_review(d,p,result):
     if "evidence_review" not in d:return
     original={x["id"]:x for x in p.get("evidence_trace",{}).get("items",[])}
-    rows=d["evidence_review"]["checks"];refs={x["source_id"] for x in d["source_references"]}; media=media_items(d)
+    rows=d["evidence_review"]["checks"];refs={x["source_id"]:x for x in d["source_references"]}; media=media_items(d)
     require(len(rows)==len(original) and {x["item_id"] for x in rows}==original.keys(),"Review every frozen evidence item exactly once")
     for x in rows:
-        require(set(x["source_ids"])<=refs and set(x["media_item_ids"])<=media.keys(),"Unknown review evidence reference")
+        require(set(x["source_ids"])<=refs.keys() and set(x["media_item_ids"])<=media.keys(),"Unknown review evidence reference")
         for mid in x["media_item_ids"]:
             require(set(media[mid]["source_ids"])<=set(x["source_ids"]),"Missing postgame media source")
         for path in x["actual_result_paths"]:
@@ -63,7 +63,7 @@ def validate_review(d,p,result):
             except (KeyError,IndexError,TypeError,ValueError):raise ValueError("Invalid result pointer: "+path)
             require(v is not None and not isinstance(v,(dict,list)),"Actual result pointer must be known scalar")
         if x["verdict"] in ("supported","mixed","missed"):
-            require(x["source_ids"] and (x["actual_result_paths"] or x["media_item_ids"] or x["source_ids"]),"Review verdict needs actual evidence")
+            require(x["source_ids"] and (x["actual_result_paths"] or x["media_item_ids"] or any("evidence_review" in refs[i].get("covers",[]) for i in x["source_ids"])),"Review verdict needs linked actual data, media or explicitly mapped external evidence")
         test=original[x["item_id"]].get("numeric_test")
         if test:
             outcome=numeric_outcome(test,result)
