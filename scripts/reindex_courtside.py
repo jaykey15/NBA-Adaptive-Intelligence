@@ -25,7 +25,7 @@ def rebuild(root=PROJECT):
         books[day]=b
         if "source_url" in b:
             path=root/"jobs"/(day+".json")
-            save(path,jobs(b["games"],at,list(ledger.rows["prediction"].values()),ledger.rows["review"],finals,existing(path,{}),decisions(root)))
+            save(path,jobs(b["games"],at,list(ledger.rows["prediction"].values()),ledger.rows["review"],finals,existing(path,{}),decisions(root),verified_finals=set(ledger.rows["result"])))
     publish(root,books,ledger,latest,list(rows(root/"live/forecasts")))
 
 

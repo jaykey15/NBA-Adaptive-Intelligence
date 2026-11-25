@@ -79,7 +79,8 @@ def discover(root, day, cfg, stamp, feeds, errors):
                 raise ValueError("Future schedule retrieval")
             games,all_games=parse_schedule(envelope,day,cfg["timezone"])
             reconciled=reconcile(old["games"],games,all_games)
-            if reconciled==old["games"] and old.get("source_url")==envelope["source_url"]:
+            if (reconciled==old["games"] and old.get("source_url")==envelope["source_url"]
+                    and old.get("retrieved_at_utc") and instant(envelope["retrieved_at_utc"])<=instant(old["retrieved_at_utc"])):
                 return old
             book={"research_date":day,"timezone":cfg["timezone"],"games":reconciled,
                   "source_url":envelope["source_url"],"source_references":envelope.get("source_references",[envelope["source_url"]]),"retrieved_at_utc":envelope["retrieved_at_utc"]}
@@ -159,6 +160,13 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
         box=game_feed(feed,"box",g,local)
         pbp=game_feed(feed,"pbp",g,local)
         try:
+            if not box and gid not in board and g.get("espn_event_id"):
+                from operations_health import secondary_observation
+                url="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event="+g["espn_event_id"]
+                summary=fetch_optional(feed,url,15,local)
+                if summary:
+                    partial=secondary_observation(g,summary,STAMP(),cfg["stale_seconds"])
+                    return partial,[],local,None
             current=observe(g,board.get(gid),box,pbp,STAMP(),cfg["stale_seconds"])
             if current["game_status"]==2 and "unknown_or_stale_event_time" in current["data_quality"] and g.get("espn_event_id"):
                 url="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event="+g["espn_event_id"]
@@ -239,7 +247,7 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
     for day,b in books.items():
         if "source_url" not in b: continue
         path=root/"jobs"/(day+".json")
-        queue=jobs(b["games"],at,preds,ledger.rows["review"],finals,existing(path,{}),notices)
+        queue=jobs(b["games"],at,preds,ledger.rows["review"],finals,existing(path,{}),notices,verified_finals=set(ledger.rows["result"]))
         save(path,queue)
     from api_research import service
     outcomes=service(root,ledger,books,cfg,feed)
@@ -249,12 +257,15 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
             if "source_url" not in b: continue
             path=root/"jobs"/(day+".json")
             save(path,jobs(b["games"],instant(STAMP()),list(ledger.rows["prediction"].values()),ledger.rows["review"],
-                           finals,existing(path,{}),decisions(root)))
+                           finals,existing(path,{}),decisions(root),verified_finals=set(ledger.rows["result"])))
     from court_report import publish
     publish(root,books,ledger,latest,fcs+newfc)
     run={"api_outcomes":outcomes,"checked_at_utc":STAMP(),"run_id":os.getenv("GITHUB_RUN_ID"),"games_by_date":{k:len(v["games"]) if "source_url" in v else None for k,v in books.items()},
          "stale_dates":[k for k,v in books.items() if v.get("coverage_stale")],"active_games":len(active),"new_observations":len(newobs),"new_events":len(newevents),
          "new_forecasts":len(newfc),"issues":errors,"schedule_urls_attempted":[e["source_url"] for e in envelopes if e]}
+    from operations_health import health
+    queues=[existing(root/"jobs"/(day+".json"),{}) for day in books]
+    run["health"]=health(run,books,active,latest,queues,cfg,api_configured=bool(os.getenv("NBA_RESEARCH_MODEL") and os.getenv("OPENAI_API_KEY")))
     save(root/"reports/automation/latest.json",run)
     print(json.dumps(run,ensure_ascii=False))
     return run

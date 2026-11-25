@@ -75,7 +75,9 @@ def reconcile(previous, games, all_games):
     return output
 
 
-def jobs(games, at, predictions, reviews, finals, prior, statements):
+def jobs(games, at, predictions, reviews, finals, prior, statements, verified_finals=None):
+    # Explicit set in production; legacy callers may pass verified finals as finals.
+    verified_finals = finals if verified_finals is None else verified_finals
     tasks = {}
     for gid, game in games.items():
         tip = instant(game["scheduled_tipoff_utc"])
@@ -97,6 +99,8 @@ def jobs(games, at, predictions, reviews, finals, prior, statements):
                 ended=gid in finals or game.get("status_code")==3
                 if ended and not frozen:
                     state,reason="no_pregame_record","no eligible version to review"
+                elif ended and gid not in verified_finals:
+                    state,reason="awaiting_verified_result","Final reported; official result not yet admitted"
                 elif ended:
                     state="complete" if all(d["prediction_id"] in reviews for d,_ in frozen) else "due"
                 else:

@@ -47,7 +47,7 @@ def service(root,ledger,books,cfg,feed):
             pid=key+"-api"
             packet={"task":t,"game":g,"prediction_id":pid,"prior_versions":prior,"current_utc":STAMP(),
                     "context":context(ledger,(g["home_team"],g["away_team"])),
-                    "performance":read(root/"reports/evaluation.json").get("metrics"),
+                    "performance":{k:v.get("metrics",{}) for k,v in read(root/"reports/evaluation.json").get("cohorts",{}).items()},
                     "calibration":read(root/"calibration/latest.json"),
                     "prompt":(root/"prompts/pregame.md").read_text(),"system":read(root/"SYSTEM_STATE.json"),
                     "schema":read(root/"schemas/prediction-1.1.schema.json")}

@@ -126,3 +126,7 @@ python -c "import sys,hashlib;sys.path.insert(0,'scripts');from records import r
 quote 请求存入 market/quotes，含 game_id、market_id、观测时间、节次/本节剩余秒数、比分、犯规、球员状态、两队方向的 bid/ask、挂单量、费用和滑点。book、indicative、trade 三类分开。已结算赛果从 results 取得。用 UTC 预先指定入场/退出时点，执行 `python scripts/nba.py paper GAME MARKET home START_UTC --end EXIT_UTC --quantity 1 --delay 2 --max-wait 15`；省略 --end 即对比持有至结算。只有延迟后窗口中足量、费用及滑点齐全的订单簿才可模拟成交；未成交与持仓未结算单列。此版本假设标的为两方胜负、每张赔付1且结算无额外费用，缺少队列/撤单历史时只能做假设性回放。未连接账户或执行交易。
 
 验收记录见 reports/acceptance.md；版本差异见 CHANGELOG.md。
+
+## V1.2 运行验收与降级
+
+`reports/automation/latest.json` 的 health 字段记录心跳、各场观测新鲜度、任务计数与研究执行路径。必须把心跳与当前 UTC 比较；文件中成功状态并不保证调度持续运行。定时工作流为尽力调度，比赛常见活跃时间每10分钟触发，10:12 UTC 起检查次日研究任务；45秒仅用于显式连续采样模式。无 API 配置时仍使用外部联网 AI，不会自动产生付费调用。官方比分与统计不可用时，严格匹配比赛和球队的 ESPN 备用比分仅供降级展示，不作为赛中预测或官方赛果。比赛显示 Final 但正式赛果尚未入库时，复盘为 awaiting_verified_result，不能假称完成。完整赛后解释仍需外部 AI 按 postgame 提示词执行。
