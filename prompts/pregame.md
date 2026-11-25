@@ -31,3 +31,6 @@ Q1首发对位、Q2衔接轮换、Q3调整、Q4体能及关键回合。给可观
 
 ## 十、最终报告格式
 报告首行给胜率、预计比分、分差和总分，随后给十部分与来源；明确风险、置信程度及临场修订条件。使用 schemas/prediction-1.1.schema.json，事实指向 source_id；每个 null 附 JSON 路径和原因。将 `python scripts/nba.py render draft.json` 的正文（去掉输出换行）放入 analysis_markdown。提交独立 inbox 请求，等待成功状态并回读回执、Markdown、上下文索引。临场新证据使用新 prediction_id。
+
+### 外部调度交接
+读取 reports/automation/handoff.json 中本场 pregame_contexts（包括已核验且在截止前入库的赛果、有效知识和复盘）。交接是缓存，需与当前 main 的 context_index 和最新回执核对，过期时直接读取原始条目。在报告明确列出实际使用的知识 entry_id 和历史 game_id，若为空如实记录。覆盖全部赛程，不把执行时间不足或暂时网络故障当成数据不足弃判。

@@ -117,4 +117,7 @@ def publish(root,books,ledger,latest,forecasts):
     path=root/"dashboard/index.html"
     path.parent.mkdir(exist_ok=True)
     path.write_text(body,encoding="utf-8")
+    from operational_handoff import build_handoff
+    save(root/"reports/automation/handoff.json",build_handoff(root,books,ledger,obs,forecasts,STAMP()))
+    md.extend(["","[自动研究交接：待办、逐版数值复盘和知识回读](../reports/automation/handoff.json)"])
     (path.parent/"README.md").write_text("\n".join(md)+"\n",encoding="utf-8")

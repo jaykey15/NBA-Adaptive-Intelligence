@@ -11,6 +11,11 @@ for attempt in 1 2 3; do
     status=0
     python scripts/ingest.py || status=$?
     python scripts/nba.py check || exit 1
+    # Refresh job and context handoffs immediately after imports, not only on the next live tick.
+    if [ -f scripts/reindex_courtside.py ] && [ -f config/operations.json ]; then
+      python scripts/reindex_courtside.py || exit 1
+      git add -- daily jobs dashboard live/evaluation || exit 1
+    fi
     git add -- predictions results reviews knowledge evolution market reports calibration SYSTEM_STATE.json || exit 1
     if ! git diff --cached --quiet; then
       git -c user.name='NBA archive' -c user.email='github-actions[bot]@users.noreply.github.com' commit -qm "Archive import results from run $GITHUB_RUN_ID" || exit 1

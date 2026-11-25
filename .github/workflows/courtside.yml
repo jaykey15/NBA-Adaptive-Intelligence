@@ -13,6 +13,10 @@ on:
         required: false
         type: number
         default: 0
+      historical_probe:
+        description: Explicit historical replay (not live evidence)
+        type: boolean
+        default: false
   push:
     paths:
       - '.github/workflows/courtside.yml'
@@ -39,8 +43,8 @@ jobs:
       - name: Read, reconcile and batch archive
         env:
           BURST_MINUTES: ${{ inputs.burst_minutes || 0 }}
-          NBA_RESEARCH_MODEL: ${{ vars.NBA_RESEARCH_MODEL }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          RUN_HISTORICAL_PROBE: ${{ inputs.historical_probe || false }}
+          # No paid model credentials are passed to this workflow.
         run: bash scripts/cloud_courtside.sh
       - uses: actions/upload-artifact@v4
         if: always()

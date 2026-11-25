@@ -180,7 +180,8 @@ def context(ledger, teams, players=(), topics=(), limit=5, asof=None):
             p,_ = ledger.rows["prediction"][d["prediction_id"]]
             if {p["home_team"],p["away_team"]} & set(teams):
                 audits.append(recheck(ledger,d,stamp))
-    return {"source_audits":audits[:limit],"as_of_utc":at,"state":state(ledger,at),"rules":(PROJECT/"knowledge/rules/v1.0.0.md").read_text(encoding="utf-8"),
+    from operational_handoff import prior_results
+    return {"recent_verified_games":prior_results(ledger,teams,at,limit),"source_audits":audits[:limit],"as_of_utc":at,"state":state(ledger,at),"rules":(PROJECT/"knowledge/rules/v1.0.0.md").read_text(encoding="utf-8"),
             "teams":{t:(PROJECT/f"knowledge/teams/{t}.md").read_text(encoding="utf-8") for t in teams},
             "knowledge":current[:limit*3],"similar_reviewed_games":list(ordered.values())[:limit],
             "performance":report["metrics"],"calibration":{"status":"unfitted","bins":report["reliability_bins"]}}

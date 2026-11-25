@@ -146,11 +146,17 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
     ev=list(rows(root/"live/events"))
     fcs=list(rows(root/"live/forecasts"))
     latest={o["game_id"]:o for o in known}
-    active=[g for gid,g in all_games.items() if
-            -timedelta(minutes=10)<=at-instant(g["scheduled_tipoff_utc"])<=timedelta(hours=cfg["correction_hours"])
-            and not any(x in g["status_text"].lower() for x in ("postpon","cancel")) and
-            (latest.get(gid,{}).get("game_status")!=3 or
-             at-instant(latest[gid]["retrieved_at_utc"])>=timedelta(hours=3))]
+    from operational_handoff import capture_due
+    predicted_ids={d["game_id"] for d,_ in preds}
+    # A reported final is not a verified result. Retain missing-result games for bounded retries.
+    for file in sorted((root/"schedules").glob("????-??-??.json")):
+        if not (today-timedelta(days=3)).isoformat() <= file.stem <= today.isoformat():
+            continue
+        for gid,g in read(file)["games"].items():
+            if gid in predicted_ids and gid not in ledger.rows["result"] and not g.get("disposition"):
+                all_games.setdefault(gid,g)
+    active=[g for gid,g in all_games.items() if capture_due(g,at,latest.get(gid),gid in predicted_ids,
+                     gid in ledger.rows["result"],cfg)]
     boardfeed=fetch_optional(feed,BOARD,15,errors) if active else None
     board={str(g["gameId"]):g for g in ((boardfeed or {}).get("payload",{}).get("scoreboard",{}).get("games") or [])}
     prev_events={e["event_id"]:e["revision"] for e in ev if "event_id" in e}
@@ -250,7 +256,7 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
         queue=jobs(b["games"],at,preds,ledger.rows["review"],finals,existing(path,{}),notices,verified_finals=set(ledger.rows["result"]))
         save(path,queue)
     from api_research import service
-    outcomes=service(root,ledger,books,cfg,feed)
+    outcomes=service(root,ledger,books,cfg,feed) if cfg.get("enable_paid_api",False) else []
     if outcomes:
         ledger.load()
         for day,b in books.items():
@@ -265,7 +271,8 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
          "new_forecasts":len(newfc),"issues":errors,"schedule_urls_attempted":[e["source_url"] for e in envelopes if e]}
     from operations_health import health
     queues=[existing(root/"jobs"/(day+".json"),{}) for day in books]
-    run["health"]=health(run,books,active,latest,queues,cfg,api_configured=bool(os.getenv("NBA_RESEARCH_MODEL") and os.getenv("OPENAI_API_KEY")))
+    run["trigger"]=os.getenv("GITHUB_EVENT_NAME","local")
+    run["health"]=health(run,books,active,latest,queues,cfg,api_configured=bool(cfg.get("enable_paid_api",False) and os.getenv("NBA_RESEARCH_MODEL") and os.getenv("OPENAI_API_KEY")))
     save(root/"reports/automation/latest.json",run)
     print(json.dumps(run,ensure_ascii=False))
     return run

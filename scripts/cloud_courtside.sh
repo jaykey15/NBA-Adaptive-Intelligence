@@ -4,7 +4,7 @@ set -euo pipefail
 git fetch -q origin "$GITHUB_REF_NAME"
 git checkout -q --detach FETCH_HEAD
 args=(--burst-minutes "${BURST_MINUTES:-0}")
-if [ "${GITHUB_EVENT_NAME:-}" != "schedule" ]; then args+=(--probe); fi
+if [ "${RUN_HISTORICAL_PROBE:-false}" = "true" ]; then args+=(--probe); fi
 code=0
 python scripts/courtside.py "${args[@]}" || code=$?
 if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
@@ -21,7 +21,7 @@ for attempt in 1 2 3; do
   if ! git merge --no-commit --no-ff FETCH_HEAD; then
     while IFS= read -r -d '' file; do
       case "$file" in
-        SYSTEM_STATE.json|calibration/latest.json|reports/context_index.json|reports/evaluation.json|reports/performance.json|reports/latest.md|reports/quality.json|reports/rule-trials.json|reports/independent-checks.json|daily/*|dashboard/*|jobs/????-??-??.json|live/evaluation/latest.json)
+        SYSTEM_STATE.json|calibration/latest.json|reports/context_index.json|reports/evaluation.json|reports/performance.json|reports/latest.md|reports/quality.json|reports/rule-trials.json|reports/independent-checks.json|daily/*|dashboard/*|jobs/????-??-??.json|live/evaluation/latest.json|reports/automation/handoff.json)
           git checkout --ours -- "$file" && git add -- "$file" ;;
         *) echo "Diverging source record requires reconciliation: $file" >&2; exit 1 ;;
       esac

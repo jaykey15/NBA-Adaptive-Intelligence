@@ -9,3 +9,6 @@
 按 prediction_id 保存 review，原预测保持冻结。需要提炼经验时另外提交 knowledge 请求，保留来源、有效期、球队和主题。若有可检验改进则另提 candidate；不要把原因不明的偏差直接写成正式规则。确认 reports/latest.md、逐场 performance.json 和 context 索引均已更新，分别向用户报告胜负、战术与数据缺口。
 
 V1.1 预测还须填写 original_scenario_checks，对 A–F 分别写 verdict 与可核实观察。用同一官方回合时间线区分实开与计划开球，核查每节及护筐/篮板分母；打开 reports/imports 的成功回执后再导入依赖记录。来源无法确认时记录 unknown。用下一场 context 回读知识并贴出 entry_id。
+
+### 自动数值复盘与知识回读
+优先使用 reports/automation/handoff.json 的 postgame_numeric_audits 对账；它仅是程序计算的客观评价，不替代逐项战术复盘。先确认官方赛果已正式入库；完成正式 review/knowledge 导入后检查交接与 context_index 是否读回相应 entry_id、来源和有效期。不能读回时记录原因，过期或已被替代不视为丢失。没有足够因果证据时标 unknown。不得补造漏采时点。
