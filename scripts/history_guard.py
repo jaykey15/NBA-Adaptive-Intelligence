@@ -12,6 +12,7 @@ def git(*args):
 
 
 def protected(path):
+    if path=="reports/historical/score_quality_sample_v1862.json" or path.startswith("reports/historical/score_quality_receipts_v1862/"):return True
     parts = path.split("/")
     if parts[:2] in (["live","observations"],["live","events"],["live","forecasts"],["live","dynamic_v185"],["jobs","decisions"],["schedules","revisions"]):
         return len(parts)>=3

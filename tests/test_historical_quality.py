@@ -1,0 +1,28 @@
+import sys,unittest
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+from historical_quality import full_quality,sample_plan,reconcile,advanced_accept,canonical_digest
+C={"expected_seasons":[2025],"games_per_season":1,"teams_per_season":30,"games_per_team":82,"random_per_season":1,"extra_overtime":0,"required_fields":["pts","fga","fgm","fg3a","fg3m","fta","ftm","orb","drb","tov"]}
+def fixture(i=1,day="2025-10-21",duration=48):
+    h={"pts":110,"fga":85,"fgm":40,"fg3a":30,"fg3m":10,"fta":23,"ftm":20,"orb":10,"drb":32,"tov":13}
+    return {"season":2025,"id":f"00225{i:05d}","day":day,"home":"ATL","away":"BOS","duration_minutes":duration,"home_box":h,"away_box":dict(h,pts=106,fgm=38)}
+class QualityTests(unittest.TestCase):
+    def test_full_incomplete(self):
+        q=full_quality([fixture()],C);self.assertEqual(q["valid_games"],1);self.assertFalse(q["passed"])
+    def test_duplicate_and_arithmetic(self):
+        g=fixture();b=fixture(2,"2025-10-22");b["home_box"]["pts"]=999
+        q=full_quality([g,g,b],C);self.assertEqual(q["valid_games"],1);self.assertEqual(sum(q["errors"].values()),2)
+    def test_stratification_and_order(self):
+        gs=[fixture(1),fixture(2,"2025-10-22",53),fixture(3,"2025-10-23",53)]
+        c=dict(C,extra_overtime=1)
+        a=sample_plan(gs,c,1862);self.assertEqual(a,sample_plan(list(reversed(gs)),c,1862));self.assertEqual(len({x["id"] for x in a}),2)
+        self.assertEqual(a[-1]["stratum"],"extra_overtime")
+    def test_reference_missing_and_mismatch(self):
+        g=fixture();p=[{"id":g["id"],"stratum":"2025"}]
+        ref=dict(g,source_url="https://www.nba.com/game/"+g["id"]+"/box-score",retrieved_at_utc="2025-10-23T00:00:00Z",verification_status="verified_official_page")
+        self.assertTrue(reconcile([g],p,[ref],C)["passed"])
+        self.assertFalse(reconcile([g],p,[],C)["passed"])
+        r=dict(ref,home_box=dict(g["home_box"],fga=86));self.assertFalse(reconcile([g],p,[r],C)["passed"])
+    def test_license_gate(self):
+        with self.assertRaises(ValueError):advanced_accept([fixture()],[],C,1862,{},canonical_digest([fixture()]),canonical_digest([]))
+if __name__=="__main__":unittest.main()

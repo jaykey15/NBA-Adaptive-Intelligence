@@ -209,3 +209,6 @@ See reports/market/totals_v185.json, live_dynamic_v185.json and live_source_inve
 
 ### V1.8.6 scoring mechanism readiness
 See docs/pace-efficiency-v186.md. Separate research-only possession/PPP and opponent-adjusted model primitives, exact error decomposition. Synthetic tests and data scope audit only; advanced historical fitting blocked. No new data collection or production integration.
+
+### V1.8.6.2 historical data quality gate
+See docs/historical-quality-v1862.md. Full-season checks, reproducible stratified official reconciliation, explicit scope prerequisite and isolated evaluation functions; no advanced-data permission inferred. Fixed small score-only sample is independent of advanced acceptance.
