@@ -21,7 +21,7 @@ OVERRIDES={
  "0022300527":"https://pr.nba.com/paris-game-2024-nets-cavaliers/",
  "0022301229":"https://www.nba.com/news/2023-nba-in-season-tournament-tracker",
  "0022301230":"https://www.nba.com/news/2023-nba-in-season-tournament-tracker"}
-CITIES={"mexicocity":{"mexicocity","ciudaddemexico","mexico","cdmx"},"paris":{"paris"},"lasvegas":{"lasvegas"},
+CITIES={"mexicocity":{"mexicocity","mexicocitymexico","ciudaddemexico","mexico","cdmx"},"paris":{"paris"},"lasvegas":{"lasvegas"},
         "berlin":{"berlin"},"london":{"london"}}
 def classify(venues,inventory,audit):
     expected={x["id"]:x for x in inventory["records"]}
