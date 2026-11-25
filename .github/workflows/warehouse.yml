@@ -34,3 +34,5 @@ jobs:
           NBA_BDL_ENABLED: ${{ vars.NBA_BDL_ENABLED }}
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
         run: bash scripts/cloud_warehouse.sh
+      - name: Check formal packet quality
+        run: python scripts/packet_quality.py

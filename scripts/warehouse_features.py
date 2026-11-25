@@ -72,12 +72,23 @@ def pair_evidence(lineups,team_id,min_poss=100):
     out.sort(key=lambda x:-x["cells"]["both"]["poss"])
     return {"status":"observational_partial_lineup_coverage" if groups else "unavailable","pairs":out[:30],"group_count":len(groups),"invalid_groups":unknown,
             "definition":"both - A only - B only + neither; possession-weighted lineup NetRtg; not causal or adjusted for teammates/opponents; minimum 100 possessions in each comparison cell."}
-def shot_zones(rows,team_id,game_ids,opponent_ids=None):
-    """Only recognized shot-level records in completed eligible games; do not infer missing zones."""
+def derived_zone(r):
+    """Coarse, explicitly custom distance/coordinate buckets, not NBA official zone labels."""
+    from warehouse import number
+    value=number(r.get("shot_value"));distance=number(r.get("shot_distance"))
+    x,y=number(r.get("x_legacy")),number(r.get("y_legacy"))
+    if value==3:
+        if x is None or y is None:return "three_unspecified"
+        return "corner_three_proxy" if abs(x)>=220 and -60<=y<=90 else "noncorner_three"
+    if value==2 and distance is not None and distance>=0:
+        return "two_0_to_lt4ft" if distance<4 else "two_4_to_lt14ft" if distance<14 else "two_14ft_plus"
+    return None
+def shot_zones(rows,team_id,game_ids,opponent_ids=None,expected=None):
+    """Shot-level records, with conservative deduplication and coverage vs eligible box scores."""
     from warehouse import number
     allowed=set(game_ids); opp=opponent_ids or {}
     zones={"offense":defaultdict(lambda:[0,0]),"defense":defaultdict(lambda:[0,0])}
-    seen=set();invalid=0
+    seen=set();invalid=0;derived=0;ambiguous=0
     for r in rows:
         gid=str(r.get("game_id","")).zfill(10)
         if gid not in allowed:continue
@@ -86,16 +97,30 @@ def shot_zones(rows,team_id,game_ids,opponent_ids=None):
         if side is None:continue
         event=r.get("game_event_id",r.get("event_id"))
         zone=r.get("shot_zone_basic",r.get("zone_basic"))
+        if not zone:
+            zone=derived_zone(r)
+            if zone:derived+=1
         made=number(r.get("shot_made_flag",r.get("shot_made")))
+        if made not in (0,1):
+            made={"made":1,"missed":0,"made shot":1,"missed shot":0,"make":1,"miss":0}.get(str(r.get("shot_result","")).strip().lower())
         attempt=number(r.get("shot_attempted_flag",1))
-        if event is None or not zone or made not in (0,1) or attempt!=1:invalid+=1;continue
-        key=(gid,str(event))
-        if key in seen:invalid+=1;continue
+        if not zone or made not in (0,1) or attempt!=1:invalid+=1;continue
+        if event is not None:key=(gid,str(event))
+        else:
+            # No event ID in this published schema. Distinct same-clock shots can collide;
+            # keep one and report ambiguity, never imply a complete feed.
+            identity=tuple(str(r.get(k,"")) for k in ("period","clock","person_id","team_id","x_legacy","y_legacy","shot_value","shot_result","description"))
+            if not r.get("period") or r.get("clock") is None or r.get("person_id") is None:invalid+=1;continue
+            key=(gid,identity)
+        if key in seen:ambiguous+=1;continue
         seen.add(key);z=zones[side][str(zone)];z[0]+=1;z[1]+=int(made)
     result={}
     for side,group in zones.items():
         total=sum(v[0] for v in group.values())
-        result[side]={"attempts":total,"zones":{k:{"fga":v[0],"fgm":v[1],"frequency":v[0]/total,"fg_pct":v[1]/v[0]} for k,v in sorted(group.items())}}
-    return {"status":"partial_observed_shots" if seen else "unavailable","invalid_or_duplicate":invalid,"data":result,"definition":"provider zone labels; denominator observed valid attempts, not guaranteed all FGA"}
+        exp=(expected or {}).get(side)
+        result[side]={"attempts":total,"expected_box_fga":exp,"coverage_ratio":total/exp if exp and exp>0 else None,
+          "zones":{k:{"fga":v[0],"fgm":v[1],"frequency":v[0]/total,"fg_pct":v[1]/v[0]} for k,v in sorted(group.items())}}
+    return {"status":"partial_observed_shots" if seen else "unavailable","invalid_rows":invalid,"ambiguous_duplicate_rows":ambiguous,
+        "derived_zone_rows":derived,"data":result,"definition":"Official labels when present; otherwise custom two-point distance buckets <4/4–<14/14+ ft and three-point corner proxy |x|>=220, -60<=y<=90 in tenths of feet. Not official restricted-area labels; observed valid attempts denominator. Compare box FGA before treating as complete."}
 def tactics_coverage(evidence):
     return {p:{s:("player_sample_only" if evidence.get("synergy_"+p+"_"+s,{}).get("covered_player_rows",0)>0 else "not_published_for_defense" if s=="defensive" and p in DEF_UNAVAILABLE else "missing") for s in ("offensive","defensive")} for p in PLAYTYPES}

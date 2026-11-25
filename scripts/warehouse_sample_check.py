@@ -45,11 +45,15 @@ def main():
                "player_log_profiles":len(p["players_from_logs"]),"advanced_player_rows":len(p["player_season_advanced"]),
                "five_player_lineup_rows":p["five_player_lineup_count"],"tactic_categories":len(p["playtype_player_evidence"]),
                "official_advanced_available":p["official_season_advanced"] is not None,
-               "shot_zone_status":p["shot_zone_profile"]["status"],"shot_zone_attempt_counts":{k:v["attempts"] for k,v in p["shot_zone_profile"]["data"].items()},
+               "shot_zone_status":p["shot_zone_profile"]["status"],"shot_zone_coverage":{k:{x:v[x] for x in ("attempts","expected_box_fga","coverage_ratio")} for k,v in p["shot_zone_profile"]["data"].items()},
                "pair_count":len(p["player_pair_evidence"]["pairs"]),"pair_status":p["player_pair_evidence"]["status"],
                "rest_split_count":len(p["schedule_features"]["rest_splits"]),"tactics_coverage":p["tactics_coverage"]} for p in (h,a)],
             "cross_factor_count":sum(len(v) for v in matchup(h,a).values())}
     except Exception as e:report["compute"]={"status":"failed","error":str(e)[:500]}
+    # A passing smoke test must actually populate shot zones when shot rows are present.
+    if report["compute"]["status"]=="passed" and data.get("shots") and any(p["shot_zone_status"]=="unavailable" for p in report["compute"]["profiles"]):
+        report["compute"]["status"]="failed"
+        report["compute"]["error"]="Shot schema parsed but zones unavailable"
     print(json.dumps(report,ensure_ascii=False))
     if report["compute"]["status"]!="passed":raise SystemExit(1)
 if __name__=="__main__":main()

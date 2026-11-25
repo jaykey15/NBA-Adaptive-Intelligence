@@ -144,7 +144,7 @@ def profile(data,pairs,t,cutoff_day):
     return {"team":t,"windows":windows(pairs,t),
       "schedule_features":schedule_features(pairs,t),
       "player_pair_evidence":pair_evidence(data.get("lineups",[]),tid),
-      "shot_zone_profile":shot_zones(data.get("shots",[]),tid,[str(r["game_id"]).zfill(10) for r in eligible],{str(r["game_id"]).zfill(10):ids_by_team.get(r["opponent"]) for r in eligible}),
+      "shot_zone_profile":shot_zones(data.get("shots",[]),tid,[str(r["game_id"]).zfill(10) for r in eligible],{str(r["game_id"]).zfill(10):ids_by_team.get(r["opponent"]) for r in eligible},{"offense":sum(r["stats"]["fga"] for r in eligible),"defense":sum(r["opponent_stats"]["fga"] for r in eligible)}),
       "tactics_coverage":tactics_coverage(tactics),
       "official_season_advanced":advanced(data.get("team_advanced",[]),tid,("gp","off_rating","def_rating","net_rating","pace","oreb_pct","dreb_pct","tm_tov_pct","efg_pct","ts_pct","poss","ast_pct")),
       "official_season_fourfactors":advanced(data.get("team_fourfactors",[]),tid,("gp","efg_pct","fta_rate","tm_tov_pct","oreb_pct","opp_efg_pct","opp_fta_rate","opp_tov_pct","opp_oreb_pct")),

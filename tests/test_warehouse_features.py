@@ -21,6 +21,13 @@ class FeatureTests(unittest.TestCase):
         self.assertEqual(x["data"]["offense"]["zones"]["Restricted Area"]["fg_pct"],.5)
         self.assertEqual(x["data"]["defense"]["attempts"],1)
         self.assertEqual(tactics_coverage({})["transition"]["defensive"],"not_published_for_defense")
+    def test_real_shot_schema(self):
+        r=[dict(game_id="1",period=1,clock="PT5M0S",person_id=1,team_id=1,shot_result="Made",shot_value=3,shot_distance=22,x_legacy=225,y_legacy=20),
+           dict(game_id="1",period=1,clock="PT4M0S",person_id=2,team_id=1,shot_result="Missed",shot_value=2,shot_distance=2,x_legacy=0,y_legacy=20)]
+        x=shot_zones(r,1,["0000000001"],expected={"offense":2})
+        self.assertEqual(x["data"]["offense"]["coverage_ratio"],1)
+        self.assertEqual(x["data"]["offense"]["zones"]["corner_three_proxy"]["fgm"],1)
+        self.assertEqual(x["data"]["offense"]["zones"]["two_0_to_lt4ft"]["fgm"],0)
     def test_free_feed_final_and_future(self):
         g=dict(id=1,date="2026-11-23",status="Final",home_team={"abbreviation":"BOS"},visitor_team={"abbreviation":"WAS"},home_team_score=105,visitor_team_score=99)
         self.assertEqual(len(normalize([g],"2026-11-24")),2)
