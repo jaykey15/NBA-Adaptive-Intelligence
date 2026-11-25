@@ -90,9 +90,8 @@ def compare_pdf(g):
             url=f"https://statsdmz.nba.com/pdfs/{d}/{d}_{away}{home}{suffix}.pdf"
             try:
                 raw=get_pdf(url)
-                with tempfile.TemporaryDirectory() as tmp:
-                    p=Path(tmp)/"ref.pdf";p.write_bytes(raw)
-                    txt=subprocess.check_output(["pdftotext","-f","1","-l","1","-layout",str(p),"-"],timeout=10).decode("utf-8",errors="replace")
+                from pypdf import PdfReader
+                txt=PdfReader(io.BytesIO(raw)).pages[0].extract_text(extraction_mode="layout")
                 # Date and exact identity page must later be independently checked; only technical reconciliation here.
                 require(date.fromisoformat(g["day"]).strftime("%B") in txt and str(date.fromisoformat(g["day"]).year) in txt,"PDF date header not established")
                 vals,ot=extract_totals(txt)
