@@ -88,9 +88,7 @@ def jobs(games, at, predictions, reviews, finals, prior, statements, verified_fi
             key = f"{gid}-{phase}"
             due = tip-timedelta(minutes=minutes or 0) if minutes is not None else None
             if phase=="initial":
-                local=datetime.fromisoformat(game["research_time"])
-                due=(local-timedelta(days=1)).replace(hour=18,minute=10,second=0,microsecond=0)
-                due=instant(due.isoformat())
+                due=tip-timedelta(minutes=120)
             old = prior.get(key,{})
             reason = None
             if stopped:

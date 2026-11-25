@@ -51,3 +51,6 @@ Q1首发对位、Q2衔接轮换、Q3调整、Q4体能及关键回合。给可观
 先读 config/research_pipeline.json 的 stage_order 及 prompts/modules/ 全部10个文件，再读取 warehouse/index.json 和 warehouse/research_index.json 的本场最新入口。后者为索引，不替代全量 PACKET。引用不可变 BRIEF（source_id=BRIEF，covers 含 data_utilization，实际读取UTC）；新根字段 data_utilization 必须逐模块复制 brief.required_anchors 的全部 JSON pointer/值（精确数值，不四舍五入），无值则 unavailable，解释和限制必填。对照 key_differences 识别重点而非赋予未经验证的影响权重；必须阅读原包其余数据。current_injury_check 记录最新核验来源及状态。source_freshness 使用最旧原始检索时点，不靠重新生成文件刷时间；若超过36h且无获准刷新来源，报告 blocked_stale_sources 并停止重复空刷新，不提交不符合门禁的正式预测。独立媒体阶段为必做，上一场赛后采访、当天教练和球员表态、训练、临场公告分别查证；如实记录检索状态与时间，不因无结果编造。把情报影响落实到阵容、战术和三种情景。最终保留所有原有门禁与冻结记录。
 
 V1.4 媒体时段门禁：每队另有 phase_checks，四项 previous_game_postgame、practice_shootaround、current_pregame、latest_team_news，使用实际 query_or_page、checked_at_utc、status、detail、source_ids。found 必须关联真实 item 和来源，未找到 source_ids 空列表；检查时点距 cutoff 不超过6小时，当前赛前采访发生时间不超过24小时。四类渠道与四个时段分别记录，不能只用一条旧新闻代替当日赛前及上一场赛后采访。
+
+### 滚动赛前研究调度（覆盖原前一日批量初版时点）
+每日可提前准备数据库与赛程索引，但不提前一天冻结初版。以官方最新开球时间为基准 T-120min 开始全量10阶段研究；每小时扫描实际未来0–120分钟尚未开球且无初版的比赛，按开球时间优先，逐场独立提交并核验回执。允许小时调度导致开始时点晚于T-120，诚实记录实际时点。T-120至T-60伤病及最新媒体核验，T-60至开球前首发与教练采访更新；重要新证据另冻版本。不得为赶时间删掉数据审计、采访或情景研究。已开球绝不补录。原始来源过期且未获准更新时记录阻塞。保持私有非商业篮球研究，不执行交易。

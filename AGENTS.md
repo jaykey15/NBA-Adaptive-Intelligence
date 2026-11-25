@@ -30,3 +30,5 @@
 V1.3.4：新预测与关联复盘必须遵守媒体情报字段、双方检索覆盖和截止时间；参考 config/media_intelligence.json。只存来源与自行转述，不复制全文，不以情绪、匿名传闻或采访自动调整胜率。
 
 V1.4：新预测先读 config/research_pipeline.json 和 prompts/modules/ 10阶段，按 warehouse/research_index.json 取不可变 BRIEF 和完整 PACKET，执行 data_utilization 数值对账及媒体情报阶段。过期统计不能用重新打包规避，不无限触发空刷新。保留旧冻结记录。
+
+滚动初版：以赛程当前开球时间减120分钟为到期时间；不再固定前一天18:10冻结。小时任务只研究已到期尚未开球的比赛。数据库可提前准备。保留所有原有冻结、临场核验及复盘门禁。

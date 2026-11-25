@@ -176,3 +176,11 @@ class Operations(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+
+class RollingInitialTests(unittest.TestCase):
+    def test_initial_due_two_hours_before_tip(self):
+        games=parse_schedule(schedule([fixture()]),"2024-04-02",ZONE)[0]
+        for at,expected in (("2024-04-01T14:59:59Z","scheduled"),("2024-04-01T15:00:00Z","due"),("2024-04-01T16:59:59Z","due"),("2024-04-01T17:00:00Z","missed")):
+            row=jobs(games,instant(at),[],{},set(),{}, {})[GID+"-initial"]
+            self.assertEqual(row["due_utc"],"2024-04-01T15:00:00Z")
+            self.assertEqual(row["state"],expected)
