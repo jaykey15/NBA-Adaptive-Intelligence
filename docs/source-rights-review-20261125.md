@@ -23,3 +23,6 @@ The five pinned SportsDataverse completed-season team assets are allowed only fo
 
 ## V1.8.3 market benchmark
 HF minmaxxxer closed-season derived median consensus data explicitly CC BY 4.0/research and analysis, fixed revisions; static evaluation only, no source rows stored, no raw book odds or direct Flashscore access. Flashscore terms restrict extraction/aggregation; this narrowed review concerns publisher-derived consensus only, not express upstream authorization. ESPN archive excluded due Disney terms AI benchmarking restrictions. HoopsAPI full bulk paid; Olivier only free sample. No prospective source yet approved.
+
+## V1.8.6 advanced scoring mechanism scope
+Rechecked NBA terms https://www.nba.com/termsofuse and SDV publisher license https://github.com/sportsdataverse/sportsdataverse-data/blob/main/DESCRIPTION. Existing historical authorization is limited to the pinned score-only experiment. Advanced team, player and play-type data remain unapproved. NBA terms explicitly restrict gambling-related use, live/archived play-by-play products and comprehensive regularly updated databases. No expanded download or training, no market linkage; pure research primitives and synthetic tests only.

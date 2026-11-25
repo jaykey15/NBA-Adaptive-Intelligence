@@ -7,3 +7,5 @@ V1.7.2 isolated no-key static study: inspect aggregate retrospective metrics in 
 Market V1.8.3: historical opening/closing comparison is descriptive, not same cutoff; strict prospective report is independent and requires timestamped authorized source. Fixed historical blend is exploratory only. No production integration.
 
 V1.8.4 residual study reports/market/residual_v184.json is historical exploratory only. No model coefficients or virtual allocation rules are to be used for current predictions, live recommendations or real-money orders. Verify fresh prospective evidence separately.
+
+V1.8.6 possession/PPP research readiness is not a trained predictor. Read reports/quantitative/pace_efficiency_v186.json; never substitute observed current-game four factors for pregame inputs or assume unavailable player/lineup effects. No production or funds integration.

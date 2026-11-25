@@ -206,3 +206,6 @@ See docs/market-residual-v184.md and reports/market/residual_v184.json. Frozen t
 
 ### V1.8.5 totals and live shadow research
 See reports/market/totals_v185.json, live_dynamic_v185.json and live_source_inventory.json. Fixed historical total distribution and separate live remaining possessions shadow; no production change, no real-money or current market collection. Historical totals-side prices are unavailable; centered line baseline is assumed, not a measured market probability.
+
+### V1.8.6 scoring mechanism readiness
+See docs/pace-efficiency-v186.md. Separate research-only possession/PPP and opponent-adjusted model primitives, exact error decomposition. Synthetic tests and data scope audit only; advanced historical fitting blocked. No new data collection or production integration.

@@ -1,0 +1,48 @@
+{
+  "version": "1.8.6",
+  "mode": "isolated_basketball_science_research_only",
+  "production_active": false,
+  "source_gate": {
+    "status": "blocked_pending_explicit_scope",
+    "reason": "Existing closed-season scope is score facts only. NBA upstream terms specifically restrict gambling-related use, live depictions and regularly updated comprehensive databases. No new team, player, rotation, tracking or market payloads authorized by this experiment.",
+    "approved_assets": [],
+    "references": [
+      "https://www.nba.com/termsofuse",
+      "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/DESCRIPTION"
+    ]
+  },
+  "protocol": {
+    "unit": "game",
+    "pace": "average of team estimated possessions per 48 regulation-equivalent minutes; box approximation FGA+.44FTA-ORB+TOV",
+    "efficiency": "team points per shared estimated possession",
+    "overtime": "separate observed extra periods; model predicts 48-minute regulation-equivalent scoring rate, not final overtime-inclusive distribution",
+    "minimum_prior_team_games": 10,
+    "rolling_window_games": 30,
+    "ridge_lambda": 20,
+    "minimum_fit_games": 100,
+    "training_dates": "earlier dates only; no same-day labels; do not use realized opponent, player minutes or current-game box as features",
+    "comparisons": [
+      "league_mean",
+      "raw_team_average",
+      "opponent_adjusted_team_effects"
+    ],
+    "future_blocks": [
+      "offensive and defensive four factors",
+      "pre-tip expected player role and minutes",
+      "lineup and play-type interaction"
+    ],
+    "primary": [
+      "pace_mae",
+      "home_ppp_mae",
+      "away_ppp_mae",
+      "regulation_equivalent_total_mae"
+    ],
+    "promotion": "No production changes; future authorized data and independent validation required"
+  },
+  "references": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12068714/",
+    "https://arxiv.org/abs/2305.13032",
+    "https://arxiv.org/abs/2601.15000",
+    "https://sportsdataverse-py.sportsdataverse.org/docs/0.0.73/nba/reference/additional"
+  ]
+}

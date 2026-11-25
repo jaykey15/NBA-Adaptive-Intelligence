@@ -1,0 +1,40 @@
+name: Pace efficiency research readiness
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'config/pace_efficiency_v186.json'
+      - 'scripts/pace_efficiency.py'
+      - 'tests/test_pace_efficiency.py'
+      - '.github/workflows/pace-efficiency.yml'
+permissions:
+  contents: write
+concurrency:
+  group: pace-efficiency-research
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.event.repository.private && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -q
+      - name: Publish readiness audit only
+        run: |
+          for attempt in 1 2 3; do
+            git fetch origin "$GITHUB_REF_NAME"
+            git reset --hard FETCH_HEAD
+            python scripts/pace_efficiency.py
+            git add reports/quantitative/pace_efficiency_v186.json
+            if git diff --cached --quiet; then exit 0; fi
+            git -c user.name='NBA pace research' -c user.email='github-actions[bot]@users.noreply.github.com' commit -qm 'Publish pace efficiency research readiness'
+            if git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then exit 0; fi
+          done
+          exit 1
