@@ -171,3 +171,5 @@ V1.4 媒体强化：双方四类来源之外，四个赛前时段及四个赛后
 证据生命周期：`config/research_pipeline.json` 的 `lifecycle_prompts` 是阶段入口，包含共同契约、初版、临场、赛中、赛后、知识回读及阶段性验证。临场及赛中说明为解释性研究记录，正式预测和复盘仍使用原有冻结 schema。阶段性评价不自动提升规则。
 
 V1.4.2 新预测的 Player Role Transition 覆盖双方七类角色，区分历史实际、教练意图、预计分工和真实执行；关联现有 evidence_trace 与采访。对应赛后检查及下一场 prior_role_transitions 回读。新增的是结构化研究与验证，不是追踪数据采集器，不自动量化角色变化影响。
+
+V1.5 数据层：新增 `reports/warehouse/longitudinal.json`（逐场档案、事件/观测覆盖、已入库媒体与角色时间线）及 `reports/warehouse/source_attempt.json`（实际更新尝试）。新赛程可从原不可变快照补包，原始时效及权限门禁不变。该索引不补造历史 BoxScore、追踪数据或未验证赛果。

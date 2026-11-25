@@ -38,3 +38,5 @@ V1.4.1 新预测须提供 evidence_trace，逐条连接数据锚点、媒体情�
 所有研究阶段先读 config/research_pipeline.json 的 lifecycle_prompts 与 evidence_lifecycle.md，执行当前阶段提示词。临场、赛中、赛后和知识回读分别有明确入口；保持既有 schema、时点和证据门禁，不伪造缺失阶段。
 
 V1.4.2 球员战术角色变化：读 config/research_pipeline.json.player_role_transition 指定提示词，双方七类角色必查，正式预测 role_transition 与对应复盘 role_transition_review 逐条关联证据。意图与执行分开，未获直接证据不能确认角色。旧冻结不改。
+
+V1.5：按 config/research_pipeline.json.longitudinal_database 读取动态数据库提示词与覆盖索引。新赛程复用快照必须保留源日期；不把未核验赛果、部分事件或角色意图当作正式数据。不改变权限或预测规则。

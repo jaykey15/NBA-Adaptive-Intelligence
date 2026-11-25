@@ -262,12 +262,15 @@ def build(root=PROJECT,download=False,bootstrap=False):
         for key,rows,meta,error in pool.map(fetch,selected.items()):
             if error:missing[key]=error
             else:data[key]=rows;manifest[key]=meta
+    from longitudinal import source_attempt,refresh_packets
+    source_attempt(root,reg,manifest,missing,now(),"inputs_retrieved" if manifest else "no_permitted_fresh_inputs")
     if bootstrap:
         require(all(k in data for k in ("team_log","player_log","team_advanced","team_fourfactors","player_advanced","lineups","shots")),"Core bootstrap source failed; do not publish empty replacement")
-    elif previous.get("initial_snapshot_imported") and not manifest:
-        # Never overwrite a populated snapshot with a degraded one. Age remains its original age.
-        print("No permitted fresh inputs; preserving previously published data and cutoff")
-        return previous
+    elif previous.get("team_paths") and not all(k in data for k in ("team_log","player_log","team_advanced","team_fourfactors","player_advanced","lineups","shots")):
+        # Do not replace a populated baseline with an incomplete or unauthorized refresh.
+        source_attempt(root,reg,manifest,missing,now(),"retained_previous_incomplete_or_blocked_refresh")
+        print("Core fresh inputs incomplete; preserving original source dates and repacking missing fixtures")
+        return refresh_packets(root,Ledger(root).load(),now()) or previous
     at=now();cutoff_day=instant(at).astimezone(ZoneInfo("America/New_York")).date().isoformat()
     # Aggregate tables have no row-level end time: only use as contemporaneous snapshots, never backdate.
     # Team logs are filtered conservatively to strictly earlier US dates.

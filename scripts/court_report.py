@@ -117,6 +117,9 @@ def publish(root,books,ledger,latest,forecasts):
     path=root/"dashboard/index.html"
     path.parent.mkdir(exist_ok=True)
     path.write_text(body,encoding="utf-8")
+    from longitudinal import refresh_packets,catalog
+    refresh_packets(root,ledger,STAMP())
+    catalog(root,ledger,books,STAMP())
     from research_brief import build_index
     build_index(root,STAMP())
     from operational_handoff import build_handoff
