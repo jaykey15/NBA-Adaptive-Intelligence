@@ -2,7 +2,7 @@
 import sys,tempfile,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from warehouse import pair_games,windows,profile,prepare_packet,packet_file,validate_packet_reference,approved
+from warehouse import pair_games,windows,profile,prepare_packet,packet_file,validate_packet_reference,approved,injury_timeline
 from records import encode
 
 def row(t,opp,pts,win,home):
@@ -43,3 +43,13 @@ class WarehouseTests(unittest.TestCase):
             p["data_cutoff_utc"]="2026-11-24T01:00:00Z"
             with self.assertRaises(ValueError):validate_packet_reference(root,p,at)
             with self.assertRaises(ValueError):prepare_packet(g,profiles,{},tip,{})
+
+    def test_injury_timeline_excludes_future_and_other_games(self):
+        g=dict(game_id="0020000001",home_team="BOS",away_team="WAS")
+        r=dict(game_id=g["game_id"],team="BOS",person_id="123",report_player_name="Fixture",current_status="Questionable",
+               report_datetime="2026-11-25T01:00:00Z")
+        future=dict(r,report_datetime="2026-11-25T03:00:00Z",current_status="Available")
+        other=dict(r,game_id="0020000002")
+        res=injury_timeline([r,future,other],g,"2026-11-25T02:00:00Z")
+        self.assertEqual(res["teams"]["BOS"][0]["latest"]["status"],"Questionable")
+        self.assertEqual(len(res["teams"]["BOS"][0]["recent_reports"]),1)

@@ -145,7 +145,34 @@ def matchup(h,a):
         aa=attack["windows"]["season"] or {};dd=defense["windows"]["season"] or {}
         out[attack["team"]+"_offense"]=[{"attack_metric":x,"attack_value":aa.get(x),"defense_metric":y,"defense_value":dd.get(y),"interpretation":"compare denominators and league context; not additive predicted points"} for x,y in pairs]
     return out
-def prepare_packet(g,profiles,manifest,at,missing,ledger=None,cutoff_day=None):
+def injury_timeline(rows,g,at):
+    """Preserve only timestamped reports for this fixture; missing report is not availability."""
+    groups=defaultdict(list);invalid=0
+    for r in rows:
+        if str(r.get("game_id")).zfill(10)!=g["game_id"]:continue
+        t=team(r.get("team"))
+        if t not in (g["home_team"],g["away_team"]):
+            # Some source tables carry team names instead of abbreviations; match against fixture team IDs elsewhere.
+            invalid+=1;continue
+        try:
+            stamp=instant(str(r["report_datetime"]).replace(" ","T"))
+            if stamp>instant(at):continue
+        except (ValueError,TypeError,KeyError):
+            invalid+=1;continue
+        pid=str(r.get("person_id") or "")
+        if not pid:
+            invalid+=1;continue
+        groups[(t,pid)].append({"player_id":pid,"player_name":str(r.get("report_player_name") or ""),
+             "report_datetime":stamp.isoformat().replace("+00:00","Z"),"status":str(r.get("current_status") or ""),
+             "previous_status":str(r.get("previous_status") or ""),"reason":str(r.get("reason") or ""),
+             "match_method":str(r.get("match_method") or "")})
+    result={}
+    for (t,pid),seq in sorted(groups.items()):
+        seq=sorted({json.dumps(r,sort_keys=True):r for r in seq}.values(),key=lambda r:r["report_datetime"])
+        result.setdefault(t,[]).append({"player_id":pid,"latest":seq[-1],"recent_reports":seq[-12:]})
+    return {"teams":result,"unmatched_or_invalid_rows":invalid,"scope":"Historical source snapshot only; verify latest official report and complete roster separately."}
+
+def prepare_packet(g,profiles,manifest,at,missing,ledger=None,cutoff_day=None,injuries=None):
     require(instant(at)<instant(g["scheduled_tipoff_utc"]),"Cannot prepare pregame packet after tipoff")
     h,a=profiles[g["home_team"]],profiles[g["away_team"]]
     prior=[]
@@ -156,6 +183,7 @@ def prepare_packet(g,profiles,manifest,at,missing,ledger=None,cutoff_day=None):
       "scheduled_tipoff_utc":g["scheduled_tipoff_utc"],"generated_at_utc":at,"date_only_log_cutoff_exclusive":cutoff_day,"sources":manifest,
       "coverage_status":"partial" if manifest else "degraded_no_approved_external_data",
       "missing_sources":missing,"home":h,"away":a,"four_factor_matchup":matchup(h,a),"recent_verified_results":prior,
+      "injury_timeline":injury_timeline(injuries or [],g,at),
       "injury_requirement":"Read current official injury report, verify full roster and starters; historical snapshots are not clearance to play.",
       "analysis_contract":["Compare season and recent windows with samples and definitions.","Use player and lineup roles to evaluate replacement minutes.","Use play-type player evidence for specific testable hypotheses; do not invent team PPP.","Distinguish observed, inferred and unknown. Recheck current injury and roster.","No market/trading integration."]}
 def packet_file(root,packet):
@@ -180,6 +208,7 @@ def validate_packet_reference(root,p,stamp):
     require(generated<=instant(ref["retrieved_at_utc"])<=cutoff and generated<instant(p["scheduled_tipoff_utc"]),"Packet time leakage")
     cfg=read(root/"config/warehouse.json")
     require(cutoff-generated<=timedelta(hours=cfg["max_packet_age_hours"]),"Packet stale; refresh before research")
+    require(all(instant(s["retrieved_at_utc"])<=generated for s in d["sources"].values()),"Packet contains future source")
     require("research" in ref["covers"],"Packet must map to research")
     require(p.get("research") and name[:-5] in p["research"]["sections"]["team_strength"],"Report must acknowledge packet hash and coverage")
     if d["coverage_status"]=="degraded_no_approved_external_data":
@@ -227,7 +256,7 @@ def build(root=PROJECT,download=False):
             if g.get("disposition") or g.get("status_code") in (2,3) or instant(at)>=instant(g["scheduled_tipoff_utc"]):continue
             if instant(g["scheduled_tipoff_utc"])-instant(at)>timedelta(days=3):continue
             if any(x in g["status_text"].lower() for x in ("cancel","postpon","suspend")):continue
-            pkt=prepare_packet(g,profiles,manifest,at,missing,ledger,cutoff_day)
+            pkt=prepare_packet(g,profiles,manifest,at,missing,ledger,cutoff_day,data.get("injury",[]))
             packets[gid]=packet_file(root,pkt)
     index={"version":"1.3.0","generated_at_utc":at,"snapshot":"warehouse/snapshots/"+snap_id+".json","sources_available":list(manifest),
            "sources_unavailable":missing,"paired_games":len(pairs)//2,"packets":packets,"gate":"required_for_new_production_forecasts",

@@ -1,0 +1,44 @@
+"""One-shot bounded computation check against previously public, tested sample URLs.
+
+Keep only counts and validation outcomes. Never publish numeric source records or a production packet.
+"""
+import csv,io,json,urllib.request
+from datetime import datetime, timezone,timedelta
+from zoneinfo import ZoneInfo
+from warehouse import pair_games,profile,matchup,injury_timeline
+from source_probe import SAMPLES,MAX_BYTES
+from records import now
+
+def read_sample(key):
+    url=SAMPLES[key]
+    with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"NBA-Research-Data-Availability-Check/1.0"}),timeout=20) as r:
+        raw=r.read(MAX_BYTES+1)
+    if len(raw)>MAX_BYTES:raise ValueError("size cap")
+    if url.endswith(".csv"):return list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
+    import pyarrow.parquet as pq
+    return pq.read_table(io.BytesIO(raw)).to_pylist()
+
+def main():
+    mapping={"team_log":"sdv_team_log","player_log":"sdv_player_log","team_advanced":"sdv_team_advanced",
+             "team_fourfactors":"sdv_team_fourfactors","player_advanced":"sdv_player_advanced","lineups":"sdv_lineups",
+             "synergy_isolation_offensive":"sdv_synergy_off","synergy_isolation_defensive":"sdv_synergy_def","injury":"sdv_injury"}
+    report={"scope":"Bounded technical smoke test only. No source rows, player statistics or real production packet saved.","samples":{}}
+    data={}
+    for k,v in mapping.items():
+        try:
+            data[k]=read_sample(v);report["samples"][k]={"parsed":True,"rows":len(data[k])}
+        except Exception as e:report["samples"][k]={"parsed":False,"error":str(e)[:250]}
+    try:
+        cutoff=datetime.now(timezone.utc).astimezone(ZoneInfo("America/New_York")).date().isoformat()
+        pairs=pair_games(data["team_log"],cutoff)
+        h,a=[profile(data,pairs,t,cutoff) for t in ("BOS","WAS")]
+        report["compute"]={"status":"passed","paired_games":len(pairs)//2,"teams":len({r["team"] for r in pairs}),
+            "profiles":[{"team":p["team"],"nonempty_windows":sum(x is not None for x in p["windows"].values()),
+               "player_log_profiles":len(p["players_from_logs"]),"advanced_player_rows":len(p["player_season_advanced"]),
+               "five_player_lineup_rows":p["five_player_lineup_count"],"tactic_categories":len(p["playtype_player_evidence"]),
+               "official_advanced_available":p["official_season_advanced"] is not None} for p in (h,a)],
+            "cross_factor_count":sum(len(v) for v in matchup(h,a).values())}
+    except Exception as e:report["compute"]={"status":"failed","error":str(e)[:500]}
+    print(json.dumps(report,ensure_ascii=False))
+    if report["compute"]["status"]!="passed":raise SystemExit(1)
+if __name__=="__main__":main()
