@@ -41,6 +41,11 @@ def pair_evidence(lineups,team_id,min_poss=100):
         if str(x.get("team_id"))!=str(team_id) or number(x.get("group_quantity"))!=5:continue
         ids=re.findall(r"\d+",str(x.get("group_id","")))
         p=number(x.get("poss"));n=number(x.get("net_rating"))
+        mode=str(x.get("per_mode","Totals")).lower()
+        if mode=="pergame" and p is not None:
+            gp=number(x.get("gp"))
+            p=p*gp if gp is not None and gp>0 else None
+        elif mode!="totals":p=None
         if len(ids)!=5 or len(set(ids))!=5 or p is None or p<=0 or n is None:
             unknown+=1;continue
         key=tuple(sorted(ids))

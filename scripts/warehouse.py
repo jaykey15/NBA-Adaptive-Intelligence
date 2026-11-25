@@ -249,6 +249,7 @@ def build(root=PROJECT,download=False):
     profiles={t:profile(data,pairs,t,cutoff_day) for t in teams}
     from free_game_feed import optional_results
     free_rows,free_state=optional_results(reg,at)
+    at=now()
     # Licensed free feed is a distinct result-only source; do not mix it with NBA IDs or fabricated box scores.
     from warehouse_features import schedule_features
     for t in teams:
