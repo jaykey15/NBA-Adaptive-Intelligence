@@ -209,10 +209,25 @@
           "rule_version": "live-watches-1",
           "state": "watch",
           "subject": "Jayson Tatum"
+        },
+        {
+          "alert_id": "22993a9930d375ac29d8d332",
+          "game_id": "0022600053",
+          "kind": "feed_health",
+          "observation_id": "d657dbb41a3383dd388df226",
+          "observed": [
+            "unknown_or_stale_event_time"
+          ],
+          "pregame_prediction_id": "0022600053-pre02",
+          "reference": "synchronized recent NBA sources",
+          "retrieved_at_utc": "2026-11-25T04:07:44.356930Z",
+          "rule_version": "live-watches-1",
+          "state": "watch",
+          "subject": "0022600053"
         }
       ],
-      "clock": "PT08M00.00S",
-      "event_lag_seconds_at_retrieval": 25.867488,
+      "clock": "PT00M00.00S",
+      "event_lag_seconds_at_retrieval": null,
       "first_observed_margin_difference": null,
       "game_id": "0022600053",
       "home_win_probability": 0.3,
@@ -220,7 +235,7 @@
         "initial": "frozen",
         "injury": "missed",
         "lineup": "missed",
-        "review": "awaiting_final"
+        "review": "awaiting_verified_result"
       },
       "latest_live_forecast": {
         "changed_assumptions": [],
@@ -251,35 +266,7 @@
         "triggered_scenarios": []
       },
       "period": 4,
-      "players": {
-        "Anthony Davis": {
-          "fouls": 2,
-          "minutes": "PT29M22.00S",
-          "points": 27,
-          "pregame_points": [
-            18,
-            30
-          ]
-        },
-        "Jayson Tatum": {
-          "fouls": 3,
-          "minutes": "PT29M52.00S",
-          "points": 36,
-          "pregame_points": [
-            22,
-            34
-          ]
-        },
-        "Trae Young": {
-          "fouls": 2,
-          "minutes": "PT27M29.00S",
-          "points": 9,
-          "pregame_points": [
-            13,
-            24
-          ]
-        }
-      },
+      "players": {},
       "prediction_ids": [
         "0022600053-pre01",
         "0022600053-pre02"
@@ -288,14 +275,16 @@
         106,
         113
       ],
-      "quality": [],
-      "retrieved": "2026-11-25T03:10:03.183488Z",
-      "schedule_status": "In Progress",
-      "score_home_away": [
-        96,
-        109
+      "quality": [
+        "unknown_or_stale_event_time"
       ],
-      "status": "Q4 8:00",
+      "retrieved": "2026-11-25T04:07:44.356930Z",
+      "schedule_status": "Final",
+      "score_home_away": [
+        116,
+        131
+      ],
+      "status": "Final",
       "teams": "BOS @ WAS",
       "tip": "2026-11-25T09:00:00+08:00"
     },
@@ -315,10 +304,26 @@
           "rule_version": "live-watches-1",
           "state": "watch",
           "subject": "0022600054"
+        },
+        {
+          "alert_id": "99293544bb1970fc2f33274e",
+          "game_id": "0022600054",
+          "kind": "off_rating",
+          "observation_id": "569fa5976d62e41f8f9fdee1",
+          "observed": 78.188,
+          "pregame_prediction_id": "0022600054-v12-initial",
+          "reference": {
+            "absolute_threshold": 18,
+            "season_reference": 115.7
+          },
+          "retrieved_at_utc": "2026-11-25T04:07:44.610423Z",
+          "rule_version": "live-watches-1",
+          "state": "watch",
+          "subject": "home"
         }
       ],
-      "clock": "PT00M00.00S",
-      "event_lag_seconds_at_retrieval": null,
+      "clock": "PT01M18.00S",
+      "event_lag_seconds_at_retrieval": 179.347423,
       "first_observed_margin_difference": null,
       "game_id": "0022600054",
       "home_win_probability": 0.65,
@@ -328,13 +333,40 @@
         "lineup": "missed",
         "review": "awaiting_final"
       },
-      "latest_live_forecast": null,
-      "period": 0,
+      "latest_live_forecast": {
+        "changed_assumptions": [],
+        "checkpoint": "Q2_first_observed",
+        "confidence_level": "exploratory_uncalibrated",
+        "current_home_probability": 0.19356852901180224,
+        "current_observation_id": "569fa5976d62e41f8f9fdee1",
+        "data_cutoff_utc": "2026-11-25T04:07:44.610423Z",
+        "deviations_from_pregame": [],
+        "evidence_references": [
+          "569fa5976d62e41f8f9fdee1",
+          "0022600054-v12-initial"
+        ],
+        "game_id": "0022600054",
+        "generated_at_utc": "2026-11-25T04:07:45.423839Z",
+        "live_forecast_id": "91754f49f84385ecebe22362",
+        "model_version": "checkpoint-1",
+        "original_home_probability": 0.65,
+        "period": 2,
+        "pregame_prediction_id": "0022600054-v12-initial",
+        "projected_final_margin": -10.36,
+        "projected_final_score": {
+          "away": 111.56,
+          "home": 101.2
+        },
+        "projected_final_total": 212.76,
+        "score_time_baseline": 0.14299658529096765,
+        "triggered_scenarios": []
+      },
+      "period": 2,
       "players": {
         "Cooper Flagg": {
-          "fouls": 0,
-          "minutes": "PT00M00.00S",
-          "points": 0,
+          "fouls": 1,
+          "minutes": "PT15M41.00S",
+          "points": 9,
           "pregame_points": [
             18,
             31
@@ -348,16 +380,14 @@
         118,
         113
       ],
-      "quality": [
-        "unknown_or_stale_event_time"
-      ],
-      "retrieved": "2026-11-25T02:51:20.425912Z",
-      "schedule_status": "Scheduled",
+      "quality": [],
+      "retrieved": "2026-11-25T04:07:44.610423Z",
+      "schedule_status": "In Progress",
       "score_home_away": [
-        0,
-        0
+        39,
+        52
       ],
-      "status": "pregame",
+      "status": "Q2 1:18",
       "teams": "DAL @ DEN",
       "tip": "2026-11-25T11:00:00+08:00"
     }
