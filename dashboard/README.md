@@ -25,13 +25,13 @@
 
 ## 2026-11-25 · 北京时间
 
-覆盖 published，赛程 3 场，已冻结 3 场，已复盘 0 场。
+覆盖 published，赛程 3 场，已冻结 3 场，已复盘 1 场。
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 赛中主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
 | [DET @ ORL](../predictions/0022600052-v12-initial/report.md) | 08:00 | 38% | 108–112 | 86–104 | Final | 3% | due |
 | [BOS @ WAS](../predictions/0022600053-pre02/report.md) | 09:00 | 30% | 106–113 | 116–131 | Final | 3% | due |
-| [DAL @ DEN](../predictions/0022600054-v12-initial/report.md) | 11:00 | 65% | 118–113 | 101–120 | Final | 0% | due |
+| [DAL @ DEN](../predictions/0022600054-v12-initial/report.md) | 11:00 | 65% | 118–113 | 101–120 | Final | 0% | complete |
 
 ## 2026-11-26 · 北京时间
 
