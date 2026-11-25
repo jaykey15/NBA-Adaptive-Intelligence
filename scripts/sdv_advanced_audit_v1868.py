@@ -13,7 +13,7 @@ from historical_training import team
 
 FIELDS = {"pts":"pts","fga":"fga","fgm":"fgm","fg3a":"fg3a","fg3m":"fg3m",
           "fta":"fta","ftm":"ftm","orb":"oreb","drb":"dreb","tov":"tov"}
-REPORT = "reports/quantitative/sdv_advanced_audit_v1868.json"
+REPORT = "reports/quantitative/sdv_advanced_audit_v1868_retry1.json"
 PLAN = "reports/quantitative/sdv_advanced_sample_v1868.json"
 
 def parse_rows(rows, y):
@@ -22,7 +22,7 @@ def parse_rows(rows, y):
         gid=str(exact_int(x["game_id"])).zfill(10)
         if not gid.startswith("002"): continue
         require(len(gid)==10 and gid[3:5]==str(y)[-2:],"Wrong regular season identity")
-        require(str(x["season_type"]).strip().lower().replace("_"," ")=="regular season","Season type mismatch")
+        require(str(x["season_type"]).strip().lower().replace("_"," ").replace("-"," ")=="regular season","Season type mismatch")
         t=team(x["team_abbreviation"]);m=str(x["matchup"])
         split=m.split(" vs. ") if " vs. " in m else m.split(" @ ")
         require(len(split)==2 and team(split[0])==t,"Invalid matchup")
