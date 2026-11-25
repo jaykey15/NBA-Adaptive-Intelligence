@@ -1,0 +1,2361 @@
+{
+  "admission": {
+    "canonical_corrected_games_sha256": "1295409dbc711dc89eee03fe9187d1f59dc1240b1a8236e88513850d6f69add1",
+    "excluded_neutral": 16,
+    "excluded_primary_estimator_exceptions": [
+      "0022100954",
+      "0022400460"
+    ],
+    "policy": "Original 12 threshold unchanged; separate exception-aware experiment; no general registry expansion",
+    "protocol": {
+      "comparisons": [
+        "league_mean",
+        "raw_team_average",
+        "opponent_adjusted_team_effects"
+      ],
+      "efficiency": "team points per shared estimated possession",
+      "future_blocks": [
+        "offensive and defensive four factors",
+        "pre-tip expected player role and minutes",
+        "lineup and play-type interaction"
+      ],
+      "minimum_fit_games": 100,
+      "minimum_prior_team_games": 10,
+      "overtime": "separate observed extra periods; model predicts 48-minute regulation-equivalent scoring rate, not final overtime-inclusive distribution",
+      "pace": "average of team estimated possessions per 48 regulation-equivalent minutes; box approximation FGA+.44FTA-ORB+TOV",
+      "primary": [
+        "pace_mae",
+        "home_ppp_mae",
+        "away_ppp_mae",
+        "regulation_equivalent_total_mae"
+      ],
+      "promotion": "No production changes; future authorized data and independent validation required",
+      "ridge_lambda": 20,
+      "rolling_window_games": 30,
+      "training_dates": "earlier dates only; no same-day labels; do not use realized opponent, player minutes or current-game box as features",
+      "unit": "game"
+    },
+    "raw_file_scope": "sdv-fixed-five-seasons-advanced-audit-v1868",
+    "reference_receipt_digest": "3a9ecf088e414c19baff58f004a2d25c8ec822680d4412ab246802d58cb50ee3",
+    "sample_matches_after_overlay": 60,
+    "status": "accepted_for_isolated_v187_research_only"
+  },
+  "advanced_training_games": 5975,
+  "audit_sha256": "6cf76baf2505d03b3552d4603e025bdacfe932c937823315a37d34655cb5e63c",
+  "checked_at_utc": "2026-11-25T18:19:20.147720Z",
+  "correction": {
+    "field": "IND.tov",
+    "id": "0022200323",
+    "official_final_box_value": 16,
+    "raw_asset_unchanged": true,
+    "reference_standard": "official scorer final-box total turnovers",
+    "references": [
+      {
+        "page": 1,
+        "retrieved_at_utc": "2026-11-25T18:08:53.914850Z",
+        "sha256": "7c185ec063450604f6c0259ad8ce45dd22927d1c479e4cd7d851a910bfb2e342",
+        "source_url": "https://statsdmz.nba.com/pdfs/20221130/20221130_INDSAC.pdf"
+      },
+      {
+        "page": 1,
+        "retrieved_at_utc": "2026-11-25T18:08:54.177862Z",
+        "sha256": "5dde2a49524215b02d41d308eb2bb2d2ddc83b122fbd4fe5329b2a35e7f260a2",
+        "source_url": "https://statsdmz.nba.com/pdfs/20221130/20221130_INDSAC_book.pdf"
+      }
+    ],
+    "source_value": 15,
+    "status": "official_final_box_overlay_verified_two_pdf_copies"
+  },
+  "estimator_exceptions": [
+    {
+      "id": "0022100954",
+      "reason": "Unreconciled possession estimates"
+    },
+    {
+      "id": "0022400460",
+      "reason": "Unreconciled possession estimates"
+    }
+  ],
+  "original_fields_matched": 1319,
+  "original_matches": 59,
+  "parent_receipt_sha256": "4d194c56e21d536050ac267ef0a3eae9ca8d69ee82bd3decc1d91a90284b5c86",
+  "post_overlay_quality": {
+    "coverage": {
+      "2021": {
+        "complete": false,
+        "max_team_games": 82,
+        "min_team_games": 81,
+        "overtime_games": 58,
+        "teams": 30,
+        "valid_games": 1229
+      },
+      "2022": {
+        "complete": true,
+        "max_team_games": 82,
+        "min_team_games": 82,
+        "overtime_games": 79,
+        "teams": 30,
+        "valid_games": 1230
+      },
+      "2023": {
+        "complete": true,
+        "max_team_games": 82,
+        "min_team_games": 82,
+        "overtime_games": 59,
+        "teams": 30,
+        "valid_games": 1230
+      },
+      "2024": {
+        "complete": false,
+        "max_team_games": 82,
+        "min_team_games": 81,
+        "overtime_games": 60,
+        "teams": 30,
+        "valid_games": 1229
+      },
+      "2025": {
+        "complete": true,
+        "max_team_games": 82,
+        "min_team_games": 82,
+        "overtime_games": 54,
+        "teams": 30,
+        "valid_games": 1230
+      }
+    },
+    "errors": {
+      "Unreconciled possession estimates": 2
+    },
+    "input_games": 6150,
+    "passed": false,
+    "valid_games": 6148
+  },
+  "production_active": false,
+  "raw_digest": "ec102f45af032f64f0b4a21b93e59fc7c3bf301e5263d224c0a245aae33ef3ee",
+  "raw_games": 6150,
+  "raw_rows_persisted": 0,
+  "sample_sha256": "b30e5d0ffd453433d9bc20c48e905a483d746cb1c5be0a0e0238113bf3a98001",
+  "scope_id": "sdv-fixed-five-seasons-advanced-audit-v1868",
+  "statistical_gate": {
+    "arithmetic_pass_except_two": true,
+    "corrected_sample_matches": 60,
+    "exception_evidence_ok": true
+  },
+  "status": "historical_diagnostic_complete",
+  "training": {
+    "blend_advanced_weights": {
+      "margin": 0.0,
+      "total": 0.7
+    },
+    "fitting_days": 793,
+    "notes": [
+      "Oracle variables are postgame only. Non-OT common cohort selection is retrospective, not known pre-tip.",
+      "Weights chosen separately by endpoint on 2024-25 only, grid 0..1 step .1; 2025-26 already seen, exploratory reuse.",
+      "Rolling score comparison aligns daily fit timing, 30-game union, lambda and normalized response; score feature histories and season reset differ by design.",
+      "No subgroup model selection or promotion, no multiple comparison adjustment, no independent prospective validation.",
+      "Only aggregate diagnostics retained; no row-level data, forecasts, or fitted coefficients persisted."
+    ],
+    "oracle_all_eligible": {
+      "historical_test": {
+        "gain_vs_predicted_both": {
+          "actual_both": {
+            "margin": 11.687089975127881,
+            "total": 14.719355288335299
+          },
+          "actual_pace_only": {
+            "margin": 0.011604244576991718,
+            "total": 1.1214562761936406
+          },
+          "actual_ppp_only": {
+            "margin": 11.23509487349374,
+            "total": 6.966293684359743
+          },
+          "predicted_both": {
+            "margin": 0.0,
+            "total": 0.0
+          }
+        },
+        "metrics": {
+          "actual_both": {
+            "margin": {
+              "bias": 0.0,
+              "mae": 0.0,
+              "n": 1225,
+              "rmse": 0.0
+            },
+            "total": {
+              "bias": 0.0,
+              "mae": 0.0,
+              "n": 1225,
+              "rmse": 0.0
+            }
+          },
+          "actual_pace_only": {
+            "margin": {
+              "bias": -0.4493179878499579,
+              "mae": 11.67548573055089,
+              "n": 1225,
+              "rmse": 14.848253193916646
+            },
+            "total": {
+              "bias": -0.28874562019762956,
+              "mae": 13.597899012141658,
+              "n": 1225,
+              "rmse": 16.89370344483814
+            }
+          },
+          "actual_ppp_only": {
+            "margin": {
+              "bias": -0.03682155713525365,
+              "mae": 0.451995101634141,
+              "n": 1225,
+              "rmse": 0.7287777183031404
+            },
+            "total": {
+              "bias": -0.335389940342685,
+              "mae": 7.7530616039755555,
+              "n": 1225,
+              "rmse": 9.788725404622099
+            }
+          },
+          "predicted_both": {
+            "margin": {
+              "bias": -0.4539211231121818,
+              "mae": 11.687089975127881,
+              "n": 1225,
+              "rmse": 14.867385030600387
+            },
+            "total": {
+              "bias": -0.7136641294575236,
+              "mae": 14.719355288335299,
+              "n": 1225,
+              "rmse": 18.432705624498393
+            }
+          }
+        },
+        "n": 1225,
+        "note": "Realized information is used exclusively for postgame diagnostic substitution, not a forecast or guaranteed achievable improvement."
+      },
+      "validation": {
+        "gain_vs_predicted_both": {
+          "actual_both": {
+            "margin": 11.247159639042211,
+            "total": 14.426792397491646
+          },
+          "actual_pace_only": {
+            "margin": 0.008783509327081163,
+            "total": 0.7936450380511904
+          },
+          "actual_ppp_only": {
+            "margin": 10.815771086204323,
+            "total": 6.944180716730324
+          },
+          "predicted_both": {
+            "margin": 0.0,
+            "total": 0.0
+          }
+        },
+        "metrics": {
+          "actual_both": {
+            "margin": {
+              "bias": 0.0,
+              "mae": 0.0,
+              "n": 1224,
+              "rmse": 0.0
+            },
+            "total": {
+              "bias": 0.0,
+              "mae": 0.0,
+              "n": 1224,
+              "rmse": 0.0
+            }
+          },
+          "actual_pace_only": {
+            "margin": {
+              "bias": -0.013784759069696789,
+              "mae": 11.23837612971513,
+              "n": 1224,
+              "rmse": 14.301652225779668
+            },
+            "total": {
+              "bias": -0.4668264303313517,
+              "mae": 13.633147359440455,
+              "n": 1224,
+              "rmse": 16.9657935518628
+            }
+          },
+          "actual_ppp_only": {
+            "margin": {
+              "bias": 0.00771840649443516,
+              "mae": 0.43138855283788774,
+              "n": 1224,
+              "rmse": 0.7024334847566199
+            },
+            "total": {
+              "bias": -0.3859130454238926,
+              "mae": 7.482611680761321,
+              "n": 1224,
+              "rmse": 9.424649620381766
+            }
+          },
+          "predicted_both": {
+            "margin": {
+              "bias": -0.012291694433265792,
+              "mae": 11.247159639042211,
+              "n": 1224,
+              "rmse": 14.315794018399174
+            },
+            "total": {
+              "bias": -0.9843229632313932,
+              "mae": 14.426792397491646,
+              "n": 1224,
+              "rmse": 17.805996087176254
+            }
+          }
+        },
+        "n": 1224,
+        "note": "Realized information is used exclusively for postgame diagnostic substitution, not a forecast or guaranteed achievable improvement."
+      }
+    },
+    "oracle_same_non_ot": {
+      "historical_test": {
+        "gain_vs_predicted_both": {
+          "actual_both": {
+            "margin": 12.019895145328128,
+            "total": 14.63687285342159
+          },
+          "actual_pace_only": {
+            "margin": 0.015603342321732327,
+            "total": 0.9994028142805735
+          },
+          "actual_ppp_only": {
+            "margin": 11.556975418553254,
+            "total": 7.009969139226693
+          },
+          "predicted_both": {
+            "margin": 0.0,
+            "total": 0.0
+          }
+        },
+        "metrics": {
+          "actual_both": {
+            "margin": {
+              "bias": 0.0,
+              "mae": 0.0,
+              "n": 1098,
+              "rmse": 0.0
+            },
+            "total": {
+              "bias": 0.0,
+              "mae": 0.0,
+              "n": 1098,
+              "rmse": 0.0
+            }
+          },
+          "actual_pace_only": {
+            "margin": {
+              "bias": -0.4152009590239287,
+              "mae": 12.004291803006396,
+              "n": 1098,
+              "rmse": 15.149857751386408
+            },
+            "total": {
+              "bias": -0.34461778218622735,
+              "mae": 13.637470039141016,
+              "n": 1098,
+              "rmse": 16.964998253101236
+            }
+          },
+          "actual_ppp_only": {
+            "margin": {
+              "bias": -0.04676067703888306,
+              "mae": 0.4629197267748736,
+              "n": 1098,
+              "rmse": 0.7372810272492368
+            },
+            "total": {
+              "bias": -0.09094024696723484,
+              "mae": 7.6269037141948965,
+              "n": 1098,
+              "rmse": 9.628944943602177
+            }
+          },
+          "predicted_both": {
+            "margin": {
+              "bias": -0.4155216153970058,
+              "mae": 12.019895145328128,
+              "n": 1098,
+              "rmse": 15.173614361412367
+            },
+            "total": {
+              "bias": -0.527421257064795,
+              "mae": 14.63687285342159,
+              "n": 1098,
+              "rmse": 18.387812521149673
+            }
+          }
+        },
+        "n": 1098,
+        "note": "Realized information is used exclusively for postgame diagnostic substitution, not a forecast or guaranteed achievable improvement."
+      },
+      "validation": {
+        "gain_vs_predicted_both": {
+          "actual_both": {
+            "margin": 11.655811708055065,
+            "total": 14.436752026199867
+          },
+          "actual_pace_only": {
+            "margin": 0.007711372136341765,
+            "total": 0.6339807669308737
+          },
+          "actual_ppp_only": {
+            "margin": 11.210833597560406,
+            "total": 7.016196257067817
+          },
+          "predicted_both": {
+            "margin": 0.0,
+            "total": 0.0
+          }
+        },
+        "metrics": {
+          "actual_both": {
+            "margin": {
+              "bias": 0.0,
+              "mae": 0.0,
+              "n": 1090,
+              "rmse": 0.0
+            },
+            "total": {
+              "bias": 0.0,
+              "mae": 0.0,
+              "n": 1090,
+              "rmse": 0.0
+            }
+          },
+          "actual_pace_only": {
+            "margin": {
+              "bias": -0.16387569933688675,
+              "mae": 11.648100335918723,
+              "n": 1090,
+              "rmse": 14.696094678441282
+            },
+            "total": {
+              "bias": -0.7521241295608834,
+              "mae": 13.802771259268994,
+              "n": 1090,
+              "rmse": 17.05813274401342
+            }
+          },
+          "actual_ppp_only": {
+            "margin": {
+              "bias": 0.0022511370583387703,
+              "mae": 0.4449781104946603,
+              "n": 1090,
+              "rmse": 0.7154684144516102
+            },
+            "total": {
+              "bias": -0.14173641993105238,
+              "mae": 7.420555769132051,
+              "n": 1090,
+              "rmse": 9.316412527427488
+            }
+          },
+          "predicted_both": {
+            "margin": {
+              "bias": -0.165908943151219,
+              "mae": 11.655811708055065,
+              "n": 1090,
+              "rmse": 14.709582640262138
+            },
+            "total": {
+              "bias": -1.0245253271234493,
+              "mae": 14.436752026199867,
+              "n": 1090,
+              "rmse": 17.851327055471856
+            }
+          }
+        },
+        "n": 1090,
+        "note": "Realized information is used exclusively for postgame diagnostic substitution, not a forecast or guaranteed achievable improvement."
+      }
+    },
+    "paired_non_ot": {
+      "historical_test": {
+        "blend_wins_fraction_vs_fixed": {
+          "margin": 0.0,
+          "total": 0.5200364298724954
+        },
+        "error_correlation": {
+          "margin": 0.9826689411918778,
+          "total": 0.9709319887866252
+        },
+        "metrics": {
+          "blend": {
+            "margin": {
+              "bias": 0.5282683260833559,
+              "mae": 11.64821450019879,
+              "n": 1098,
+              "rmse": 14.868560384376044
+            },
+            "total": {
+              "bias": 0.020397070306627824,
+              "mae": 14.562887490952319,
+              "n": 1098,
+              "rmse": 18.28814149360248
+            }
+          },
+          "league_mean": {
+            "margin": {
+              "bias": -1.7176684881602913,
+              "mae": 13.763205828779599,
+              "n": 1098,
+              "rmse": 16.937472064246784
+            },
+            "total": {
+              "bias": -0.5483437649272545,
+              "mae": 15.456806079744075,
+              "n": 1098,
+              "rmse": 19.26966639862304
+            }
+          },
+          "opponent_adjusted_team_effects": {
+            "margin": {
+              "bias": -0.4155216153970058,
+              "mae": 12.019895145328128,
+              "n": 1098,
+              "rmse": 15.173614361412367
+            },
+            "total": {
+              "bias": -0.527421257064795,
+              "mae": 14.63687285342159,
+              "n": 1098,
+              "rmse": 18.387812521149673
+            }
+          },
+          "raw_team_average": {
+            "margin": {
+              "bias": -1.7584535136039001,
+              "mae": 12.247880374508094,
+              "n": 1098,
+              "rmse": 15.378613569022784
+            },
+            "total": {
+              "bias": -0.5192248895460145,
+              "mae": 14.732230632325031,
+              "n": 1098,
+              "rmse": 18.467277986608785
+            }
+          },
+          "score_fixed": {
+            "margin": {
+              "bias": 0.5282683260833559,
+              "mae": 11.64821450019879,
+              "n": 1098,
+              "rmse": 14.868560384376044
+            },
+            "total": {
+              "bias": 1.2986398341732757,
+              "mae": 14.808181264246722,
+              "n": 1098,
+              "rmse": 18.494969891092655
+            }
+          },
+          "score_rolling": {
+            "margin": {
+              "bias": -0.16319401896832317,
+              "mae": 11.711540574686287,
+              "n": 1098,
+              "rmse": 14.87960568524968
+            },
+            "total": {
+              "bias": -0.6200830060977952,
+              "mae": 14.957310527706095,
+              "n": 1098,
+              "rmse": 18.65438868210404
+            }
+          }
+        },
+        "n": 1098,
+        "paired_mae_deltas": {
+          "blend_minus_opponent_adjusted_team_effects": {
+            "margin": {
+              "ci95": [
+                -0.5456630351448265,
+                -0.20786803355619002
+              ],
+              "days": 153,
+              "n": 1098,
+              "value": -0.37168064512933835
+            },
+            "total": {
+              "ci95": [
+                -0.16904891476118564,
+                0.01828583885937274
+              ],
+              "days": 153,
+              "n": 1098,
+              "value": -0.0739853624692717
+            }
+          },
+          "blend_minus_score_fixed": {
+            "margin": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "days": 153,
+              "n": 1098,
+              "value": 0.0
+            },
+            "total": {
+              "ci95": [
+                -0.4630399707441969,
+                -0.019072994202129358
+              ],
+              "days": 153,
+              "n": 1098,
+              "value": -0.24529377329440286
+            }
+          },
+          "opponent_adjusted_team_effects_minus_score_fixed": {
+            "margin": {
+              "ci95": [
+                0.2031726621307049,
+                0.5439408017361679
+              ],
+              "days": 153,
+              "n": 1098,
+              "value": 0.37168064512933835
+            },
+            "total": {
+              "ci95": [
+                -0.47734207511678556,
+                0.15151870151636476
+              ],
+              "days": 153,
+              "n": 1098,
+              "value": -0.17130841082513118
+            }
+          },
+          "opponent_adjusted_team_effects_minus_score_rolling": {
+            "margin": {
+              "ci95": [
+                0.10075207604566253,
+                0.5082388512648051
+              ],
+              "days": 153,
+              "n": 1098,
+              "value": 0.30835457064184013
+            },
+            "total": {
+              "ci95": [
+                -0.5706985144493619,
+                -0.09042967457314899
+              ],
+              "days": 153,
+              "n": 1098,
+              "value": -0.32043767428450665
+            }
+          }
+        }
+      },
+      "validation": {
+        "blend_wins_fraction_vs_fixed": {
+          "margin": 0.0,
+          "total": 0.5321100917431193
+        },
+        "error_correlation": {
+          "margin": 0.980340185532784,
+          "total": 0.9756690597277314
+        },
+        "metrics": {
+          "blend": {
+            "margin": {
+              "bias": 0.2934234998228136,
+              "mae": 11.28195582096005,
+              "n": 1090,
+              "rmse": 14.365998309682386
+            },
+            "total": {
+              "bias": -0.34294703652379416,
+              "mae": 14.384841195975131,
+              "n": 1090,
+              "rmse": 17.827889787146127
+            }
+          },
+          "league_mean": {
+            "margin": {
+              "bias": -1.9504587155963307,
+              "mae": 13.207339449541285,
+              "n": 1090,
+              "rmse": 16.385045766510455
+            },
+            "total": {
+              "bias": -1.0575241315034498,
+              "mae": 15.602637786485829,
+              "n": 1090,
+              "rmse": 19.356458102477063
+            }
+          },
+          "opponent_adjusted_team_effects": {
+            "margin": {
+              "bias": -0.165908943151219,
+              "mae": 11.655811708055065,
+              "n": 1090,
+              "rmse": 14.709582640262138
+            },
+            "total": {
+              "bias": -1.0245253271234493,
+              "mae": 14.436752026199867,
+              "n": 1090,
+              "rmse": 17.851327055471856
+            }
+          },
+          "raw_team_average": {
+            "margin": {
+              "bias": -1.8926375032966745,
+              "mae": 11.892954244495117,
+              "n": 1090,
+              "rmse": 14.939358102284846
+            },
+            "total": {
+              "bias": -0.9864298768585789,
+              "mae": 14.536372431575202,
+              "n": 1090,
+              "rmse": 17.97567435988329
+            }
+          },
+          "score_fixed": {
+            "margin": {
+              "bias": 0.2934234998228136,
+              "mae": 11.28195582096005,
+              "n": 1090,
+              "rmse": 14.365998309682386
+            },
+            "total": {
+              "bias": 1.2474023082087327,
+              "mae": 14.581568346938262,
+              "n": 1090,
+              "rmse": 18.181794774990752
+            }
+          },
+          "score_rolling": {
+            "margin": {
+              "bias": 0.1869023809510677,
+              "mae": 11.346375333571887,
+              "n": 1090,
+              "rmse": 14.436508857367878
+            },
+            "total": {
+              "bias": -0.2879924280405075,
+              "mae": 14.745929267370194,
+              "n": 1090,
+              "rmse": 18.309861646579684
+            }
+          }
+        },
+        "n": 1090,
+        "paired_mae_deltas": {
+          "blend_minus_opponent_adjusted_team_effects": {
+            "margin": {
+              "ci95": [
+                -0.5506379606626849,
+                -0.1994255863681724
+              ],
+              "days": 152,
+              "n": 1090,
+              "value": -0.3738558870950161
+            },
+            "total": {
+              "ci95": [
+                -0.13040317042101485,
+                0.023296209621899915
+              ],
+              "days": 152,
+              "n": 1090,
+              "value": -0.05191083022473747
+            }
+          },
+          "blend_minus_score_fixed": {
+            "margin": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "days": 152,
+              "n": 1090,
+              "value": 0.0
+            },
+            "total": {
+              "ci95": [
+                -0.3867797282652303,
+                -0.02271497027153346
+              ],
+              "days": 152,
+              "n": 1090,
+              "value": -0.19672715096313068
+            }
+          },
+          "opponent_adjusted_team_effects_minus_score_fixed": {
+            "margin": {
+              "ci95": [
+                0.19555118851843772,
+                0.547219173323911
+              ],
+              "days": 152,
+              "n": 1090,
+              "value": 0.3738558870950161
+            },
+            "total": {
+              "ci95": [
+                -0.4062712417791205,
+                0.10046031485942188
+              ],
+              "days": 152,
+              "n": 1090,
+              "value": -0.14481632073839323
+            }
+          },
+          "opponent_adjusted_team_effects_minus_score_rolling": {
+            "margin": {
+              "ci95": [
+                0.1164419654682703,
+                0.5012722245075089
+              ],
+              "days": 152,
+              "n": 1090,
+              "value": 0.30943637448317785
+            },
+            "total": {
+              "ci95": [
+                -0.5236526868963157,
+                -0.10241379357832793
+              ],
+              "days": 152,
+              "n": 1090,
+              "value": -0.3091772411703265
+            }
+          }
+        }
+      }
+    },
+    "replay_games": 5975,
+    "reproduced_v187": true,
+    "status": "historical_diagnostic_complete",
+    "subgroups_historical_test": {
+      "pace_matchup": {
+        "fast_fast": {
+          "metrics": {
+            "blend": {
+              "margin": {
+                "bias": 0.7988977912264847,
+                "mae": 11.44994891316298,
+                "n": 709,
+                "rmse": 14.63313271358132
+              },
+              "total": {
+                "bias": -0.8934384393088717,
+                "mae": 14.550941643173434,
+                "n": 709,
+                "rmse": 18.25128436471633
+              }
+            },
+            "opponent_adjusted_team_effects": {
+              "margin": {
+                "bias": -0.07668585209643602,
+                "mae": 11.75127952720472,
+                "n": 709,
+                "rmse": 14.84998978315037
+              },
+              "total": {
+                "bias": -1.3406075742024677,
+                "mae": 14.63385122556861,
+                "n": 709,
+                "rmse": 18.310151577297674
+              }
+            },
+            "score_fixed": {
+              "margin": {
+                "bias": 0.7988977912264847,
+                "mae": 11.44994891316298,
+                "n": 709,
+                "rmse": 14.63313271358132
+              },
+              "total": {
+                "bias": 0.14995620877617927,
+                "mae": 14.78018497229097,
+                "n": 709,
+                "rmse": 18.500575770206225
+              }
+            }
+          },
+          "n": 709,
+          "small_sample": false
+        },
+        "fast_slow": {
+          "metrics": {
+            "blend": {
+              "margin": {
+                "bias": -0.625843722069447,
+                "mae": 10.891662188084556,
+                "n": 60,
+                "rmse": 13.351675513638925
+              },
+              "total": {
+                "bias": 1.019174914642078,
+                "mae": 13.924997485875338,
+                "n": 60,
+                "rmse": 18.173393169257384
+              }
+            },
+            "opponent_adjusted_team_effects": {
+              "margin": {
+                "bias": -1.8676948582644932,
+                "mae": 11.654612971102422,
+                "n": 60,
+                "rmse": 14.477953391933273
+              },
+              "total": {
+                "bias": -0.021920902822357865,
+                "mae": 13.834239456507673,
+                "n": 60,
+                "rmse": 18.32223531768994
+              }
+            },
+            "score_fixed": {
+              "margin": {
+                "bias": -0.625843722069447,
+                "mae": 10.891662188084556,
+                "n": 60,
+                "rmse": 13.351675513638925
+              },
+              "total": {
+                "bias": 3.448398488725755,
+                "mae": 14.678135625466934,
+                "n": 60,
+                "rmse": 18.407795467481
+              }
+            }
+          },
+          "n": 60,
+          "small_sample": false
+        },
+        "middle_other": {
+          "metrics": {
+            "blend": {
+              "margin": {
+                "bias": 0.22692457573650754,
+                "mae": 12.217713717489055,
+                "n": 327,
+                "rmse": 15.623661900117403
+              },
+              "total": {
+                "bias": 2.0148755522816204,
+                "mae": 14.598660633318694,
+                "n": 327,
+                "rmse": 18.24416473955236
+              }
+            },
+            "opponent_adjusted_team_effects": {
+              "margin": {
+                "bias": -0.7970636776339461,
+                "mae": 12.65363900926185,
+                "n": 327,
+                "rmse": 15.94996987298121
+              },
+              "total": {
+                "bias": 1.3382799625289667,
+                "mae": 14.681686370070562,
+                "n": 327,
+                "rmse": 18.422118612913724
+              }
+            },
+            "score_fixed": {
+              "margin": {
+                "bias": 0.22692457573650754,
+                "mae": 12.217713717489055,
+                "n": 327,
+                "rmse": 15.623661900117403
+              },
+              "total": {
+                "bias": 3.5935985950378084,
+                "mae": 14.792417985503434,
+                "n": 327,
+                "rmse": 18.361491901313983
+              }
+            }
+          },
+          "n": 327,
+          "small_sample": false
+        },
+        "slow_slow": {
+          "metrics": {
+            "blend": {
+              "margin": {
+                "bias": -11.516812440861987,
+                "mae": 11.516812440861987,
+                "n": 2,
+                "rmse": 14.245080876960177
+              },
+              "total": {
+                "bias": -32.08548190397356,
+                "mae": 32.08548190397356,
+                "n": 2,
+                "rmse": 34.641974814855246
+              }
+            },
+            "opponent_adjusted_team_effects": {
+              "margin": {
+                "bias": -14.585475243684602,
+                "mae": 14.585475243684602,
+                "n": 2,
+                "rmse": 18.516806688740633
+              },
+              "total": {
+                "bias": -32.46003186261301,
+                "mae": 32.46003186261301,
+                "n": 2,
+                "rmse": 34.845197648051695
+              }
+            },
+            "score_fixed": {
+              "margin": {
+                "bias": -11.516812440861987,
+                "mae": 11.516812440861987,
+                "n": 2,
+                "rmse": 14.245080876960177
+              },
+              "total": {
+                "bias": -31.21153200048154,
+                "mae": 31.21153200048154,
+                "n": 2,
+                "rmse": 34.19641999217768
+              }
+            }
+          },
+          "n": 2,
+          "small_sample": true
+        }
+      },
+      "postgame_margin": {
+        "blowout_ge_20": {
+          "metrics": {
+            "blend": {
+              "margin": {
+                "bias": -1.5216324159315913,
+                "mae": 23.08510762216464,
+                "n": 250,
+                "rmse": 24.8130597683302
+              },
+              "total": {
+                "bias": -0.7681824997371839,
+                "mae": 14.80655717856877,
+                "n": 250,
+                "rmse": 18.760095329688212
+              }
+            },
+            "opponent_adjusted_team_effects": {
+              "margin": {
+                "bias": -2.8045644844369093,
+                "mae": 24.355737661603506,
+                "n": 250,
+                "rmse": 25.670691760764676
+              },
+              "total": {
+                "bias": -1.4351575071999776,
+                "mae": 14.89081273664377,
+                "n": 250,
+                "rmse": 18.840045305132964
+              }
+            },
+            "score_fixed": {
+              "margin": {
+                "bias": -1.5216324159315913,
+                "mae": 23.08510762216464,
+                "n": 250,
+                "rmse": 24.8130597683302
+              },
+              "total": {
+                "bias": 0.7880925176759935,
+                "mae": 15.160924699492046,
+                "n": 250,
+                "rmse": 19.040241023918615
+              }
+            }
+          },
+          "n": 250,
+          "small_sample": false
+        },
+        "other": {
+          "metrics": {
+            "blend": {
+              "margin": {
+                "bias": 1.132602271252857,
+                "mae": 8.276488933581499,
+                "n": 848,
+                "rmse": 10.234132031278717
+              },
+              "total": {
+                "bias": 0.2528792548714308,
+                "mae": 14.491050908518222,
+                "n": 848,
+                "rmse": 18.146661577222158
+              }
+            },
+            "opponent_adjusted_team_effects": {
+              "margin": {
+                "bias": 0.28879526816428663,
+                "mae": 8.383149120482793,
+                "n": 848,
+                "rmse": 10.190164112422982
+              },
+              "total": {
+                "bias": -0.2598103342655077,
+                "mae": 14.56200850105656,
+                "n": 848,
+                "rmse": 18.25235071997939
+              }
+            },
+            "score_fixed": {
+              "margin": {
+                "bias": 1.132602271252857,
+                "mae": 8.276488933581499,
+                "n": 848,
+                "rmse": 10.234132031278717
+              },
+              "total": {
+                "bias": 1.4491549628576157,
+                "mae": 14.704188506214491,
+                "n": 848,
+                "rmse": 18.331122365730195
+              }
+            }
+          },
+          "n": 848,
+          "small_sample": false
+        }
+      },
+      "pregame_strength_gap": {
+        "close_lt_4": {
+          "metrics": {
+            "blend": {
+              "margin": {
+                "bias": 0.7822454637552714,
+                "mae": 12.24731704683571,
+                "n": 456,
+                "rmse": 15.462827826765256
+              },
+              "total": {
+                "bias": 1.7630942942476204,
+                "mae": 14.219654804404898,
+                "n": 456,
+                "rmse": 17.980287296189182
+              }
+            },
+            "opponent_adjusted_team_effects": {
+              "margin": {
+                "bias": 0.44207644380925376,
+                "mae": 12.204487226035518,
+                "n": 456,
+                "rmse": 15.43075970609036
+              },
+              "total": {
+                "bias": 1.2581783211310786,
+                "mae": 14.274720787799437,
+                "n": 456,
+                "rmse": 18.015687620893573
+              }
+            },
+            "score_fixed": {
+              "margin": {
+                "bias": 0.7822454637552714,
+                "mae": 12.24731704683571,
+                "n": 456,
+                "rmse": 15.462827826765256
+              },
+              "total": {
+                "bias": 2.941231564852881,
+                "mae": 14.558509486267099,
+                "n": 456,
+                "rmse": 18.376160383582196
+              }
+            }
+          },
+          "n": 456,
+          "small_sample": false
+        },
+        "large_ge_10": {
+          "metrics": {
+            "blend": {
+              "margin": {
+                "bias": 0.07213288334310931,
+                "mae": 11.276643985936461,
+                "n": 174,
+                "rmse": 14.777341722822225
+              },
+              "total": {
+                "bias": -1.8550811254225361,
+                "mae": 15.333582126431542,
+                "n": 174,
+                "rmse": 18.65375449945502
+              }
+            },
+            "opponent_adjusted_team_effects": {
+              "margin": {
+                "bias": -2.6469504841439147,
+                "mae": 12.325905452205506,
+                "n": 174,
+                "rmse": 15.743675153923123
+              },
+              "total": {
+                "bias": -2.6005189003091194,
+                "mae": 15.424210292030923,
+                "n": 174,
+                "rmse": 18.8259345198829
+              }
+            },
+            "score_fixed": {
+              "margin": {
+                "bias": 0.07213288334310931,
+                "mae": 11.276643985936461,
+                "n": 174,
+                "rmse": 14.777341722822225
+              },
+              "total": {
+                "bias": -0.1157263173538523,
+                "mae": 15.456372353720603,
+                "n": 174,
+                "rmse": 18.651191497202955
+              }
+            }
+          },
+          "n": 174,
+          "small_sample": false
+        },
+        "medium_4_10": {
+          "metrics": {
+            "blend": {
+              "margin": {
+                "bias": 0.4503922411654276,
+                "mae": 11.20262156903471,
+                "n": 468,
+                "rmse": 14.300934920392338
+              },
+              "total": {
+                "bias": -0.9803224340955476,
+                "mae": 14.610779026192143,
+                "n": 468,
+                "rmse": 18.447590386724254
+              }
+            },
+            "opponent_adjusted_team_effects": {
+              "margin": {
+                "bias": -0.42149617060233097,
+                "mae": 11.726263132081902,
+                "n": 468,
+                "rmse": 14.697544134208336
+              },
+              "total": {
+                "bias": -1.496469158203269,
+                "mae": 14.697010946596116,
+                "n": 468,
+                "rmse": 18.58088115956347
+              }
+            },
+            "score_fixed": {
+              "margin": {
+                "bias": 0.4503922411654276,
+                "mae": 11.20262156903471,
+                "n": 468,
+                "rmse": 14.300934920392338
+              },
+              "total": {
+                "bias": 0.2240199221557973,
+                "mae": 14.810457078755809,
+                "n": 468,
+                "rmse": 18.55194572195226
+              }
+            }
+          },
+          "n": 468,
+          "small_sample": false
+        }
+      },
+      "recent_ppp_change": {
+        "large_ge_0.05": {
+          "metrics": {
+            "blend": {
+              "margin": {
+                "bias": 0.5563080439473926,
+                "mae": 11.920391380935184,
+                "n": 526,
+                "rmse": 15.19363987845574
+              },
+              "total": {
+                "bias": 0.5207788229556718,
+                "mae": 14.647686509586736,
+                "n": 526,
+                "rmse": 18.412937223161865
+              }
+            },
+            "opponent_adjusted_team_effects": {
+              "margin": {
+                "bias": -0.2896859590185871,
+                "mae": 12.273078201386785,
+                "n": 526,
+                "rmse": 15.491147480992037
+              },
+              "total": {
+                "bias": -0.04585369035084475,
+                "mae": 14.718185806128714,
+                "n": 526,
+                "rmse": 18.52045090954967
+              }
+            },
+            "score_fixed": {
+              "margin": {
+                "bias": 0.5563080439473926,
+                "mae": 11.920391380935184,
+                "n": 526,
+                "rmse": 15.19363987845574
+              },
+              "total": {
+                "bias": 1.842921354004206,
+                "mae": 15.013519740827013,
+                "n": 526,
+                "rmse": 18.665097892181958
+              }
+            }
+          },
+          "n": 526,
+          "small_sample": false
+        },
+        "small_lt_0.05": {
+          "metrics": {
+            "blend": {
+              "margin": {
+                "bias": 0.5024835505650285,
+                "mae": 11.397925970011125,
+                "n": 572,
+                "rmse": 14.56322051722442
+              },
+              "total": {
+                "bias": -0.4397441917447657,
+                "mae": 14.48490797381647,
+                "n": 572,
+                "rmse": 18.172625406463844
+              }
+            },
+            "opponent_adjusted_team_effects": {
+              "margin": {
+                "bias": -0.5312376210876495,
+                "mae": 11.787072964407056,
+                "n": 572,
+                "rmse": 14.875636019547217
+              },
+              "total": {
+                "bias": -0.9702613621199311,
+                "mae": 14.56209905425385,
+                "n": 572,
+                "rmse": 18.264990746652817
+              }
+            },
+            "score_fixed": {
+              "margin": {
+                "bias": 0.5024835505650285,
+                "mae": 11.397925970011125,
+                "n": 572,
+                "rmse": 14.56322051722442
+              },
+              "total": {
+                "bias": 0.7981292057972801,
+                "mae": 14.619356021797014,
+                "n": 572,
+                "rmse": 18.337130452671847
+              }
+            }
+          },
+          "n": 572,
+          "small_sample": false
+        }
+      },
+      "rest": {
+        "away_only_b2b": {
+          "metrics": {
+            "blend": {
+              "margin": {
+                "bias": 0.7063654912248607,
+                "mae": 12.37301629865968,
+                "n": 144,
+                "rmse": 15.844703219623986
+              },
+              "total": {
+                "bias": -2.4730765197065154,
+                "mae": 14.794701477629136,
+                "n": 144,
+                "rmse": 18.698940276265922
+              }
+            },
+            "opponent_adjusted_team_effects": {
+              "margin": {
+                "bias": -1.4218307886875063,
+                "mae": 12.915720280723962,
+                "n": 144,
+                "rmse": 16.01146352793081
+              },
+              "total": {
+                "bias": -3.172270210475729,
+                "mae": 15.097507583341326,
+                "n": 144,
+                "rmse": 18.958400217572347
+              }
+            },
+            "score_fixed": {
+              "margin": {
+                "bias": 0.7063654912248607,
+                "mae": 12.37301629865968,
+                "n": 144,
+                "rmse": 15.844703219623986
+              },
+              "total": {
+                "bias": -0.8416245745783565,
+                "mae": 14.47194326152843,
+                "n": 144,
+                "rmse": 18.49450337449476
+              }
+            }
+          },
+          "n": 144,
+          "small_sample": false
+        },
+        "both_b2b": {
+          "metrics": {
+            "blend": {
+              "margin": {
+                "bias": 0.8033638151993836,
+                "mae": 11.846618001108347,
+                "n": 65,
+                "rmse": 15.08938151538086
+              },
+              "total": {
+                "bias": 2.6354193746827024,
+                "mae": 16.05721887297804,
+                "n": 65,
+                "rmse": 19.459729893231977
+              }
+            },
+            "opponent_adjusted_team_effects": {
+              "margin": {
+                "bias": 0.005469178094921083,
+                "mae": 12.10064010179802,
+                "n": 65,
+                "rmse": 15.095163211498317
+              },
+              "total": {
+                "bias": 2.10314253824712,
+                "mae": 16.152322989370056,
+                "n": 65,
+                "rmse": 19.493750246710395
+              }
+            },
+            "score_fixed": {
+              "margin": {
+                "bias": 0.8033638151993836,
+                "mae": 11.846618001108347,
+                "n": 65,
+                "rmse": 15.08938151538086
+              },
+              "total": {
+                "bias": 3.877398659699057,
+                "mae": 16.0869254456396,
+                "n": 65,
+                "rmse": 19.712728795763166
+              }
+            }
+          },
+          "n": 65,
+          "small_sample": false
+        },
+        "home_only_b2b": {
+          "metrics": {
+            "blend": {
+              "margin": {
+                "bias": 1.676015795365463,
+                "mae": 12.782830070676694,
+                "n": 131,
+                "rmse": 16.0852386154741
+              },
+              "total": {
+                "bias": -0.7696324195261011,
+                "mae": 14.77958376080199,
+                "n": 131,
+                "rmse": 19.035166493399494
+              }
+            },
+            "opponent_adjusted_team_effects": {
+              "margin": {
+                "bias": 2.0474119058702067,
+                "mae": 12.758999212544905,
+                "n": 131,
+                "rmse": 16.143817436923722
+              },
+              "total": {
+                "bias": -1.1557640807360505,
+                "mae": 14.797324752670114,
+                "n": 131,
+                "rmse": 19.1262692962011
+              }
+            },
+            "score_fixed": {
+              "margin": {
+                "bias": 1.676015795365463,
+                "mae": 12.782830070676694,
+                "n": 131,
+                "rmse": 16.0852386154741
+              },
+              "total": {
+                "bias": 0.13134145663044813,
+                "mae": 15.145819726979655,
+                "n": 131,
+                "rmse": 19.302501865353435
+              }
+            }
+          },
+          "n": 131,
+          "small_sample": false
+        },
+        "neither_b2b": {
+          "metrics": {
+            "blend": {
+              "margin": {
+                "bias": 0.27248716902679326,
+                "mae": 11.29741987451265,
+                "n": 758,
+                "rmse": 14.43269329539821
+              },
+              "total": {
+                "bias": 0.40638336363846855,
+                "mae": 14.353256929918755,
+                "n": 758,
+                "rmse": 17.971050986892905
+              }
+            },
+            "opponent_adjusted_team_effects": {
+              "margin": {
+                "bias": -0.686102317124114,
+                "mae": 11.715053622276756,
+                "n": 758,
+                "rmse": 14.840060279137829
+              },
+              "total": {
+                "bias": -0.1419535624779421,
+                "mae": 14.391681746895669,
+                "n": 758,
+                "rmse": 18.046696579386584
+              }
+            },
+            "score_fixed": {
+              "margin": {
+                "bias": 0.27248716902679326,
+                "mae": 11.29741987451265,
+                "n": 758,
+                "rmse": 14.43269329539821
+              },
+              "total": {
+                "bias": 1.6858361912434203,
+                "mae": 14.704051003010418,
+                "n": 758,
+                "rmse": 18.242870278168205
+              }
+            }
+          },
+          "n": 758,
+          "small_sample": false
+        }
+      },
+      "season_stage": {
+        "early_0_19": {
+          "metrics": {
+            "blend": {
+              "margin": {
+                "bias": 0.12909978962813823,
+                "mae": 10.394147046348394,
+                "n": 217,
+                "rmse": 13.233531906039806
+              },
+              "total": {
+                "bias": -0.7073547276124674,
+                "mae": 13.466470867623462,
+                "n": 217,
+                "rmse": 16.792837105628344
+              }
+            },
+            "opponent_adjusted_team_effects": {
+              "margin": {
+                "bias": -0.6033878254914469,
+                "mae": 10.799701825046855,
+                "n": 217,
+                "rmse": 13.592359705409368
+              },
+              "total": {
+                "bias": -1.9410399378099479,
+                "mae": 13.716738817526803,
+                "n": 217,
+                "rmse": 17.127761998656272
+              }
+            },
+            "score_fixed": {
+              "margin": {
+                "bias": 0.12909978962813823,
+                "mae": 10.394147046348394,
+                "n": 217,
+                "rmse": 13.233531906039806
+              },
+              "total": {
+                "bias": 2.171244096181646,
+                "mae": 13.64905020235265,
+                "n": 217,
+                "rmse": 16.819475474899587
+              }
+            }
+          },
+          "n": 217,
+          "small_sample": false
+        },
+        "later_20_plus": {
+          "metrics": {
+            "blend": {
+              "margin": {
+                "bias": 0.6265879315439487,
+                "mae": 11.957105121635268,
+                "n": 881,
+                "rmse": 15.244392986558966
+              },
+              "total": {
+                "bias": 0.19965035083834595,
+                "mae": 14.832946977061697,
+                "n": 881,
+                "rmse": 18.638046899177972
+              }
+            },
+            "opponent_adjusted_team_effects": {
+              "margin": {
+                "bias": -0.3692480994032558,
+                "mae": 12.320442194705015,
+                "n": 881,
+                "rmse": 15.538415517274954
+              },
+              "total": {
+                "bias": -0.17923141175072219,
+                "mae": 14.86351199733665,
+                "n": 881,
+                "rmse": 18.68513891695339
+              }
+            },
+            "score_fixed": {
+              "margin": {
+                "bias": 0.6265879315439487,
+                "mae": 11.957105121635268,
+                "n": 881,
+                "rmse": 15.244392986558966
+              },
+              "total": {
+                "bias": 1.0837077968795,
+                "mae": 15.093688007074205,
+                "n": 881,
+                "rmse": 18.884859699392287
+              }
+            }
+          },
+          "n": 881,
+          "small_sample": false
+        }
+      }
+    },
+    "validation_weight_grid": {
+      "margin": [
+        {
+          "advanced_weight": 0.0,
+          "mae": 11.28195582096005
+        },
+        {
+          "advanced_weight": 0.1,
+          "mae": 11.292376972557873
+        },
+        {
+          "advanced_weight": 0.2,
+          "mae": 11.310598107799382
+        },
+        {
+          "advanced_weight": 0.3,
+          "mae": 11.335687542489218
+        },
+        {
+          "advanced_weight": 0.4,
+          "mae": 11.365735998943721
+        },
+        {
+          "advanced_weight": 0.5,
+          "mae": 11.402006804165255
+        },
+        {
+          "advanced_weight": 0.6,
+          "mae": 11.44452074565587
+        },
+        {
+          "advanced_weight": 0.7,
+          "mae": 11.489590340572814
+        },
+        {
+          "advanced_weight": 0.8,
+          "mae": 11.541500847462615
+        },
+        {
+          "advanced_weight": 0.9,
+          "mae": 11.59617747947126
+        },
+        {
+          "advanced_weight": 1.0,
+          "mae": 11.655811708055065
+        }
+      ],
+      "total": [
+        {
+          "advanced_weight": 0.0,
+          "mae": 14.581568346938262
+        },
+        {
+          "advanced_weight": 0.1,
+          "mae": 14.527879350251524
+        },
+        {
+          "advanced_weight": 0.2,
+          "mae": 14.484796484383025
+        },
+        {
+          "advanced_weight": 0.3,
+          "mae": 14.446167542833203
+        },
+        {
+          "advanced_weight": 0.4,
+          "mae": 14.413581634546706
+        },
+        {
+          "advanced_weight": 0.5,
+          "mae": 14.394711381228039
+        },
+        {
+          "advanced_weight": 0.6,
+          "mae": 14.385664404333314
+        },
+        {
+          "advanced_weight": 0.7,
+          "mae": 14.384841195975131
+        },
+        {
+          "advanced_weight": 0.8,
+          "mae": 14.392695655596254
+        },
+        {
+          "advanced_weight": 0.9,
+          "mae": 14.410716614377696
+        },
+        {
+          "advanced_weight": 1.0,
+          "mae": 14.436752026199867
+        }
+      ]
+    }
+  },
+  "venue_additional_neutral": [],
+  "venue_archive_attribution": "NBA.com official schedule facts via SportsDataverse / hoopR NBA Stats raw archive (CC BY 4.0 publisher notice); fixed five completed seasons; transformed to game identity and venue labels only.",
+  "venue_archive_commit": "02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a",
+  "venue_archive_scope": "sdv-five-season-venue-archive-v187",
+  "venue_checks": [
+    {
+      "bytes": 4066743,
+      "excluded_non_regular_rows": 163,
+      "extra_ids": [],
+      "git_blob_sha1": "54ee928b87be64459644e340b3fbb0174d3de921",
+      "identity_conflicts": [],
+      "invalid_rows": [],
+      "matched": 1230,
+      "missing_ids": [],
+      "neutral_ids": [],
+      "regular_rows": 1230,
+      "retrieved_at_utc": "2026-11-25T18:19:21.722836Z",
+      "season": 2021,
+      "sha256": "84eda5a111af54fcd29f6abeb44fe8b75b849a3d23191951a3e11a9e05ab264d",
+      "status": "matched",
+      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/scheduleleaguev2/2022.json"
+    },
+    {
+      "bytes": 4074771,
+      "excluded_non_regular_rows": 164,
+      "extra_ids": [],
+      "git_blob_sha1": "94608b19cb29ba9d830dd15844538f668e5480db",
+      "identity_conflicts": [],
+      "invalid_rows": [],
+      "matched": 1230,
+      "missing_ids": [],
+      "neutral_ids": [],
+      "regular_rows": 1230,
+      "retrieved_at_utc": "2026-11-25T18:19:21.777554Z",
+      "season": 2022,
+      "sha256": "6c0baed9b4c8904aa16422df794d4d549849e8765794347f49b76193c890cb69",
+      "status": "matched",
+      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/scheduleleaguev2/2023.json"
+    },
+    {
+      "bytes": 4661172,
+      "excluded_non_regular_rows": 166,
+      "extra_ids": [],
+      "git_blob_sha1": "2eb81dad44ea250fb6ffd92009858f2caf276c30",
+      "identity_conflicts": [],
+      "invalid_rows": [],
+      "matched": 1230,
+      "missing_ids": [],
+      "neutral_ids": [],
+      "regular_rows": 1230,
+      "retrieved_at_utc": "2026-11-25T18:19:21.892617Z",
+      "season": 2023,
+      "sha256": "fe6bf5f335c271bfdcc6b58ac12930232921c2bcd0276ee756246119f5218d1f",
+      "status": "matched",
+      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/scheduleleaguev2/2024.json"
+    },
+    {
+      "bytes": 4555545,
+      "excluded_non_regular_rows": 170,
+      "extra_ids": [],
+      "git_blob_sha1": "6be4b946426329c58b140bff02b59b7801387a9f",
+      "identity_conflicts": [],
+      "invalid_rows": [],
+      "matched": 1230,
+      "missing_ids": [],
+      "neutral_ids": [
+        "0022400147",
+        "0022400621",
+        "0022400633",
+        "0022401229",
+        "0022401230"
+      ],
+      "regular_rows": 1230,
+      "retrieved_at_utc": "2026-11-25T18:19:21.982088Z",
+      "season": 2024,
+      "sha256": "d7e2afbca404b368920a77878edf652b49ac2a1fcf1f589f187da3977d20b8de",
+      "status": "matched",
+      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/scheduleleaguev2/2025.json"
+    },
+    {
+      "bytes": 4770257,
+      "excluded_non_regular_rows": 170,
+      "extra_ids": [],
+      "git_blob_sha1": "2d2d1d00128afa422171b5ec711706ff81e79dea",
+      "identity_conflicts": [],
+      "invalid_rows": [],
+      "matched": 1230,
+      "missing_ids": [],
+      "neutral_ids": [
+        "0022500147",
+        "0022500578",
+        "0022500602",
+        "0022501229",
+        "0022501230"
+      ],
+      "regular_rows": 1230,
+      "retrieved_at_utc": "2026-11-25T18:19:22.068927Z",
+      "season": 2025,
+      "sha256": "b0a0bdcad7eefb7b240fc51be20776caf588191eab335b89f78114e55320d210",
+      "status": "matched",
+      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/scheduleleaguev2/2026.json"
+    }
+  ],
+  "venue_gate_passed": true,
+  "venue_known_neutral_missing": [],
+  "venue_label_reconciliation": {
+    "additional_neutral": [],
+    "archive_neutral_count": 10,
+    "arena_market_counts": [
+      {
+        "arena": "State Farm Arena",
+        "city": "Atlanta",
+        "designated_home": "ATL",
+        "n": 204,
+        "neutral": false
+      },
+      {
+        "arena": "Barclays Center",
+        "city": "Brooklyn",
+        "designated_home": "BKN",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "TD Garden",
+        "city": "Boston",
+        "designated_home": "BOS",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Spectrum Center",
+        "city": "Charlotte",
+        "designated_home": "CHA",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "United Center",
+        "city": "Chicago",
+        "designated_home": "CHI",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Rocket Arena",
+        "city": "Cleveland",
+        "designated_home": "CLE",
+        "n": 53,
+        "neutral": false
+      },
+      {
+        "arena": "Rocket Mortgage FieldHouse",
+        "city": "Cleveland",
+        "designated_home": "CLE",
+        "n": 151,
+        "neutral": false
+      },
+      {
+        "arena": "Accor Arena",
+        "city": "Paris",
+        "designated_home": "CLE",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "American Airlines Center",
+        "city": "Dallas",
+        "designated_home": "DAL",
+        "n": 204,
+        "neutral": false
+      },
+      {
+        "arena": "Ball Arena",
+        "city": "Denver",
+        "designated_home": "DEN",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Little Caesars Arena",
+        "city": "Detroit",
+        "designated_home": "DET",
+        "n": 202,
+        "neutral": false
+      },
+      {
+        "arena": "Arena CDMX",
+        "city": "Mexico City",
+        "designated_home": "DET",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "Accor Arena",
+        "city": "Paris",
+        "designated_home": "DET",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "Chase Center",
+        "city": "San Francisco",
+        "designated_home": "GSW",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Toyota Center",
+        "city": "Houston",
+        "designated_home": "HOU",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Gainbridge Fieldhouse",
+        "city": "Indianapolis",
+        "designated_home": "IND",
+        "n": 204,
+        "neutral": false
+      },
+      {
+        "arena": "Accor Arena",
+        "city": "Paris",
+        "designated_home": "IND",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "Intuit Dome",
+        "city": "Inglewood",
+        "designated_home": "LAC",
+        "n": 82,
+        "neutral": false
+      },
+      {
+        "arena": "Crypto.com Arena",
+        "city": "Los Angeles",
+        "designated_home": "LAC",
+        "n": 103,
+        "neutral": false
+      },
+      {
+        "arena": "STAPLES Center",
+        "city": "Los Angeles",
+        "designated_home": "LAC",
+        "n": 20,
+        "neutral": false
+      },
+      {
+        "arena": "T-Mobile Arena",
+        "city": "Las Vegas",
+        "designated_home": "LAL",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "Crypto.com Arena",
+        "city": "Los Angeles",
+        "designated_home": "LAL",
+        "n": 186,
+        "neutral": false
+      },
+      {
+        "arena": "STAPLES Center",
+        "city": "Los Angeles",
+        "designated_home": "LAL",
+        "n": 19,
+        "neutral": false
+      },
+      {
+        "arena": "The O2 Arena",
+        "city": "London",
+        "designated_home": "MEM",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "FedExForum",
+        "city": "Memphis",
+        "designated_home": "MEM",
+        "n": 204,
+        "neutral": false
+      },
+      {
+        "arena": "FTX Arena",
+        "city": "Miami",
+        "designated_home": "MIA",
+        "n": 63,
+        "neutral": false
+      },
+      {
+        "arena": "Kaseya Center",
+        "city": "Miami",
+        "designated_home": "MIA",
+        "n": 124,
+        "neutral": false
+      },
+      {
+        "arena": "Miami-Dade Arena",
+        "city": "Miami",
+        "designated_home": "MIA",
+        "n": 18,
+        "neutral": false
+      },
+      {
+        "arena": "T-Mobile Arena",
+        "city": "Las Vegas",
+        "designated_home": "MIL",
+        "n": 2,
+        "neutral": true
+      },
+      {
+        "arena": "Fiserv Forum",
+        "city": "Milwaukee",
+        "designated_home": "MIL",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Target Center",
+        "city": "Minneapolis",
+        "designated_home": "MIN",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Smoothie King Center",
+        "city": "New Orleans",
+        "designated_home": "NOP",
+        "n": 204,
+        "neutral": false
+      },
+      {
+        "arena": "Madison Square Garden",
+        "city": "New York",
+        "designated_home": "NYK",
+        "n": 204,
+        "neutral": false
+      },
+      {
+        "arena": "T-Mobile Arena",
+        "city": "Las Vegas",
+        "designated_home": "OKC",
+        "n": 2,
+        "neutral": true
+      },
+      {
+        "arena": "Paycom Center",
+        "city": "Oklahoma City",
+        "designated_home": "OKC",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Uber Arena",
+        "city": "Berlin",
+        "designated_home": "ORL",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "T-Mobile Arena",
+        "city": "Las Vegas",
+        "designated_home": "ORL",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "Arena CDMX",
+        "city": "Mexico City",
+        "designated_home": "ORL",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "Amway Center",
+        "city": "Orlando",
+        "designated_home": "ORL",
+        "n": 94,
+        "neutral": false
+      },
+      {
+        "arena": "Kia Center",
+        "city": "Orlando",
+        "designated_home": "ORL",
+        "n": 109,
+        "neutral": false
+      },
+      {
+        "arena": "Wells Fargo Center",
+        "city": "Philadelphia",
+        "designated_home": "PHI",
+        "n": 164,
+        "neutral": false
+      },
+      {
+        "arena": "Xfinity Mobile Arena",
+        "city": "Philadelphia",
+        "designated_home": "PHI",
+        "n": 41,
+        "neutral": false
+      },
+      {
+        "arena": "Footprint Center",
+        "city": "Phoenix",
+        "designated_home": "PHX",
+        "n": 150,
+        "neutral": false
+      },
+      {
+        "arena": "Mortgage Matchup Center",
+        "city": "Phoenix",
+        "designated_home": "PHX",
+        "n": 41,
+        "neutral": false
+      },
+      {
+        "arena": "PHX Arena",
+        "city": "Phoenix",
+        "designated_home": "PHX",
+        "n": 14,
+        "neutral": false
+      },
+      {
+        "arena": "Moda Center",
+        "city": "Portland",
+        "designated_home": "POR",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Golden 1 Center",
+        "city": "Sacramento",
+        "designated_home": "SAC",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Moody Center",
+        "city": "Austin",
+        "designated_home": "SAS",
+        "n": 8,
+        "neutral": false
+      },
+      {
+        "arena": "Mexico City Arena",
+        "city": "Mexico City, Mexico",
+        "designated_home": "SAS",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "Accor Arena",
+        "city": "Paris",
+        "designated_home": "SAS",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "AT&T Center",
+        "city": "San Antonio",
+        "designated_home": "SAS",
+        "n": 78,
+        "neutral": false
+      },
+      {
+        "arena": "Alamodome",
+        "city": "San Antonio",
+        "designated_home": "SAS",
+        "n": 1,
+        "neutral": false
+      },
+      {
+        "arena": "Frost Bank Center",
+        "city": "San Antonio",
+        "designated_home": "SAS",
+        "n": 115,
+        "neutral": false
+      },
+      {
+        "arena": "Scotiabank Arena",
+        "city": "Toronto",
+        "designated_home": "TOR",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Delta Center",
+        "city": "Salt Lake City",
+        "designated_home": "UTA",
+        "n": 123,
+        "neutral": false
+      },
+      {
+        "arena": "Vivint Arena",
+        "city": "Salt Lake City",
+        "designated_home": "UTA",
+        "n": 82,
+        "neutral": false
+      },
+      {
+        "arena": "Arena CDMX",
+        "city": "Mexico City",
+        "designated_home": "WAS",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "Capital One Arena",
+        "city": "Washington",
+        "designated_home": "WAS",
+        "n": 204,
+        "neutral": false
+      }
+    ],
+    "corrected_neutral_count": 16,
+    "label_overrides": [
+      {
+        "city": "Mexico City, Mexico",
+        "id": "0022200439",
+        "official_announcement": "https://www.nba.com/news/nba-unveils-2022-23-regular-season-schedule",
+        "original_flag": false,
+        "pdf_sha256": "c4da1e59136d0929d0d6aed5b7bcc8675edf34f89a066e1687c8eef207c5f365",
+        "pdf_url": "https://statsdmz.nba.com/pdfs/20221217/20221217_MIASAS.pdf",
+        "research_flag": true
+      },
+      {
+        "city": "Paris",
+        "id": "0022200678",
+        "official_announcement": "https://www.nba.com/news/nba-unveils-2022-23-regular-season-schedule",
+        "original_flag": false,
+        "pdf_sha256": "1b405c1936780516440d1ae957ecc6e1bfa6e0ae7e4a4ec024bf5018a5ac0895",
+        "pdf_url": "https://statsdmz.nba.com/pdfs/20230119/20230119_CHIDET.pdf",
+        "research_flag": true
+      },
+      {
+        "city": "Mexico City",
+        "id": "0022300172",
+        "official_announcement": "https://pr.nba.com/atlanta-hawks-and-orlando-magic-to-play-in-regular-season-game-in-mexico-city-on-nov-9/",
+        "original_flag": false,
+        "pdf_sha256": "293f1ee8ea7bee990abcdcb7b25a3841fb9f8b750248181a820f2d125ffa7e84",
+        "pdf_url": "https://statsdmz.nba.com/pdfs/20231109/20231109_ATLORL.pdf",
+        "research_flag": true
+      },
+      {
+        "city": "Paris",
+        "id": "0022300527",
+        "official_announcement": "https://pr.nba.com/paris-game-2024-nets-cavaliers/",
+        "original_flag": false,
+        "pdf_sha256": "c5bd39a36270c11e44486daca5fb812debe2c721d6226f8b54148aceed6a2426",
+        "pdf_url": "https://statsdmz.nba.com/pdfs/20240111/20240111_BKNCLE.pdf",
+        "research_flag": true
+      },
+      {
+        "city": "Las Vegas",
+        "id": "0022301229",
+        "official_announcement": "https://www.nba.com/news/2023-nba-in-season-tournament-tracker",
+        "original_flag": false,
+        "pdf_sha256": "8de05c23e84779ef1c964dad190ee43513c9762f6eba0f430d326af36a54f6b5",
+        "pdf_url": "https://statsdmz.nba.com/pdfs/20231207/20231207_INDMIL.pdf",
+        "research_flag": true
+      },
+      {
+        "city": "Las Vegas",
+        "id": "0022301230",
+        "official_announcement": "https://www.nba.com/news/2023-nba-in-season-tournament-tracker",
+        "original_flag": false,
+        "pdf_sha256": "24109854fe15eb8bea053e55b268bbc8477b2c10d13a24eee7c0d55ed8334e79",
+        "pdf_url": "https://statsdmz.nba.com/pdfs/20231207/20231207_NOPLAL.pdf",
+        "research_flag": true
+      }
+    ],
+    "missing_expected": [],
+    "passed": true,
+    "regional_home_evidence": [
+      "https://www.nba.com/spurs/news/san-antonio-spurs-to-host-home-games-in-mexico-city-at-the-alamodome-and-in-austin",
+      "https://www.nba.com/news/spurs-victor-wembanyama-austin-community",
+      "https://pr.nba.com/2024-25-nba-regular-season-schedule/",
+      "https://www.nba.com/spurs/news/san-antonio-spurs-announce-2025-26-season-schedule"
+    ],
+    "regional_home_policy": "San Antonio Austin home series is designated regional home, not international/league-event neutral; no claim that its home effect equals ordinary arena.",
+    "unclassified": [],
+    "venue_rows_screened": 6150
+  },
+  "venue_pdf_crosscheck": {
+    "matched": 77,
+    "mismatches": [],
+    "n": 77
+  },
+  "venue_verified_games": 6150,
+  "version": "1.8.7.1"
+}
