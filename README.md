@@ -175,3 +175,6 @@ V1.4.2 新预测的 Player Role Transition 覆盖双方七类角色，区分历�
 V1.5 数据层：新增 `reports/warehouse/longitudinal.json`（逐场档案、事件/观测覆盖、已入库媒体与角色时间线）及 `reports/warehouse/source_attempt.json`（实际更新尝试）。新赛程可从原不可变快照补包，原始时效及权限门禁不变。该索引不补造历史 BoxScore、追踪数据或未验证赛果。
 
 V1.5.1 多源候选目录：`config/source_candidates.json`，每日公开元数据核验 `reports/warehouse/source_inventory.json`，来源及接入门禁见 `docs/source-onboarding.md`。候选资产可访问并非获得数据使用权或正式导入；原仓库的源时效和授权门禁保持不变。
+
+### V1.6.0 free data engine (staging)
+`config/free_source_engine.json` + `scripts/free_source_engine.py` extend daily free-source inventory with approval-gated Parquet validation, NBA team/player game summaries, Bill Mill rotation/event coverage, same-namespace score/minute reconciliation and quarantine. See `reports/warehouse/free_source_engine.json` and `docs/source-onboarding.md`. SportsLeader schema mapping and production packet integration require actual approved sample validation. The existing immutable warehouse, permissions, formal results, prediction rules and no-paid-API policy are unchanged.

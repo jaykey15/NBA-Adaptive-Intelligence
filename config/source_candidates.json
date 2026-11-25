@@ -1,5 +1,5 @@
 {
-  "version": "1.5.1",
+  "version": "1.6.0",
   "season_end_year": 2027,
   "mode": "metadata_only_until_explicit_data_scope_approval",
   "freshness_warning_hours": 48,
@@ -438,6 +438,20 @@
       "layer": "injury",
       "upstream": "NBA",
       "required_columns": []
+    },
+    {
+      "id": "billmill_team_game_logs",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/team_game_logs/season={season}/data.parquet",
+      "layer": "team_game",
+      "upstream": "NBA",
+      "required_columns": [
+        "game_id",
+        "team_id",
+        "game_date",
+        "pts"
+      ]
     }
   ]
 }
