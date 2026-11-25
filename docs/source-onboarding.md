@@ -23,3 +23,7 @@
 6. Incremental approved refresh keyed by immutable source version/hash, quarantine conflicts, preserve old snapshots; no overwrite of frozen prediction or result.
 7. Test in cloud with real approved sample and compare coverage; only then enable production ingestion and daily update. 
 The source inventory workflow checks public metadata daily. It never downloads a statistical payload or alters source permission. A successful inventory run means metadata accessibility only.
+
+## 实现入口
+`python scripts/source_sample.py <asset_id> --output <metadata.json>`：只有在候选资产自身记录批准范围、证据、批准日期及上游权利审查后才能调用；未批准在任何联网前失败。只读取有界 Parquet 并输出字段、行数、键覆盖与 SHA-256，不持久化统计行。
+`scripts/source_reconcile.py` 提供规范化输入的跨源唯一赛程匹配和分节、球员得分、分钟、轮换五人覆盖的检查函数。当前没有从候选源自动转换成规范化逐场文件；需在批准后的实际字段样本上实现映射，不能把合成测试当真实数据验收。
