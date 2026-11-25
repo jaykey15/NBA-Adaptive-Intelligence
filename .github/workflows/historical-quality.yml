@@ -5,6 +5,8 @@ on:
     paths:
       - 'config/historical_quality_v1862.json'
       - 'scripts/historical_quality.py'
+      - 'scripts/score_quality_reconcile.py'
+      - 'config/score_quality_reference_v1862.json'
       - 'tests/test_historical_quality.py'
       - '.github/workflows/historical-quality.yml'
 permissions:
@@ -28,9 +30,13 @@ jobs:
       - run: python -m unittest discover -s tests -q
       - run: python scripts/historical_quality.py
       - run: python scripts/historical_quality.py --score-sample
+      - name: Reconcile fixed official score references if available
+        run: |
+          if [ -f config/score_quality_reference_v1862.json ]; then python scripts/score_quality_reconcile.py; fi
       - name: Publish quality audit and fixed sample identifiers
         run: |
           git add reports/quantitative/historical_quality_v1862.json reports/historical/score_quality_sample_v1862.json
+          if [ -d reports/historical/score_quality_receipts_v1862 ]; then git add reports/historical/score_quality_receipts_v1862; fi
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name='NBA quality research' -c user.email='github-actions[bot]@users.noreply.github.com' commit -qm 'Publish quality gate and fixed score sample'
           for attempt in 1 2 3; do
