@@ -32,7 +32,7 @@ def main():
         cutoff=datetime.now(timezone.utc).astimezone(ZoneInfo("America/New_York")).date().isoformat()
         pairs=pair_games(data["team_log"],cutoff)
         h,a=[profile(data,pairs,t,cutoff) for t in ("BOS","WAS")]
-        report["compute"]={"status":"passed","paired_games":len(pairs)//2,"teams":len({r["team"] for r in pairs}),
+        report["compute"]={"status":"passed","paired_games":len(pairs)//2,"teams":len({r["team"] for r in pairs}),"unresolved_venue_games":sum(r["home"] is None for r in pairs)//2,
             "profiles":[{"team":p["team"],"nonempty_windows":sum(x is not None for x in p["windows"].values()),
                "player_log_profiles":len(p["players_from_logs"]),"advanced_player_rows":len(p["player_season_advanced"]),
                "five_player_lineup_rows":p["five_player_lineup_count"],"tactic_categories":len(p["playtype_player_evidence"]),

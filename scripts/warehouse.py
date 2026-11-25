@@ -79,7 +79,13 @@ def pair_games(rows,cutoff_day):
             require(m is not None and m>=48 and (m-48)%5==0,"Invalid game minutes")
             out.append(dict(game_id=gid,day=str(x["game_date"])[:10],team=team(x["team_abbreviation"]),opponent=team(y["team_abbreviation"]),
                             home=home,win=x["wl"]=="W",minutes=m,stats=c,opponent_stats=opp))
-        require(out[-1]["home"]!=out[-2]["home"],"Home/away pair conflict")
+        if out[-1]["home"]==out[-2]["home"]:
+            # Do not invent designated venue for conflicting source labels. Retain validated counts only.
+            for r in out[-2:]:
+                r["home"]=None
+                r["venue_status"]="conflicting_home_away_source_labels"
+        else:
+            for r in out[-2:]:r["venue_status"]="consistent_source_labels"
     return sorted(out,key=lambda r:(r["day"],r["game_id"],r["team"]))
 def aggregate(rows):
     if not rows:return None
@@ -96,11 +102,11 @@ def aggregate(rows):
       "drb_pct":divide(a["dreb"],a["dreb"]+b["oreb"]),"tov_per_est_possession":divide(a["tov"],p),
       "fta_rate":divide(a["fta"],a["fga"]),"opp_efg_pct":divide(b["fgm"]+.5*b["fg3m"],b["fga"]),
       "opp_orb_pct":divide(b["oreb"],b["oreb"]+a["dreb"]),"opp_tov_per_est_possession":divide(b["tov"],p),
-      "opp_fta_rate":divide(b["fta"],b["fga"]),"estimated_possessions":p,
+      "opp_fta_rate":divide(b["fta"],b["fga"]),"estimated_possessions":p,"unresolved_venue_games":sum(r["home"] is None for r in rows),
       "definition":"aggregated counts; possessions=(both sides FGA+0.44 FTA-OREB+TOV)/2; per48 incl OT; percentages 0-1; not official possession counts"}
 def windows(rows,t):
     r=[x for x in rows if x["team"]==t]
-    return {k:aggregate(v) for k,v in {"season":r,"last15":r[-15:],"last10":r[-10:],"last5":r[-5:],"home":[x for x in r if x["home"]],"away":[x for x in r if not x["home"]]}.items()}
+    return {k:aggregate(v) for k,v in {"season":r,"last15":r[-15:],"last10":r[-10:],"last5":r[-5:],"home":[x for x in r if x["home"] is True],"away":[x for x in r if x["home"] is False]}.items()}
 def fields(r,names):
     return {k:(number(r[k]) if isinstance(r[k],(int,float)) else r[k]) for k in names if k in r and r[k] is not None}
 def advanced(rows,tid,names):
@@ -245,7 +251,7 @@ def build(root=PROJECT,download=False):
         require(not conflicts,"Cross-source score conflicts")
     else:matched=0
     snapshot={"version":"1.3.0","created_at_utc":at,"date_only_log_cutoff_exclusive":cutoff_day,"sources":manifest,
-              "missing_sources":missing,"paired_game_count":len(pairs)//2,"crosscheck_matched_team_games":matched,"profiles":profiles}
+              "missing_sources":missing,"paired_game_count":len(pairs)//2,"unresolved_venue_game_count":sum(r["home"] is None for r in pairs)//2,"crosscheck_matched_team_games":matched,"profiles":profiles}
     snap_id=digest(encode(snapshot))
     save_once(root/"warehouse/snapshots"/(snap_id+".json"),snapshot)
     packets={}

@@ -53,3 +53,12 @@ class WarehouseTests(unittest.TestCase):
         res=injury_timeline([r,future,other],g,"2026-11-25T02:00:00Z")
         self.assertEqual(res["teams"]["BOS"][0]["latest"]["status"],"Questionable")
         self.assertEqual(len(res["teams"]["BOS"][0]["recent_reports"]),1)
+
+    def test_conflicted_venue_retains_counts_not_split(self):
+        other=dict(self.rows[1],matchup="WAS vs. BOS")
+        p=pair_games([self.rows[0],other],"2026-11-24")
+        w=windows(p,"BOS")
+        self.assertEqual(w["season"]["games"],1)
+        self.assertEqual(w["season"]["unresolved_venue_games"],1)
+        self.assertIsNone(w["home"])
+        self.assertIsNone(w["away"])
