@@ -27,14 +27,14 @@ jobs:
       - run: python -m unittest discover -s tests -q
       - name: Final admission then fixed rolling replay
         run: |
-          if [ -f reports/quantitative/sdv_advanced_final_v187_reconciled.json ]; then
+          if [ -f reports/quantitative/sdv_advanced_final_v187_reconciled_retry1.json ]; then
             echo "Existing receipt; no automatic rerun."
           else
             python scripts/sdv_advanced_reconciled_final_v187.py
           fi
       - name: Publish private aggregate evidence only
         run: |
-          git add reports/quantitative/sdv_advanced_final_v187_reconciled.json
+          git add reports/quantitative/sdv_advanced_final_v187_reconciled_retry1.json
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name='NBA quality research' -c user.email='github-actions[bot]@users.noreply.github.com' commit -qm 'Publish V1.8.7 historical admission and evaluation receipt'
           for attempt in 1 2 3; do
