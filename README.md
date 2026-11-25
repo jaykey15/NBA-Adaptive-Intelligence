@@ -149,3 +149,6 @@ quote 请求存入 market/quotes，含 game_id、market_id、观测时间、节�
 
 ### Initial populated research snapshot
 The explicitly requested first private descriptive snapshot uses publisher-stated CC BY 4.0 and attribution, not a claim of NBA consent. It persists calculated team/player/lineup/play-type/shot summaries, not full source files. See `warehouse/index.json` (`team_paths`, `packets`, original snapshot UTC and source manifest). Automatic comprehensive refresh remains permission-gated; normal empty runs cannot replace populated data. Never use this snapshot as gambling data or pretend that its underlying source date has refreshed. Obtain appropriate upstream rights for ongoing collection.
+
+### V1.3.3 大胜路径与分差分布
+新增三方向研究及 scripts/blowout.py。新正式预测必须包含 blowout_analysis，旧预测完全保留。尾部概率仅在同规则首次合格冻结预测的时间分割达到60/20/40最小样本且各事件验证和测试分别至少5正5负、优于历史无条件Brier时给出研究估计；分节另做区间覆盖验证。不自动激活正式模型。样本不足时所有数值为null。

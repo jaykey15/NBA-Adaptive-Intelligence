@@ -2251,6 +2251,431 @@
       },
       "additionalProperties": false,
       "required": []
+    },
+    "blowout_analysis": {
+      "type": "object",
+      "properties": {
+        "favorite": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "scenarios": {
+          "type": "object",
+          "properties": {
+            "expanded": {
+              "type": "object",
+              "properties": {
+                "conditions": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "mechanism": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "observable_indicators": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "minItems": 1
+                },
+                "source_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "uniqueItems": true,
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "conditions",
+                "mechanism",
+                "observable_indicators",
+                "source_ids"
+              ],
+              "additionalProperties": false
+            },
+            "normal": {
+              "type": "object",
+              "properties": {
+                "conditions": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "mechanism": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "observable_indicators": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "minItems": 1
+                },
+                "source_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "uniqueItems": true,
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "conditions",
+                "mechanism",
+                "observable_indicators",
+                "source_ids"
+              ],
+              "additionalProperties": false
+            },
+            "upset": {
+              "type": "object",
+              "properties": {
+                "conditions": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "mechanism": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "observable_indicators": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "minItems": 1
+                },
+                "source_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "uniqueItems": true,
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "conditions",
+                "mechanism",
+                "observable_indicators",
+                "source_ids"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "expanded",
+            "normal",
+            "upset"
+          ],
+          "additionalProperties": false
+        },
+        "distribution": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "blowout-residual-v1"
+            },
+            "status": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "sample_games": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "tail_status": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "quarter_status": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "margin_probabilities": {
+              "type": "object",
+              "properties": {
+                "home_ge10": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "home_ge20": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "away_ge10": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "away_ge20": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "home_ge10",
+                "home_ge20",
+                "away_ge10",
+                "away_ge20"
+              ],
+              "additionalProperties": false
+            },
+            "quarter_margin_distributions": {
+              "type": "object",
+              "properties": {
+                "Q1": {
+                  "type": "object",
+                  "properties": {
+                    "single": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          },
+                          "minItems": 3,
+                          "maxItems": 3
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "cumulative": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          },
+                          "minItems": 3,
+                          "maxItems": 3
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "single",
+                    "cumulative"
+                  ],
+                  "additionalProperties": false
+                },
+                "Q2": {
+                  "type": "object",
+                  "properties": {
+                    "single": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          },
+                          "minItems": 3,
+                          "maxItems": 3
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "cumulative": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          },
+                          "minItems": 3,
+                          "maxItems": 3
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "single",
+                    "cumulative"
+                  ],
+                  "additionalProperties": false
+                },
+                "Q3": {
+                  "type": "object",
+                  "properties": {
+                    "single": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          },
+                          "minItems": 3,
+                          "maxItems": 3
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "cumulative": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          },
+                          "minItems": 3,
+                          "maxItems": 3
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "single",
+                    "cumulative"
+                  ],
+                  "additionalProperties": false
+                },
+                "Q4": {
+                  "type": "object",
+                  "properties": {
+                    "single": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          },
+                          "minItems": 3,
+                          "maxItems": 3
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "cumulative": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          },
+                          "minItems": 3,
+                          "maxItems": 3
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "single",
+                    "cumulative"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "Q1",
+                "Q2",
+                "Q3",
+                "Q4"
+              ],
+              "additionalProperties": false
+            },
+            "basis": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "method",
+            "status",
+            "sample_games",
+            "tail_status",
+            "quarter_status",
+            "margin_probabilities",
+            "quarter_margin_distributions",
+            "basis"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "favorite",
+        "scenarios",
+        "distribution"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

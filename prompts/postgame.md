@@ -12,3 +12,6 @@ V1.1 预测还须填写 original_scenario_checks，对 A–F 分别写 verdict �
 
 ### 自动数值复盘与知识回读
 优先使用 reports/automation/handoff.json 的 postgame_numeric_audits 对账；它仅是程序计算的客观评价，不替代逐项战术复盘。先确认官方赛果已正式入库；完成正式 review/knowledge 导入后检查交接与 context_index 是否读回相应 entry_id、来源和有效期。不能读回时记录原因，过期或已被替代不视为丢失。没有足够因果证据时标 unknown。不得补造漏采时点。
+
+### Blowout Analysis 复盘
+逐项核验 expanded / normal / upset 条件与指标，区分真实实力、投篮随机性及阵容调整，记录实际单节、累计、最终分差。不得用赛果重估赛前概率。未输出概率不评分，不虚构数据。

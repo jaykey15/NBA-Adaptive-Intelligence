@@ -19,6 +19,19 @@ def narrative(d):
     parts = [header]
     for i,(key,title) in enumerate(SECTIONS.items(),1):
         parts.append(f"## {i}. {title}\n\n{d['research']['sections'][key].strip()}")
+    if "blowout_analysis" in d:
+        b=d["blowout_analysis"]
+        parts.append("## 11. 强弱差距与大胜路径（Blowout Analysis）")
+        parts.append("优势方："+b["favorite"])
+        for k,label in (("expanded","优势扩大"),("normal","正常比赛"),("upset","优势缩小/冷门")):
+            x=b["scenarios"][k]
+            parts.append("### "+label+"\n"+x["conditions"]+"；"+x["mechanism"]+"。观测："+"；".join(x["observable_indicators"])+"。来源："+",".join(x["source_ids"]))
+        dist=b["distribution"]
+        parts.append("分差概率状态："+dist["tail_status"]+"；分节状态："+dist["quarter_status"]+"；历史场数："+str(dist["sample_games"]))
+        parts.append("主队/客队净胜≥10/20分："+ "；".join(k+"="+show(v) for k,v in dist["margin_probabilities"].items()))
+        for q,x in dist["quarter_margin_distributions"].items():
+            parts.append(q+" 单节="+show(x["single"])+"；累计="+show(x["cumulative"]))
+        parts.append(dist["basis"])
     return "\n\n".join(parts)
 
 
@@ -58,6 +71,8 @@ def validate_research(d):
     if odds:
         require(odds["source_id"] in refs and utc(odds["observed_at_utc"]) <= utc(d["data_cutoff_utc"]), "Invalid market cutoff/source")
     require(research["context_flags"]["favorite"] in (*teams,None), "Favorite not playing")
+    from blowout import validate_structure
+    validate_structure(d)
 
 
 def quality_report(d):
