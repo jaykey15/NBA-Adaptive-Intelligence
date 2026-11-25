@@ -146,3 +146,6 @@ quote 请求存入 market/quotes，含 game_id、market_id、观测时间、节�
 新增日期型休息、主客场转换、连胜/连败、投篮区域和双人组合四格交互（未调整）的分析模块；仅在相应授权源有数据时填充。BALLDONTLIE 免费赛果适配器需要用户自己的免费 API key（GitHub Actions secret BALLDONTLIE_API_KEY）、变量 NBA_BDL_ENABLED=true 及对第三方权利的审核；默认不启用。绝不调用付费端点。赛前模板要求引用实际样本及缺失原因。连续胜负不自动产生预测反转，组合交互不等于因果效应。正式效果必须进行同场、同截止时点的前瞻配对比较，不能以处理测试代替预测验收。
 
 [数据包前瞻验收方案](docs/warehouse-validation.md)。运行 `python scripts/packet_quality.py` 核查正式预测数据包覆盖与完赛评价；不同比赛的覆盖组不能当作配对因果比较。
+
+### Initial populated research snapshot
+The explicitly requested first private descriptive snapshot uses publisher-stated CC BY 4.0 and attribution, not a claim of NBA consent. It persists calculated team/player/lineup/play-type/shot summaries, not full source files. See `warehouse/index.json` (`team_paths`, `packets`, original snapshot UTC and source manifest). Automatic comprehensive refresh remains permission-gated; normal empty runs cannot replace populated data. Never use this snapshot as gambling data or pretend that its underlying source date has refreshed. Obtain appropriate upstream rights for ongoing collection.

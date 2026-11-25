@@ -26,6 +26,14 @@ class WarehouseTests(unittest.TestCase):
         self.assertFalse(approved({"sources":{"s":{"status":"permission_pending"}}},a))
         self.assertFalse(approved({"sources":{"s":{"status":"approved"}}},a))
         self.assertTrue(approved({"sources":{"s":{"status":"approved","scope":"private_noncommercial_research_database","permission_reference":"test"}}},a))
+    def test_initial_snapshot_does_not_enable_recurring_download(self):
+        from warehouse import snapshot_allowed
+        reg={"sources":{"sportsdataverse":{"status":"permission_pending"}},"initial_snapshot":{"status":"publisher_license_bounded_snapshot"}}
+        a={"source":"sportsdataverse"}
+        self.assertFalse(snapshot_allowed(reg,a))
+        reg["_initial_snapshot"]=True
+        self.assertTrue(snapshot_allowed(reg,a))
+        self.assertFalse(approved(reg,a))
     def test_packet_gate(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);(root/"warehouse").mkdir();(root/"warehouse/index.json").write_text("{}")

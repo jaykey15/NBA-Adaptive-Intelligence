@@ -31,8 +31,11 @@ def save_once(path,data):
 def approved(reg,asset):
     p=reg["sources"][asset["source"]]
     return p.get("status")=="approved" and bool(p.get("permission_reference")) and p.get("scope")=="private_noncommercial_research_database"
+def snapshot_allowed(reg,asset):
+    return bool(reg.get("_initial_snapshot")) and reg.get("initial_snapshot",{}).get("status")=="publisher_license_bounded_snapshot" and asset["source"] in ("sportsdataverse","boxscorelab")
 def load_asset(asset,reg):
-    require(approved(reg,asset),"Source permission pending")
+    bounded=snapshot_allowed(reg,asset)
+    require(approved(reg,asset) or bounded,"Source permission pending")
     req=urllib.request.Request(asset["url"],headers={"User-Agent":"NBA-Research-Warehouse/1.3"})
     with urllib.request.urlopen(req,timeout=25) as r:
         data=r.read(8*1024*1024+1)
@@ -44,7 +47,9 @@ def load_asset(asset,reg):
         rows=pq.read_table(io.BytesIO(data)).to_pylist()
     require(bool(rows),"Empty asset")
     return rows,{"url":asset["url"],"source":asset["source"],"retrieved_at_utc":now(),"sha256":digest(data),"rows":len(rows),
-                 "attribution":reg["attribution"],"permission_reference":reg["sources"][asset["source"]]["permission_reference"]}
+                 "attribution":reg["attribution"],"permission_reference":(reg["initial_snapshot"]["publisher_license" if asset["source"]=="sportsdataverse" else "crosscheck_license"] if bounded else reg["sources"][asset["source"]]["permission_reference"]),
+                 "rights_status":"publisher_cc_by_4_snapshot_only_upstream_scope_unresolved" if bounded else "approved",
+                 "license":"CC BY 4.0" if bounded else None}
 def counts(row,keys):
     vals={k:number(row.get(k)) for k in keys}
     require(all(v is not None and v>=0 for v in vals.values()),"Missing/invalid count")
@@ -230,14 +235,38 @@ def validate_packet_reference(root,p,stamp):
 def latest_packets(root=PROJECT):
     idx=root/"warehouse/index.json"
     return read(idx).get("packets",{}) if idx.exists() else {}
-def build(root=PROJECT,download=False):
+def build(root=PROJECT,download=False,bootstrap=False):
     from zoneinfo import ZoneInfo
+    from concurrent.futures import ThreadPoolExecutor
     reg=read(root/"config/warehouse.json"); data={};manifest={};missing={}
+    previous=read(root/"warehouse/index.json") if (root/"warehouse/index.json").exists() else {}
+    # Bootstrap is a single publisher-licensed snapshot, not authority for recurring collection.
+    if bootstrap and previous.get("initial_snapshot_imported"):
+        print("Initial snapshot already published; leaving it intact")
+        return previous
+    reg["_initial_snapshot"]=bootstrap
+    selected={}
     for key,asset in reg["assets"].items():
-        if not approved(reg,asset):missing[key]="permission_pending";continue
+        if bootstrap and key in ("game_lineups","possessions","metric_curves"):
+            missing[key]="not_used_by_current_summary_processor";continue
+        if not approved(reg,asset) and not snapshot_allowed(reg,asset):missing[key]="permission_pending";continue
         if not download:missing[key]="download_not_requested";continue
-        try:data[key],manifest[key]=load_asset(asset,reg)
-        except Exception as e:missing[key]="download_failed: "+str(e)[:180]
+        selected[key]=asset
+    def fetch(item):
+        key,asset=item
+        try:
+            rows,meta=load_asset(asset,reg);return key,rows,meta,None
+        except Exception as exc:return key,None,None,"download_failed: "+str(exc)[:180]
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        for key,rows,meta,error in pool.map(fetch,selected.items()):
+            if error:missing[key]=error
+            else:data[key]=rows;manifest[key]=meta
+    if bootstrap:
+        require(all(k in data for k in ("team_log","player_log","team_advanced","team_fourfactors","player_advanced","lineups","shots")),"Core bootstrap source failed; do not publish empty replacement")
+    elif previous.get("initial_snapshot_imported") and not manifest:
+        # Never overwrite a populated snapshot with a degraded one. Age remains its original age.
+        print("No permitted fresh inputs; preserving previously published data and cutoff")
+        return previous
     at=now();cutoff_day=instant(at).astimezone(ZoneInfo("America/New_York")).date().isoformat()
     # Aggregate tables have no row-level end time: only use as contemporaneous snapshots, never backdate.
     # Team logs are filtered conservatively to strictly earlier US dates.
@@ -267,8 +296,18 @@ def build(root=PROJECT,download=False):
     else:matched=0
     snapshot={"version":"1.3.0","created_at_utc":at,"date_only_log_cutoff_exclusive":cutoff_day,"sources":manifest,
               "missing_sources":missing,"paired_game_count":len(pairs)//2,"unresolved_venue_game_count":sum(r["home"] is None for r in pairs)//2,"crosscheck_matched_team_games":matched,"profiles":profiles}
+    snapshot["scope"]="initial_attributed_research_summary" if bootstrap else "approved_sources"
+    if bootstrap:snapshot["license_notice"]=reg["initial_snapshot"]
     snap_id=digest(encode(snapshot))
     save_once(root/"warehouse/snapshots"/(snap_id+".json"),snapshot)
+    # Small readable per-team files with full provenance; never persist raw source rows.
+    team_paths={}
+    for t,p in profiles.items():
+        record={"team":t,"snapshot_sha256":snap_id,"generated_at_utc":at,"source_manifest":manifest,
+                "scope":snapshot["scope"],"profile":p}
+        path=root/"warehouse/teams"/t/(snap_id+".json")
+        save_once(path,record)
+        team_paths[t]=path.relative_to(root).as_posix()
     packets={}
     for file in sorted((root/"schedules").glob("????-??-??.json")):
         book=read(file)
@@ -282,12 +321,21 @@ def build(root=PROJECT,download=False):
             fixture_day=instant(g["scheduled_tipoff_utc"]).astimezone(ZoneInfo("America/New_York")).date().isoformat()
             pkt["fixture_context"]={t:{"log_based":schedule_features(pairs,t,fixture_day),"free_result_based":schedule_features(free_rows,t,fixture_day) if free_rows else None} for t in (g["home_team"],g["away_team"])}
             pkt["free_results_source"]=free_state
+            pkt["warehouse_snapshot_sha256"]=snap_id
+            if bootstrap:
+                pkt["coverage_status"]="populated_bounded_research_snapshot"
+                pkt["license_notice"]=reg["initial_snapshot"]
             packets[gid]=packet_file(root,pkt)
     index={"version":"1.3.0","generated_at_utc":at,"snapshot":"warehouse/snapshots/"+snap_id+".json","sources_available":list(manifest),
            "sources_unavailable":missing,"free_results_source":free_state,"paired_games":len(pairs)//2,"packets":packets,"gate":"required_for_new_production_forecasts",
            "mode":"permission_gated_private_noncommercial_research","limitations":"No upstream permission assumed; empty fields are unavailable, not zeros."}
+    index["team_paths"]=team_paths
+    index["initial_snapshot_imported"]=bootstrap or previous.get("initial_snapshot_imported",False)
+    if bootstrap:
+        index["mode"]="initial_attributed_research_summary"
+        index["limitations"]="One-time derived summaries under publisher's stated license; recurring upstream rights unresolved. No raw-data mirror, gambling use or claim of NBA consent. Original source dates apply."
     (root/"warehouse/index.json").write_bytes(encode(index))
     print(json.dumps({"generated_at":at,"packets":len(packets),"sources_available":len(manifest),"sources_unavailable":len(missing),"paired_games":len(pairs)//2,"snapshot":snap_id}))
     return index
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--download",action="store_true");args=p.parse_args();build(download=args.download)
+    p=argparse.ArgumentParser();p.add_argument("--download",action="store_true");p.add_argument("--bootstrap",action="store_true");args=p.parse_args();build(download=args.download,bootstrap=args.bootstrap)

@@ -3,7 +3,9 @@ set -euo pipefail
 for attempt in 1 2 3; do
   git fetch -q origin "$GITHUB_REF_NAME"
   git checkout -q --detach FETCH_HEAD
-  python scripts/warehouse.py --download
+  args=(--download)
+  if [ "${WAREHOUSE_BOOTSTRAP:-false}" = true ]; then args+=(--bootstrap); fi
+  python scripts/warehouse.py "${args[@]}"
   python scripts/nba.py check
   git add -- warehouse match_packets
   if git diff --cached --quiet; then exit 0; fi
