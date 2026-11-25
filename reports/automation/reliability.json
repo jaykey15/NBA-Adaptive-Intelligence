@@ -25,19 +25,19 @@
       "status": "schedule_indexed"
     }
   },
-  "generated_at_utc": "2026-11-25T08:42:16.620641Z",
-  "heartbeat_age_seconds": 8219.474523,
+  "generated_at_utc": "2026-11-25T08:43:30.999935Z",
+  "heartbeat_age_seconds": 8293.853817,
   "heartbeat_status": "stale",
   "heartbeat_utc": "2026-11-25T06:25:17.146118Z",
   "inbox": {
     "0022600052-v12-initial-review-v163-20261125-08.json": {
       "attempt_count": 1,
-      "classification": "requires_correction",
-      "error": "Only verified official actions can be facts; statements are attributed claims",
+      "classification": null,
+      "error": null,
       "game_id": "0022600052",
       "id": "0022600052-v12-initial",
       "kind": "review",
-      "state": "failed"
+      "state": "success"
     },
     "0022600052-v12-initial.json": {
       "attempt_count": 1,
@@ -50,12 +50,12 @@
     },
     "0022600053-pre01-review-v163-20261125-08.json": {
       "attempt_count": 1,
-      "classification": "requires_correction",
-      "error": "Uncertain or unverified media is context only",
+      "classification": null,
+      "error": null,
       "game_id": "0022600053",
       "id": "0022600053-pre01",
       "kind": "review",
-      "state": "failed"
+      "state": "success"
     },
     "0022600053-pre01-sources01.json": {
       "attempt_count": 1,
@@ -77,12 +77,12 @@
     },
     "0022600053-pre02-review-v163-20261125-08.json": {
       "attempt_count": 1,
-      "classification": "requires_correction",
-      "error": "Uncertain or unverified media is context only",
+      "classification": null,
+      "error": null,
       "game_id": "0022600053",
       "id": "0022600053-pre02",
       "kind": "review",
-      "state": "failed"
+      "state": "success"
     },
     "0022600053-pre02.json": {
       "attempt_count": 1,
@@ -112,13 +112,13 @@
       "state": "success"
     },
     "bos-20261125-robinson-out-rebound-risk-observation.json": {
-      "attempt_count": 1,
-      "classification": "retryable",
-      "error": "Entry needs earlier linked review",
+      "attempt_count": 2,
+      "classification": null,
+      "error": null,
       "game_id": "0022600053",
       "id": "bos-20261125-robinson-out-rebound-risk-observation",
       "kind": "knowledge",
-      "state": "failed"
+      "state": "success"
     },
     "dal-20261125-functional-role-observation.json": {
       "attempt_count": 1,
@@ -157,22 +157,22 @@
       "state": "success"
     },
     "orl-20261125-turnover-second-quarter-observation.json": {
-      "attempt_count": 1,
-      "classification": "retryable",
-      "error": "Entry needs earlier linked review",
+      "attempt_count": 2,
+      "classification": null,
+      "error": null,
       "game_id": "0022600052",
       "id": "orl-20261125-turnover-second-quarter-observation",
       "kind": "knowledge",
-      "state": "failed"
+      "state": "success"
     },
     "was-20261125-initiation-role-observation.json": {
-      "attempt_count": 1,
-      "classification": "retryable",
-      "error": "Entry needs earlier linked review",
+      "attempt_count": 2,
+      "classification": null,
+      "error": null,
       "game_id": "0022600053",
       "id": "was-20261125-initiation-role-observation",
       "kind": "knowledge",
-      "state": "failed"
+      "state": "success"
     }
   },
   "limitations": [
@@ -180,76 +180,14 @@
     "Current real UTC and official schedule must be rechecked before any external executor claims or freezes.",
     "A CAS lease is advisory coordination, not permission to backdate or bypass validation."
   ],
-  "retryable_imports": [
-    "bos-20261125-robinson-out-rebound-risk-observation.json",
-    "orl-20261125-turnover-second-quarter-observation.json",
-    "was-20261125-initiation-role-observation.json"
-  ],
+  "retryable_imports": [],
   "summary": {
-    "claimed": 3,
+    "claimed": 0,
     "due": 0,
-    "failed_request_classes": {
-      "requires_correction": 3,
-      "retryable": 3
-    },
+    "failed_request_classes": {},
     "pending_import": 0,
     "reviews_overdue": 0
   },
-  "tasks": {
-    "0022600052-v12-initial-review": {
-      "age_hours": 2.286,
-      "claim": {
-        "claimed_at_utc": "2026-11-25T08:35:22.059Z",
-        "expires_at_utc": "2026-11-25T09:30:22.059Z",
-        "notes": "Formal postgame evidence review; V1.6.3 CAS lease.",
-        "owner": "chatgpt-review-20261125083522059",
-        "task_id": "0022600052-v12-initial-review"
-      },
-      "game_id": "0022600052",
-      "overdue": false,
-      "pending_requests": [],
-      "prediction_id": "0022600052-v12-initial",
-      "priority": 1,
-      "result_receipt_utc": "2026-11-25T06:25:06.843867Z",
-      "state": "claimed",
-      "type": "review"
-    },
-    "0022600053-pre01-review": {
-      "age_hours": 2.286,
-      "claim": {
-        "claimed_at_utc": "2026-11-25T08:35:22.059Z",
-        "expires_at_utc": "2026-11-25T09:30:22.059Z",
-        "notes": "Formal postgame evidence review; V1.6.3 CAS lease.",
-        "owner": "chatgpt-review-20261125083522059",
-        "task_id": "0022600053-pre01-review"
-      },
-      "game_id": "0022600053",
-      "overdue": false,
-      "pending_requests": [],
-      "prediction_id": "0022600053-pre01",
-      "priority": 1,
-      "result_receipt_utc": "2026-11-25T06:25:07.041472Z",
-      "state": "claimed",
-      "type": "review"
-    },
-    "0022600053-pre02-review": {
-      "age_hours": 2.286,
-      "claim": {
-        "claimed_at_utc": "2026-11-25T08:35:22.059Z",
-        "expires_at_utc": "2026-11-25T09:30:22.059Z",
-        "notes": "Formal postgame evidence review; V1.6.3 CAS lease.",
-        "owner": "chatgpt-review-20261125083522059",
-        "task_id": "0022600053-pre02-review"
-      },
-      "game_id": "0022600053",
-      "overdue": false,
-      "pending_requests": [],
-      "prediction_id": "0022600053-pre02",
-      "priority": 1,
-      "result_receipt_utc": "2026-11-25T06:25:07.041472Z",
-      "state": "claimed",
-      "type": "review"
-    }
-  },
+  "tasks": {},
   "version": "1.6.2"
 }
