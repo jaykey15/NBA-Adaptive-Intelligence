@@ -8,12 +8,13 @@ from pathlib import Path
 from records import PROJECT, read, require, now, encode
 from quantitative import save
 from historical_quality import BOX_SCOPE, full_quality, sample_plan, canonical_digest
+from pace_efficiency import target
 from no_key_historical import fetch, exact_int
 from historical_training import team
 
 FIELDS = {"pts":"pts","fga":"fga","fgm":"fgm","fg3a":"fg3a","fg3m":"fg3m",
           "fta":"fta","ftm":"ftm","orb":"oreb","drb":"dreb","tov":"tov"}
-REPORT = "reports/quantitative/sdv_advanced_audit_v1868_retry1.json"
+REPORT = "reports/quantitative/sdv_advanced_audit_v1868_diagnostics.json"
 PLAN = "reports/quantitative/sdv_advanced_sample_v1868.json"
 
 def parse_rows(rows, y):
@@ -97,9 +98,11 @@ def compare_pdf(g):
                 vals,ot=extract_totals(txt)
                 diff=[]
                 for side,m,b in vals:
+                    code=away if side=="away" else home
+                    source_side="away" if code==g["away"] else "home"
                     for k,v in b.items():
-                        if v!=g[side+"_box"][k]:diff.append(side+"."+k)
-                    if m!=g["duration_minutes"]*5:diff.append(side+".min")
+                        if v!=g[source_side+"_box"][k]:diff.append(code+"."+k)
+                    if m!=g["duration_minutes"]*5:diff.append(code+".min")
                 if ot*5+48!=g["duration_minutes"]:diff.append("overtime")
                 receipt.update(status="technical_match_pending_identity_venue_review" if not diff else "mismatch",
                                source_url=url,pdf_sha256=hashlib.sha256(raw).hexdigest(),retrieved_at_utc=now(),
@@ -138,9 +141,17 @@ def run(root=PROJECT):
         out["asset_receipts"].append(rec)
     out["parsed_games"]=len(games);out["orientation_conflicts"]=conflicts
     out["arithmetic_quality"]=full_quality(games,c["advanced"])
-    if not out["arithmetic_quality"]["passed"]:
+    out["training_gate"]="blocked_until_full_admission"
+    # Freeze random sample from the entire parsed population, not just passing rows.
+    if len(games)!=6150 or any(a["status"]!="parsed" for a in out["asset_receipts"]):
         out["status"]="full_quality_failed_or_incomplete"
         save(root/REPORT,out);print(json.dumps(out));return
+    anomalies=[]
+    for g in games:
+        try: target(g)
+        except (ValueError, TypeError, KeyError, OverflowError) as e:
+            anomalies.append({"id":g["id"],"day":g["day"],"home":g["home"],"away":g["away"],"reason":str(e)})
+    out["diagnostic_anomalies"]=anomalies
     plan=sample_plan(games,c["advanced"],c["seed"])
     idx={g["id"]:g for g in games}
     frozen={"scope_id":cfg["scope_id"],"seed":c["seed"],"canonical_candidate_sha256":canonical_digest(games),
@@ -150,10 +161,19 @@ def run(root=PROJECT):
     p=root/PLAN
     if p.exists():require(read(p)==frozen,"Frozen sample plan changed")
     else:save(p,frozen)
+    # Publish the fixed IDs before accessing any official reference. No rows are stored.
+    subprocess.run(["git","add",PLAN],cwd=root,check=True)
+    if subprocess.run(["git","diff","--cached","--quiet"],cwd=root).returncode==1:
+        subprocess.run(["git","-c","user.name=NBA quality research","-c","user.email=github-actions[bot]@users.noreply.github.com","commit","-m","Freeze 60-game SDV audit sample before reference access"],cwd=root,check=True)
+        subprocess.run(["git","push","origin","HEAD:refs/heads/main"],cwd=root,check=True)
     out["sample_sha256"]=canonical_digest(frozen)
     # Reference reads occur only after freezing sample; no replacement of missing references.
     with ThreadPoolExecutor(max_workers=3) as pool:receipts=list(pool.map(compare_pdf,[idx[x["id"]] for x in plan]))
     out["reference_receipts"]=receipts
+    sampled={x["id"] for x in plan}
+    extras=sorted(({x["id"] for x in anomalies}|{x["id"] for x in conflicts})-sampled)
+    with ThreadPoolExecutor(max_workers=3) as pool: out["diagnostic_reference_receipts"]=list(pool.map(compare_pdf,[idx[x] for x in extras]))
+    out["diagnostic_references_not_in_random_sample"]=len(extras)
     out["reference_counts"]=dict(Counter(x["status"] for x in receipts))
     out["status"]="technical_audit_complete_pending_independent_reference_and_venue_review"
     save(root/REPORT,out);print(json.dumps(out))
