@@ -197,3 +197,6 @@ See docs/historical-training.md, config/historical_training.json, reports/histor
 
 ### V1.7.2 zero-account static research
 See docs/no-key-history.md. The separate pinned historical research job requires no credentials and reports retrospective models in reports/historical/no_key_static.json. Only aggregate research output, no raw statistical mirror or production use. Weekly metadata audit in reports/historical/no_key_inventory.json; no recurring stats download. BDL remains optional fallback.
+
+### V1.8.3 market benchmark
+See docs/market-benchmark-v183.md, config/market_benchmark.json and reports/market/{historical,prospective}.json. Historical open/close retrospective reference and strict prospective paired time-cutoff research are separate; no production change or financial transactions.

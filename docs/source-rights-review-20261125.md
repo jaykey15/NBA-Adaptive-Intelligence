@@ -20,3 +20,6 @@ BALLDONTLIE terms section 6 explicitly permits retained data and model training,
 
 ## V1.7.2 narrowed static scope
 The five pinned SportsDataverse completed-season team assets are allowed only for a bounded isolated private noncommercial score-facts research experiment, based on publisher CC BY 4.0 and NBA private noncommercial use clause. This is a documented scope interpretation, not NBA express prior consent. No recurring payload collection, player or tactical data, raw/row-level storage, production integration, commercial or gambling use. Record hashes, aggregate counts and retrospective evaluation only. All recurring warehouse permissions remain pending. Weekly metadata checks never download statistics. See docs/no-key-history.md.
+
+## V1.8.3 market benchmark
+HF minmaxxxer closed-season derived median consensus data explicitly CC BY 4.0/research and analysis, fixed revisions; static evaluation only, no source rows stored, no raw book odds or direct Flashscore access. Flashscore terms restrict extraction/aggregation; this narrowed review concerns publisher-derived consensus only, not express upstream authorization. ESPN archive excluded due Disney terms AI benchmarking restrictions. HoopsAPI full bulk paid; Olivier only free sample. No prospective source yet approved.

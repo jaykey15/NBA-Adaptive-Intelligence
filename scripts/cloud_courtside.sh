@@ -23,7 +23,7 @@ for attempt in 1 2 3; do
   if ! git merge --no-commit --no-ff FETCH_HEAD; then
     while IFS= read -r -d '' file; do
       case "$file" in
-        SYSTEM_STATE.json|calibration/latest.json|reports/context_index.json|reports/evaluation.json|reports/performance.json|reports/latest.md|reports/quality.json|reports/rule-trials.json|reports/independent-checks.json|daily/*|dashboard/*|jobs/????-??-??.json|live/evaluation/latest.json|reports/automation/handoff.json|reports/automation/reliability.json|reports/quantitative/latest.json|reports/quantitative/game_mart.json|warehouse/research_index.json|reports/blowout/latest.json|reports/evidence/latest.json|reports/warehouse/longitudinal.json|warehouse/index.json)
+        SYSTEM_STATE.json|calibration/latest.json|reports/context_index.json|reports/evaluation.json|reports/performance.json|reports/latest.md|reports/quality.json|reports/rule-trials.json|reports/independent-checks.json|daily/*|dashboard/*|jobs/????-??-??.json|live/evaluation/latest.json|reports/automation/handoff.json|reports/automation/reliability.json|reports/market/prospective.json|reports/quantitative/latest.json|reports/quantitative/game_mart.json|warehouse/research_index.json|reports/blowout/latest.json|reports/evidence/latest.json|reports/warehouse/longitudinal.json|warehouse/index.json)
           git checkout --ours -- "$file" && git add -- "$file" ;;
         *) echo "Diverging source record requires reconciliation: $file" >&2; exit 1 ;;
       esac

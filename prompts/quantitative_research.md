@@ -3,3 +3,5 @@ Before new AI research, read reports/quantitative/latest.json, check exact fixtu
 Historical lane: read reports/historical/latest.json separately from the official ledger and current game packet. A complete historical retrospective test is not a prospective prediction. EGE coverage audit only; historical coefficients not enabled. Never use future season aggregates to reconstruct prior dates.
 
 V1.7.2 isolated no-key static study: inspect aggregate retrospective metrics in reports/historical/no_key_static.json only as research status. Do not use its coefficients to modify production probabilities or use as live evidence. Metadata inventory is not source admission.
+
+Market V1.8.3: historical opening/closing comparison is descriptive, not same cutoff; strict prospective report is independent and requires timestamped authorized source. Fixed historical blend is exploratory only. No production integration.

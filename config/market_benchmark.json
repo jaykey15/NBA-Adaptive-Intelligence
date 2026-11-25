@@ -1,0 +1,71 @@
+{
+  "version": "1.8.3",
+  "mode": "research_only_no_production_changes",
+  "strict": {
+    "max_quote_age_minutes": 60,
+    "minimum_pairs": 300,
+    "minimum_days": 30,
+    "primary": "brier",
+    "log_loss_max_harm": 0,
+    "accuracy_max_harm": 0.01,
+    "required_receipt": "frozen prediction receipt before actual tip; independent quote effective time explicitly evidenced",
+    "cohorts": [
+      "first",
+      "fixed_120m",
+      "fixed_60m",
+      "latest"
+    ]
+  },
+  "static": {
+    "scope": "publisher-derived no-vig consensus, static research-only comparison in memory; no raw price rows, no recurring source collection, no real money use",
+    "rights_basis": "Publisher CC BY 4.0 and explicit research/analysis purpose. Only publisher's derived median probabilities and line summaries, not original Flashscore database or per-book prices. Upstream consent not established; no direct Flashscore access, database redistribution or production use. Source-derived scores only match already scoped SDV score facts.",
+    "upstream": "https://www.flashscore.com/terms-of-use/",
+    "status": "bounded_derived_consensus_research_only",
+    "max_bytes": 1000000,
+    "max_rows": 1500,
+    "minimum_match_fraction": 0.95,
+    "assets": [
+      {
+        "season": 2024,
+        "revision": "590ecd2f12c117ed557788792b82935b68e7d835",
+        "repo": "minmaxxxer/nba-closing-lines-ats-2024-25",
+        "filename": "nba_2024_25_closing_lines_ats.csv"
+      },
+      {
+        "season": 2025,
+        "revision": "e0e54a9cb67ae1264068652b9a34523ab64e48ee",
+        "repo": "minmaxxxer/nba-closing-lines-ats-2025-26",
+        "filename": "nba_2025_26_closing_lines_ats.csv"
+      }
+    ],
+    "fixed_blend_weight_math": 0.25,
+    "notes": [
+      "Open and close labels have no exact quote timestamps; both are retrospective descriptive benchmarks, never T-120/T-60 evidence.",
+      "Historical 2025-26 already inspected for math model, not a fresh independent test for fusion. Fixed blend is exploratory, not trained or promoted.",
+      "Consensus already de-vigged; do not normalize again.",
+      "No paywalled downloads. No ESPN scraping."
+    ]
+  },
+  "candidates": [
+    {
+      "source": "Johnson Lee",
+      "url": "https://github.com/johnson-lee-v0/NBA-Games-Outcome",
+      "status": "metadata_and_published_aggregate_only",
+      "reason": "ESPN-origin data; Disney terms limit AI evaluation; opening/closing publication times missing",
+      "terms": "https://disneytermsofuse.com/english/"
+    },
+    {
+      "source": "Olivier Sports Data",
+      "url": "https://huggingface.co/datasets/oliviersportsdata/NBA-Opening-Closing-Odds-World-Books-Pinnacle",
+      "status": "free_sample_only",
+      "reason": "Full archive paid"
+    },
+    {
+      "source": "HoopsAPI",
+      "url": "https://hoopsapi.com/historical-data",
+      "status": "paid_bulk_excluded",
+      "reason": "Full bulk access paid"
+    }
+  ],
+  "approved_prospective_sources": {}
+}

@@ -129,5 +129,9 @@ def publish(root,books,ledger,latest,forecasts):
     if (root/"config/quantitative.json").exists():
         from quantitative import build as build_quantitative
         build_quantitative(root,ledger,books,STAMP(),archive=True)
+    if (root/"config/market_benchmark.json").exists():
+        from market_benchmark import prospective as build_market_benchmark
+        build_market_benchmark(root,ledger,STAMP())
     md.extend(["","[自动研究交接：待办、逐版数值复盘和知识回读](../reports/automation/handoff.json)"])
     (path.parent/"README.md").write_text("\n".join(md)+"\n",encoding="utf-8")
+

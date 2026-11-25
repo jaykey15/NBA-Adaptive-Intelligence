@@ -70,3 +70,5 @@ Functional trial: see docs/operations-v162-v163.md deterministic shadow gate; in
 
 ### V1.7–V1.8 independent quantitative research
 Read prompts/quantitative_research.md and reports/quantitative/latest.json. Compare actual available Elo/efficiency baselines with the AI estimate; preserve different assumptions and clearly report missing/stale baselines. No automatic blending, retrospective benchmark admission, or changes to current production rule.
+
+V1.8.3 market comparison: read reports/market/prospective.json and config/market_benchmark.json. Separate market effective timestamp from actual retrieval and source publication. Existing two_way_odds observation timestamp alone is not strict evidence. Do not invent time or use close as T-120/T-60. Continue production independent of unavailable market data. No financial actions, automatic blends, or retrospective edits.
