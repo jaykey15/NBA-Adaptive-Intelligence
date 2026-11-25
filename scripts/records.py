@@ -207,6 +207,9 @@ def render(kind, d):
         if "evidence_review" in d:
             from evidence_trace import review_lines
             header+="\n"+"\n\n".join(review_lines(d))+"\n"
+        if "role_transition_review" in d:
+            from player_roles import review_lines as role_lines
+            header+="\n"+"\n\n".join(role_lines(d))+"\n"
     return (header + "\n## 结构化明细\n\n```json\n" + encode(d).decode() + "```\n").encode()
 
 
@@ -270,6 +273,8 @@ class Ledger:
                 validate_media(d,(pred[0]["home_team"],pred[0]["away_team"]),d["reviewed_at_utc"],"postgame",result[0]["final_at_utc"],pred[0])
                 from evidence_trace import validate_review as validate_trace_review
                 validate_trace_review(d,pred[0],result[0])
+                from player_roles import validate_review as validate_role_review
+                validate_role_review(d,pred[0])
                 require(set(d["hypothesis_checks"]) == {h["id"] for h in pred[0]["key_matchup_hypotheses"]}, "Unreviewed hypothesis")
                 if "research" in pred[0]:
                     require(set(d.get("original_scenario_checks",{}))==set(pred[0]["research"]["original_scenarios"]),
@@ -354,6 +359,8 @@ class Ledger:
                     data_gate(self.root,d)
                     from evidence_trace import gate as trace_gate
                     trace_gate(self,kind,d)
+                    from player_roles import gate as role_gate
+                    role_gate(self,kind,d)
                     from livegame import rows
                     require(not any(o["game_id"]==d["game_id"] and o["game_status"] in (2,3)
                                     for o in rows(self.root/"live/observations")), "Observed actual start")
@@ -369,6 +376,8 @@ class Ledger:
                 media_gate(self,kind,d)
                 from evidence_trace import gate as trace_gate
                 trace_gate(self,kind,d)
+                from player_roles import gate as role_gate
+                role_gate(self,kind,d)
             if kind == "decision" and not self.synthetic:
                 from governance import verify_approval
                 verify_approval(d)

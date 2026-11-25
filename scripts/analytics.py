@@ -185,7 +185,8 @@ def context(ledger, teams, players=(), topics=(), limit=5, asof=None):
                 audits.append(recheck(ledger,d,stamp))
     from operational_handoff import prior_results
     from media_intelligence import prior_media
-    return {"prior_media_intelligence":prior_media(ledger,teams,at,limit),"recent_verified_games":prior_results(ledger,teams,at,limit),"source_audits":audits[:limit],"as_of_utc":at,"state":state(ledger,at),"rules":(PROJECT/"knowledge/rules/v1.0.0.md").read_text(encoding="utf-8"),
+    from player_roles import prior_roles
+    return {"prior_role_transitions":prior_roles(ledger,teams,at,limit),"prior_media_intelligence":prior_media(ledger,teams,at,limit),"recent_verified_games":prior_results(ledger,teams,at,limit),"source_audits":audits[:limit],"as_of_utc":at,"state":state(ledger,at),"rules":(PROJECT/"knowledge/rules/v1.0.0.md").read_text(encoding="utf-8"),
             "teams":{t:(PROJECT/f"knowledge/teams/{t}.md").read_text(encoding="utf-8") for t in teams},
             "knowledge":current[:limit*3],"similar_reviewed_games":list(ordered.values())[:limit],
             "performance":report["metrics"],"calibration":{"status":"unfitted","bins":report["reliability_bins"]}}

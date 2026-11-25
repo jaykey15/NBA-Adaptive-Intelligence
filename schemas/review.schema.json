@@ -1113,6 +1113,194 @@
         "summary"
       ],
       "additionalProperties": false
+    },
+    "role_transition_review": {
+      "type": "object",
+      "properties": {
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "execution": {
+                "enum": [
+                  "consistent",
+                  "different",
+                  "partial",
+                  "unknown",
+                  "not_testable"
+                ]
+              },
+              "effect": {
+                "enum": [
+                  "supported",
+                  "mixed",
+                  "missed",
+                  "unknown",
+                  "not_testable"
+                ]
+              },
+              "actual_players": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "basis": {
+                "enum": [
+                  "tracking",
+                  "tagged_video",
+                  "playtype",
+                  "box_proxy",
+                  "playbyplay_proxy",
+                  "attributed_statement",
+                  "insufficient"
+                ]
+              },
+              "measurements": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "metric": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "window": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "sample_definition": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "method": {
+                      "enum": [
+                        "tracking",
+                        "tagged_video",
+                        "playtype",
+                        "box_proxy",
+                        "playbyplay_proxy"
+                      ]
+                    },
+                    "source_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "metric",
+                    "value",
+                    "unit",
+                    "window",
+                    "sample_definition",
+                    "method",
+                    "source_ids"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "media_item_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "evidence_review_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "finding": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "alternative_explanation": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "lesson": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "role_id",
+              "execution",
+              "effect",
+              "actual_players",
+              "basis",
+              "measurements",
+              "source_ids",
+              "media_item_ids",
+              "evidence_review_ids",
+              "finding",
+              "alternative_explanation",
+              "lesson"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "checks",
+        "summary"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

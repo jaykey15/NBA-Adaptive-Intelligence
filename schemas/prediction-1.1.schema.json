@@ -3246,6 +3246,252 @@
         "margin_accounting"
       ],
       "additionalProperties": false
+    },
+    "role_transition": {
+      "type": "object",
+      "properties": {
+        "teams": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "team": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "roles": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                    },
+                    "role": {
+                      "enum": [
+                        "primary_initiator",
+                        "secondary_initiator",
+                        "pick_roll_handler",
+                        "primary_finisher",
+                        "off_ball",
+                        "defensive_assignment",
+                        "development_priority"
+                      ]
+                    },
+                    "status": {
+                      "enum": [
+                        "stable",
+                        "expected_change",
+                        "observed_change",
+                        "unknown",
+                        "conflicting"
+                      ]
+                    },
+                    "baseline_players": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      },
+                      "minItems": 0,
+                      "uniqueItems": true
+                    },
+                    "expected_players": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      },
+                      "minItems": 0,
+                      "uniqueItems": true
+                    },
+                    "baseline_window": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "baseline_basis": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "change_basis": {
+                      "enum": [
+                        "direct_observation",
+                        "coach_intent",
+                        "official_assignment",
+                        "attributed_reporting",
+                        "indirect_proxy",
+                        "insufficient"
+                      ]
+                    },
+                    "source_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      },
+                      "minItems": 0,
+                      "uniqueItems": true
+                    },
+                    "media_item_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                      },
+                      "minItems": 0,
+                      "uniqueItems": true
+                    },
+                    "evidence_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "measurements": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "metric": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                          },
+                          "value": {
+                            "type": "number"
+                          },
+                          "unit": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                          },
+                          "window": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                          },
+                          "sample_definition": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                          },
+                          "method": {
+                            "enum": [
+                              "tracking",
+                              "tagged_video",
+                              "playtype",
+                              "box_proxy",
+                              "playbyplay_proxy"
+                            ]
+                          },
+                          "source_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "pattern": "\\S"
+                            },
+                            "minItems": 1,
+                            "uniqueItems": true
+                          }
+                        },
+                        "required": [
+                          "metric",
+                          "value",
+                          "unit",
+                          "window",
+                          "sample_definition",
+                          "method",
+                          "source_ids"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 0,
+                      "uniqueItems": true
+                    },
+                    "mechanism": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "matchup_effect": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "alternative_explanation": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "verification": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "role",
+                    "status",
+                    "baseline_players",
+                    "expected_players",
+                    "baseline_window",
+                    "baseline_basis",
+                    "change_basis",
+                    "source_ids",
+                    "media_item_ids",
+                    "evidence_ids",
+                    "measurements",
+                    "mechanism",
+                    "matchup_effect",
+                    "alternative_explanation",
+                    "verification"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 7,
+                "uniqueItems": true,
+                "maxItems": 7
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "team",
+              "roles",
+              "summary"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "uniqueItems": true,
+          "maxItems": 2
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "teams",
+        "summary"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

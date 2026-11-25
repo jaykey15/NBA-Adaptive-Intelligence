@@ -1,0 +1,54 @@
+{
+  "version": "1.4.2",
+  "roles": [
+    "primary_initiator",
+    "secondary_initiator",
+    "pick_roll_handler",
+    "primary_finisher",
+    "off_ball",
+    "defensive_assignment",
+    "development_priority"
+  ],
+  "baseline": "season and recent games, same lineup/availability where possible; distinguish recent observed execution and intended current role",
+  "mode": "mandatory_new_predictions_and_linked_reviews",
+  "metrics": {
+    "primary_initiator": [
+      "touches",
+      "time_of_possession",
+      "potential_assists",
+      "first_action_tagged_possessions"
+    ],
+    "secondary_initiator": [
+      "secondary_creation",
+      "potential_assists",
+      "touches"
+    ],
+    "pick_roll_handler": [
+      "pick_roll_ballhandler_possessions",
+      "PPP",
+      "turnover_rate"
+    ],
+    "primary_finisher": [
+      "FGA",
+      "usage_rate",
+      "shot_location",
+      "finishing_type"
+    ],
+    "off_ball": [
+      "catch_and_shoot",
+      "cuts",
+      "off_screen",
+      "spot_up"
+    ],
+    "defensive_assignment": [
+      "matchup_possessions",
+      "primary_defender",
+      "switches"
+    ],
+    "development_priority": [
+      "coach_attributed_intent",
+      "actual_minutes_and_roles"
+    ]
+  },
+  "note": "No automatic points adjustment; usage, assists and boxscore alone do not identify primary ballhandler or defensive matchup. No new collection permission or external API."
+}

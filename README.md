@@ -169,3 +169,5 @@ V1.4 媒体强化：双方四类来源之外，四个赛前时段及四个赛后
 每个新预测保存 evidence_trace，所有数据模块、来源与采访逐项关联影响；已知分差的基础值与量化调整对账。赛后逐条 evidence_review，对预注册数值阈值按真实结果自动核对。`reports/evidence/latest.json` 随账本 refresh 汇总版本覆盖，旧记录不回填；数值一致性不等于因果证明。
 
 证据生命周期：`config/research_pipeline.json` 的 `lifecycle_prompts` 是阶段入口，包含共同契约、初版、临场、赛中、赛后、知识回读及阶段性验证。临场及赛中说明为解释性研究记录，正式预测和复盘仍使用原有冻结 schema。阶段性评价不自动提升规则。
+
+V1.4.2 新预测的 Player Role Transition 覆盖双方七类角色，区分历史实际、教练意图、预计分工和真实执行；关联现有 evidence_trace 与采访。对应赛后检查及下一场 prior_role_transitions 回读。新增的是结构化研究与验证，不是追踪数据采集器，不自动量化角色变化影响。

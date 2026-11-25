@@ -44,6 +44,9 @@ def narrative(d):
     if "evidence_trace" in d:
         from evidence_trace import prediction_lines
         parts.extend(prediction_lines(d))
+    if "role_transition" in d:
+        from player_roles import prediction_lines as role_lines
+        parts.extend(role_lines(d))
     return "\n\n".join(parts)
 
 
@@ -89,6 +92,8 @@ def validate_research(d):
     validate_media(d,teams,d["data_cutoff_utc"])
     from evidence_trace import validate_prediction as validate_trace
     validate_trace(d)
+    from player_roles import validate_prediction as validate_roles
+    validate_roles(d)
 
 
 def quality_report(d):
