@@ -29,3 +29,6 @@ V1.4.1：读取本版本 evidence_trace.items，逐 id 完成 evidence_review.ch
 执行 `prompts/evidence_lifecycle.md` 与 `prompts/knowledge_reuse.md` 的归档和回读要求。优先复用真实赛中阶段报告及当时观测；不得将缺采当作支持。
 
 V1.4.2 Player Role Transition: 对含 role_transition 的冻结预测，逐项填写 role_transition_review，分别核验角色执行与影响，遵守 player_role_transition.md。旧版仅记录可溯源遗漏，不回填。
+
+### V1.6.3 durable review loop
+Use reports/automation/reliability.json review tasks across all dates, not just today's slate. Recheck ledger and receipt before CAS claim; process every eligible version independently. Score all matched player intervals (unique same-team Unicode name normalization), compare original triggers exactly, use archived official final observation for underlying counts, verify source-linked media. If causal mechanism untested, retain unknown. Import review first, then observation knowledge and proposed candidate when warranted, then preregister study only when prospective design fixed; verify each digest-matched receipt and context readback. Do not make every loss a rule. Do not fabricate postgame interviews. Bounded final upper is conservative for postgame checks, not actual buzzer time.

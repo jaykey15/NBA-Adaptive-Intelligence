@@ -62,3 +62,6 @@ V1.4 媒体时段门禁：每队另有 phase_checks，四项 previous_game_postg
 执行全生命周期证据契约 `prompts/evidence_lifecycle.md`，并在数据准备阶段执行 `prompts/knowledge_reuse.md`。临场复核另读 `prompts/pretip.md`。
 
 V1.4.2 Player Role Transition: 每场必须读 prompts/player_role_transition.md，输出双方七类角色 role_transition，并关联 evidence_trace、媒体情报及三种比赛情景。
+
+### V1.6.2–1.6.3 execution and trial
+Read docs/operations-v162-v163.md and reports/automation/reliability.json; check main, actual UTC, eligible freeze, pending imports and CAS lease before research. Confirm receipt and release by expiry; never retry terminal late freeze. Read any registered study and candidate from evolution before starting. For functional-replacement-margin-v1-prospective only after registered test start, use exact baseline model_name NBA-AI-production-v1.6; when trigger and original mapping are fully available, freeze independent challenger NBA-AI-functional-replacement-shadow-v1 with same cutoff and candidate_rule_id functional-replacement-margin-v1. Otherwise log missing trigger evidence or not triggered; no synthetic pair. Never apply shadow result to production. Read admitted case knowledge and invalidation conditions.

@@ -4,12 +4,17 @@ from pathlib import Path
 from statistics import fmean
 import os
 import tempfile
+import unicodedata
 
 from records import POLICY, PROJECT, encode, now, path_for, require, utc, write_lock
 
 
 def diff(predicted, actual):
     return None if predicted is None else predicted - actual
+
+
+def player_key(name):
+    return ''.join(c for c in unicodedata.normalize('NFKD',name).casefold() if not unicodedata.combining(c)).strip()
 
 
 def scorecard(p, r):
@@ -19,8 +24,14 @@ def scorecard(p, r):
     pick = None if prob in (None, 0.5) else int(prob > 0.5)
     player_rows = []
     actuals = {(x["team"],x["player"]):x for x in r["player_actuals"] or []}
+    normalized=defaultdict(list)
+    for (team,name),actual in actuals.items():
+        normalized[(team,player_key(name))].append(actual)
     for row in p["player_projections"] or []:
         actual = actuals.get((row["team"],row["player"]))
+        if actual is None:
+            matches=normalized.get((row["team"],player_key(row["player"])),[])
+            if len(matches)==1:actual=matches[0]
         for stat in ("points","rebounds","assists","minutes"):
             band = row[stat]
             if actual and band is not None:

@@ -25,9 +25,12 @@ def run():
         target = reports/(path.stem+".json")
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         old = read(target) if target.is_file() else {}
-        if old.get("digest")==digest and (old.get("status")=="success" or not name):
-            continue
-        row = {"request":path.name,"digest":digest,"run_id":os.environ.get("GITHUB_RUN_ID")}
+        if old.get("digest")==digest:
+            if old.get("status")=="success":continue
+            if not name:
+                from reliability import classify
+                if classify(old.get("error"))!="retryable" or old.get("attempt_count",1)>=3:continue
+        row = {"request":path.name,"digest":digest,"run_id":os.environ.get("GITHUB_RUN_ID"),"attempt_count":old.get("attempt_count",1)+1 if old.get("digest")==digest else 1}
         try:
             request = read(path)
             require(set(request)=={"kind","data"} and request["kind"] in KEYS,"Invalid request envelope")
