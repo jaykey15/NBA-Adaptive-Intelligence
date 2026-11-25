@@ -29,3 +29,6 @@ Rechecked NBA terms https://www.nba.com/termsofuse and SDV publisher license htt
 
 ## V1.8.6.1 team-box metadata review
 Ten exact release assets verified through GitHub release API. No advanced statistical payload or training approval; scope and raw-data restrictions unchanged. See config/pace_source_review_v1861.json and docs/pace-source-admission-v1861.md. SportsDataIO Discovery Lab prior-season free rosters/schedules/results documented, team-box and research scope unresolved.
+
+## V1.8.6.3 Hupu public-page feasibility
+Two historical game pages manually inspected; fixture/final scores matched NBA.com summaries, and team boxscore field coverage confirmed. Official full team box tables not exposed by retrieved text, so no advanced sample admission. Current Hupu user agreement sections 8.1 and 8.4 distinguish private noncommercial service use from unauthorized automated copying/downloads. NBA upstream restrictions remain. See reports/quantitative/hupu_feasibility_v1863.json. No new data-source approval or production integration.
