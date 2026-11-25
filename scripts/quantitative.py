@@ -247,6 +247,9 @@ def build(root,ledger,books,at,archive=False):
             "training":training,"upcoming_previews":previews,"prospective":pro,"operations":coverage(root,ledger,at,cfg),"free_source_status":source,
             "limitations":["No production AI rule changes or automatic model selection.","Aggregate snapshot not used for historical training. Fixed baseline parameters uncalibrated.",
                            "Elo only uses actually admitted official results; no fabricated initial history.","Third-party approval required before recurring payload access."]}
+    hist=root/"reports/historical/latest.json"
+    if hist.exists():
+        v=read(hist);report["historical_training_lane"]={"report":"reports/historical/latest.json","checked_at_utc":v["checked_at_utc"],"admitted_games":v["admitted_history_games"],"training_status":v["training"]["status"],"active":False}
     save(root/"reports/quantitative/latest.json",report);return report
 
 def main():
