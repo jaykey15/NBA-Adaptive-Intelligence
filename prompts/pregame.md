@@ -46,3 +46,6 @@ Q1首发对位、Q2衔接轮换、Q3调整、Q4体能及关键回合。给可观
 
 ## V1.3.4 赛前采访与球队动态（必填）
 读取 config/media_intelligence.json 和 context.prior_media_intelligence。对双方分别检索最近72小时、上一场赛后、训练及当日赛前四类渠道 official_team、league_media、beat_reporting、player_media（可用英文球队/教练姓名 + pregame / postgame / practice / shootaround / rotation）。逐渠道记录实际查询或网页、检查时间和找到/无相关/不可访问/尚未发布状态；不要求每队一定找到采访。根字段 media_intelligence 按 schema 填两队 checks、items、summary 及 impact_summary。每条事实/采访用原文页面或视频具体时间点，注明发言者、身份、观察时间、已确认或不确定、source_ids（covers 含 media_intelligence），以简短自行转述保存，不存整篇文章或全文字幕。仅标题不能推断讲话内容。区分官方行为、直接表态、记者转述及未证实消息；公开表态不是已执行战术，球队氛围仅为待证实线索，不推断心理或私下关系。查证上场时间限制、人员轮换、战术变化、球员职责及可检验指标；无依据不直接改变分差或胜率。关联既有战术假设、三种大胜/正常/冷门路径。T-120 至 T-60 及 T-60 至开球前再查最新采访和公告；不能跨越截止时点、不能因找不到采访编造。历史赛后采访仅用当时已入库的记录，不能补入旧预测。
+
+## V1.4 强制多阶段研究
+先读 config/research_pipeline.json 的 stage_order 及 prompts/modules/ 全部10个文件，再读取 warehouse/index.json 和 warehouse/research_index.json 的本场最新入口。后者为索引，不替代全量 PACKET。引用不可变 BRIEF（source_id=BRIEF，covers 含 data_utilization，实际读取UTC）；新根字段 data_utilization 必须逐模块复制 brief.required_anchors 的全部 JSON pointer/值（精确数值，不四舍五入），无值则 unavailable，解释和限制必填。对照 key_differences 识别重点而非赋予未经验证的影响权重；必须阅读原包其余数据。current_injury_check 记录最新核验来源及状态。source_freshness 使用最旧原始检索时点，不靠重新生成文件刷时间；若超过36h且无获准刷新来源，报告 blocked_stale_sources 并停止重复空刷新，不提交不符合门禁的正式预测。独立媒体阶段为必做，上一场赛后采访、当天教练和球员表态、训练、临场公告分别查证；如实记录检索状态与时间，不因无结果编造。把情报影响落实到阵容、战术和三种情景。最终保留所有原有门禁与冻结记录。

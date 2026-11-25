@@ -228,6 +228,7 @@ def validate_packet_reference(root,p,stamp):
     cfg=read(root/"config/warehouse.json")
     require(cutoff-generated<=timedelta(hours=cfg["max_packet_age_hours"]),"Packet stale; refresh before research")
     require(all(instant(s["retrieved_at_utc"])<=generated for s in d["sources"].values()),"Packet contains future source")
+    require(all(cutoff-instant(s["retrieved_at_utc"])<=timedelta(hours=cfg["max_packet_age_hours"]) for s in d["sources"].values()),"Original source stale; repackaging does not refresh statistics")
     require("research" in ref["covers"],"Packet must map to research")
     require(p.get("research") and name[:-5] in p["research"]["sections"]["team_strength"],"Report must acknowledge packet hash and coverage")
     if d["coverage_status"]=="degraded_no_approved_external_data":

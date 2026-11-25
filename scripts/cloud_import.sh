@@ -15,6 +15,7 @@ for attempt in 1 2 3; do
     if [ -f scripts/reindex_courtside.py ] && [ -f config/operations.json ]; then
       python scripts/reindex_courtside.py || exit 1
       git add -- daily jobs dashboard live/evaluation || exit 1
+      if [ -d research_briefs ]; then git add -- research_briefs warehouse/research_index.json || exit 1; fi
     fi
     git add -- predictions results reviews knowledge evolution market reports calibration SYSTEM_STATE.json || exit 1
     if ! git diff --cached --quiet; then

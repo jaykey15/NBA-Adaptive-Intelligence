@@ -157,3 +157,6 @@ The explicitly requested first private descriptive snapshot uses publisher-state
 
 ### V1.3.4 媒体情报与教练意图
 新预测的 media_intelligence 记录双方四类渠道检索、采访摘要、来源、时间、可观察指标及使用方式；关联复盘逐条核验。媒体证据保存于原有不可变 prediction/review bundle，下一场 context 和 handoff 回读 prior_media_intelligence。没有采访不等于没有风险，明确记录不可用。此模块没有自动爬取视频、付费新闻或定量情绪模型，实际取证由既有联网研究任务执行。历史冻结记录不变。
+
+### V1.4 数据充分利用与多阶段研究
+`warehouse/research_index.json` 指向每场 `research_briefs`，自动抽取九类真实锚点、同口径差值和投篮对位。新正式预测引用 PACKET+BRIEF，逐字段数值对账；不能证明 AI 语义推理完全充分。`prompts/modules/` 十阶段独立清单，采访情报为第6阶段且必做，后续复盘回读。仓库发布/赛中交接/导入自动重建索引与交接；原始时间仍严格36小时，授权未解决时明确阻塞，不伪装更新。现有规则不升级，不新增付费API。

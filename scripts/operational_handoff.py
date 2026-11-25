@@ -44,6 +44,8 @@ def build_handoff(root,books,ledger,observations,forecasts,at):
     reviews=ledger.rows["review"]
     days, tasks, audits, contexts={},{},{},{}
     asof=instant(at)
+    brief_path=root/"warehouse/research_index.json"
+    briefs=read(brief_path).get("games",{}) if brief_path.exists() else {}
     for day,b in sorted(books.items()):
         path=root/"jobs"/(day+".json")
         queue=read(path) if path.exists() else {}
@@ -64,7 +66,7 @@ def build_handoff(root,books,ledger,observations,forecasts,at):
             if asof<instant(g["scheduled_tipoff_utc"]) and g.get("status_code") not in (2,3):
                 c=context(ledger,(g["home_team"],g["away_team"]),asof=at)
                 from warehouse import latest_packets
-                contexts[gid]={"match_packet":latest_packets(root).get(gid),"teams":[g["home_team"],g["away_team"]],"as_of_utc":at,
+                contexts[gid]={"research_brief":briefs.get(gid),"match_packet":latest_packets(root).get(gid),"teams":[g["home_team"],g["away_team"]],"as_of_utc":at,
                     "knowledge":c["knowledge"],"prior_media_intelligence":c["prior_media_intelligence"],"reviewed_cases":c["similar_reviewed_games"],
                     "recent_verified_games":c["recent_verified_games"],"source_audits":c["source_audits"],
                     "knowledge_entry_ids":[k["entry_id"] for k in c["knowledge"]],

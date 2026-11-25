@@ -35,6 +35,12 @@ def narrative(d):
     if "media_intelligence" in d:
         from media_intelligence import render_lines
         parts.extend(render_lines(d["media_intelligence"]))
+    if "data_utilization" in d:
+        a=d["data_utilization"];parts.append("## 13. 数据使用审计")
+        for r in a["modules"]:
+            parts.append(r["module"]+"｜"+r["status"]+"｜"+str(len(r["values"]))+"项核对值；"+r["interpretation"]+"；限制："+r["limitations"])
+        parts.append("伤病核验："+a["current_injury_check"]["status"]+"；"+a["current_injury_check"]["detail"])
+        parts.append("综合："+a["synthesis"]+"；反方："+a["adversarial_check"])
     return "\n\n".join(parts)
 
 

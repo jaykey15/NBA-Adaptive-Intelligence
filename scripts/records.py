@@ -345,6 +345,8 @@ class Ledger:
                     gate(self,d)
                     from media_intelligence import gate as media_gate
                     media_gate(self,kind,d)
+                    from research_brief import gate as data_gate
+                    data_gate(self.root,d)
                     from livegame import rows
                     require(not any(o["game_id"]==d["game_id"] and o["game_status"] in (2,3)
                                     for o in rows(self.root/"live/observations")), "Observed actual start")

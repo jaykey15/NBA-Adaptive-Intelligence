@@ -2869,6 +2869,130 @@
         "impact_summary"
       ],
       "additionalProperties": false
+    },
+    "data_utilization": {
+      "type": "object",
+      "properties": {
+        "packet_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_freshness": {
+          "enum": [
+            "within_age_limit",
+            "blocked_stale_sources",
+            "future_or_invalid"
+          ]
+        },
+        "modules": {
+          "type": "array",
+          "minItems": 9,
+          "maxItems": 9,
+          "items": {
+            "type": "object",
+            "properties": {
+              "module": {
+                "enum": [
+                  "strength",
+                  "recent_form",
+                  "venue_rest",
+                  "four_factors",
+                  "players",
+                  "lineups_pairs",
+                  "playtypes",
+                  "shot_zones",
+                  "injury_history"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "used",
+                  "unavailable"
+                ]
+              },
+              "values": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean"
+                  ]
+                }
+              },
+              "interpretation": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "limitations": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "module",
+              "status",
+              "values",
+              "interpretation",
+              "limitations"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "current_injury_check": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "verified",
+                "partial",
+                "unavailable"
+              ]
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "uniqueItems": true
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "status",
+            "source_ids",
+            "detail"
+          ],
+          "additionalProperties": false
+        },
+        "synthesis": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "adversarial_check": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "packet_sha256",
+        "source_freshness",
+        "modules",
+        "current_injury_check",
+        "synthesis",
+        "adversarial_check"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
