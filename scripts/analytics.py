@@ -119,7 +119,9 @@ def outputs(ledger):
         rule = ledger.rows["study"][d["study_id"]][0]["rule_id"]
         label = {"validate":"Validated","reject":"Rejected","deprecate":"Deprecated","rollback":"RolledBack"}[d["action"]]
         rule_status[rule] = {"status":label,"decision":d["decision_id"],"recorded_at":t}
-    return {"reports/rule-trials.json":encode({"studies":studies,"candidates":rule_status}),
+    from blowout import audit as blowout_audit
+    return {"reports/blowout/latest.json":encode(blowout_audit(ledger,at,POLICY["rule_version"])),
+            "reports/rule-trials.json":encode({"studies":studies,"candidates":rule_status}),
             "reports/independent-checks.json":encode([recheck(ledger,d,t) for d,t in ledger.rows["audit"].values()]),
             "reports/evaluation.json":encode(extended),
             "reports/quality.json":encode([quality_report(d) for d,t in ledger.rows["prediction"].values()]),

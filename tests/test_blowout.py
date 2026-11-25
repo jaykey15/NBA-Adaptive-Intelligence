@@ -17,6 +17,11 @@ class BlowoutTests(unittest.TestCase):
         rows=[{"center":4,"quarters":[1,2,3,4]}]
         self.assertEqual(quarter_draws(rows,8,"Q2",False),[3])
         self.assertEqual(quarter_draws(rows,8,"Q2",True),[5])
+    def test_admission_requires_module(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/"config").mkdir();(root/"config/blowout.json").write_text("{}")
+            with self.assertRaises(ValueError):gate(SimpleNamespace(root=root),{})
     def test_small_history_no_gate(self):
         a,_=assess([])
         self.assertFalse(a["active"])
