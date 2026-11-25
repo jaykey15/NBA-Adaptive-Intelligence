@@ -6,23 +6,6 @@
 
 [累计成绩](../reports/latest.md) · [赛中独立评价](../live/evaluation/latest.json) · [最新采集时间与异常](../reports/automation/latest.json)
 
-## 2026-11-24 · 北京时间
-
-覆盖 published，赛程 10 场，已冻结 0 场，已复盘 0 场。
-
-| 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 赛中主胜率（探索） | 复盘 |
-|---|---|---:|---|---|---|---:|---|
-| MEM @ CHA | 08:00 | — | — | — | Final | — | no_pregame_record |
-| POR @ PHI | 08:00 | — | — | — | Final | — | no_pregame_record |
-| OKC @ IND | 08:30 | — | — | — | Final | — | no_pregame_record |
-| MIL @ TOR | 08:30 | — | — | — | Final | — | no_pregame_record |
-| BKN @ MIN | 08:30 | — | — | — | Final | — | no_pregame_record |
-| CLE @ CHI | 09:00 | — | — | — | Final | — | no_pregame_record |
-| PHX @ NOP | 09:00 | — | — | — | Final | — | no_pregame_record |
-| LAC @ HOU | 09:30 | — | — | — | Final | — | no_pregame_record |
-| UTA @ LAL | 11:00 | — | — | — | Final | — | no_pregame_record |
-| SAS @ SAC | 11:00 | — | — | — | Final | — | no_pregame_record |
-
 ## 2026-11-25 · 北京时间
 
 覆盖 published，赛程 3 场，已冻结 3 场，已复盘 3 场。
@@ -48,5 +31,12 @@
 | PHX @ HOU | 09:30 | — | — | — | Scheduled | — | awaiting_final |
 | SAC @ GSW | 11:00 | — | — | — | Scheduled | — | awaiting_final |
 | SAS @ POR | 11:00 | — | — | — | Scheduled | — | awaiting_final |
+
+## 2026-11-27 · 北京时间
+
+覆盖 published，赛程 0 场，已冻结 0 场，已复盘 0 场。
+
+| 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 赛中主胜率（探索） | 复盘 |
+|---|---|---:|---|---|---|---:|---|
 
 [自动研究交接：待办、逐版数值复盘和知识回读](../reports/automation/handoff.json)
