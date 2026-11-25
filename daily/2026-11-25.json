@@ -3,21 +3,100 @@
   "coverage": "published",
   "games": [
     {
-      "alerts": [],
-      "clock": null,
-      "event_lag_seconds_at_retrieval": null,
+      "alerts": [
+        {
+          "alert_id": "bf3e9735ffd1cccb29013bd6",
+          "game_id": "0022600052",
+          "kind": "off_rating",
+          "observation_id": "2f7d6b8fc2c0dbee56dbfb1d",
+          "observed": 80.742,
+          "pregame_prediction_id": "0022600052-v12-initial",
+          "reference": {
+            "absolute_threshold": 18,
+            "season_reference": 110.5
+          },
+          "retrieved_at_utc": "2026-11-25T00:49:59.150353Z",
+          "rule_version": "live-watches-1",
+          "state": "watch",
+          "subject": "home"
+        },
+        {
+          "alert_id": "77d1d1763c3b825d32be5536",
+          "game_id": "0022600052",
+          "kind": "off_rating",
+          "observation_id": "2f7d6b8fc2c0dbee56dbfb1d",
+          "observed": 81.556,
+          "pregame_prediction_id": "0022600052-v12-initial",
+          "reference": {
+            "absolute_threshold": 18,
+            "season_reference": 112.7
+          },
+          "retrieved_at_utc": "2026-11-25T00:49:59.150353Z",
+          "rule_version": "live-watches-1",
+          "state": "watch",
+          "subject": "away"
+        }
+      ],
+      "clock": "PT07M40.00S",
+      "event_lag_seconds_at_retrieval": 68.884353,
       "first_observed_margin_difference": null,
       "game_id": "0022600052",
       "home_win_probability": 0.379,
       "jobs": {
         "initial": "frozen",
         "injury": "frozen",
-        "lineup": "scheduled",
+        "lineup": "missed",
         "review": "awaiting_final"
       },
-      "latest_live_forecast": null,
-      "period": null,
-      "players": {},
+      "latest_live_forecast": {
+        "changed_assumptions": [],
+        "checkpoint": "Q2_first_observed",
+        "confidence_level": "exploratory_uncalibrated",
+        "current_home_probability": 0.4496926626762702,
+        "current_observation_id": "2f7d6b8fc2c0dbee56dbfb1d",
+        "data_cutoff_utc": "2026-11-25T00:49:59.150353Z",
+        "deviations_from_pregame": [],
+        "evidence_references": [
+          "2f7d6b8fc2c0dbee56dbfb1d",
+          "0022600052-v12-initial"
+        ],
+        "game_id": "0022600052",
+        "generated_at_utc": "2026-11-25T00:49:59.154551Z",
+        "live_forecast_id": "40bd39407ba7795e11c3111e",
+        "model_version": "checkpoint-1",
+        "original_home_probability": 0.379,
+        "period": 2,
+        "pregame_prediction_id": "0022600052-v12-initial",
+        "projected_final_margin": -1.6400000000000006,
+        "projected_final_score": {
+          "away": 99.89,
+          "home": 98.25
+        },
+        "projected_final_total": 198.14,
+        "score_time_baseline": 0.5307405302252935,
+        "triggered_scenarios": []
+      },
+      "period": 2,
+      "players": {
+        "Cade Cunningham": {
+          "fouls": 0,
+          "minutes": "PT00M00.00S",
+          "points": 0,
+          "pregame_points": [
+            18,
+            31
+          ]
+        },
+        "Desmond Bane": {
+          "fouls": 2,
+          "minutes": "PT10M01.00S",
+          "points": 5,
+          "pregame_points": [
+            15,
+            29
+          ]
+        }
+      },
       "prediction_ids": [
         "0022600052-v12-initial"
       ],
@@ -25,14 +104,14 @@
         108,
         112
       ],
-      "quality": null,
-      "retrieved": null,
-      "schedule_status": "Scheduled",
+      "quality": [],
+      "retrieved": "2026-11-25T00:49:59.150353Z",
+      "schedule_status": "In Progress",
       "score_home_away": [
-        null,
-        null
+        27,
+        26
       ],
-      "status": null,
+      "status": "Q2 7:40",
       "teams": "DET @ ORL",
       "tip": "2026-11-25T08:00:00+08:00"
     },
@@ -45,8 +124,8 @@
       "home_win_probability": 0.3,
       "jobs": {
         "initial": "frozen",
-        "injury": "scheduled",
-        "lineup": "scheduled",
+        "injury": "missed",
+        "lineup": "due",
         "review": "awaiting_final"
       },
       "latest_live_forecast": null,

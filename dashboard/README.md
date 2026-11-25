@@ -29,7 +29,7 @@
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 赛中主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
-| [DET @ ORL](../predictions/0022600052-v12-initial/report.md) | 08:00 | 38% | 108–112 | — | Scheduled | — | awaiting_final |
+| [DET @ ORL](../predictions/0022600052-v12-initial/report.md) | 08:00 | 38% | 108–112 | 27–26 | Q2 7:40 | 45% | awaiting_final |
 | [BOS @ WAS](../predictions/0022600053-pre02/report.md) | 09:00 | 30% | 106–113 | — | Scheduled | — | awaiting_final |
 | [DAL @ DEN](../predictions/0022600054-v12-initial/report.md) | 11:00 | 65% | 118–113 | — | Scheduled | — | awaiting_final |
 
