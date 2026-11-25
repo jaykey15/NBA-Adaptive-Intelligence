@@ -26,3 +26,6 @@ HF minmaxxxer closed-season derived median consensus data explicitly CC BY 4.0/r
 
 ## V1.8.6 advanced scoring mechanism scope
 Rechecked NBA terms https://www.nba.com/termsofuse and SDV publisher license https://github.com/sportsdataverse/sportsdataverse-data/blob/main/DESCRIPTION. Existing historical authorization is limited to the pinned score-only experiment. Advanced team, player and play-type data remain unapproved. NBA terms explicitly restrict gambling-related use, live/archived play-by-play products and comprehensive regularly updated databases. No expanded download or training, no market linkage; pure research primitives and synthetic tests only.
+
+## V1.8.6.1 team-box metadata review
+Ten exact release assets verified through GitHub release API. No advanced statistical payload or training approval; scope and raw-data restrictions unchanged. See config/pace_source_review_v1861.json and docs/pace-source-admission-v1861.md. SportsDataIO Discovery Lab prior-season free rosters/schedules/results documented, team-box and research scope unresolved.
