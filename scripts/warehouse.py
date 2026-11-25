@@ -245,6 +245,8 @@ def build(root=PROJECT,download=False,bootstrap=False):
     if bootstrap and previous.get("initial_snapshot_imported"):
         print("Initial snapshot already published; leaving it intact")
         return previous
+    from data_supply import previous_manifest, publish_status, record_free_results, track_content_age
+    prior_sources = previous_manifest(root, previous)
     reg["_initial_snapshot"]=bootstrap
     selected={}
     for key,asset in reg["assets"].items():
@@ -262,11 +264,19 @@ def build(root=PROJECT,download=False,bootstrap=False):
         for key,rows,meta,error in pool.map(fetch,selected.items()):
             if error:missing[key]=error
             else:data[key]=rows;manifest[key]=meta
+    for key, meta in manifest.items():
+        track_content_age(meta, prior_sources.get(key))
+    free_rows, free_state = record_free_results(root, reg, now(), download)
     if bootstrap:
         require(all(k in data for k in ("team_log","player_log","team_advanced","team_fourfactors","player_advanced","lineups","shots")),"Core bootstrap source failed; do not publish empty replacement")
-    elif previous.get("initial_snapshot_imported") and not manifest:
+    elif prior_sources and (not manifest or any(key in prior_sources and key not in manifest
+                                               for key in ("team_log", "player_log", "team_advanced",
+                                                           "team_fourfactors", "player_advanced", "lineups", "shots"))):
         # Never overwrite a populated snapshot with a degraded one. Age remains its original age.
-        print("No permitted fresh inputs; preserving previously published data and cutoff")
+        for key in manifest:
+            missing[key] = "retrieved_not_published_incomplete_refresh"
+        publish_status(root, reg, previous, prior_sources, missing, free_state, now())
+        print("Core inputs unavailable; retained advanced snapshot. See reports/data_supply/latest.json")
         return previous
     at=now();cutoff_day=instant(at).astimezone(ZoneInfo("America/New_York")).date().isoformat()
     # Aggregate tables have no row-level end time: only use as contemporaneous snapshots, never backdate.
@@ -277,8 +287,6 @@ def build(root=PROJECT,download=False,bootstrap=False):
     ledger=Ledger(root).load()
     teams=read(root/"config/policy.json")["teams"]
     profiles={t:profile(data,pairs,t,cutoff_day) for t in teams}
-    from free_game_feed import optional_results
-    free_rows,free_state=optional_results(reg,at)
     at=now()
     # Licensed free feed is a distinct result-only source; do not mix it with NBA IDs or fabricated box scores.
     from warehouse_features import schedule_features
@@ -336,6 +344,7 @@ def build(root=PROJECT,download=False,bootstrap=False):
         index["mode"]="initial_attributed_research_summary"
         index["limitations"]="One-time derived summaries under publisher's stated license; recurring upstream rights unresolved. No raw-data mirror, gambling use or claim of NBA consent. Original source dates apply."
     (root/"warehouse/index.json").write_bytes(encode(index))
+    publish_status(root, reg, index, manifest, missing, free_state, now())
     print(json.dumps({"generated_at":at,"packets":len(packets),"sources_available":len(manifest),"sources_unavailable":len(missing),"paired_games":len(pairs)//2,"snapshot":snap_id}))
     return index
 if __name__=="__main__":
