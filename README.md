@@ -173,3 +173,5 @@ V1.4 媒体强化：双方四类来源之外，四个赛前时段及四个赛后
 V1.4.2 新预测的 Player Role Transition 覆盖双方七类角色，区分历史实际、教练意图、预计分工和真实执行；关联现有 evidence_trace 与采访。对应赛后检查及下一场 prior_role_transitions 回读。新增的是结构化研究与验证，不是追踪数据采集器，不自动量化角色变化影响。
 
 V1.5 数据层：新增 `reports/warehouse/longitudinal.json`（逐场档案、事件/观测覆盖、已入库媒体与角色时间线）及 `reports/warehouse/source_attempt.json`（实际更新尝试）。新赛程可从原不可变快照补包，原始时效及权限门禁不变。该索引不补造历史 BoxScore、追踪数据或未验证赛果。
+
+V1.5.1 多源候选目录：`config/source_candidates.json`，每日公开元数据核验 `reports/warehouse/source_inventory.json`，来源及接入门禁见 `docs/source-onboarding.md`。候选资产可访问并非获得数据使用权或正式导入；原仓库的源时效和授权门禁保持不变。

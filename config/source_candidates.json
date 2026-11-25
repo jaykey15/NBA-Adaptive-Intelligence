@@ -1,0 +1,443 @@
+{
+  "version": "1.5.1",
+  "season_end_year": 2027,
+  "mode": "metadata_only_until_explicit_data_scope_approval",
+  "freshness_warning_hours": 48,
+  "upstream_nba_terms": "https://www.nba.com/termsofuse",
+  "providers": {
+    "sdv": {
+      "repo": "sportsdataverse/sportsdataverse-data",
+      "publisher_license": "https://github.com/sportsdataverse/sportsdataverse-data/blob/main/README.Rmd",
+      "upstream": "NBA Stats and ESPN; distinguish per asset",
+      "status": "permission_pending",
+      "reason": "Publisher CC BY 4.0 notice does not establish recurring upstream database rights."
+    },
+    "billmill": {
+      "repo": "llimllib/nba_data",
+      "publisher_license": "https://github.com/llimllib/nba_data/blob/main/README.md",
+      "upstream": "NBA Stats and ESPN",
+      "status": "permission_pending",
+      "reason": "No explicit downstream recurring database permission verified."
+    },
+    "sportsleader": {
+      "repo": "WalrusQuant/sportsleader-data",
+      "publisher_license": "https://github.com/WalrusQuant/sportsleader-data/blob/main/README.md",
+      "upstream": "ESPN; NBA for some injury/transaction data",
+      "status": "permission_pending",
+      "reason": "README expressly retains source terms; code license is not a data grant."
+    },
+    "eoin": {
+      "repo": "eoinmooremath/nba-data-pipeline",
+      "publisher_license": "https://www.kaggle.com/datasets/eoinamoore/historical-nba-data-and-player-box-scores",
+      "upstream": "NBA.com",
+      "status": "permission_pending",
+      "reason": "Publisher declares CC0; NBA upstream scope unresolved; dataset freshness separately needed."
+    },
+    "shufinskiy": {
+      "repo": "shufinskiy/nba_data",
+      "publisher_license": "https://github.com/shufinskiy/nba_data/blob/main/LICENSE",
+      "upstream": "NBA, pbpstats",
+      "status": "permission_pending",
+      "reason": "Apache-2.0 repository license does not resolve upstream rights."
+    },
+    "hoopshype": {
+      "repo": "jsierrahoopshype/nba-data-archive",
+      "publisher_license": "https://github.com/jsierrahoopshype/nba-data-archive/blob/main/README.md",
+      "upstream": "Shufinskiy, NBA, pbpstats",
+      "status": "permission_pending",
+      "reason": "Historical mirror; current season and downstream rights not verified."
+    },
+    "bdl": {
+      "repo": null,
+      "publisher_license": "https://www.balldontlie.io/terms.html",
+      "upstream": "Provider and third parties",
+      "status": "account_key_required_and_rights_pending",
+      "reason": "Free official games endpoint requires own key and scope review; no free boxscore assumption."
+    }
+  },
+  "assets": [
+    {
+      "id": "sdv_team_log",
+      "provider": "sdv",
+      "kind": "github_release",
+      "tag": "nba_stats_team_game_logs",
+      "name": "team_game_logs_{season}.parquet",
+      "layer": "team_game",
+      "upstream": "NBA",
+      "required_columns": [
+        "game_id",
+        "team_abbreviation",
+        "pts"
+      ]
+    },
+    {
+      "id": "sdv_player_log",
+      "provider": "sdv",
+      "kind": "github_release",
+      "tag": "nba_stats_player_game_logs",
+      "name": "player_game_logs_{season}.parquet",
+      "layer": "player_game",
+      "upstream": "NBA",
+      "required_columns": [
+        "game_id",
+        "player_id",
+        "min",
+        "pts"
+      ]
+    },
+    {
+      "id": "sdv_team_advanced",
+      "provider": "sdv",
+      "kind": "github_release",
+      "tag": "nba_stats_leaguedash",
+      "name": "team_stats_advanced_{season}.parquet",
+      "layer": "team_season",
+      "upstream": "NBA",
+      "required_columns": [
+        "team_id",
+        "net_rating"
+      ]
+    },
+    {
+      "id": "sdv_player_advanced",
+      "provider": "sdv",
+      "kind": "github_release",
+      "tag": "nba_stats_leaguedash",
+      "name": "player_stats_advanced_{season}.parquet",
+      "layer": "player_season",
+      "upstream": "NBA",
+      "required_columns": [
+        "player_id",
+        "usg_pct"
+      ]
+    },
+    {
+      "id": "sdv_espn_team_box",
+      "provider": "sdv",
+      "kind": "github_release",
+      "tag": "espn_nba_team_boxscores",
+      "name": "team_box_{season}.parquet",
+      "layer": "team_box",
+      "upstream": "ESPN",
+      "required_columns": []
+    },
+    {
+      "id": "sdv_espn_player_box",
+      "provider": "sdv",
+      "kind": "github_release",
+      "tag": "espn_nba_player_boxscores",
+      "name": "player_box_{season}.parquet",
+      "layer": "player_box",
+      "upstream": "ESPN",
+      "required_columns": []
+    },
+    {
+      "id": "sdv_espn_events",
+      "provider": "sdv",
+      "kind": "github_release",
+      "tag": "espn_nba_pbp",
+      "name": "play_by_play_{season}.parquet",
+      "layer": "event",
+      "upstream": "ESPN",
+      "required_columns": []
+    },
+    {
+      "id": "sdv_tracking_possessions",
+      "provider": "sdv",
+      "kind": "github_release",
+      "tag": "nba_stats_leaguedash",
+      "name": "player_tracking_possessions_{season}.parquet",
+      "layer": "player_tracking_season",
+      "upstream": "NBA",
+      "required_columns": [
+        "player_id"
+      ]
+    },
+    {
+      "id": "sdv_tracking_passing",
+      "provider": "sdv",
+      "kind": "github_release",
+      "tag": "nba_stats_leaguedash",
+      "name": "player_tracking_passing_{season}.parquet",
+      "layer": "player_tracking_season",
+      "upstream": "NBA",
+      "required_columns": [
+        "player_id"
+      ]
+    },
+    {
+      "id": "sdv_tracking_catchshoot",
+      "provider": "sdv",
+      "kind": "github_release",
+      "tag": "nba_stats_leaguedash",
+      "name": "player_tracking_catchshoot_{season}.parquet",
+      "layer": "player_tracking_season",
+      "upstream": "NBA",
+      "required_columns": [
+        "player_id"
+      ]
+    },
+    {
+      "id": "sdv_tracking_drives",
+      "provider": "sdv",
+      "kind": "github_release",
+      "tag": "nba_stats_leaguedash",
+      "name": "player_tracking_drives_{season}.parquet",
+      "layer": "player_tracking_season",
+      "upstream": "NBA",
+      "required_columns": [
+        "player_id"
+      ]
+    },
+    {
+      "id": "sdv_tracking_defense",
+      "provider": "sdv",
+      "kind": "github_release",
+      "tag": "nba_stats_leaguedash",
+      "name": "player_tracking_defense_{season}.parquet",
+      "layer": "player_tracking_season",
+      "upstream": "NBA",
+      "required_columns": [
+        "player_id"
+      ]
+    },
+    {
+      "id": "sdv_tracking_pullupshot",
+      "provider": "sdv",
+      "kind": "github_release",
+      "tag": "nba_stats_leaguedash",
+      "name": "player_tracking_pullupshot_{season}.parquet",
+      "layer": "player_tracking_season",
+      "upstream": "NBA",
+      "required_columns": [
+        "player_id"
+      ]
+    },
+    {
+      "id": "sdv_tracking_speeddistance",
+      "provider": "sdv",
+      "kind": "github_release",
+      "tag": "nba_stats_leaguedash",
+      "name": "player_tracking_speeddistance_{season}.parquet",
+      "layer": "player_tracking_season",
+      "upstream": "NBA",
+      "required_columns": [
+        "player_id"
+      ]
+    },
+    {
+      "id": "sdv_tracking_efficiency",
+      "provider": "sdv",
+      "kind": "github_release",
+      "tag": "nba_stats_leaguedash",
+      "name": "player_tracking_efficiency_{season}.parquet",
+      "layer": "player_tracking_season",
+      "upstream": "NBA",
+      "required_columns": [
+        "player_id"
+      ]
+    },
+    {
+      "id": "sdv_tracking_elbowtouch",
+      "provider": "sdv",
+      "kind": "github_release",
+      "tag": "nba_stats_leaguedash",
+      "name": "player_tracking_elbowtouch_{season}.parquet",
+      "layer": "player_tracking_season",
+      "upstream": "NBA",
+      "required_columns": [
+        "player_id"
+      ]
+    },
+    {
+      "id": "sdv_tracking_painttouch",
+      "provider": "sdv",
+      "kind": "github_release",
+      "tag": "nba_stats_leaguedash",
+      "name": "player_tracking_painttouch_{season}.parquet",
+      "layer": "player_tracking_season",
+      "upstream": "NBA",
+      "required_columns": [
+        "player_id"
+      ]
+    },
+    {
+      "id": "sdv_tracking_posttouch",
+      "provider": "sdv",
+      "kind": "github_release",
+      "tag": "nba_stats_leaguedash",
+      "name": "player_tracking_posttouch_{season}.parquet",
+      "layer": "player_tracking_season",
+      "upstream": "NBA",
+      "required_columns": [
+        "player_id"
+      ]
+    },
+    {
+      "id": "sdv_tracking_rebounding",
+      "provider": "sdv",
+      "kind": "github_release",
+      "tag": "nba_stats_leaguedash",
+      "name": "player_tracking_rebounding_{season}.parquet",
+      "layer": "player_tracking_season",
+      "upstream": "NBA",
+      "required_columns": [
+        "player_id"
+      ]
+    },
+    {
+      "id": "sportsleader_games",
+      "provider": "sportsleader",
+      "kind": "github_release",
+      "tag": "nba_games",
+      "name": "{season}.parquet",
+      "layer": "schedule_result",
+      "upstream": "ESPN or NBA; inspect manifest",
+      "required_columns": []
+    },
+    {
+      "id": "sportsleader_player_game_logs",
+      "provider": "sportsleader",
+      "kind": "github_release",
+      "tag": "nba_player_game_logs",
+      "name": "{season}.parquet",
+      "layer": "player_box",
+      "upstream": "ESPN or NBA; inspect manifest",
+      "required_columns": []
+    },
+    {
+      "id": "sportsleader_team_box_scores",
+      "provider": "sportsleader",
+      "kind": "github_release",
+      "tag": "nba_team_box_scores",
+      "name": "{season}.parquet",
+      "layer": "team_box",
+      "upstream": "ESPN or NBA; inspect manifest",
+      "required_columns": []
+    },
+    {
+      "id": "sportsleader_team_game_stats",
+      "provider": "sportsleader",
+      "kind": "github_release",
+      "tag": "nba_team_game_stats",
+      "name": "{season}.parquet",
+      "layer": "team_game",
+      "upstream": "ESPN or NBA; inspect manifest",
+      "required_columns": []
+    },
+    {
+      "id": "sportsleader_rosters",
+      "provider": "sportsleader",
+      "kind": "github_release",
+      "tag": "nba_rosters",
+      "name": "{season}.parquet",
+      "layer": "roster",
+      "upstream": "ESPN or NBA; inspect manifest",
+      "required_columns": []
+    },
+    {
+      "id": "sportsleader_injuries",
+      "provider": "sportsleader",
+      "kind": "github_release",
+      "tag": "nba_injuries",
+      "name": "{season}.parquet",
+      "layer": "injury",
+      "upstream": "ESPN or NBA; inspect manifest",
+      "required_columns": []
+    },
+    {
+      "id": "sportsleader_manifest",
+      "provider": "sportsleader",
+      "kind": "github_release",
+      "tag": "manifest",
+      "name": "manifest.json",
+      "layer": "metadata",
+      "upstream": "publisher manifest",
+      "required_columns": []
+    },
+    {
+      "id": "billmill_game_rotations",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/game_rotations/season={season}/data.parquet",
+      "layer": "rotation",
+      "upstream": "NBA",
+      "required_columns": [
+        "game_id",
+        "team_id",
+        "player_id",
+        "in_time",
+        "out_time",
+        "matches_box_score"
+      ]
+    },
+    {
+      "id": "billmill_game_events",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/game_events/season={season}/data.parquet",
+      "layer": "event",
+      "upstream": "NBA",
+      "required_columns": [
+        "game_id",
+        "action_id",
+        "period",
+        "home_score",
+        "away_score"
+      ]
+    },
+    {
+      "id": "billmill_player_game_logs",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/player_game_logs/season={season}/data.parquet",
+      "layer": "player_game",
+      "upstream": "NBA",
+      "required_columns": [
+        "game_id",
+        "player_id"
+      ]
+    },
+    {
+      "id": "billmill_player_game_status",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/player_game_status/season={season}/data.parquet",
+      "layer": "player_status",
+      "upstream": "NBA",
+      "required_columns": [
+        "game_id",
+        "player_id"
+      ]
+    },
+    {
+      "id": "billmill_schedule",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/schedule/season={season}/data.parquet",
+      "layer": "schedule",
+      "upstream": "NBA",
+      "required_columns": [
+        "game_id"
+      ]
+    },
+    {
+      "id": "billmill_rosters_daily",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/rosters_daily/season={season}/data.parquet",
+      "layer": "roster",
+      "upstream": "NBA",
+      "required_columns": []
+    },
+    {
+      "id": "billmill_injury_report",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/injury_report/season={season}/data.parquet",
+      "layer": "injury",
+      "upstream": "NBA",
+      "required_columns": []
+    }
+  ]
+}
