@@ -25,8 +25,8 @@
       "status": "schedule_indexed"
     }
   },
-  "generated_at_utc": "2026-11-25T19:56:36.587006Z",
-  "heartbeat_age_seconds": 1.090891,
+  "generated_at_utc": "2026-11-25T20:15:44.600855Z",
+  "heartbeat_age_seconds": 1149.10474,
   "heartbeat_status": "fresh",
   "heartbeat_utc": "2026-11-25T19:56:35.496115Z",
   "inbox": {
@@ -111,6 +111,15 @@
       "kind": "prediction",
       "state": "success"
     },
+    "0022600055-initial.json": {
+      "attempt_count": 1,
+      "classification": "requires_correction",
+      "error": "prediction schema: $.system_version: '1.6.3' is not one of ['1.1.0', '1.2.0']",
+      "game_id": "0022600055",
+      "id": "0022600055-initial",
+      "kind": "prediction",
+      "state": "failed"
+    },
     "bos-20261125-robinson-out-rebound-risk-observation.json": {
       "attempt_count": 2,
       "classification": null,
@@ -182,12 +191,30 @@
   ],
   "retryable_imports": [],
   "summary": {
-    "claimed": 0,
+    "claimed": 1,
     "due": 0,
-    "failed_request_classes": {},
+    "failed_request_classes": {
+      "requires_correction": 1
+    },
     "pending_import": 0,
     "reviews_overdue": 0
   },
-  "tasks": {},
+  "tasks": {
+    "0022600055-initial": {
+      "claim": {
+        "claimed_at_utc": "2026-11-25T20:06:18.156Z",
+        "expires_at_utc": "2026-11-25T21:01:18.156Z",
+        "notes": "T-120 rolling initial research",
+        "owner": "chatgpt-hourly-initial-20261125T200618Z",
+        "task_id": "0022600055-initial"
+      },
+      "deadline_utc": "2026-11-25T22:00:00Z",
+      "game_id": "0022600055",
+      "pending_requests": [],
+      "priority": 0,
+      "state": "claimed",
+      "type": "initial"
+    }
+  },
   "version": "1.6.2"
 }
