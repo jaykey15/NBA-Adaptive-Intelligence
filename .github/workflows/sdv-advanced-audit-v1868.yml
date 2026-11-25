@@ -27,14 +27,14 @@ jobs:
       - run: python -c 'from pypdf import PdfReader'
       - name: Run one-time bounded audit
         run: |
-          if [ -f reports/quantitative/sdv_advanced_audit_v1868.json ]; then
+          if [ -f reports/quantitative/sdv_advanced_audit_v1868_retry1.json ]; then
             echo "Existing receipt; no repeat download."
           else
             python scripts/sdv_advanced_audit_v1868.py
           fi
       - name: Publish only audit counts, sample IDs and evidence receipts
         run: |
-          git add reports/quantitative/sdv_advanced_audit_v1868.json
+          git add reports/quantitative/sdv_advanced_audit_v1868_retry1.json
           if [ -f reports/quantitative/sdv_advanced_sample_v1868.json ]; then git add reports/quantitative/sdv_advanced_sample_v1868.json; fi
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name='NBA quality research' -c user.email='github-actions[bot]@users.noreply.github.com' commit -qm 'Publish bounded SDV advanced data audit receipt'
