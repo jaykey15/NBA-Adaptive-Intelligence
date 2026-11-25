@@ -186,6 +186,7 @@ def prospective(root,ledger,books,at,cfg,previews):
     for gid,v in previews.items():
         g=v["fixture"];tip=utc(g["scheduled_tipoff_utc"])
         if not 0<(tip-utc(at)).total_seconds()<=cfg["prospective"]["window_minutes"]*60:continue
+        if not any(b.get("source_url") and not b.get("coverage_stale") and gid in b["games"] and b.get("retrieved_at_utc") and timedelta(0)<=utc(at)-utc(b["retrieved_at_utc"])<=timedelta(hours=1) for b in books.values()):continue
         if not any(v["models"].values()):continue
         # One initial independent forecast per game; no retrospective replacement.
         if list((base/gid).glob("*.json")):continue
@@ -221,6 +222,11 @@ def build(root,ledger,books,at,archive=False):
     rows=historical_features(ledger,at,cfg);training=train_report(rows,cfg)
     index=read(root/"warehouse/index.json") if (root/"warehouse/index.json").exists() else {}
     previews={}
+    ext_path=root/"reports/quantitative/external_benchmark.json"
+    ext_cfg_path=root/"config/external_benchmark.json"
+    ext=read(ext_path) if ext_path.exists() and ext_cfg_path.exists() else None
+    ext_cfg=read(ext_cfg_path) if ext is not None else None
+    from external_benchmark import match as match_external
     for b in books.values():
         if not b.get("source_url") or b.get("coverage_stale"):continue
         for g in b["games"].values():
@@ -230,8 +236,9 @@ def build(root,ledger,books,at,archive=False):
             try:e,reason=efficiency(root,pr,g,at,cfg)
             except (ValueError,TypeError,KeyError,OSError) as exc:e,reason=None,"packet_rejected:"+str(exc)[:120]
             el=elo(past,g["home_team"],g["away_team"],cfg)
+            external=match_external(ext,g,at,ext_cfg) if ext is not None else None
             previews[gid]={"fixture":{k:g[k] for k in ("game_id","home_team","away_team","scheduled_tipoff_utc")},
-                           "models":{"elo":el,"efficiency":e},"efficiency_status":reason,"packet":pr,"history_result_ids":[r["game_id"] for r,_ in past],
+                           "models":{"elo":el,"efficiency":e,"clutch_publisher_benchmark":external},"efficiency_status":reason,"packet":pr,"history_result_ids":[r["game_id"] for r,_ in past],
                            "status":"unvalidated_preview"}
     inventory=root/"reports/warehouse/free_source_engine.json"
     source=read(inventory)["summary"] if inventory.exists() else {}
