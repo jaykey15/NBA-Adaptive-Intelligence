@@ -17,3 +17,6 @@ FiveThirtyEight historical `nba-elo/nbaallelo.csv` is publisher CC BY 4.0 (https
 
 ## Historical lane V1.7.1
 BALLDONTLIE terms section 6 explicitly permits retained data and model training, section 11 reserves third-party rights. Free Games is available at 5/min; no paid stats. Historical scope approval remains null pending a documented decision covering retention and model training for score facts. EGE release v0.1.4 digest pinned from GitHub release metadata, facts-only coverage audit in memory, no copied rows or training. BoxScore Lab CC BY 4.0 publisher grant, NBA Stats upstream unresolved; four historical file HEAD checks only until scoped approval. Existing official archive unchanged.
+
+## V1.7.2 narrowed static scope
+The five pinned SportsDataverse completed-season team assets are allowed only for a bounded isolated private noncommercial score-facts research experiment, based on publisher CC BY 4.0 and NBA private noncommercial use clause. This is a documented scope interpretation, not NBA express prior consent. No recurring payload collection, player or tactical data, raw/row-level storage, production integration, commercial or gambling use. Record hashes, aggregate counts and retrospective evaluation only. All recurring warehouse permissions remain pending. Weekly metadata checks never download statistics. See docs/no-key-history.md.

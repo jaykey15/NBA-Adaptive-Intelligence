@@ -194,3 +194,6 @@ External benchmark: `reports/quantitative/external_benchmark.json` stores only C
 
 ### V1.7.1 fixed historical research lane
 See docs/historical-training.md, config/historical_training.json, reports/historical/latest.json. The workflow audits a pinned public fact-only EGE release and checks BoxScore Lab metadata. BDL free Games adapter requires secret and documented scope approval. Full 2021–22 through 2025–26 regular seasons only; 3/1/1 season split, same-day batching, warmup, no training/test leakage. Historical research records do not enter the official ledger or activate production.
+
+### V1.7.2 zero-account static research
+See docs/no-key-history.md. The separate pinned historical research job requires no credentials and reports retrospective models in reports/historical/no_key_static.json. Only aggregate research output, no raw statistical mirror or production use. Weekly metadata audit in reports/historical/no_key_inventory.json; no recurring stats download. BDL remains optional fallback.
