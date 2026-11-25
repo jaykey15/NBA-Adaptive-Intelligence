@@ -32,3 +32,21 @@ class MediaTests(unittest.TestCase):
         l=SimpleNamespace(rows={"review":{"p":(d,"2026-11-25T03:00:00Z")}})
         self.assertEqual(prior_media(l,["BOS"],AT),[])
         self.assertEqual(len(prior_media(l,["BOS"],"2026-11-25T04:00:00Z")),1)
+
+class TemporalCoverageTests(unittest.TestCase):
+    def test_missing_phase_and_unpublished(self):
+        from media_intelligence import validate_phases,PRE_PHASES
+        d=fixture()
+        with self.assertRaises(ValueError):validate_phases(d,"pregame",AT)
+        for t in d["media_intelligence"]["teams"]:
+            t["phase_checks"]=[{"phase":x,"status":"not_yet_released","checked_at_utc":AT,"source_ids":[]} for x in sorted(PRE_PHASES)]
+        validate_phases(d,"pregame",AT)
+        d["media_intelligence"]["teams"][0]["phase_checks"][0]["status"]="found"
+        with self.assertRaises(ValueError):validate_phases(d,"pregame",AT)
+    def test_postgame_search_after_final(self):
+        from media_intelligence import validate_phases,POST_PHASES
+        d=fixture()
+        for t in d["media_intelligence"]["teams"]:
+            t["phase_checks"]=[{"phase":x,"status":"unavailable","checked_at_utc":AT,"source_ids":[]} for x in sorted(POST_PHASES)]
+        validate_phases(d,"postgame",AT,AT)
+        with self.assertRaises(ValueError):validate_phases(d,"postgame",AT,"2026-11-25T02:01:00Z")

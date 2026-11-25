@@ -880,6 +880,65 @@
                 "type": "string",
                 "minLength": 1,
                 "pattern": "\\S"
+              },
+              "phase_checks": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "phase": {
+                      "enum": [
+                        "postgame_coach",
+                        "postgame_player",
+                        "postgame_team_news",
+                        "independent_reporting"
+                      ]
+                    },
+                    "status": {
+                      "enum": [
+                        "found",
+                        "searched_no_relevant",
+                        "unavailable",
+                        "not_yet_released"
+                      ]
+                    },
+                    "query_or_page": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "checked_at_utc": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "Z$"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "source_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      },
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "phase",
+                    "status",
+                    "query_or_page",
+                    "checked_at_utc",
+                    "detail",
+                    "source_ids"
+                  ],
+                  "additionalProperties": false
+                }
               }
             },
             "required": [

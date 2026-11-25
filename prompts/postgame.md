@@ -20,3 +20,5 @@ V1.1 预测还须填写 original_scenario_checks，对 A–F 分别写 verdict �
 官方 Final 后分别检索双方教练及球员赛后发布会、球队公告、随队记者报道。按 review schema 的 media_intelligence 保存两队四渠道检索及实际找到的证据；对新模块预测每条 item_id 写 pregame_checks verdict、finding、source_ids。核对录像/BoxScore/PBP 能支持哪些陈述，不把教练赛后归因当作独立因果证据。未找到或未发布时如实记录，后续补充可入有来源且有有效期的知识记录，不修改冻结复盘。将下一场可检验的轮换/战术/伤病线索纳入知识；区分公开表态与推断、孤例与稳定规律。旧预测可选补充该字段，但不能回填赛前信息。
 
 V1.4：读对应冻结 data_utilization 和 media_intelligence；对实际影响预测的证据及三种路径复盘。赛后媒体阶段优先双方教练和球员原始发布会，若尚未发布记录状态并在下一次临场/赛后任务复查，将新证据另存有来源、期限的知识，不改旧复盘。不能把赛后自述视为独立因果证据。
+
+V1.4 新复盘（含旧预测的首次复盘）必须提供 media_intelligence，每队四个 phase_checks: postgame_coach、postgame_player、postgame_team_news、independent_reporting；found 关联真实条目及来源，教练/球员身份匹配。实际检索在 Final 后、reviewed_at_utc 前6小时内。未找到或尚未发布可保留空 source_ids 并如实记录；旧预测没有 media item 时 pregame_checks=[]。后续新采访写独立知识，不回填原预测或复盘。

@@ -160,3 +160,5 @@ The explicitly requested first private descriptive snapshot uses publisher-state
 
 ### V1.4 数据充分利用与多阶段研究
 `warehouse/research_index.json` 指向每场 `research_briefs`，自动抽取九类真实锚点、同口径差值和投篮对位。新正式预测引用 PACKET+BRIEF，逐字段数值对账；不能证明 AI 语义推理完全充分。`prompts/modules/` 十阶段独立清单，采访情报为第6阶段且必做，后续复盘回读。仓库发布/赛中交接/导入自动重建索引与交接；原始时间仍严格36小时，授权未解决时明确阻塞，不伪装更新。现有规则不升级，不新增付费API。
+
+V1.4 媒体强化：双方四类来源之外，四个赛前时段及四个赛后时段分别核验，明确检索时间、来源、状态。所有新复盘也包括旧预测的首次复盘；未发布不虚构、不阻止客观复盘。赛前采访与赛后自述只在明确证据范围内影响研究。

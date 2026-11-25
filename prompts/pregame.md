@@ -49,3 +49,5 @@ Q1首发对位、Q2衔接轮换、Q3调整、Q4体能及关键回合。给可观
 
 ## V1.4 强制多阶段研究
 先读 config/research_pipeline.json 的 stage_order 及 prompts/modules/ 全部10个文件，再读取 warehouse/index.json 和 warehouse/research_index.json 的本场最新入口。后者为索引，不替代全量 PACKET。引用不可变 BRIEF（source_id=BRIEF，covers 含 data_utilization，实际读取UTC）；新根字段 data_utilization 必须逐模块复制 brief.required_anchors 的全部 JSON pointer/值（精确数值，不四舍五入），无值则 unavailable，解释和限制必填。对照 key_differences 识别重点而非赋予未经验证的影响权重；必须阅读原包其余数据。current_injury_check 记录最新核验来源及状态。source_freshness 使用最旧原始检索时点，不靠重新生成文件刷时间；若超过36h且无获准刷新来源，报告 blocked_stale_sources 并停止重复空刷新，不提交不符合门禁的正式预测。独立媒体阶段为必做，上一场赛后采访、当天教练和球员表态、训练、临场公告分别查证；如实记录检索状态与时间，不因无结果编造。把情报影响落实到阵容、战术和三种情景。最终保留所有原有门禁与冻结记录。
+
+V1.4 媒体时段门禁：每队另有 phase_checks，四项 previous_game_postgame、practice_shootaround、current_pregame、latest_team_news，使用实际 query_or_page、checked_at_utc、status、detail、source_ids。found 必须关联真实 item 和来源，未找到 source_ids 空列表；检查时点距 cutoff 不超过6小时，当前赛前采访发生时间不超过24小时。四类渠道与四个时段分别记录，不能只用一条旧新闻代替当日赛前及上一场赛后采访。
