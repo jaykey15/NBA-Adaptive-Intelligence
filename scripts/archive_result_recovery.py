@@ -10,7 +10,7 @@ from providers import instant
 from livegame import rows,seconds,ratio
 
 def official(url,gid,kind):
-    return isinstance(url,str) and bool(re.fullmatch(r"https://(?:www\\.nba\\.com/game/[^/]+-"+gid+r"/"+("box-score" if kind=="box" else "play-by-play")+r"|cdn\\.nba\\.com/static/json/liveData/"+("boxscore/boxscore_" if kind=="box" else "playbyplay/playbyplay_")+gid+r"\\.json)",url))
+    return isinstance(url,str) and bool(re.fullmatch(r"https://(?:www\.nba\.com/game/[^/]+-"+gid+r"/"+("box-score" if kind=="box" else "play-by-play")+r"|cdn\.nba\.com/static/json/liveData/"+("boxscore/boxscore_" if kind=="box" else "playbyplay/playbyplay_")+gid+r"\.json)",url))
 
 def source(o,gid,kind):
     found=[s for s in o["sources"] if official(s.get("source_url"),gid,kind)]
@@ -18,7 +18,7 @@ def source(o,gid,kind):
     return found[0]
 
 def clock_minutes(v):
-    m=re.fullmatch(r"(\\d+):(\\d{2})",v or "")
+    m=re.fullmatch(r"(\d+):(\d{2})",v or "")
     if m:
         require(int(m[2])<60,"Invalid minutes seconds")
         return 60*int(m[1])+int(m[2])
