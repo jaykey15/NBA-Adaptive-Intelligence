@@ -133,8 +133,14 @@
   "limits": {
     "max_asset_bytes": 2000000,
     "max_rows_per_asset": 3000,
-    "max_total_bytes": 1000000
+    "max_total_bytes": 1000000,
+    "max_unresolved_venue_games_per_season": 12
   },
   "protocol": "config/historical_training.json",
-  "no_credentials": true
+  "no_credentials": true,
+  "venue_policy": {
+    "decision": "before_first_model_fit",
+    "score_completeness": "all 1230 reciprocal score pairs and 82 per team still required",
+    "unresolved_venue": "up to 12 per season (<1%); exclude from all model labels and Elo updates, retain team-relative score history and dates in memory; no guessed designation"
+  }
 }

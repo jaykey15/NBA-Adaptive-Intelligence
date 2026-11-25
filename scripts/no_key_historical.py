@@ -45,11 +45,17 @@ def parse_rows(rows,y,cfg):
         grouped[ident].append({"team":t,"opponent":opp,"home":home,"day":str(x["game_date"])[:10],"points":exact_int(x["pts"]),"wl":x["wl"]})
     out=[]
     for gid,p in sorted(grouped.items()):
-        require(len(p)==2 and sum(x["home"] for x in p)==1,"Missing/ambiguous game pair")
-        h,a=sorted(p,key=lambda x:not x["home"])
+        require(len(p)==2,"Missing or extra team row in game pair")
+        venue_known=sum(x["home"] for x in p)==1
+        # Unresolved source orientation: canonical slots are NOT actual home/away.
+        h,a=sorted(p,key=(lambda x:not x["home"]) if venue_known else (lambda x:x["team"]))
         require(h["team"]==a["opponent"] and a["team"]==h["opponent"] and h["day"]==a["day"],"Reciprocal matchup conflict")
         require({h["wl"],a["wl"]}=={"W","L"} and (h["points"]>a["points"])==(h["wl"]=="W"),"Winner/score conflict")
-        out.append(game("nba:"+gid,y,h["day"],h["team"],a["team"],h["points"],a["points"]))
+        row=game("nba:"+gid,y,h["day"],h["team"],a["team"],h["points"],a["points"])
+        if not venue_known:
+            row["venue_known"]=False
+            row["venue_status"]="conflicting_source_labels_canonical_slots_only"
+        out.append(row)
     return out,dict(excluded)
 
 def load_asset(asset,limits,cfg,download=fetch):
@@ -63,7 +69,10 @@ def load_asset(asset,limits,cfg,download=fetch):
     types=Counter(str(x["season_type"]) for x in rows)
     games,excluded=parse_rows(rows,asset["season"],cfg)
     result=audit(games,asset["season"],cfg)
-    result.update(raw_team_rows=pf.metadata.num_rows,source_season_type_counts=dict(types),excluded=excluded,source=asset["url"],sha256=asset["sha256"],bytes=asset["bytes"])
+    unknown=sum(not x.get("venue_known",True) for x in games)
+    result.update(raw_team_rows=pf.metadata.num_rows,source_season_type_counts=dict(types),excluded=excluded,source=asset["url"],sha256=asset["sha256"],bytes=asset["bytes"],
+                  venue_unresolved_games=unknown,venue_resolved_games=len(games)-unknown)
+    require(unknown<=limits["max_unresolved_venue_games_per_season"],"Too many unresolved venue labels")
     return games,result
 
 def study(root=PROJECT,download=fetch):
@@ -91,10 +100,11 @@ def study(root=PROJECT,download=fetch):
     if len(all_games)==out["target_games"] and all(v["complete"] for v in out["season_coverage"].values()):
         require(len({g["source_id"] for g in all_games})==len(all_games),"Duplicate cross-season game ID")
         rows=feature_rows(all_games,proto);metrics=compare_models(rows,proto)
+        unknown=sum(not g.get("venue_known",True) for g in all_games)
         out["training"]=dict(metrics,n=len(rows),sample_by_season=dict(Counter(str(r["season"]) for r in rows)),
-                             excluded_warmup=len(all_games)-len(rows))
+                             excluded_unresolved_venue=unknown,excluded_warmup=len(all_games)-unknown-len(rows))
         if metrics["status"]=="historical_exploratory_complete":out["status"]="retrospective_research_complete"
-    out["limitations"]=["Retrospective date-only replay: prior calendar-day results approximate availability; no reconstructed timestamped injury news.","No independent source reconciliation yet; designated home is not verified physical venue for neutral games.","Fixed coefficients are exploratory and never connected to official score or live prediction pipeline.","No raw data, player payloads, or recurring comprehensive source sync."]
+    out["limitations"]=["Retrospective date-only replay: prior calendar-day results approximate availability; no reconstructed timestamped injury news.","No independent source reconciliation yet; designated home is not verified physical venue for neutral games. Conflicting source labels have no home target or Elo update; only team-relative past score history is retained in memory.","Fixed coefficients are exploratory and never connected to official score or live prediction pipeline.","No raw data, player payloads, or recurring comprehensive source sync."]
     save(path,out)
     print(json.dumps({"status":out["status"],"games":out["verified_static_games"],"coverage":{k:{"games":v.get("games"),"reason":v.get("reason")} for k,v in out["season_coverage"].items()},"training":out["training"]},ensure_ascii=False))
     return out

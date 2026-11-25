@@ -191,15 +191,17 @@ def feature_rows(games,cfg):
         previous=y;updates=[]
         for g in sorted(gs,key=lambda x:x["source_id"]):
             h,a=g["home"],g["away"];hp,ap=g["home_score"],g["away_score"]
+            venue_known=g.get("venue_known",True)
             logit=(rating[h]-rating[a]+c["elo_home"])*math.log(10)/400
             p=1/(1+math.exp(-logit));mh,ma=history[h][-10:],history[a][-10:]
-            if min(len(mh),len(ma))>=cfg["minimum_prior_team_games"]:
+            if venue_known and min(len(mh),len(ma))>=cfg["minimum_prior_team_games"]:
                 day=date.fromisoformat(d)
                 rest=lambda t:min(7,(day-date.fromisoformat(last[t])).days-1)
                 x=[logit,(fmean(v[0] for v in mh)-fmean(v[0] for v in ma))/10,
                    (fmean(v[1] for v in mh+ma)-220)/20,(rest(h)-rest(a))/3]
                 rows.append({"game_id":g["source_id"],"season":y,"date":d,"x":x,"elo_probability":p,"margin":hp-ap,"total":hp+ap,"home_win":int(hp>ap)})
-            updates.append((h,a,c["elo_k"]*(int(hp>ap)-p),hp,ap))
+            # Unknown venue: no oriented label and no assumed venue-specific Elo update.
+            updates.append((h,a,c["elo_k"]*(int(hp>ap)-p) if venue_known else 0.,hp,ap))
         for h,a,delta,hp,ap in updates:
             rating[h]+=delta;rating[a]-=delta
             history[h].append((hp-ap,hp+ap));history[a].append((ap-hp,hp+ap));last[h]=d;last[a]=d
