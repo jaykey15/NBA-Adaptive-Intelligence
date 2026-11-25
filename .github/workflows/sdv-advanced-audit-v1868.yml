@@ -22,8 +22,9 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt -r requirements-warehouse.txt
       - run: python -m unittest discover -s tests -q
-      - name: Verify PDF extractor availability
-        run: command -v pdftotext
+      - name: Install PDF extractor
+        run: python -m pip install pypdf==5.9.0
+      - run: python -c 'from pypdf import PdfReader'
       - name: Run one-time bounded audit
         run: |
           if [ -f reports/quantitative/sdv_advanced_audit_v1868.json ]; then
