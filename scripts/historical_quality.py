@@ -62,12 +62,31 @@ def sample_plan(games,c,seed):
     return out
 
 def official_reference(g,ref,fields):
+    """Check provenance structure; PDF contents and digest require independent human verification."""
     validate_box_scope(g);validate_box_scope(ref)
     require(ref["id"]==g["id"],"Reference identity mismatch")
-    require(re.match(r"^https://www\.nba\.com/(game|stats/game)/",ref["source_url"]) and g["id"] in ref["source_url"],"Reference official game URL required")
+    require(ref.get("reference_kind")=="official_final_box_pdf","Official FINAL BOX PDF required for total turnovers")
+    from urllib.parse import urlsplit
+    pdf=urlsplit(ref["source_url"]);identity_url=urlsplit(ref["identity_url"])
+    stamp=date.fromisoformat(ref["day"]).strftime("%Y%m%d")
+    require(pdf.scheme=="https" and pdf.netloc=="statsdmz.nba.com"
+            and re.fullmatch(r"/pdfs/"+stamp+r"/"+stamp+r"_[A-Za-z0-9_-]+\.pdf",pdf.path)
+            and not pdf.query and not pdf.fragment,"Invalid official FINAL BOX PDF URL/date")
+    require(identity_url.scheme=="https" and identity_url.netloc=="www.nba.com"
+            and re.match(r"^/(game|stats/game)/",identity_url.path)
+            and re.search(r"(?<!\d)"+re.escape(g["id"])+r"(?!\d)",identity_url.path),
+            "Official game identity URL required")
+    require(re.fullmatch(r"[0-9a-f]{64}",ref["pdf_sha256"]),"Verified PDF digest required")
+    require(isinstance(ref["evidence_location"],str) and ref["evidence_location"].strip(),"FINAL BOX evidence locator required")
     require(utc(ref["retrieved_at_utc"])<=utc(now()),"Future reference time")
-    require(ref["verification_status"]=="verified_official_page","Reference verification missing")
-    keys=("season","day","home","away","duration_minutes")
+    require(utc(ref["retrieved_at_utc"]).date()>=date.fromisoformat(ref["day"]),"Reference predates game")
+    require(ref["verification_status"]=="verified_official_final_box_pdf","Reference verification missing")
+    ot=ref["overtime_periods"];mins=ref["team_minutes"]
+    require(type(ot) is int and 0<=ot<=6 and type(mins["home"]) is int and type(mins["away"]) is int
+            and mins["home"]==mins["away"]==240+25*ot and ref["duration_minutes"]==48+5*ot,
+            "Official team minutes/overtime/duration inconsistent")
+    require(g.get("venue_type") in ("home_court","neutral") and ref.get("venue_type") in ("home_court","neutral"),"Verified venue type required")
+    keys=("season","day","home","away","duration_minutes","venue_type")
     diff=[k for k in keys if g.get(k)!=ref.get(k)]
     for side in ("home","away"):
         for k in fields:
