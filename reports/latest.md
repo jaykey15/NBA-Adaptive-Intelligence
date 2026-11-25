@@ -1,15 +1,15 @@
 # 系统表现
 
-合格完赛样本 0 场。按最终比分（含加时）评价。
+合格完赛样本 3 场。按最终比分（含加时）评价。
 
 | 指标 | 有效样本 | 数值 |
 |---|---:|---:|
-| accuracy | 0 | — |
-| brier | 0 | — |
-| margin_mae | 0 | — |
-| total_mae | 0 | — |
-| home_score_mae | 0 | — |
-| away_score_mae | 0 | — |
+| accuracy | 3 | 0.6667 |
+| brier | 3 | 0.2187 |
+| margin_mae | 3 | 15.3333 |
+| total_mae | 3 | 22.6667 |
+| home_score_mae | 3 | 16.3333 |
+| away_score_mae | 3 | 11.0000 |
 
 错误分类按比赛去重，限正式计分版本。
 

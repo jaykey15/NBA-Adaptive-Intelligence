@@ -2,7 +2,7 @@
 
 比分均按主队在前。时钟与比分对应最近一次采集。
 
-正式完赛样本 0 场 · 胜负准确率 — · Brier —。
+正式完赛样本 3 场 · 胜负准确率 0.6666666666666666 · Brier 0.2187136666666667。
 
 [累计成绩](../reports/latest.md) · [赛中独立评价](../live/evaluation/latest.json) · [最新采集时间与异常](../reports/automation/latest.json)
 
@@ -29,9 +29,9 @@
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 赛中主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
-| [DET @ ORL](../predictions/0022600052-v12-initial/report.md) | 08:00 | 38% | 108–112 | 86–104 | Final | 3% | awaiting_verified_result |
-| [BOS @ WAS](../predictions/0022600053-pre02/report.md) | 09:00 | 30% | 106–113 | 116–131 | Final | 3% | awaiting_verified_result |
-| [DAL @ DEN](../predictions/0022600054-v12-initial/report.md) | 11:00 | 65% | 118–113 | 89–106 | Q4 4:24 | 0% | awaiting_final |
+| [DET @ ORL](../predictions/0022600052-v12-initial/report.md) | 08:00 | 38% | 108–112 | 86–104 | Final | 3% | due |
+| [BOS @ WAS](../predictions/0022600053-pre02/report.md) | 09:00 | 30% | 106–113 | 116–131 | Final | 3% | due |
+| [DAL @ DEN](../predictions/0022600054-v12-initial/report.md) | 11:00 | 65% | 118–113 | 101–120 | Final | 0% | due |
 
 ## 2026-11-26 · 北京时间
 

@@ -1,26 +1,70 @@
 {
-  "checkpoints": {},
+  "checkpoints": {
+    "0022600052": {
+      "Q2_first_observed": {
+        "baseline_brier": 0.2816855104238257,
+        "live_brier": 0.20222349086487376,
+        "margin_error": 16.36,
+        "model_version": "checkpoint-1",
+        "period": 2,
+        "pregame_brier": 0.143641
+      }
+    },
+    "0022600053": {
+      "Q2_first_observed": {
+        "baseline_brier": 0.0025991800916937897,
+        "live_brier": 0.0009029397683005999,
+        "margin_error": 12.329999999999984,
+        "model_version": "checkpoint-1",
+        "period": 2,
+        "pregame_brier": 0.09
+      },
+      "Q3_first_observed": {
+        "baseline_brier": 0.007833557311070301,
+        "live_brier": 0.003797829455427532,
+        "margin_error": 0.18000000000000682,
+        "model_version": "checkpoint-1",
+        "period": 3,
+        "pregame_brier": 0.09
+      }
+    },
+    "0022600054": {
+      "Q2_first_observed": {
+        "baseline_brier": 0.020448023404876985,
+        "live_brier": 0.03746877542379293,
+        "margin_error": 8.64,
+        "model_version": "checkpoint-1",
+        "period": 2,
+        "pregame_brier": 0.42250000000000004
+      }
+    }
+  },
   "cohorts": {
     "development": {
-      "checkpoints": 0,
-      "game_ids": [],
-      "independent_games": 0,
+      "checkpoints": 3,
+      "game_ids": [
+        "0022600052",
+        "0022600053"
+      ],
+      "independent_games": 2,
       "metrics": {
-        "baseline_brier": null,
-        "live_brier": null,
-        "margin_error": null,
-        "pregame_brier": null
+        "baseline_brier": 0.14345093956260388,
+        "live_brier": 0.10228693773836892,
+        "margin_error": 11.307499999999997,
+        "pregame_brier": 0.1168205
       }
     },
     "holdout": {
-      "checkpoints": 0,
-      "game_ids": [],
-      "independent_games": 0,
+      "checkpoints": 1,
+      "game_ids": [
+        "0022600054"
+      ],
+      "independent_games": 1,
       "metrics": {
-        "baseline_brier": null,
-        "live_brier": null,
-        "margin_error": null,
-        "pregame_brier": null
+        "baseline_brier": 0.020448023404876985,
+        "live_brier": 0.03746877542379293,
+        "margin_error": 8.64,
+        "pregame_brier": 0.42250000000000004
       }
     }
   },
