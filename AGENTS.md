@@ -32,3 +32,5 @@ V1.3.4：新预测与关联复盘必须遵守媒体情报字段、双方检索�
 V1.4：新预测先读 config/research_pipeline.json 和 prompts/modules/ 10阶段，按 warehouse/research_index.json 取不可变 BRIEF 和完整 PACKET，执行 data_utilization 数值对账及媒体情报阶段。过期统计不能用重新打包规避，不无限触发空刷新。保留旧冻结记录。
 
 滚动初版：以赛程当前开球时间减120分钟为到期时间；不再固定前一天18:10冻结。小时任务只研究已到期尚未开球的比赛。数据库可提前准备。保留所有原有冻结、临场核验及复盘门禁。
+
+V1.4.1 新预测须提供 evidence_trace，逐条连接数据锚点、媒体情报、来源、判断影响和赛后检验；分差账本对账，关联复盘须 evidence_review。旧预测不回填。

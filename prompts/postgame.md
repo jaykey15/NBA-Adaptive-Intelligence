@@ -22,3 +22,5 @@ V1.1 预测还须填写 original_scenario_checks，对 A–F 分别写 verdict �
 V1.4：读对应冻结 data_utilization 和 media_intelligence；对实际影响预测的证据及三种路径复盘。赛后媒体阶段优先双方教练和球员原始发布会，若尚未发布记录状态并在下一次临场/赛后任务复查，将新证据另存有来源、期限的知识，不改旧复盘。不能把赛后自述视为独立因果证据。
 
 V1.4 新复盘（含旧预测的首次复盘）必须提供 media_intelligence，每队四个 phase_checks: postgame_coach、postgame_player、postgame_team_news、independent_reporting；found 关联真实条目及来源，教练/球员身份匹配。实际检索在 Final 后、reviewed_at_utc 前6小时内。未找到或尚未发布可保留空 source_ids 并如实记录；旧预测没有 media item 时 pregame_checks=[]。后续新采访写独立知识，不回填原预测或复盘。
+
+V1.4.1：读取本版本 evidence_trace.items，逐 id 完成 evidence_review.checks：supported/mixed/missed/unknown/not_testable，finding、赛后 source_ids、已知结果 actual_result_paths、关联赛后采访 media_item_ids、lesson。若赛前 numeric_test，按已入库结果计算 numeric_result.status（met/not_met/unavailable）及已知 actual；不可事后新增阈值。媒体自述只能证实表态，不能独立证明战术原因。记录哪些证据没有改变预测、哪些预测判断被支持/推翻及仍未知，后续有证据的经验另存知识。旧版本没有追踪字段不补造。

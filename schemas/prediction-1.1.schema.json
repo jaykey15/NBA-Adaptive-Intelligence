@@ -3052,6 +3052,200 @@
         "adversarial_check"
       ],
       "additionalProperties": false
+    },
+    "evidence_trace": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "modules": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "anchor_paths": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "media_item_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "finding": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "interpretation": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "target": {
+                "enum": [
+                  "margin",
+                  "total",
+                  "win_probability",
+                  "player",
+                  "rotation",
+                  "tactics",
+                  "quarter",
+                  "scenario",
+                  "data_quality",
+                  "context"
+                ]
+              },
+              "impact": {
+                "enum": [
+                  "supports_home",
+                  "supports_away",
+                  "raises_total",
+                  "lowers_total",
+                  "changes_rotation",
+                  "changes_hypothesis",
+                  "no_change",
+                  "uncertain"
+                ]
+              },
+              "limitation": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "verification": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "margin_delta": {
+                "type": "number"
+              },
+              "numeric_test": {
+                "type": "object",
+                "properties": {
+                  "result_path": {
+                    "type": "string",
+                    "pattern": "^/(final_score|regulation_score|period_scores|team_stats|player_actuals)/"
+                  },
+                  "operator": {
+                    "enum": [
+                      "ge",
+                      "le"
+                    ]
+                  },
+                  "threshold": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "result_path",
+                  "operator",
+                  "threshold"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "modules",
+              "anchor_paths",
+              "source_ids",
+              "media_item_ids",
+              "finding",
+              "interpretation",
+              "target",
+              "impact",
+              "limitation",
+              "verification"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "margin_accounting": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "quantified",
+                "unavailable"
+              ]
+            },
+            "baseline_margin": {
+              "type": "number"
+            },
+            "baseline_method": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "baseline_source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "final_margin": {
+              "type": "number"
+            },
+            "explanation": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "mode",
+            "baseline_method",
+            "baseline_source_ids",
+            "explanation"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "items",
+        "margin_accounting"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

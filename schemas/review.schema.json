@@ -1007,6 +1007,112 @@
         "pregame_checks"
       ],
       "additionalProperties": false
+    },
+    "evidence_review": {
+      "type": "object",
+      "properties": {
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "item_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "verdict": {
+                "enum": [
+                  "supported",
+                  "mixed",
+                  "missed",
+                  "unknown",
+                  "not_testable"
+                ]
+              },
+              "finding": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "actual_result_paths": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "media_item_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "numeric_result": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "met",
+                      "not_met",
+                      "unavailable"
+                    ]
+                  },
+                  "actual": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "status"
+                ],
+                "additionalProperties": false
+              },
+              "lesson": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "item_id",
+              "verdict",
+              "finding",
+              "source_ids",
+              "actual_result_paths",
+              "media_item_ids",
+              "lesson"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "checks",
+        "summary"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

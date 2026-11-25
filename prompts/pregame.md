@@ -54,3 +54,6 @@ V1.4 媒体时段门禁：每队另有 phase_checks，四项 previous_game_postg
 
 ### 滚动赛前研究调度（覆盖原前一日批量初版时点）
 每日可提前准备数据库与赛程索引，但不提前一天冻结初版。以官方最新开球时间为基准 T-120min 开始全量10阶段研究；每小时扫描实际未来0–120分钟尚未开球且无初版的比赛，按开球时间优先，逐场独立提交并核验回执。允许小时调度导致开始时点晚于T-120，诚实记录实际时点。T-120至T-60伤病及最新媒体核验，T-60至开球前首发与教练采访更新；重要新证据另冻版本。不得为赶时间删掉数据审计、采访或情景研究。已开球绝不补录。原始来源过期且未获准更新时记录阻塞。保持私有非商业篮球研究，不执行交易。
+
+### V1.4.1 证据—判断追踪（每场必填）
+在 data_utilization 与 media_intelligence 后填 evidence_trace。逐条稳定 id，modules、anchor_paths 指向实际审计字段；source_ids 覆盖全部来源（包括只作背景而未改变判断的来源），media_item_ids 覆盖每条采访，说明 finding、interpretation、target、impact、limitation、verification。每个九类模块至少一条（缺失如实说明）；有数据的模块必须引用实际 anchor。把未经证实/上下文采访只作假设或不调整。区分定量调整与定性影响，不强迫给每条证据分配分值。若预计分差已知，margin_accounting 给基础分差、计算方法及来源、最终分差；有独立依据的调整写 signed margin_delta（主队减客队），之和严格对账，避免重复计入；无法量化时不虚构分差调整。对可直接由 result schema 检验的假说，赛前冻结 numeric_test（result_path、ge/le、threshold），其他说明可检验指标。每条说明如何证伪；不把单场赛果等同机制证明。保持原规则、时点、所有冻结记录。

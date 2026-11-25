@@ -41,6 +41,9 @@ def narrative(d):
             parts.append(r["module"]+"｜"+r["status"]+"｜"+str(len(r["values"]))+"项核对值；"+r["interpretation"]+"；限制："+r["limitations"])
         parts.append("伤病核验："+a["current_injury_check"]["status"]+"；"+a["current_injury_check"]["detail"])
         parts.append("综合："+a["synthesis"]+"；反方："+a["adversarial_check"])
+    if "evidence_trace" in d:
+        from evidence_trace import prediction_lines
+        parts.extend(prediction_lines(d))
     return "\n\n".join(parts)
 
 
@@ -84,6 +87,8 @@ def validate_research(d):
     validate_structure(d)
     from media_intelligence import validate as validate_media
     validate_media(d,teams,d["data_cutoff_utc"])
+    from evidence_trace import validate_prediction as validate_trace
+    validate_trace(d)
 
 
 def quality_report(d):
