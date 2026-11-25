@@ -200,3 +200,6 @@ See docs/no-key-history.md. The separate pinned historical research job requires
 
 ### V1.8.3 market benchmark
 See docs/market-benchmark-v183.md, config/market_benchmark.json and reports/market/{historical,prospective}.json. Historical open/close retrospective reference and strict prospective paired time-cutoff research are separate; no production change or financial transactions.
+
+### V1.8.4 market residual and virtual exposure laboratory
+See docs/market-residual-v184.md and reports/market/residual_v184.json. Frozen two-season historical exploration, regularized market-logit offset, equal-exposure synthetic payoff risk experiment, no production deployment or real-money transactions.
