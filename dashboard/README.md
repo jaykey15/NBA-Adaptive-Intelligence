@@ -31,7 +31,7 @@
 |---|---|---:|---|---|---|---:|---|
 | [DET @ ORL](../predictions/0022600052-v12-initial/report.md) | 08:00 | 38% | 108–112 | 86–104 | Final | 3% | awaiting_verified_result |
 | [BOS @ WAS](../predictions/0022600053-pre02/report.md) | 09:00 | 30% | 106–113 | 116–131 | Final | 3% | awaiting_verified_result |
-| [DAL @ DEN](../predictions/0022600054-v12-initial/report.md) | 11:00 | 65% | 118–113 | 39–52 | Q2 1:18 | 19% | awaiting_final |
+| [DAL @ DEN](../predictions/0022600054-v12-initial/report.md) | 11:00 | 65% | 118–113 | 89–106 | Q4 4:24 | 0% | awaiting_final |
 
 ## 2026-11-26 · 北京时间
 
