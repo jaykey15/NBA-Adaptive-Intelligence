@@ -5,9 +5,11 @@ git fetch -q origin "$GITHUB_REF_NAME"
 git checkout -q --detach FETCH_HEAD
 args=(--burst-minutes "${BURST_MINUTES:-0}")
 if [ "${RUN_HISTORICAL_PROBE:-false}" = "true" ]; then args+=(--probe); fi
+python scripts/archive_result_recovery.py --apply
 code=0
 python scripts/courtside.py "${args[@]}" || code=$?
 if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
+python scripts/archive_result_recovery.py --apply
 python scripts/nba.py check
 python scripts/check_courtside.py
 git add -A -- .

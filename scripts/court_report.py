@@ -17,7 +17,7 @@ def evaluate(forecasts,results,observation_index,pregame=None):
             if not source or instant(source[1])>=instant(r["actual_tipoff_utc"]): continue
         o=observation_index.get(f["current_observation_id"])
         if (not o or f["game_id"]!=o["game_id"] or
-            not instant(r["actual_tipoff_utc"])<=instant(o["retrieved_at_utc"])<=instant(f["data_cutoff_utc"])<=instant(f["generated_at_utc"])<instant(r["final_at_utc"])):
+            not instant(r["actual_tipoff_utc"])<=instant(o["retrieved_at_utc"])<=instant(f["data_cutoff_utc"])<=instant(f["generated_at_utc"])<instant(r.get("final_time_bounds",{}).get("lower_utc",r["final_at_utc"]))):
             continue
         home=r["final_score"]["home"]>r["final_score"]["away"]
         games.setdefault(gid,{}).setdefault(f.get("checkpoint",str(f["period"])),{

@@ -170,6 +170,10 @@ def validate_result(d, stamp, predictions):
     require(utc(d["actual_tipoff_utc"]) < utc(d["final_at_utc"]) <= utc(stamp), "Final time invalid")
     require(any("final_score" in s["covers"] and utc(s["published_at_utc"] or s["retrieved_at_utc"]) >= utc(d["final_at_utc"])
                 for s in d["source_references"]), "Final requires postgame source")
+    if "final_time_bounds" in d:
+        b=d["final_time_bounds"]
+        require(utc(d["actual_tipoff_utc"])<utc(b["lower_utc"])<utc(b["upper_utc"])==utc(d["final_at_utc"]), "Invalid final-time bounds")
+        require(any("final_time_bounds" in s["covers"] and s["grade"]=="official" for s in d["source_references"]), "Bound needs official evidence")
     f, reg, periods, ot = (d[k] for k in ("final_score","regulation_score","period_scores","overtime_periods"))
     require(f["home"] != f["away"], "Final is tied")
     for side in ("home","away"):
@@ -262,6 +266,10 @@ class Ledger:
                 require((candidate is not None) == (d["research"]["variant"]=="challenger"), "Challenger rule link mismatch")
         elif kind == "result":
             validate_result(d, stamp, predictions)
+            if "final_time_bounds" in d:
+                from archive_result_recovery import archive_result
+                derived=archive_result(self.root,d["game_id"],d["home_team"],d["away_team"],d["final_time_bounds"]["observation_id"])
+                require(encode(d)==encode(derived), "Bounded result must reproduce from immutable official archive")
         else:
             pred = self.rows["prediction"].get(d["prediction_id"])
             result = self.rows["result"].get(d["game_id"])

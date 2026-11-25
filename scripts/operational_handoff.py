@@ -30,7 +30,7 @@ def prior_results(ledger, teams, asof, limit=5):
             continue
         items.append({"game_id":gid,"home_team":r["home_team"],"away_team":r["away_team"],
                       "final_score":r["final_score"],"period_scores":r["period_scores"],
-                      "team_stats":r["team_stats"],"final_at_utc":r["final_at_utc"],
+                      "team_stats":r["team_stats"],"final_at_utc":r["final_at_utc"],"final_time_bounds":r.get("final_time_bounds"),
                       "result_recorded_at_utc":stamp,"source_references":r["source_references"],
                       "scope":"verified single-game observation; not a general team rule"})
     return sorted(items,key=lambda r:(r["final_at_utc"],r["game_id"]),reverse=True)[:limit]
@@ -86,7 +86,7 @@ def build_handoff(root,books,ledger,observations,forecasts,at):
             eligible=instant(t)<instant(r["actual_tipoff_utc"])
             fs=[f for f in forecasts if f["pregame_prediction_id"]==pid and
                 f["current_observation_id"] in observations and
-                instant(r["actual_tipoff_utc"])<=instant(f["generated_at_utc"])<instant(r["final_at_utc"])]
+                instant(r["actual_tipoff_utc"])<=instant(f["generated_at_utc"])<instant(r.get("final_time_bounds",{}).get("lower_utc",r["final_at_utc"]))]
             readback=[]
             if pid in reviews:
                 c=context(ledger,(p["home_team"],p["away_team"]),asof=at)
@@ -102,7 +102,7 @@ def build_handoff(root,books,ledger,observations,forecasts,at):
                 "tactical_causality":"requires evidence-based external AI review; not inferred by arithmetic"})
         if versions:
             audits[gid]={"result_receipt_utc":receipt,"final_score":r["final_score"],
-                         "actual_tipoff_utc":r["actual_tipoff_utc"],"final_at_utc":r["final_at_utc"],
+                         "actual_tipoff_utc":r["actual_tipoff_utc"],"final_at_utc":r["final_at_utc"],"final_time_bounds":r.get("final_time_bounds"),
                          "sources":r["source_references"],"versions":versions}
     return {"generated_at_utc":at,"mode":"external_ai_plus_free_deterministic_tools",
             "daily_coverage":days,"tasks":tasks,"pregame_contexts":contexts,"postgame_numeric_audits":audits,

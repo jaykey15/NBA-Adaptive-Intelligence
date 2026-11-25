@@ -660,6 +660,47 @@
           "type": "null"
         }
       ]
+    },
+    "final_time_bounds": {
+      "type": "object",
+      "description": "When exact game-end time is unavailable, final_at_utc is the verified upper bound, not an exact end timestamp. Only pregame eligibility uses the exact observed jumpball timestamp.",
+      "properties": {
+        "lower_utc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "upper_utc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "observation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tipoff_event_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lower_event_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "terminal_event_revision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "lower_utc",
+        "upper_utc",
+        "observation_id",
+        "tipoff_event_revision",
+        "lower_event_revision",
+        "terminal_event_revision"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
