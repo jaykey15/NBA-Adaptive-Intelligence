@@ -15,3 +15,6 @@ V1.1 预测还须填写 original_scenario_checks，对 A–F 分别写 verdict �
 
 ### Blowout Analysis 复盘
 逐项核验 expanded / normal / upset 条件与指标，区分真实实力、投篮随机性及阵容调整，记录实际单节、累计、最终分差。不得用赛果重估赛前概率。未输出概率不评分，不虚构数据。
+
+## V1.3.4 赛后采访与球队动态
+官方 Final 后分别检索双方教练及球员赛后发布会、球队公告、随队记者报道。按 review schema 的 media_intelligence 保存两队四渠道检索及实际找到的证据；对新模块预测每条 item_id 写 pregame_checks verdict、finding、source_ids。核对录像/BoxScore/PBP 能支持哪些陈述，不把教练赛后归因当作独立因果证据。未找到或未发布时如实记录，后续补充可入有来源且有有效期的知识记录，不修改冻结复盘。将下一场可检验的轮换/战术/伤病线索纳入知识；区分公开表态与推断、孤例与稳定规律。旧预测可选补充该字段，但不能回填赛前信息。

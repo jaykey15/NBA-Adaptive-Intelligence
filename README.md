@@ -154,3 +154,6 @@ The explicitly requested first private descriptive snapshot uses publisher-state
 新增三方向研究及 scripts/blowout.py。新正式预测必须包含 blowout_analysis，旧预测完全保留。尾部概率仅在同规则首次合格冻结预测的时间分割达到60/20/40最小样本且各事件验证和测试分别至少5正5负、优于历史无条件Brier时给出研究估计；分节另做区间覆盖验证。不自动激活正式模型。样本不足时所有数值为null。
 
 持续检查 `reports/blowout/latest.json`，区分新模块正式预测数量、合格完赛样本、数字概率与真实评分。60/20/40 为三个集合的最低数量，固定60/20/20日期分割通常需要约200场或更多；尾部类别不足时还要增加样本。重复滚动检查不代表独立复证，不自动激活规则。
+
+### V1.3.4 媒体情报与教练意图
+新预测的 media_intelligence 记录双方四类渠道检索、采访摘要、来源、时间、可观察指标及使用方式；关联复盘逐条核验。媒体证据保存于原有不可变 prediction/review bundle，下一场 context 和 handoff 回读 prior_media_intelligence。没有采访不等于没有风险，明确记录不可用。此模块没有自动爬取视频、付费新闻或定量情绪模型，实际取证由既有联网研究任务执行。历史冻结记录不变。

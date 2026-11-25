@@ -263,6 +263,8 @@ class Ledger:
             if kind == "review":
                 require(utc(d["reviewed_at_utc"]) >= utc(result[0]["final_at_utc"])
                         and utc(stamp) >= utc(result[1]), "Review predates final or result import")
+                from media_intelligence import validate as validate_media
+                validate_media(d,(pred[0]["home_team"],pred[0]["away_team"]),d["reviewed_at_utc"],"postgame",result[0]["final_at_utc"],pred[0])
                 require(set(d["hypothesis_checks"]) == {h["id"] for h in pred[0]["key_matchup_hypotheses"]}, "Unreviewed hypothesis")
                 if "research" in pred[0]:
                     require(set(d.get("original_scenario_checks",{}))==set(pred[0]["research"]["original_scenarios"]),
@@ -341,6 +343,8 @@ class Ledger:
                     validate_packet_reference(self.root,d,stamp)
                     from blowout import gate
                     gate(self,d)
+                    from media_intelligence import gate as media_gate
+                    media_gate(self,kind,d)
                     from livegame import rows
                     require(not any(o["game_id"]==d["game_id"] and o["game_status"] in (2,3)
                                     for o in rows(self.root/"live/observations")), "Observed actual start")
@@ -351,6 +355,9 @@ class Ledger:
                                 for x in ("postpon","cancel","suspend")), "Game unavailable for pregame freeze")
                         require(utc(g["scheduled_tipoff_utc"])==utc(d["scheduled_tipoff_utc"]) and
                                 (g["home_team"],g["away_team"])==(d["home_team"],d["away_team"]), "Schedule mismatch")
+            if kind == "review" and not self.synthetic:
+                from media_intelligence import gate as media_gate
+                media_gate(self,kind,d)
             if kind == "decision" and not self.synthetic:
                 from governance import verify_approval
                 verify_approval(d)

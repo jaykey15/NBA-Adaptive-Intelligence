@@ -2676,6 +2676,199 @@
         "distribution"
       ],
       "additionalProperties": false
+    },
+    "media_intelligence": {
+      "type": "object",
+      "properties": {
+        "teams": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "team": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "checks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "channel": {
+                      "enum": [
+                        "official_team",
+                        "league_media",
+                        "beat_reporting",
+                        "player_media"
+                      ]
+                    },
+                    "status": {
+                      "enum": [
+                        "found",
+                        "searched_no_relevant",
+                        "unavailable",
+                        "not_yet_released"
+                      ]
+                    },
+                    "query_or_page": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "checked_at_utc": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "Z$"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "channel",
+                    "status",
+                    "query_or_page",
+                    "checked_at_utc",
+                    "detail"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 4
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "speaker": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "role": {
+                      "enum": [
+                        "coach",
+                        "player",
+                        "team",
+                        "reporter"
+                      ]
+                    },
+                    "topic": {
+                      "enum": [
+                        "availability",
+                        "rotation",
+                        "tactics",
+                        "effort",
+                        "chemistry",
+                        "fatigue",
+                        "other"
+                      ]
+                    },
+                    "evidence_type": {
+                      "enum": [
+                        "direct_statement",
+                        "official_action",
+                        "attributed_reporting",
+                        "unverified"
+                      ]
+                    },
+                    "source_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "statement_summary": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "observed_at_utc": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "Z$"
+                    },
+                    "event_time_status": {
+                      "enum": [
+                        "confirmed",
+                        "uncertain"
+                      ]
+                    },
+                    "interpretation": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "application": {
+                      "enum": [
+                        "verified_fact",
+                        "conditional_hypothesis",
+                        "context_only"
+                      ]
+                    },
+                    "test_indicator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "speaker",
+                    "role",
+                    "topic",
+                    "evidence_type",
+                    "source_ids",
+                    "statement_summary",
+                    "observed_at_utc",
+                    "event_time_status",
+                    "interpretation",
+                    "application",
+                    "test_indicator"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "team",
+              "checks",
+              "items",
+              "summary"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2
+        },
+        "impact_summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "teams",
+        "impact_summary"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

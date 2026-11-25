@@ -32,6 +32,9 @@ def narrative(d):
         for q,x in dist["quarter_margin_distributions"].items():
             parts.append(q+" 单节="+show(x["single"])+"；累计="+show(x["cumulative"]))
         parts.append(dist["basis"])
+    if "media_intelligence" in d:
+        from media_intelligence import render_lines
+        parts.extend(render_lines(d["media_intelligence"]))
     return "\n\n".join(parts)
 
 
@@ -73,6 +76,8 @@ def validate_research(d):
     require(research["context_flags"]["favorite"] in (*teams,None), "Favorite not playing")
     from blowout import validate_structure
     validate_structure(d)
+    from media_intelligence import validate as validate_media
+    validate_media(d,teams,d["data_cutoff_utc"])
 
 
 def quality_report(d):

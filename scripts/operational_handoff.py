@@ -65,7 +65,7 @@ def build_handoff(root,books,ledger,observations,forecasts,at):
                 c=context(ledger,(g["home_team"],g["away_team"]),asof=at)
                 from warehouse import latest_packets
                 contexts[gid]={"match_packet":latest_packets(root).get(gid),"teams":[g["home_team"],g["away_team"]],"as_of_utc":at,
-                    "knowledge":c["knowledge"],"reviewed_cases":c["similar_reviewed_games"],
+                    "knowledge":c["knowledge"],"prior_media_intelligence":c["prior_media_intelligence"],"reviewed_cases":c["similar_reviewed_games"],
                     "recent_verified_games":c["recent_verified_games"],"source_audits":c["source_audits"],
                     "knowledge_entry_ids":[k["entry_id"] for k in c["knowledge"]],
                     "note":"Recheck current roster/injuries; past observations are not universal rules."}
