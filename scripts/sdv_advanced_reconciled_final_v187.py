@@ -16,7 +16,7 @@ from pace_efficiency import target
 from pace_efficiency_v187 import evaluate,EXCEPTIONS
 from sdv_venue_archive_v187 import acquire,scope,pdf_crosscheck
 from sdv_venue_labels_v187 import classify
-REPORT="reports/quantitative/sdv_advanced_final_v187_reconciled.json"
+REPORT="reports/quantitative/sdv_advanced_final_v187_reconciled_retry1.json"
 
 def season_rows(data):
     if "leagueSchedule" in data:
