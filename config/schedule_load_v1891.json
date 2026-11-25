@@ -1,0 +1,130 @@
+{
+  "version": "1.8.9.1",
+  "production_active": false,
+  "baseline": "interaction_without_efg",
+  "window": 30,
+  "half_life_days": 60,
+  "ridge_lambda": 20,
+  "variants": [
+    {
+      "id": "baseline",
+      "pace": [],
+      "ppp": []
+    },
+    {
+      "id": "pace_rest",
+      "pace": [
+        "rest"
+      ],
+      "ppp": []
+    },
+    {
+      "id": "ppp_rest",
+      "pace": [],
+      "ppp": [
+        "rest"
+      ]
+    },
+    {
+      "id": "both_rest",
+      "pace": [
+        "rest"
+      ],
+      "ppp": [
+        "rest"
+      ]
+    },
+    {
+      "id": "pace_density",
+      "pace": [
+        "density"
+      ],
+      "ppp": []
+    },
+    {
+      "id": "ppp_density",
+      "pace": [],
+      "ppp": [
+        "density"
+      ]
+    },
+    {
+      "id": "both_density",
+      "pace": [
+        "density"
+      ],
+      "ppp": [
+        "density"
+      ]
+    },
+    {
+      "id": "pace_all",
+      "pace": [
+        "rest",
+        "density",
+        "ot"
+      ],
+      "ppp": []
+    },
+    {
+      "id": "ppp_all",
+      "pace": [],
+      "ppp": [
+        "rest",
+        "density",
+        "ot"
+      ]
+    },
+    {
+      "id": "both_all",
+      "pace": [
+        "rest",
+        "density",
+        "ot"
+      ],
+      "ppp": [
+        "rest",
+        "density",
+        "ot"
+      ]
+    },
+    {
+      "id": "both_no_ot",
+      "pace": [
+        "rest",
+        "density"
+      ],
+      "ppp": [
+        "rest",
+        "density"
+      ]
+    },
+    {
+      "id": "both_interaction",
+      "pace": [
+        "rest",
+        "density",
+        "ot",
+        "interaction"
+      ],
+      "ppp": [
+        "rest",
+        "density",
+        "ot",
+        "interaction"
+      ]
+    }
+  ],
+  "selection": {
+    "season": 2024,
+    "objective": "equal quarters: relative pace MAE, mean relative two PPP MAEs, relative total MAE, relative margin MAE",
+    "tie": "frozen order",
+    "historical_test": 2025
+  },
+  "notes": [
+    "All 6150 admitted regular-season games count for schedule history, including excluded neutral and estimator exceptions. No playoff, preseason, player minutes, travel itinerary or actual fatigue measurements.",
+    "Rest days capped at 7, first regular-season appearance is separately flagged; unknown postseason workload not assumed known. Density counts prior games in preceding 4,7,14 calendar days, excluding current date. OT burden is prior seven-day extra team game minutes, not player workload.",
+    "Pace uses symmetric sums and absolute differences of side features, unweighted original ridge; PPP uses oriented team/opponent features, same weighted V1.8.9 baseline. No target-day outcomes or duration enter features.",
+    "2025-26 previously examined; historical exploration, no deployment or market linkage. No row-level stats or predictions retained."
+  ]
+}
