@@ -3492,6 +3492,77 @@
         "summary"
       ],
       "additionalProperties": false
+    },
+    "shadow_trial": {
+      "type": "object",
+      "description": "Functional-replacement shadow only; baseline independently frozen before challenger. No retroactive mapping fit.",
+      "properties": {
+        "baseline_prediction_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "removed_trace_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "mapping": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "normal",
+                "logistic"
+              ]
+            },
+            "scale": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "kind",
+            "scale"
+          ],
+          "additionalProperties": false
+        },
+        "coverage": {
+          "type": "object",
+          "properties": {
+            "both_240_minutes": {
+              "type": "boolean"
+            },
+            "replacement_function": {
+              "type": "boolean"
+            },
+            "last5_turnover_transition_two_point": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "both_240_minutes",
+            "replacement_function",
+            "last5_turnover_transition_two_point"
+          ],
+          "additionalProperties": false
+        },
+        "selection_reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "baseline_prediction_id",
+        "removed_trace_ids",
+        "mapping",
+        "coverage",
+        "selection_reason"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

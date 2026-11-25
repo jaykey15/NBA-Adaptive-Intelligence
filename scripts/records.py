@@ -264,6 +264,11 @@ class Ledger:
                 validate_research(d)
                 candidate = d["research"]["candidate_rule_id"]
                 require((candidate is not None) == (d["research"]["variant"]=="challenger"), "Challenger rule link mismatch")
+                if candidate=="functional-replacement-margin-v1":
+                    from shadow_trial import gate as shadow_gate
+                    shadow_gate(self,d,stamp)
+                else:
+                    require("shadow_trial" not in d,"Shadow trial metadata only for registered rule")
         elif kind == "result":
             validate_result(d, stamp, predictions)
             if "final_time_bounds" in d:

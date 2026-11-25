@@ -184,3 +184,5 @@ If final official box/PBP removes UTC timestamps, `scripts/archive_result_recove
 
 ### V1.6.2–V1.6.3 operational reliability and review
 See docs/operations-v162-v163.md, reports/automation/reliability.json and formal inbox receipts. Distinct-game coverage, expiring CAS claims, cross-date review backlog, bounded transient import retry, unique same-team diacritic matching, and prospective candidate trial. Production weights remain unchanged. Third-party permission is independently gated.
+
+Free source rights recheck: docs/source-rights-review-20261125.md. Import retries can be triggered through jobs/import-requests when explicitly retryable; registered shadow trial arithmetic can be independently reproduced via scripts/shadow_trial.py. No automatic production promotion.
