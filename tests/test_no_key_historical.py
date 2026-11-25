@@ -18,8 +18,11 @@ class NoKeyTest(unittest.TestCase):
         with self.assertRaises(ValueError):parse_rows([a,dict(b,matchup="DAL @ LAL")],2021,CFG)
     def test_excludes_cup_final_and_postseason(self):
         a,b=self.rows()
-        g,e=parse_rows([a,b,dict(a,game_id="0062100001"),dict(a,season_type="Playoffs")],2021,CFG)
-        self.assertEqual(len(g),1);self.assertEqual(e,{"non_regular_id":1,"non_regular":1})
+        g,e=parse_rows([a,b,dict(a,game_id="0062100001"),dict(a,game_id="0042100001",season_type="Playoffs")],2021,CFG)
+        self.assertEqual(len(g),1);self.assertEqual(e,{"non_regular_id":2})
+        with self.assertRaises(ValueError):parse_rows([dict(a,season_type="Playoffs"),b],2021,CFG)
+        g,_=parse_rows([dict(a,season_type="regular"),dict(b,season_type="regular")],2021,CFG)
+        self.assertEqual(len(g),1)
     def test_integer(self):
         self.assertEqual(exact_int(110.0),110)
         with self.assertRaises(ValueError):exact_int(110.1)

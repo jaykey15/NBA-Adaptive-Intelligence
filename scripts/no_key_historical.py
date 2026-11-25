@@ -29,12 +29,14 @@ def fetch(url,cap):
 def parse_rows(rows,y,cfg):
     grouped=defaultdict(list);excluded=Counter();seen=set()
     for x in rows:
-        if str(x["season_type"]).strip().lower()!="regular season":
-            excluded["non_regular"]+=1;continue
         ident=str(exact_int(x["game_id"])).zfill(10)
         require(len(ident)==10,"Invalid game identity")
+        label=str(x["season_type"]).strip().lower().replace("_"," ").replace("-"," ")
         if not ident.startswith("002"):
             excluded["non_regular_id"]+=1;continue
+        # NBA game ID 002 is the regular-season namespace. Preserve source label distribution separately.
+        require(ident[3:5]==str(y)[-2:],"Wrong NBA season ID")
+        require(label not in ("playoffs","playoff","preseason","pre season","all star","play in","playin"),"Regular ID conflicts with source label")
         t=team(x["team_abbreviation"]);m=str(x["matchup"])
         split=m.split(" vs. ") if " vs. " in m else m.split(" @ ")
         require(len(split)==2 and team(split[0])==t,"Unknown matchup label")
@@ -57,9 +59,11 @@ def load_asset(asset,limits,cfg,download=fetch):
     pf=pq.ParquetFile(io.BytesIO(raw))
     require(0<pf.metadata.num_rows<=limits["max_rows_per_asset"],"Row count outside bounds")
     require(set(COLS)<=set(pf.schema_arrow.names),"Source schema changed")
-    games,excluded=parse_rows(pf.read(columns=COLS).to_pylist(),asset["season"],cfg)
+    rows=pf.read(columns=COLS).to_pylist()
+    types=Counter(str(x["season_type"]) for x in rows)
+    games,excluded=parse_rows(rows,asset["season"],cfg)
     result=audit(games,asset["season"],cfg)
-    result.update(raw_team_rows=pf.metadata.num_rows,excluded=excluded,source=asset["url"],sha256=asset["sha256"],bytes=asset["bytes"])
+    result.update(raw_team_rows=pf.metadata.num_rows,source_season_type_counts=dict(types),excluded=excluded,source=asset["url"],sha256=asset["sha256"],bytes=asset["bytes"])
     return games,result
 
 def study(root=PROJECT,download=fetch):
