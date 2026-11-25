@@ -37,3 +37,6 @@ Q1首发对位、Q2衔接轮换、Q3调整、Q4体能及关键回合。给可观
 
 ## V1.3 强制赛前数据包
 预测前读取 `warehouse/index.json` 中本场 packets 条目，再读取对应 `match_packets/<game_id>/<sha256>.json`；核对球队、开球时间、生成时间、统计窗口、来源与覆盖状态。每份新正式预测必须在 source_references 中加入 source_id=PACKET，url 为该不可变文件的 GitHub blob/main 完整路径，covers 包含 research，retrieved_at_utc 为实际读取时间；research.sections.team_strength 必须明确写完整 SHA-256 和 coverage_status。不得把空数据包当作已经获得统计；若 degraded_no_approved_external_data，则明示该状态、逐项补充当前可核验数据及缺口。数据包超过36小时或缺失，触发仓库刷新并重试，不伪造回执。原有伤病、首发、球队身份及临场核验要求不变。按数据包四要素、球员日志、阵容及战术球员证据生成可观测假设。禁止使用单打等球员样本直接冒充全队战术效率。
+
+### V1.3.2 比赛状态与战术证据
+读取 fixture_context、schedule_features、shot_zone_profile、tactics_coverage、player_pair_evidence。主客场、背靠背及休息分组须展示样本量并核对最新赛程、实际时间和上场负荷；连续胜负只描述状态，结合对手强度、净效率、投篮回归和人员变化提出延续/反转两种假设。不得因连败直接提高胜率。球员搭档必须比较双人在场、仅A、仅B、均不在场四组回合及净效率，未调整交互差不得作为真实加成或直接加分；不足则说明。全部11种战术分别标记攻防可用性，球员样本不是全队PPP。投篮区域用实际出手数及分母，区分允许对手出手与防守对位。没有观测时保留unknown。数据包没有外部数据时不得称完整。

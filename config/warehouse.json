@@ -121,6 +121,33 @@
     "crosscheck": {
       "source": "boxscorelab",
       "url": "https://boxscorelab.com/downloads/2026-27-team-game-results.csv"
+    },
+    "shots": {
+      "source": "sportsdataverse",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_shots/shots_2027.parquet"
+    },
+    "game_lineups": {
+      "source": "sportsdataverse",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_game_lineups/nba_lineups_2027.parquet"
+    },
+    "possessions": {
+      "source": "sportsdataverse",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_possessions/nba_possessions_2027.parquet"
+    },
+    "metric_curves": {
+      "source": "sportsdataverse",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_metric_curves/metric_curves_2027.parquet"
     }
+  },
+  "free_results_provider": {
+    "name": "BALLDONTLIE",
+    "endpoint": "https://api.balldontlie.io/v1/games",
+    "terms": "https://www.balldontlie.io/terms.html",
+    "documentation": "https://docs.balldontlie.io/",
+    "status": "account_key_required",
+    "scope": "private basketball research; only free games endpoint",
+    "third_party_rights": "Provider grants rights it controls only; review section 11 before enabling",
+    "secret": "BALLDONTLIE_API_KEY",
+    "activation_variable": "NBA_BDL_ENABLED"
   }
 }

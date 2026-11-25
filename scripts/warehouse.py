@@ -138,7 +138,14 @@ def profile(data,pairs,t,cutoff_day):
         rr=[fields(r,("player_id","player_name","play_type","type_grouping","poss","poss_pct","ppp","percentile","gp","pts","efg_pct","tov_poss_pct","ft_poss_pct")) for r in rows if team(r.get("team_abbreviation"))==t]
         rr.sort(key=lambda r:-(number(r.get("poss")) or 0))
         tactics[key]={"player_rows":rr[:12],"covered_player_rows":len(rr),"scope":"qualifying players only; no team PPP or frequency inferred from incomplete player coverage"}
+    from warehouse_features import schedule_features,pair_evidence,shot_zones,tactics_coverage
+    eligible=[r for r in pairs if r["team"]==t]
+    ids_by_team={team(r["team_abbreviation"]):str(r["team_id"]) for r in data.get("team_log",[])}
     return {"team":t,"windows":windows(pairs,t),
+      "schedule_features":schedule_features(pairs,t),
+      "player_pair_evidence":pair_evidence(data.get("lineups",[]),tid),
+      "shot_zone_profile":shot_zones(data.get("shots",[]),tid,[str(r["game_id"]).zfill(10) for r in eligible],{str(r["game_id"]).zfill(10):ids_by_team.get(r["opponent"]) for r in eligible}),
+      "tactics_coverage":tactics_coverage(tactics),
       "official_season_advanced":advanced(data.get("team_advanced",[]),tid,("gp","off_rating","def_rating","net_rating","pace","oreb_pct","dreb_pct","tm_tov_pct","efg_pct","ts_pct","poss","ast_pct")),
       "official_season_fourfactors":advanced(data.get("team_fourfactors",[]),tid,("gp","efg_pct","fta_rate","tm_tov_pct","oreb_pct","opp_efg_pct","opp_fta_rate","opp_tov_pct","opp_oreb_pct")),
       "players_from_logs":player_rows,"player_season_advanced":player_adv,
@@ -190,6 +197,7 @@ def prepare_packet(g,profiles,manifest,at,missing,ledger=None,cutoff_day=None,in
       "coverage_status":"partial" if manifest else "degraded_no_approved_external_data",
       "missing_sources":missing,"home":h,"away":a,"four_factor_matchup":matchup(h,a),"recent_verified_results":prior,
       "injury_timeline":injury_timeline(injuries or [],g,at),
+      "matchup_requirements":{"venue":"Use designated home/away splits; exclude ambiguous venues.","rest":"Compare schedule dates and actual tip/end UTC; account for games not yet completed.","streak":"Assess opposition, margins, shooting and roster; no automatic reversal.","pairs":"Use four-cell contrast only as observational evidence; no automatic point bonus."},
       "injury_requirement":"Read current official injury report, verify full roster and starters; historical snapshots are not clearance to play.",
       "analysis_contract":["Compare season and recent windows with samples and definitions.","Use player and lineup roles to evaluate replacement minutes.","Use play-type player evidence for specific testable hypotheses; do not invent team PPP.","Distinguish observed, inferred and unknown. Recheck current injury and roster.","No market/trading integration."]}
 def packet_file(root,packet):
@@ -239,6 +247,12 @@ def build(root=PROJECT,download=False):
     ledger=Ledger(root).load()
     teams=read(root/"config/policy.json")["teams"]
     profiles={t:profile(data,pairs,t,cutoff_day) for t in teams}
+    from free_game_feed import optional_results
+    free_rows,free_state=optional_results(reg,at)
+    # Licensed free feed is a distinct result-only source; do not mix it with NBA IDs or fabricated box scores.
+    from warehouse_features import schedule_features
+    for t in teams:
+        profiles[t]["free_results_context"]=schedule_features(free_rows,t) if free_rows else None
     # Cross-check exact scores by team/date/opponent when optional second source is approved.
     if data.get("crosscheck") and pairs:
         c=defaultdict(list)
@@ -263,9 +277,13 @@ def build(root=PROJECT,download=False):
             if instant(g["scheduled_tipoff_utc"])-instant(at)>timedelta(days=3):continue
             if any(x in g["status_text"].lower() for x in ("cancel","postpon","suspend")):continue
             pkt=prepare_packet(g,profiles,manifest,at,missing,ledger,cutoff_day,data.get("injury",[]))
+            from zoneinfo import ZoneInfo
+            fixture_day=instant(g["scheduled_tipoff_utc"]).astimezone(ZoneInfo("America/New_York")).date().isoformat()
+            pkt["fixture_context"]={t:{"log_based":schedule_features(pairs,t,fixture_day),"free_result_based":schedule_features(free_rows,t,fixture_day) if free_rows else None} for t in (g["home_team"],g["away_team"])}
+            pkt["free_results_source"]=free_state
             packets[gid]=packet_file(root,pkt)
     index={"version":"1.3.0","generated_at_utc":at,"snapshot":"warehouse/snapshots/"+snap_id+".json","sources_available":list(manifest),
-           "sources_unavailable":missing,"paired_games":len(pairs)//2,"packets":packets,"gate":"required_for_new_production_forecasts",
+           "sources_unavailable":missing,"free_results_source":free_state,"paired_games":len(pairs)//2,"packets":packets,"gate":"required_for_new_production_forecasts",
            "mode":"permission_gated_private_noncommercial_research","limitations":"No upstream permission assumed; empty fields are unavailable, not zeros."}
     (root/"warehouse/index.json").write_bytes(encode(index))
     print(json.dumps({"generated_at":at,"packets":len(packets),"sources_available":len(manifest),"sources_unavailable":len(missing),"paired_games":len(pairs)//2,"snapshot":snap_id}))

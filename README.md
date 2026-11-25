@@ -141,3 +141,6 @@ quote 请求存入 market/quotes，含 game_id、market_id、观测时间、节�
 
 ## V1.3 结构化数据仓库（增量模块）
 `config/warehouse.json` 注册 SportsDataverse 和 BoxScore Lab 的实际下载地址；默认 permission_pending，只有记录了适用范围和可核验权限依据才能启用自动下载。`scripts/warehouse.py` 校验逐场双边比分、投篮与唯一性，生成赛季/15/10/5场及主客场窗口、球员日志、官方高级统计、五人阵容和球员战术证据。估算效率与官方口径分别保留。`warehouse/index.json` 定位最新不可变快照和 `match_packets`，每场研究必须实际读取并引用 SHA-256。授权未确认时仍生成明确降级的本场数据包，不产生虚构统计；实时伤病与首发必须另核验。`python scripts/warehouse.py --download` 仅下载获批准的数据源，需额外安装 requirements-warehouse.txt；无付费API。当前赛季配置为结束年2027，下一赛季需更新资产清单。此模块并非已验证的预测优势。
+
+### V1.3.2 情境特征
+新增日期型休息、主客场转换、连胜/连败、投篮区域和双人组合四格交互（未调整）的分析模块；仅在相应授权源有数据时填充。BALLDONTLIE 免费赛果适配器需要用户自己的免费 API key（GitHub Actions secret BALLDONTLIE_API_KEY）、变量 NBA_BDL_ENABLED=true 及对第三方权利的审核；默认不启用。绝不调用付费端点。赛前模板要求引用实际样本及缺失原因。连续胜负不自动产生预测反转，组合交互不等于因果效应。正式效果必须进行同场、同截止时点的前瞻配对比较，不能以处理测试代替预测验收。
