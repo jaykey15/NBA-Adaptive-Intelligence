@@ -32,3 +32,6 @@ Ten exact release assets verified through GitHub release API. No advanced statis
 
 ## V1.8.6.3 Hupu public-page feasibility
 Two historical game pages manually inspected; fixture/final scores matched NBA.com summaries, and team boxscore field coverage confirmed. Official full team box tables not exposed by retrieved text, so no advanced sample admission. Current Hupu user agreement sections 8.1 and 8.4 distinguish private noncommercial service use from unauthorized automated copying/downloads. NBA upstream restrictions remain. See reports/quantitative/hupu_feasibility_v1863.json. No new data-source approval or production integration.
+
+## V1.8.6.4 manual official scorer comparison
+Two previously chosen public Hupu game pages checked against NBA official final scorer PDF extracted text, not newly sampled or admitted advanced training data. PDF screenshot retrieval failed; text tables were readable. Distinguish player and team turnovers; one 3PA discrepancy persists. No bulk download, approval change, or model fit. See reports/quantitative/hupu_box_reconciliation_v1864.json.

@@ -1,11 +1,11 @@
 import sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from historical_quality import full_quality,sample_plan,reconcile,advanced_accept,canonical_digest
+from historical_quality import full_quality,sample_plan,reconcile,advanced_accept,canonical_digest,BOX_SCOPE
 C={"expected_seasons":[2025],"games_per_season":1,"teams_per_season":30,"games_per_team":82,"random_per_season":1,"extra_overtime":0,"required_fields":["pts","fga","fgm","fg3a","fg3m","fta","ftm","orb","drb","tov"]}
 def fixture(i=1,day="2025-10-21",duration=48):
     h={"pts":110,"fga":85,"fgm":40,"fg3a":30,"fg3m":10,"fta":23,"ftm":20,"orb":10,"drb":32,"tov":13}
-    return {"season":2025,"id":f"00225{i:05d}","day":day,"home":"ATL","away":"BOS","duration_minutes":duration,"home_box":h,"away_box":dict(h,pts=106,fgm=38)}
+    return {"season":2025,"id":f"00225{i:05d}","day":day,"home":"ATL","away":"BOS","duration_minutes":duration,"stat_scope":dict(BOX_SCOPE),"home_box":h,"away_box":dict(h,pts=106,fgm=38)}
 class QualityTests(unittest.TestCase):
     def test_full_incomplete(self):
         q=full_quality([fixture()],C);self.assertEqual(q["valid_games"],1);self.assertFalse(q["passed"])
@@ -23,6 +23,11 @@ class QualityTests(unittest.TestCase):
         self.assertTrue(reconcile([g],p,[ref],C)["passed"])
         self.assertFalse(reconcile([g],p,[],C)["passed"])
         r=dict(ref,home_box=dict(g["home_box"],fga=86));self.assertFalse(reconcile([g],p,[r],C)["passed"])
+    def test_scope_mismatch(self):
+        g=fixture();g["stat_scope"]["tov"]="player_box_sum"
+        self.assertEqual(full_quality([g],C)["valid_games"],0)
+        g=fixture();del g["stat_scope"]
+        self.assertEqual(full_quality([g],C)["valid_games"],0)
     def test_license_gate(self):
         with self.assertRaises(ValueError):advanced_accept([fixture()],[],C,1862,{},canonical_digest([fixture()]),canonical_digest([]))
 if __name__=="__main__":unittest.main()

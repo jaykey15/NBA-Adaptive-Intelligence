@@ -17,11 +17,16 @@ def identity(g):
     require(g["home"] in TEAMS and g["away"] in TEAMS and g["home"]!=g["away"],"Invalid team identity")
     d=date.fromisoformat(g["day"])
     require(date(g["season"],9,1)<=d<=date(g["season"]+1,5,31),"Date outside season")
+# Explicit convention for the box-based estimator, not exact official possessions.
+BOX_SCOPE={"fga":"player_box_sum","rebounds":"player_box_sum","tov":"team_total_including_nonplayer","duration":"verified_game_clock_minutes"}
+def validate_box_scope(g):
+    require(g.get("stat_scope")==BOX_SCOPE,"Missing or incompatible statistical definitions")
+
 def full_quality(games,c):
     errors=Counter();seen=set();daily=set();counts=Counter();team_counts=Counter();ots=Counter();valid=[]
     for g in games:
         try:
-            identity(g);y=g["season"]
+            identity(g);validate_box_scope(g);y=g["season"]
             require(y in c["expected_seasons"],"Unexpected season")
             require(g["id"] not in seen,"Duplicate game ID");seen.add(g["id"])
             for t in (g["home"],g["away"]):
@@ -57,6 +62,7 @@ def sample_plan(games,c,seed):
     return out
 
 def official_reference(g,ref,fields):
+    validate_box_scope(g);validate_box_scope(ref)
     require(ref["id"]==g["id"],"Reference identity mismatch")
     require(re.match(r"^https://www\.nba\.com/(game|stats/game)/",ref["source_url"]) and g["id"] in ref["source_url"],"Reference official game URL required")
     require(utc(ref["retrieved_at_utc"])<=utc(now()),"Future reference time")
