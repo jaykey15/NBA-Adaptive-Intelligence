@@ -4,7 +4,6 @@ Same model definitions as pace_efficiency.learn; one ridge fit per calendar day.
 from collections import defaultdict, Counter
 from statistics import fmean
 from math import sqrt
-import numpy as np
 from records import require
 from pace_efficiency import target, box, decompose
 from evaluation import paired_delta
@@ -27,11 +26,13 @@ def target_exception(g):
                     final_total=h["pts"]+a["pts"],overtime_minutes=g["duration_minutes"]-48)
 
 def ridge(x,y,lam):
+    import numpy as np
     x=np.asarray(x,dtype=float); y=np.asarray(y,dtype=float)
     x=np.column_stack([np.ones(len(x)),x]); d=np.eye(x.shape[1])*lam; d[0,0]=0
     return np.linalg.solve(x.T@x+d,x.T@y)
 
 def replay(games,c,include_exceptions=False):
+    import numpy as np
     grouped=defaultdict(list); past=[]; hist=defaultdict(list); rows=[]; fits=0
     for g in games:
         if g["venue_type"]!="home_court" or (g["id"] in EXCEPTIONS and not include_exceptions):continue
