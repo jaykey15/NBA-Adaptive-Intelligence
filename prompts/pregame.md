@@ -60,3 +60,5 @@ V1.4 媒体时段门禁：每队另有 phase_checks，四项 previous_game_postg
 
 ### Evidence lifecycle
 执行全生命周期证据契约 `prompts/evidence_lifecycle.md`，并在数据准备阶段执行 `prompts/knowledge_reuse.md`。临场复核另读 `prompts/pretip.md`。
+
+V1.4.2 Player Role Transition: 每场必须读 prompts/player_role_transition.md，输出双方七类角色 role_transition，并关联 evidence_trace、媒体情报及三种比赛情景。

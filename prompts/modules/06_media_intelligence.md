@@ -6,3 +6,5 @@ V1.4 temporal coverage: both teams must include phase_checks for previous_game_p
 
 ### Evidence lifecycle
 For every actual media item create an evidence_trace link (including no_change/context_only); state the decision affected, what is not established, and the postgame check. At pretip compare new evidence to the prior frozen version; after Final follow postgame.md. No interview is fabricated for coverage.
+
+V1.4.2 Player Role Transition: Explicitly search coach/player statements about initiation hierarchy, pick-and-roll, off-ball, defense and development; distinguish intention and execution.

@@ -27,3 +27,5 @@ V1.4.1：读取本版本 evidence_trace.items，逐 id 完成 evidence_review.ch
 
 ### Evidence lifecycle
 执行 `prompts/evidence_lifecycle.md` 与 `prompts/knowledge_reuse.md` 的归档和回读要求。优先复用真实赛中阶段报告及当时观测；不得将缺采当作支持。
+
+V1.4.2 Player Role Transition: 对含 role_transition 的冻结预测，逐项填写 role_transition_review，分别核验角色执行与影响，遵守 player_role_transition.md。旧版仅记录可溯源遗漏，不回填。
