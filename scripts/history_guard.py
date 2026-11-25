@@ -15,6 +15,8 @@ def protected(path):
     parts = path.split("/")
     if parts[:2] in (["live","observations"],["live","events"],["live","forecasts"],["jobs","decisions"],["schedules","revisions"]):
         return len(parts)>=3
+    if parts[0]=="match_packets" or parts[:2]==["warehouse","snapshots"]:
+        return len(parts)>=3
     if parts[0] in ("predictions","results","reviews"):
         return len(parts) >= 3
     if parts[:2] in (["evolution","candidates"],["evolution","studies"],["evolution","decisions"],["market","quotes"],["reports","source-audits"]):

@@ -138,3 +138,6 @@ quote 请求存入 market/quotes，含 game_id、market_id、观测时间、节�
 - Final 已显示但正式赛果尚未通过核验的预测场次，在 72 小时有界窗口内持续重试。导入成功立即更新任务和交接报告，避免必须等待下一次采集。
 - 禁用付费 API 研究路径；工作流不读取 API 密钥。ChatGPT 既有每日及小时任务为外部研究执行者；小时任务发现有应处理比赛且心跳超过阈值时，若无正在运行的采集任务，则通过独立 jobs/requests 请求触发一次恢复。GitHub Actions 使用量受账户额度限制；无秒级或永不中断保证。
 - 历史回放必须显式选择，恢复请求只采集当前可见数据，不补造过去的赛中节点。
+
+## V1.3 结构化数据仓库（增量模块）
+`config/warehouse.json` 注册 SportsDataverse 和 BoxScore Lab 的实际下载地址；默认 permission_pending，只有记录了适用范围和可核验权限依据才能启用自动下载。`scripts/warehouse.py` 校验逐场双边比分、投篮与唯一性，生成赛季/15/10/5场及主客场窗口、球员日志、官方高级统计、五人阵容和球员战术证据。估算效率与官方口径分别保留。`warehouse/index.json` 定位最新不可变快照和 `match_packets`，每场研究必须实际读取并引用 SHA-256。授权未确认时仍生成明确降级的本场数据包，不产生虚构统计；实时伤病与首发必须另核验。`python scripts/warehouse.py --download` 仅下载获批准的数据源，需额外安装 requirements-warehouse.txt；无付费API。当前赛季配置为结束年2027，下一赛季需更新资产清单。此模块并非已验证的预测优势。

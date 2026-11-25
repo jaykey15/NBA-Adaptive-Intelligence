@@ -337,6 +337,8 @@ class Ledger:
                 require(d["system_version"] in POLICY["readable_prediction_versions"] and d["rule_version"] == POLICY["rule_version"], "Inactive version")
                 require(d["game_id"] not in self.rows["result"], "Game already completed")
                 if not self.synthetic:
+                    from warehouse import validate_packet_reference
+                    validate_packet_reference(self.root,d,stamp)
                     from livegame import rows
                     require(not any(o["game_id"]==d["game_id"] and o["game_status"] in (2,3)
                                     for o in rows(self.root/"live/observations")), "Observed actual start")

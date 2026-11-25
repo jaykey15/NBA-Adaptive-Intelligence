@@ -34,3 +34,6 @@ Q1首发对位、Q2衔接轮换、Q3调整、Q4体能及关键回合。给可观
 
 ### 外部调度交接
 读取 reports/automation/handoff.json 中本场 pregame_contexts（包括已核验且在截止前入库的赛果、有效知识和复盘）。交接是缓存，需与当前 main 的 context_index 和最新回执核对，过期时直接读取原始条目。在报告明确列出实际使用的知识 entry_id 和历史 game_id，若为空如实记录。覆盖全部赛程，不把执行时间不足或暂时网络故障当成数据不足弃判。
+
+## V1.3 强制赛前数据包
+预测前读取 `warehouse/index.json` 中本场 packets 条目，再读取对应 `match_packets/<game_id>/<sha256>.json`；核对球队、开球时间、生成时间、统计窗口、来源与覆盖状态。每份新正式预测必须在 source_references 中加入 source_id=PACKET，url 为该不可变文件的 GitHub blob/main 完整路径，covers 包含 research，retrieved_at_utc 为实际读取时间；research.sections.team_strength 必须明确写完整 SHA-256 和 coverage_status。不得把空数据包当作已经获得统计；若 degraded_no_approved_external_data，则明示该状态、逐项补充当前可核验数据及缺口。数据包超过36小时或缺失，触发仓库刷新并重试，不伪造回执。原有伤病、首发、球队身份及临场核验要求不变。按数据包四要素、球员日志、阵容及战术球员证据生成可观测假设。禁止使用单打等球员样本直接冒充全队战术效率。

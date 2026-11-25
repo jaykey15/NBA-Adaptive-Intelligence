@@ -63,7 +63,8 @@ def build_handoff(root,books,ledger,observations,forecasts,at):
             # Context packets are prepared for every not-yet-started matchup, even before its job is due.
             if asof<instant(g["scheduled_tipoff_utc"]) and g.get("status_code") not in (2,3):
                 c=context(ledger,(g["home_team"],g["away_team"]),asof=at)
-                contexts[gid]={"teams":[g["home_team"],g["away_team"]],"as_of_utc":at,
+                from warehouse import latest_packets
+                contexts[gid]={"match_packet":latest_packets(root).get(gid),"teams":[g["home_team"],g["away_team"]],"as_of_utc":at,
                     "knowledge":c["knowledge"],"reviewed_cases":c["similar_reviewed_games"],
                     "recent_verified_games":c["recent_verified_games"],"source_audits":c["source_audits"],
                     "knowledge_entry_ids":[k["entry_id"] for k in c["knowledge"]],
