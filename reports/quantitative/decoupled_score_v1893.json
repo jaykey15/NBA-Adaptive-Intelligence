@@ -1,0 +1,3029 @@
+{
+  "admission": {
+    "canonical_corrected_games_sha256": "1295409dbc711dc89eee03fe9187d1f59dc1240b1a8236e88513850d6f69add1",
+    "excluded_neutral": 16,
+    "excluded_primary_estimator_exceptions": [
+      "0022100954",
+      "0022400460"
+    ],
+    "policy": "Original 12 threshold unchanged; separate exception-aware experiment; no general registry expansion",
+    "protocol": {
+      "comparisons": [
+        "league_mean",
+        "raw_team_average",
+        "opponent_adjusted_team_effects"
+      ],
+      "efficiency": "team points per shared estimated possession",
+      "future_blocks": [
+        "offensive and defensive four factors",
+        "pre-tip expected player role and minutes",
+        "lineup and play-type interaction"
+      ],
+      "minimum_fit_games": 100,
+      "minimum_prior_team_games": 10,
+      "overtime": "separate observed extra periods; model predicts 48-minute regulation-equivalent scoring rate, not final overtime-inclusive distribution",
+      "pace": "average of team estimated possessions per 48 regulation-equivalent minutes; box approximation FGA+.44FTA-ORB+TOV",
+      "primary": [
+        "pace_mae",
+        "home_ppp_mae",
+        "away_ppp_mae",
+        "regulation_equivalent_total_mae"
+      ],
+      "promotion": "No production changes; future authorized data and independent validation required",
+      "ridge_lambda": 20,
+      "rolling_window_games": 30,
+      "training_dates": "earlier dates only; no same-day labels; do not use realized opponent, player minutes or current-game box as features",
+      "unit": "game"
+    },
+    "raw_file_scope": "sdv-fixed-five-seasons-advanced-audit-v1868",
+    "reference_receipt_digest": "91228a899e917605338869ee41fe47cd7d30b8bdb54efcf366bcf9b5b2d46281",
+    "sample_matches_after_overlay": 60,
+    "status": "accepted_for_isolated_v187_research_only"
+  },
+  "advanced_training_games": 5975,
+  "audit_sha256": "6cf76baf2505d03b3552d4603e025bdacfe932c937823315a37d34655cb5e63c",
+  "checked_at_utc": "2026-11-25T18:36:24.442587Z",
+  "correction": {
+    "field": "IND.tov",
+    "id": "0022200323",
+    "official_final_box_value": 16,
+    "raw_asset_unchanged": true,
+    "reference_standard": "official scorer final-box total turnovers",
+    "references": [
+      {
+        "page": 1,
+        "retrieved_at_utc": "2026-11-25T18:08:53.914850Z",
+        "sha256": "7c185ec063450604f6c0259ad8ce45dd22927d1c479e4cd7d851a910bfb2e342",
+        "source_url": "https://statsdmz.nba.com/pdfs/20221130/20221130_INDSAC.pdf"
+      },
+      {
+        "page": 1,
+        "retrieved_at_utc": "2026-11-25T18:08:54.177862Z",
+        "sha256": "5dde2a49524215b02d41d308eb2bb2d2ddc83b122fbd4fe5329b2a35e7f260a2",
+        "source_url": "https://statsdmz.nba.com/pdfs/20221130/20221130_INDSAC_book.pdf"
+      }
+    ],
+    "source_value": 15,
+    "status": "official_final_box_overlay_verified_two_pdf_copies"
+  },
+  "diagnostics_parent_sha256": "d6fcbc3b8ce830f343dc9222da9b7ce00676564ec5779961be7909ab3921c3d1",
+  "dynamic_parent_sha256": "bac6e6a8f71be0cdd3c3e59c75896e76ae95933e82cffbd7aa2bd1d91d2e59d2",
+  "elo_parent_sha256": "e4e271d7c102273928452ba01f3d3878d03851b8e6e6db3b60237079ba6ef441",
+  "estimator_exceptions": [
+    {
+      "id": "0022100954",
+      "reason": "Unreconciled possession estimates"
+    },
+    {
+      "id": "0022400460",
+      "reason": "Unreconciled possession estimates"
+    }
+  ],
+  "experiment_sha256": "80d603083437de61b44ee16406bfb158107c40a2d2e08006a41e0b4e2d664321",
+  "four_factors_parent_sha256": "a90bd996c19027b10845301d3c27ef5bfc74e172dcada2c5f5efed5ad3f4cbd0",
+  "original_fields_matched": 1319,
+  "original_matches": 59,
+  "parent_receipt_sha256": "4d194c56e21d536050ac267ef0a3eae9ca8d69ee82bd3decc1d91a90284b5c86",
+  "post_overlay_quality": {
+    "coverage": {
+      "2021": {
+        "complete": false,
+        "max_team_games": 82,
+        "min_team_games": 81,
+        "overtime_games": 58,
+        "teams": 30,
+        "valid_games": 1229
+      },
+      "2022": {
+        "complete": true,
+        "max_team_games": 82,
+        "min_team_games": 82,
+        "overtime_games": 79,
+        "teams": 30,
+        "valid_games": 1230
+      },
+      "2023": {
+        "complete": true,
+        "max_team_games": 82,
+        "min_team_games": 82,
+        "overtime_games": 59,
+        "teams": 30,
+        "valid_games": 1230
+      },
+      "2024": {
+        "complete": false,
+        "max_team_games": 82,
+        "min_team_games": 81,
+        "overtime_games": 60,
+        "teams": 30,
+        "valid_games": 1229
+      },
+      "2025": {
+        "complete": true,
+        "max_team_games": 82,
+        "min_team_games": 82,
+        "overtime_games": 54,
+        "teams": 30,
+        "valid_games": 1230
+      }
+    },
+    "errors": {
+      "Unreconciled possession estimates": 2
+    },
+    "input_games": 6150,
+    "passed": false,
+    "valid_games": 6148
+  },
+  "production_active": false,
+  "raw_digest": "ec102f45af032f64f0b4a21b93e59fc7c3bf301e5263d224c0a245aae33ef3ee",
+  "raw_games": 6150,
+  "raw_rows_persisted": 0,
+  "sample_sha256": "b30e5d0ffd453433d9bc20c48e905a483d746cb1c5be0a0e0238113bf3a98001",
+  "schedule_parent_sha256": "ea4cc3d715c8b7f1b72a35b615ba780a5f5586cb610339abec2034d1f82e7e3b",
+  "scope_id": "sdv-fixed-five-seasons-advanced-audit-v1868",
+  "statistical_gate": {
+    "arithmetic_pass_except_two": true,
+    "corrected_sample_matches": 60,
+    "exception_evidence_ok": true
+  },
+  "status": "historical_decoupled_score_complete",
+  "training": {
+    "baseline_reproduced": true,
+    "candidate_count": 10,
+    "controlled_comparisons": {
+      "split_both_points_minus_split_margin_points": {
+        "away_ppp": {
+          "ci95": [
+            -0.0002155199760528307,
+            0.0008760426345988627
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": 0.00033458002937762296
+        },
+        "away_score": {
+          "ci95": [
+            -0.09879899573306819,
+            0.02076330546370734
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": -0.03883902582778664
+        },
+        "home_ppp": {
+          "ci95": [
+            -4.527127967064241e-05,
+            0.0011077120292761254
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": 0.0005163430469126856
+        },
+        "home_score": {
+          "ci95": [
+            -0.06922002223892446,
+            0.04464135614617357
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": -0.01282941070907014
+        },
+        "margin": {
+          "ci95": [
+            -9.133494680317077e-17,
+            3.65190111653351e-16
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": 1.2978280581740606e-16
+        },
+        "total": {
+          "ci95": [
+            -0.19233434940447797,
+            0.0353946344180573
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": -0.0784061557011346
+        }
+      },
+      "split_elo_minus_coupled_elo": {
+        "away_ppp": {
+          "ci95": [
+            -0.00042412380832317954,
+            4.1852171650398104e-05
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": -0.00019683263746600178
+        },
+        "away_score": {
+          "ci95": [
+            -0.04431011491035556,
+            0.0034412224817484192
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": -0.020398845094647622
+        },
+        "home_ppp": {
+          "ci95": [
+            -0.00031753181712130114,
+            0.00021281464884385196
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": -4.985184140039315e-05
+        },
+        "home_score": {
+          "ci95": [
+            -0.04348591842130834,
+            0.006781294725283203
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": -0.01810650702044587
+        },
+        "margin": {
+          "ci95": [
+            -0.05878168417995757,
+            0.009066285915110835
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": -0.025963441723260504
+        },
+        "total": {
+          "ci95": [
+            -0.02129022675969215,
+            0.04502901105606115
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": 0.011184597116053362
+        }
+      },
+      "split_margin_points_minus_split_ppp": {
+        "away_ppp": {
+          "ci95": [
+            -5.966121877802238e-05,
+            3.717010486190713e-05
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": -9.416992201010472e-06
+        },
+        "away_score": {
+          "ci95": [
+            -0.006966020703285279,
+            0.003339707333642457
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": -0.0017724977416087057
+        },
+        "home_ppp": {
+          "ci95": [
+            -2.5918838209778654e-05,
+            7.701817442867056e-05
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": 2.5980803095232543e-05
+        },
+        "home_score": {
+          "ci95": [
+            -0.00284329015512794,
+            0.008433490551919618
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": 0.002998490764202186
+        },
+        "margin": {
+          "ci95": [
+            -0.015145172773473792,
+            0.007947477872056692
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": -0.003093653052547322
+        },
+        "total": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": 0.0
+        }
+      },
+      "split_ppp_minus_coupled": {
+        "away_ppp": {
+          "ci95": [
+            -0.0004137680763289513,
+            2.6091365691272265e-05
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": -0.00019783618671983505
+        },
+        "away_score": {
+          "ci95": [
+            -0.04261244132157289,
+            0.004186651118551981
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": -0.018566684737145327
+        },
+        "home_ppp": {
+          "ci95": [
+            -0.0003174879689774419,
+            0.00019694243299158426
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": -5.405192852170636e-05
+        },
+        "home_score": {
+          "ci95": [
+            -0.03694688173995691,
+            0.012674035974647248
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": -0.011957911101175334
+        },
+        "margin": {
+          "ci95": [
+            -0.05765267954286035,
+            0.011564310763229552
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": -0.025011986015417136
+        },
+        "total": {
+          "ci95": [
+            -0.022836882496728786,
+            0.040254506035005966
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": 0.00844054593387327
+        }
+      },
+      "split_specialized_minus_split_ppp": {
+        "away_ppp": {
+          "ci95": [
+            -0.00013161036699064422,
+            0.00015905683964512226
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": 2.1031434358250338e-05
+        },
+        "away_score": {
+          "ci95": [
+            -0.002837560492479845,
+            0.03294621662376711
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": 0.01590994382794486
+        },
+        "home_ppp": {
+          "ci95": [
+            -7.118977440802974e-06,
+            0.00031231275613291456
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": 0.0001484963747026159
+        },
+        "home_score": {
+          "ci95": [
+            0.004447355282870838,
+            0.03786154970500499
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": 0.020997230887564052
+        },
+        "margin": {
+          "ci95": [
+            -5.70140732296587e-16,
+            -1.4680635036365706e-18
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": -2.784167454406923e-16
+        },
+        "total": {
+          "ci95": [
+            0.03080968562969186,
+            0.10761088507004028
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": 0.0694589008796646
+        }
+      },
+      "split_specialized_points_minus_split_both_points": {
+        "away_ppp": {
+          "ci95": [
+            -0.0001308967454798612,
+            0.00038836587418597654
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": 0.00012396753316886518
+        },
+        "away_score": {
+          "ci95": [
+            -0.030744359851039408,
+            0.03844549297157293
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": 0.002971813197874669
+        },
+        "home_ppp": {
+          "ci95": [
+            -0.00028728721272816197,
+            0.00042827630353755236
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": 6.554686933163063e-05
+        },
+        "home_score": {
+          "ci95": [
+            -0.049427676823523566,
+            0.026066034988983532
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": -0.01160101552530481
+        },
+        "margin": {
+          "ci95": [
+            -1.7940761096187068e-16,
+            2.2406486187637567e-16
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": 2.6826613492983376e-17
+        },
+        "total": {
+          "ci95": [
+            -0.12987729400676237,
+            0.02492152313094658
+          ],
+          "days": 163,
+          "n": 1225,
+          "value": -0.050926578802659515
+        }
+      }
+    },
+    "development_metrics": {
+      "coupled": {
+        "away_ppp": {
+          "bias": -0.003081653811762359,
+          "mae": 0.08641569977857974,
+          "n": 2454,
+          "rmse": 0.10835792766948518
+        },
+        "away_score": {
+          "bias": -0.11472903488921546,
+          "mae": 8.789499495733063,
+          "n": 2454,
+          "rmse": 11.114632140198234
+        },
+        "home_ppp": {
+          "bias": -0.0023897881744415045,
+          "mae": 0.08525380188654211,
+          "n": 2454,
+          "rmse": 0.10699092633850957
+        },
+        "home_score": {
+          "bias": -0.09741311832445372,
+          "mae": 9.021525585466105,
+          "n": 2454,
+          "rmse": 11.338368784898611
+        },
+        "margin": {
+          "bias": 0.017315916564761943,
+          "mae": 10.647441275263661,
+          "n": 2454,
+          "rmse": 13.598574718100783
+        },
+        "total": {
+          "bias": -0.2121421532136691,
+          "mae": 14.175055865153844,
+          "n": 2454,
+          "rmse": 17.868018196342085
+        }
+      },
+      "coupled_elo": {
+        "away_ppp": {
+          "bias": -0.003039862995424555,
+          "mae": 0.08654148239217346,
+          "n": 2454,
+          "rmse": 0.10859171656191459
+        },
+        "away_score": {
+          "bias": -0.11050120989458959,
+          "mae": 8.801174790472846,
+          "n": 2454,
+          "rmse": 11.13008532439349
+        },
+        "home_ppp": {
+          "bias": -0.0024619863574209828,
+          "mae": 0.08512229788710077,
+          "n": 2454,
+          "rmse": 0.10684539610237694
+        },
+        "home_score": {
+          "bias": -0.10473777494382709,
+          "mae": 9.018053013264137,
+          "n": 2454,
+          "rmse": 11.332194226019102
+        },
+        "margin": {
+          "bias": 0.005763434950762466,
+          "mae": 10.660147086129006,
+          "n": 2454,
+          "rmse": 13.61482409390531
+        },
+        "total": {
+          "bias": -0.21523898483841664,
+          "mae": 14.17490501089384,
+          "n": 2454,
+          "rmse": 17.867048315293026
+        }
+      },
+      "orthogonal_shared": {
+        "away_ppp": {
+          "bias": -0.003081653811762339,
+          "mae": 0.08641569977857977,
+          "n": 2454,
+          "rmse": 0.10835792766948524
+        },
+        "away_score": {
+          "bias": -0.11472903488921384,
+          "mae": 8.789499495733065,
+          "n": 2454,
+          "rmse": 11.114632140198239
+        },
+        "home_ppp": {
+          "bias": -0.0023897881744414057,
+          "mae": 0.08525380188654205,
+          "n": 2454,
+          "rmse": 0.1069909263385096
+        },
+        "home_score": {
+          "bias": -0.09741311832444367,
+          "mae": 9.021525585466101,
+          "n": 2454,
+          "rmse": 11.338368784898611
+        },
+        "margin": {
+          "bias": 0.01731591656477035,
+          "mae": 10.647441275263665,
+          "n": 2454,
+          "rmse": 13.598574718100789
+        },
+        "total": {
+          "bias": -0.21214215321365748,
+          "mae": 14.175055865153853,
+          "n": 2454,
+          "rmse": 17.868018196342085
+        }
+      },
+      "split_both_points": {
+        "away_ppp": {
+          "bias": -0.003011061284008428,
+          "mae": 0.08657010022531873,
+          "n": 2454,
+          "rmse": 0.10857234226685282
+        },
+        "away_score": {
+          "bias": -0.1051904850240344,
+          "mae": 8.771725326114604,
+          "n": 2454,
+          "rmse": 11.060115467946426
+        },
+        "home_ppp": {
+          "bias": -0.0019385498380765898,
+          "mae": 0.08550172493262075,
+          "n": 2454,
+          "rmse": 0.10722877342575222
+        },
+        "home_score": {
+          "bias": -0.04980508506016154,
+          "mae": 8.991339822712533,
+          "n": 2454,
+          "rmse": 11.29111133057665
+        },
+        "margin": {
+          "bias": 0.055385399963872865,
+          "mae": 10.666549932427936,
+          "n": 2454,
+          "rmse": 13.619519858179792
+        },
+        "total": {
+          "bias": -0.15499557008419593,
+          "mae": 14.064180720630766,
+          "n": 2454,
+          "rmse": 17.723977468960367
+        }
+      },
+      "split_elo": {
+        "away_ppp": {
+          "bias": -0.0029018992791516713,
+          "mae": 0.08664196392643085,
+          "n": 2454,
+          "rmse": 0.10867231196403204
+        },
+        "away_score": {
+          "bias": -0.09622269156484149,
+          "mae": 8.817518292862376,
+          "n": 2454,
+          "rmse": 11.136994718798906
+        },
+        "home_ppp": {
+          "bias": -0.002416337986065875,
+          "mae": 0.0851579568868917,
+          "n": 2454,
+          "rmse": 0.10690381801057651
+        },
+        "home_score": {
+          "bias": -0.09956364218989618,
+          "mae": 9.019330993390115,
+          "n": 2454,
+          "rmse": 11.337746108495358
+        },
+        "margin": {
+          "bias": -0.0033409506250547537,
+          "mae": 10.688110439658393,
+          "n": 2454,
+          "rmse": 13.636906646056303
+        },
+        "total": {
+          "bias": -0.19578633375473764,
+          "mae": 14.175951813128744,
+          "n": 2454,
+          "rmse": 17.865862797560553
+        }
+      },
+      "split_margin_points": {
+        "away_ppp": {
+          "bias": -0.0031953743555746894,
+          "mae": 0.08648984406081747,
+          "n": 2454,
+          "rmse": 0.10841864439568015
+        },
+        "away_score": {
+          "bias": -0.125585866859305,
+          "mae": 8.802229093384934,
+          "n": 2454,
+          "rmse": 11.117882235474411
+        },
+        "home_ppp": {
+          "bias": -0.0021228629096428503,
+          "mae": 0.08529145896215144,
+          "n": 2454,
+          "rmse": 0.10705994207838482
+        },
+        "home_score": {
+          "bias": -0.07020046689543187,
+          "mae": 9.027657950937765,
+          "n": 2454,
+          "rmse": 11.346051380653465
+        },
+        "margin": {
+          "bias": 0.05538539996387303,
+          "mae": 10.666549932427936,
+          "n": 2454,
+          "rmse": 13.619519858179792
+        },
+        "total": {
+          "bias": -0.19578633375473686,
+          "mae": 14.175951813128744,
+          "n": 2454,
+          "rmse": 17.865862797560553
+        }
+      },
+      "split_points_elo": {
+        "away_ppp": {
+          "bias": -0.0029499274390140133,
+          "mae": 0.08670947935692065,
+          "n": 2454,
+          "rmse": 0.10881494209650375
+        },
+        "away_score": {
+          "bias": -0.09899464697014526,
+          "mae": 8.785288072538627,
+          "n": 2454,
+          "rmse": 11.07649658397935
+        },
+        "home_ppp": {
+          "bias": -0.0019996836830710103,
+          "mae": 0.08536716104357593,
+          "n": 2454,
+          "rmse": 0.1070915054477584
+        },
+        "home_score": {
+          "bias": -0.0560009231140509,
+          "mae": 8.983992150764768,
+          "n": 2454,
+          "rmse": 11.28609114669352
+        },
+        "margin": {
+          "bias": 0.04299372385609434,
+          "mae": 10.684203324181476,
+          "n": 2454,
+          "rmse": 13.637810769054743
+        },
+        "total": {
+          "bias": -0.15499557008419612,
+          "mae": 14.064180720630766,
+          "n": 2454,
+          "rmse": 17.723977468960367
+        }
+      },
+      "split_ppp": {
+        "away_ppp": {
+          "bias": -0.0029588990091364746,
+          "mae": 0.08648906672133835,
+          "n": 2454,
+          "rmse": 0.10842202069224309
+        },
+        "away_score": {
+          "bias": -0.10200054934172621,
+          "mae": 8.803049567175798,
+          "n": 2454,
+          "rmse": 11.119778151945367
+        },
+        "home_ppp": {
+          "bias": -0.002359338256081065,
+          "mae": 0.08528740733058002,
+          "n": 2454,
+          "rmse": 0.10705965522338441
+        },
+        "home_score": {
+          "bias": -0.09378578441301065,
+          "mae": 9.02482475814891,
+          "n": 2454,
+          "rmse": 11.344712645194754
+        },
+        "margin": {
+          "bias": 0.008214764928715338,
+          "mae": 10.671686113889425,
+          "n": 2454,
+          "rmse": 13.620385045944497
+        },
+        "total": {
+          "bias": -0.19578633375473686,
+          "mae": 14.175951813128744,
+          "n": 2454,
+          "rmse": 17.865862797560553
+        }
+      },
+      "split_specialized": {
+        "away_ppp": {
+          "bias": -0.0024096707466453623,
+          "mae": 0.08642917148281155,
+          "n": 2454,
+          "rmse": 0.10838349952458254
+        },
+        "away_score": {
+          "bias": -0.043982759190087324,
+          "mae": 8.776418130894585,
+          "n": 2454,
+          "rmse": 11.089580283189528
+        },
+        "home_ppp": {
+          "bias": -0.0018101099935899502,
+          "mae": 0.08522952301306617,
+          "n": 2454,
+          "rmse": 0.10699579204500795
+        },
+        "home_score": {
+          "bias": -0.03576799426137164,
+          "mae": 8.990773204649335,
+          "n": 2454,
+          "rmse": 11.309825655249853
+        },
+        "margin": {
+          "bias": 0.008214764928715524,
+          "mae": 10.671686113889425,
+          "n": 2454,
+          "rmse": 13.620385045944497
+        },
+        "total": {
+          "bias": -0.07975075345145892,
+          "mae": 14.100493080760238,
+          "n": 2454,
+          "rmse": 17.78389736866244
+        }
+      },
+      "split_specialized_points": {
+        "away_ppp": {
+          "bias": -0.0029862821997590975,
+          "mae": 0.08676641764676202,
+          "n": 2454,
+          "rmse": 0.10893053239607844
+        },
+        "away_score": {
+          "bias": -0.09691436097325344,
+          "mae": 8.726290447020869,
+          "n": 2454,
+          "rmse": 11.022639039693525
+        },
+        "home_ppp": {
+          "bias": -0.0019137707538272584,
+          "mae": 0.08589539536384493,
+          "n": 2454,
+          "rmse": 0.10763196366320618
+        },
+        "home_score": {
+          "bias": -0.0415289610093805,
+          "mae": 8.947202464521773,
+          "n": 2454,
+          "rmse": 11.254148740849221
+        },
+        "margin": {
+          "bias": 0.05538539996387297,
+          "mae": 10.666549932427936,
+          "n": 2454,
+          "rmse": 13.619519858179792
+        },
+        "total": {
+          "bias": -0.13844332198263393,
+          "mae": 13.958632752618463,
+          "n": 2454,
+          "rmse": 17.63001841728233
+        }
+      }
+    },
+    "development_n": 2454,
+    "historical_test_metrics": {
+      "coupled": {
+        "away_ppp": {
+          "bias": -0.0020791585011054733,
+          "mae": 0.08619477221104548,
+          "n": 1225,
+          "rmse": 0.10868783707654073
+        },
+        "away_score": {
+          "bias": -0.3609678716931995,
+          "mae": 9.088425916666205,
+          "n": 1225,
+          "rmse": 11.555232135873311
+        },
+        "home_ppp": {
+          "bias": -0.0031131483764802797,
+          "mae": 0.08883759368106982,
+          "n": 1225,
+          "rmse": 0.11034910649335572
+        },
+        "home_score": {
+          "bias": -0.5000767686098967,
+          "mae": 9.596929886298547,
+          "n": 1225,
+          "rmse": 11.997196618040032
+        },
+        "margin": {
+          "bias": -0.13910889691669692,
+          "mae": 11.499139321125591,
+          "n": 1225,
+          "rmse": 14.652392905745232
+        },
+        "total": {
+          "bias": -0.8610446403030962,
+          "mae": 14.720055963673337,
+          "n": 1225,
+          "rmse": 18.445043099633235
+        }
+      },
+      "coupled_elo": {
+        "away_ppp": {
+          "bias": -0.0020020209842569296,
+          "mae": 0.08587047197443075,
+          "n": 1225,
+          "rmse": 0.1083708386773535
+        },
+        "away_score": {
+          "bias": -0.35296530580737,
+          "mae": 9.076017556670081,
+          "n": 1225,
+          "rmse": 11.524542217924703
+        },
+        "home_ppp": {
+          "bias": -0.0030273074091672807,
+          "mae": 0.08882659145176834,
+          "n": 1225,
+          "rmse": 0.11035182251276614
+        },
+        "home_score": {
+          "bias": -0.49140113844746564,
+          "mae": 9.608426338017695,
+          "n": 1225,
+          "rmse": 11.997423469500735
+        },
+        "margin": {
+          "bias": -0.13843583264009554,
+          "mae": 11.411849478479253,
+          "n": 1225,
+          "rmse": 14.60310973240864
+        },
+        "total": {
+          "bias": -0.8443664442548359,
+          "mae": 14.717311912491155,
+          "n": 1225,
+          "rmse": 18.44602050908932
+        }
+      },
+      "orthogonal_shared": {
+        "away_ppp": {
+          "bias": -0.002079158501105503,
+          "mae": 0.08619477221104542,
+          "n": 1225,
+          "rmse": 0.10868783707654067
+        },
+        "away_score": {
+          "bias": -0.3609678716932019,
+          "mae": 9.08842591666619,
+          "n": 1225,
+          "rmse": 11.555232135873297
+        },
+        "home_ppp": {
+          "bias": -0.0031131483764802433,
+          "mae": 0.08883759368106976,
+          "n": 1225,
+          "rmse": 0.11034910649335572
+        },
+        "home_score": {
+          "bias": -0.5000767686098921,
+          "mae": 9.596929886298543,
+          "n": 1225,
+          "rmse": 11.997196618040032
+        },
+        "margin": {
+          "bias": -0.13910889691669007,
+          "mae": 11.49913932112558,
+          "n": 1225,
+          "rmse": 14.652392905745218
+        },
+        "total": {
+          "bias": -0.8610446403030942,
+          "mae": 14.720055963673314,
+          "n": 1225,
+          "rmse": 18.44504309963323
+        }
+      },
+      "split_both_points": {
+        "away_ppp": {
+          "bias": 0.0008471747631589036,
+          "mae": 0.08632209906150225,
+          "n": 1225,
+          "rmse": 0.108996309887372
+        },
+        "away_score": {
+          "bias": -0.06272471560568493,
+          "mae": 9.029247708359664,
+          "n": 1225,
+          "rmse": 11.474760975913266
+        },
+        "home_ppp": {
+          "bias": 0.0001314701028185273,
+          "mae": 0.08932586560255602,
+          "n": 1225,
+          "rmse": 0.1106623907771119
+        },
+        "home_score": {
+          "bias": -0.1702502202707024,
+          "mae": 9.575141055252503,
+          "n": 1225,
+          "rmse": 11.933749145426212
+        },
+        "margin": {
+          "bias": -0.10752550466501758,
+          "mae": 11.471033682057627,
+          "n": 1225,
+          "rmse": 14.628770821555209
+        },
+        "total": {
+          "bias": -0.23297493587638757,
+          "mae": 14.650090353906075,
+          "n": 1225,
+          "rmse": 18.28026478175359
+        }
+      },
+      "split_elo": {
+        "away_ppp": {
+          "bias": -0.002041059780569316,
+          "mae": 0.08567363933696476,
+          "n": 1225,
+          "rmse": 0.1083283129556834
+        },
+        "away_score": {
+          "bias": -0.35697782181479065,
+          "mae": 9.055618711575432,
+          "n": 1225,
+          "rmse": 11.512804380147564
+        },
+        "home_ppp": {
+          "bias": -0.00287792774333024,
+          "mae": 0.08877673961036794,
+          "n": 1225,
+          "rmse": 0.11023051269126638
+        },
+        "home_score": {
+          "bias": -0.4761873408559105,
+          "mae": 9.590319830997249,
+          "n": 1225,
+          "rmse": 11.983892557198404
+        },
+        "margin": {
+          "bias": -0.11920951904112,
+          "mae": 11.385886036755991,
+          "n": 1225,
+          "rmse": 14.575110271330832
+        },
+        "total": {
+          "bias": -0.8331651626707014,
+          "mae": 14.72849650960721,
+          "n": 1225,
+          "rmse": 18.43591200929824
+        }
+      },
+      "split_margin_points": {
+        "away_ppp": {
+          "bias": -0.00210164143177962,
+          "mae": 0.08598751903212462,
+          "n": 1225,
+          "rmse": 0.10863551320166934
+        },
+        "away_score": {
+          "bias": -0.3628198290028449,
+          "mae": 9.06808673418745,
+          "n": 1225,
+          "rmse": 11.540054388019906
+        },
+        "home_ppp": {
+          "bias": -0.0028173460921199957,
+          "mae": 0.08880952255564334,
+          "n": 1225,
+          "rmse": 0.1102760428429126
+        },
+        "home_score": {
+          "bias": -0.47034533366786224,
+          "mae": 9.587970465961574,
+          "n": 1225,
+          "rmse": 11.990372738310874
+        },
+        "margin": {
+          "bias": -0.10752550466501751,
+          "mae": 11.471033682057627,
+          "n": 1225,
+          "rmse": 14.628770821555209
+        },
+        "total": {
+          "bias": -0.8331651626707073,
+          "mae": 14.72849650960721,
+          "n": 1225,
+          "rmse": 18.43591200929824
+        }
+      },
+      "split_points_elo": {
+        "away_ppp": {
+          "bias": 0.0008476658207241812,
+          "mae": 0.08599930506036005,
+          "n": 1225,
+          "rmse": 0.10870584046674449
+        },
+        "away_score": {
+          "bias": -0.06269118476214232,
+          "mae": 9.017463379064191,
+          "n": 1225,
+          "rmse": 11.44603749433646
+        },
+        "home_ppp": {
+          "bias": 0.00013097904525318828,
+          "mae": 0.08929520621941475,
+          "n": 1225,
+          "rmse": 0.1105842951658553
+        },
+        "home_score": {
+          "bias": -0.17028375111425081,
+          "mae": 9.575680413524719,
+          "n": 1225,
+          "rmse": 11.92663172494856
+        },
+        "margin": {
+          "bias": -0.10759256635210813,
+          "mae": 11.384081337768297,
+          "n": 1225,
+          "rmse": 14.572047102503834
+        },
+        "total": {
+          "bias": -0.23297493587639342,
+          "mae": 14.650090353906078,
+          "n": 1225,
+          "rmse": 18.28026478175359
+        }
+      },
+      "split_ppp": {
+        "away_ppp": {
+          "bias": -0.002040275548587063,
+          "mae": 0.08599693602432563,
+          "n": 1225,
+          "rmse": 0.10863935643424012
+        },
+        "away_score": {
+          "bias": -0.3569178653513033,
+          "mae": 9.069859231929058,
+          "n": 1225,
+          "rmse": 11.542927276247596
+        },
+        "home_ppp": {
+          "bias": -0.002878711975312552,
+          "mae": 0.0887835417525481,
+          "n": 1225,
+          "rmse": 0.11028193802978417
+        },
+        "home_score": {
+          "bias": -0.4762472973194037,
+          "mae": 9.584971975197371,
+          "n": 1225,
+          "rmse": 11.988772564674646
+        },
+        "margin": {
+          "bias": -0.11932943196810034,
+          "mae": 11.474127335110174,
+          "n": 1225,
+          "rmse": 14.630680907253955
+        },
+        "total": {
+          "bias": -0.8331651626707073,
+          "mae": 14.72849650960721,
+          "n": 1225,
+          "rmse": 18.43591200929824
+        }
+      },
+      "split_specialized": {
+        "away_ppp": {
+          "bias": -0.0023195681496722474,
+          "mae": 0.0860179674586839,
+          "n": 1225,
+          "rmse": 0.1086876785083402
+        },
+        "away_score": {
+          "bias": -0.3861559501513197,
+          "mae": 9.085769175757003,
+          "n": 1225,
+          "rmse": 11.564564909675441
+        },
+        "home_ppp": {
+          "bias": -0.0031580045763977362,
+          "mae": 0.08893203812725073,
+          "n": 1225,
+          "rmse": 0.11038411683967199
+        },
+        "home_score": {
+          "bias": -0.5054853821194198,
+          "mae": 9.605969206084936,
+          "n": 1225,
+          "rmse": 12.01362976291291
+        },
+        "margin": {
+          "bias": -0.11932943196810027,
+          "mae": 11.474127335110174,
+          "n": 1225,
+          "rmse": 14.630680907253955
+        },
+        "total": {
+          "bias": -0.8916413322707398,
+          "mae": 14.797955410486875,
+          "n": 1225,
+          "rmse": 18.495299387979678
+        }
+      },
+      "split_specialized_points": {
+        "away_ppp": {
+          "bias": -0.00016923840541956778,
+          "mae": 0.08644606659467112,
+          "n": 1225,
+          "rmse": 0.10922218995588968
+        },
+        "away_score": {
+          "bias": -0.1637797385654126,
+          "mae": 9.03221952155754,
+          "n": 1225,
+          "rmse": 11.47916310287692
+        },
+        "home_ppp": {
+          "bias": -0.000884943065759945,
+          "mae": 0.08939141247188766,
+          "n": 1225,
+          "rmse": 0.11085936558278
+        },
+        "home_score": {
+          "bias": -0.2713052432304302,
+          "mae": 9.563540039727199,
+          "n": 1225,
+          "rmse": 11.934672685884452
+        },
+        "margin": {
+          "bias": -0.1075255046650177,
+          "mae": 11.471033682057627,
+          "n": 1225,
+          "rmse": 14.628770821555209
+        },
+        "total": {
+          "bias": -0.435084981795843,
+          "mae": 14.599163775103415,
+          "n": 1225,
+          "rmse": 18.28699700808499
+        }
+      }
+    },
+    "historical_test_n": 1225,
+    "joint_residual_regions": {
+      "coupled": {
+        "ellipse_squared_radius": 4.463153432740174,
+        "empirical_test_coverage": 0.8693877551020408,
+        "nominal": 0.9,
+        "note": "Validation-estimated empirical ellipse; exploratory historical coverage, not prospective calibrated prediction interval.",
+        "test_n": 1225,
+        "test_residual_correlation": 0.03811551403681618,
+        "validation_n": 1224,
+        "validation_residual_covariance": [
+          [
+            317.15410141442015,
+            -4.048561216051966
+          ],
+          [
+            -4.048561216051966,
+            196.97572440448332
+          ]
+        ],
+        "validation_residual_mean": [
+          0.8870798823111777,
+          -0.08916240469786171
+        ]
+      },
+      "split_specialized_points": {
+        "ellipse_squared_radius": 4.4304301259561605,
+        "empirical_test_coverage": 0.8693877551020408,
+        "nominal": 0.9,
+        "note": "Validation-estimated empirical ellipse; exploratory historical coverage, not prospective calibrated prediction interval.",
+        "test_n": 1225,
+        "test_residual_correlation": 0.03970501185966782,
+        "validation_n": 1224,
+        "validation_residual_covariance": [
+          [
+            312.8219117394449,
+            -4.749076806843247
+          ],
+          [
+            -4.749076806843247,
+            197.95998853906377
+          ]
+        ],
+        "validation_residual_mean": [
+          -0.16463762636223297,
+          -0.09730164211478806
+        ]
+      }
+    },
+    "notes": [
+      "Shared orthogonal fit is algebraically identical to team-level fit. Transform to half-sum and half-difference; divide original summed squared loss by two, lambda becomes 10. Shared intercept only in mean equation. Split fits use same mean and gap features, weights and lambda10 per branch, no free gap intercept (home effect in design). Tests isolate releasing shared coefficients, not pure objective change with identical parameter space.",
+      "Points targets half total/100 and half margin/100, no realized pace feature; inverse scale 100. Mixed model uses predicted pace for mean and direct margin points. Specialized mean uses baseline factor/identity design and symmetric recent total; gap uses baseline factor/identity plus Elo/net/rest. Same fixed prior-only features.",
+      "Full 1225 regulation-equivalent cohort primary, 1098 non-OT common cohort secondary; reconstructed score MAE and RMSE, paired date bootstrap, residual covariance, empirical joint residual region learned only from 2024-25 validation. Not a prospective calibrated interval or final-score distribution. No production, market linkage, new data or row-level persistence.",
+      "All reconstructed scores are continuous 48-minute equivalent estimates; observed OT status only defines retrospective secondary cohort. No independent prospective test."
+    ],
+    "replay_games": 5975,
+    "same_non_ot": {
+      "metrics": {
+        "coupled": {
+          "away_score": {
+            "bias": -0.2629215931461173,
+            "mae": 9.111597880827427,
+            "n": 1098,
+            "rmse": 11.584668497219917
+          },
+          "home_score": {
+            "bias": -0.35033336529528997,
+            "mae": 9.658794996845533,
+            "n": 1098,
+            "rmse": 12.049501330106608
+          },
+          "margin": {
+            "bias": -0.08741177214917244,
+            "mae": 11.718987852274417,
+            "n": 1098,
+            "rmse": 14.851055224040998
+          },
+          "total": {
+            "bias": -0.6132549584414074,
+            "mae": 14.633619978440526,
+            "n": 1098,
+            "rmse": 18.39119930080487
+          }
+        },
+        "coupled_elo": {
+          "away_score": {
+            "bias": -0.2532554006771094,
+            "mae": 9.103404073507063,
+            "n": 1098,
+            "rmse": 11.56765821226492
+          },
+          "home_score": {
+            "bias": -0.33962139432129174,
+            "mae": 9.666826136372741,
+            "n": 1098,
+            "rmse": 12.04419712587908
+          },
+          "margin": {
+            "bias": -0.08636599364418233,
+            "mae": 11.646518024779654,
+            "n": 1098,
+            "rmse": 14.817817444628531
+          },
+          "total": {
+            "bias": -0.5928767949984013,
+            "mae": 14.629106291345128,
+            "n": 1098,
+            "rmse": 18.389646218002408
+          }
+        },
+        "orthogonal_shared": {
+          "away_score": {
+            "bias": -0.26292159314612085,
+            "mae": 9.111597880827409,
+            "n": 1098,
+            "rmse": 11.5846684972199
+          },
+          "home_score": {
+            "bias": -0.35033336529529086,
+            "mae": 9.658794996845533,
+            "n": 1098,
+            "rmse": 12.049501330106608
+          },
+          "margin": {
+            "bias": -0.08741177214916968,
+            "mae": 11.718987852274404,
+            "n": 1098,
+            "rmse": 14.85105522404098
+          },
+          "total": {
+            "bias": -0.6132549584414119,
+            "mae": 14.633619978440505,
+            "n": 1098,
+            "rmse": 18.391199300804864
+          }
+        },
+        "prior_blend": {
+          "away_score": {
+            "bias": -0.2539356278883714,
+            "mae": 9.092987202981098,
+            "n": 1098,
+            "rmse": 11.556517323937364
+          },
+          "home_score": {
+            "bias": 0.27433269819498485,
+            "mae": 9.529754231454753,
+            "n": 1098,
+            "rmse": 12.008830540001236
+          },
+          "margin": {
+            "bias": 0.5282683260833559,
+            "mae": 11.64821450019879,
+            "n": 1098,
+            "rmse": 14.868560384376044
+          },
+          "total": {
+            "bias": 0.02039707030661325,
+            "mae": 14.562887490952319,
+            "n": 1098,
+            "rmse": 18.28814149360248
+          }
+        },
+        "score_fixed": {
+          "away_score": {
+            "bias": 0.38518575404495975,
+            "mae": 9.193674533997259,
+            "n": 1098,
+            "rmse": 11.637420982933321
+          },
+          "home_score": {
+            "bias": 0.913454080128316,
+            "mae": 9.605993591508309,
+            "n": 1098,
+            "rmse": 12.088814352702812
+          },
+          "margin": {
+            "bias": 0.5282683260833559,
+            "mae": 11.64821450019879,
+            "n": 1098,
+            "rmse": 14.868560384376044
+          },
+          "total": {
+            "bias": 1.2986398341732757,
+            "mae": 14.808181264246722,
+            "n": 1098,
+            "rmse": 18.494969891092655
+          }
+        },
+        "split_both_points": {
+          "away_score": {
+            "bias": -0.05325788424387407,
+            "mae": 9.049760564912145,
+            "n": 1098,
+            "rmse": 11.503388236603378
+          },
+          "home_score": {
+            "bias": -0.11197600414216441,
+            "mae": 9.636108194910037,
+            "n": 1098,
+            "rmse": 12.005123986682998
+          },
+          "margin": {
+            "bias": -0.05871811989829047,
+            "mae": 11.685185087277212,
+            "n": 1098,
+            "rmse": 14.814763092005903
+          },
+          "total": {
+            "bias": -0.16523388838603864,
+            "mae": 14.575945927064847,
+            "n": 1098,
+            "rmse": 18.259920050291914
+          }
+        },
+        "split_elo": {
+          "away_score": {
+            "bias": -0.257448646255684,
+            "mae": 9.076180912492386,
+            "n": 1098,
+            "rmse": 11.555834152539353
+          },
+          "home_score": {
+            "bias": -0.33218834778732254,
+            "mae": 9.64519198781543,
+            "n": 1098,
+            "rmse": 12.029219547279586
+          },
+          "margin": {
+            "bias": -0.07473970153163867,
+            "mae": 11.614143695891045,
+            "n": 1098,
+            "rmse": 14.779697337835696
+          },
+          "total": {
+            "bias": -0.5896369940430066,
+            "mae": 14.643022823472377,
+            "n": 1098,
+            "rmse": 18.385847773689107
+          }
+        },
+        "split_margin_points": {
+          "away_score": {
+            "bias": -0.2654594370723614,
+            "mae": 9.084326942157874,
+            "n": 1098,
+            "rmse": 11.568514918264949
+          },
+          "home_score": {
+            "bias": -0.32417755697065154,
+            "mae": 9.644973901725448,
+            "n": 1098,
+            "rmse": 12.03859478928691
+          },
+          "margin": {
+            "bias": -0.05871811989829035,
+            "mae": 11.685185087277212,
+            "n": 1098,
+            "rmse": 14.814763092005903
+          },
+          "total": {
+            "bias": -0.5896369940430131,
+            "mae": 14.643022823472378,
+            "n": 1098,
+            "rmse": 18.38584777368911
+          }
+        },
+        "split_points_elo": {
+          "away_score": {
+            "bias": -0.05387460375581804,
+            "mae": 9.041885504819232,
+            "n": 1098,
+            "rmse": 11.488622785000949
+          },
+          "home_score": {
+            "bias": -0.11135928463022668,
+            "mae": 9.627417083402824,
+            "n": 1098,
+            "rmse": 11.99356810260102
+          },
+          "margin": {
+            "bias": -0.05748468087440822,
+            "mae": 11.608776995742037,
+            "n": 1098,
+            "rmse": 14.773069363287052
+          },
+          "total": {
+            "bias": -0.16523388838604497,
+            "mae": 14.575945927064849,
+            "n": 1098,
+            "rmse": 18.259920050291914
+          }
+        },
+        "split_ppp": {
+          "away_score": {
+            "bias": -0.2568114496159816,
+            "mae": 9.0863593015106,
+            "n": 1098,
+            "rmse": 11.571999315315155
+          },
+          "home_score": {
+            "bias": -0.33282554442703116,
+            "mae": 9.64308334186541,
+            "n": 1098,
+            "rmse": 12.038853333874911
+          },
+          "margin": {
+            "bias": -0.07601409481104948,
+            "mae": 11.691074702443379,
+            "n": 1098,
+            "rmse": 14.820624721621625
+          },
+          "total": {
+            "bias": -0.5896369940430131,
+            "mae": 14.643022823472378,
+            "n": 1098,
+            "rmse": 18.38584777368911
+          }
+        },
+        "split_specialized": {
+          "away_score": {
+            "bias": -0.2868903708392026,
+            "mae": 9.099422615186898,
+            "n": 1098,
+            "rmse": 11.590752621116303
+          },
+          "home_score": {
+            "bias": -0.36290446565025203,
+            "mae": 9.663991272424102,
+            "n": 1098,
+            "rmse": 12.063982426384753
+          },
+          "margin": {
+            "bias": -0.07601409481104941,
+            "mae": 11.691074702443379,
+            "n": 1098,
+            "rmse": 14.820624721621625
+          },
+          "total": {
+            "bias": -0.6497948364894549,
+            "mae": 14.708835785203679,
+            "n": 1098,
+            "rmse": 18.4423295566728
+          }
+        },
+        "split_specialized_points": {
+          "away_score": {
+            "bias": -0.1345202295232393,
+            "mae": 9.046742841644162,
+            "n": 1098,
+            "rmse": 11.500442749775097
+          },
+          "home_score": {
+            "bias": -0.1932383494215298,
+            "mae": 9.619774394364427,
+            "n": 1098,
+            "rmse": 12.000849401484489
+          },
+          "margin": {
+            "bias": -0.058718119898290545,
+            "mae": 11.685185087277212,
+            "n": 1098,
+            "rmse": 14.814763092005903
+          },
+          "total": {
+            "bias": -0.32775857894476923,
+            "mae": 14.503802448510251,
+            "n": 1098,
+            "rmse": 18.250587226817387
+          }
+        }
+      },
+      "n": 1098,
+      "selected_minus_prior_blend": {
+        "away_score": {
+          "ci95": [
+            -0.15294435408006476,
+            0.053559899102791964
+          ],
+          "days": 153,
+          "n": 1098,
+          "value": -0.04624436133693549
+        },
+        "home_score": {
+          "ci95": [
+            -0.009731440554984401,
+            0.19909309367057748
+          ],
+          "days": 153,
+          "n": 1098,
+          "value": 0.09002016290967461
+        },
+        "margin": {
+          "ci95": [
+            -0.14911809804531226,
+            0.20786707169117263
+          ],
+          "days": 153,
+          "n": 1098,
+          "value": 0.036970587078421484
+        },
+        "total": {
+          "ci95": [
+            -0.18212741108600128,
+            0.052977260068838905
+          ],
+          "days": 153,
+          "n": 1098,
+          "value": -0.05908504244206709
+        }
+      },
+      "selected_minus_score_fixed": {
+        "away_score": {
+          "ci95": [
+            -0.2673358567567432,
+            -0.02558574063900042
+          ],
+          "days": 153,
+          "n": 1098,
+          "value": -0.14693169235309583
+        },
+        "home_score": {
+          "ci95": [
+            -0.10585077132153728,
+            0.14287913609253344
+          ],
+          "days": 153,
+          "n": 1098,
+          "value": 0.013780802856118001
+        },
+        "margin": {
+          "ci95": [
+            -0.14911809804531226,
+            0.20786707169117263
+          ],
+          "days": 153,
+          "n": 1098,
+          "value": 0.036970587078421484
+        },
+        "total": {
+          "ci95": [
+            -0.504428402259879,
+            -0.10608448070307082
+          ],
+          "days": 153,
+          "n": 1098,
+          "value": -0.30437881573646963
+        }
+      }
+    },
+    "selected": "split_specialized_points",
+    "selected_minus_coupled": {
+      "away_ppp": {
+        "ci95": [
+          -0.00035965757594526093,
+          0.000831677582258471
+        ],
+        "days": 163,
+        "n": 1225,
+        "value": 0.0002512943836256426
+      },
+      "away_score": {
+        "ci95": [
+          -0.12663973211077317,
+          0.010032554455993386
+        ],
+        "days": 163,
+        "n": 1225,
+        "value": -0.056206395108666
+      },
+      "home_ppp": {
+        "ci95": [
+          -0.00014411594095863075,
+          0.0012394546851613598
+        ],
+        "days": 163,
+        "n": 1225,
+        "value": 0.0005538187908178424
+      },
+      "home_score": {
+        "ci95": [
+          -0.10414082617732326,
+          0.04071433576693293
+        ],
+        "days": 163,
+        "n": 1225,
+        "value": -0.033389846571348095
+      },
+      "margin": {
+        "ci95": [
+          -0.06336612347549499,
+          0.008940002300315145
+        ],
+        "days": 163,
+        "n": 1225,
+        "value": -0.028105639067964303
+      },
+      "total": {
+        "ci95": [
+          -0.26054638426930465,
+          0.023320338711526147
+        ],
+        "days": 163,
+        "n": 1225,
+        "value": -0.12089218856992084
+      }
+    },
+    "shared_equivalence_max_absolute_error": 3.211653165635653e-12,
+    "status": "historical_decoupled_score_complete",
+    "strength_subgroups": {
+      "close_lt4": {
+        "metrics": {
+          "coupled": {
+            "away_score": {
+              "bias": 0.5776885497088281,
+              "mae": 9.239843588525176,
+              "n": 456,
+              "rmse": 11.76502683897222
+            },
+            "home_score": {
+              "bias": 0.4900803348105988,
+              "mae": 9.570541538239794,
+              "n": 456,
+              "rmse": 11.952472807368679
+            },
+            "margin": {
+              "bias": -0.08760821489822836,
+              "mae": 12.202952086919918,
+              "n": 456,
+              "rmse": 15.30038796396583
+            },
+            "total": {
+              "bias": 1.0677688845194269,
+              "mae": 14.35015014161504,
+              "n": 456,
+              "rmse": 18.12327381069376
+            }
+          },
+          "score_fixed": {
+            "away_score": {
+              "bias": 1.079493050548805,
+              "mae": 9.252162273580392,
+              "n": 456,
+              "rmse": 11.878096555326199
+            },
+            "home_score": {
+              "bias": 1.8617385143040759,
+              "mae": 9.579703941437405,
+              "n": 456,
+              "rmse": 12.136802694450001
+            },
+            "margin": {
+              "bias": 0.7822454637552714,
+              "mae": 12.24731704683571,
+              "n": 456,
+              "rmse": 15.462827826765256
+            },
+            "total": {
+              "bias": 2.941231564852881,
+              "mae": 14.558509486267099,
+              "n": 456,
+              "rmse": 18.376160383582196
+            }
+          },
+          "split_specialized_points": {
+            "away_score": {
+              "bias": 0.6470435239042488,
+              "mae": 9.115788404098451,
+              "n": 456,
+              "rmse": 11.672736481884053
+            },
+            "home_score": {
+              "bias": 0.5616068735566704,
+              "mae": 9.529527995101144,
+              "n": 456,
+              "rmse": 11.90354966164517
+            },
+            "margin": {
+              "bias": -0.08543665034757836,
+              "mae": 12.169177367866208,
+              "n": 456,
+              "rmse": 15.28283963076318
+            },
+            "total": {
+              "bias": 1.208650397460919,
+              "mae": 14.132523728852354,
+              "n": 456,
+              "rmse": 17.953533241841118
+            }
+          }
+        },
+        "n": 456
+      },
+      "large_ge10": {
+        "metrics": {
+          "coupled": {
+            "away_score": {
+              "bias": -1.350721706289702,
+              "mae": 9.365051929295639,
+              "n": 174,
+              "rmse": 11.910115060509872
+            },
+            "home_score": {
+              "bias": -1.0351902076550865,
+              "mae": 9.716547514757778,
+              "n": 174,
+              "rmse": 12.056839399918156
+            },
+            "margin": {
+              "bias": 0.31553149863461405,
+              "mae": 11.565896500391894,
+              "n": 174,
+              "rmse": 14.90017053274096
+            },
+            "total": {
+              "bias": -2.385911913944789,
+              "mae": 15.394405867012939,
+              "n": 174,
+              "rmse": 18.772888755736123
+            }
+          },
+          "score_fixed": {
+            "away_score": {
+              "bias": -0.09392960034848113,
+              "mae": 9.184473123154755,
+              "n": 174,
+              "rmse": 11.549065335844483
+            },
+            "home_score": {
+              "bias": -0.021796717005370843,
+              "mae": 9.819511193520349,
+              "n": 174,
+              "rmse": 12.23672653112729
+            },
+            "margin": {
+              "bias": 0.07213288334310931,
+              "mae": 11.276643985936461,
+              "n": 174,
+              "rmse": 14.777341722822225
+            },
+            "total": {
+              "bias": -0.1157263173538523,
+              "mae": 15.456372353720603,
+              "n": 174,
+              "rmse": 18.651191497202955
+            }
+          },
+          "split_specialized_points": {
+            "away_score": {
+              "bias": -1.1468535346920192,
+              "mae": 9.2800166947645,
+              "n": 174,
+              "rmse": 11.787603173874938
+            },
+            "home_score": {
+              "bias": -0.7581728827208908,
+              "mae": 9.712105608325817,
+              "n": 174,
+              "rmse": 12.020222917871541
+            },
+            "margin": {
+              "bias": 0.388680651971128,
+              "mae": 11.492192117086006,
+              "n": 174,
+              "rmse": 14.771821197053136
+            },
+            "total": {
+              "bias": -1.9050264174129101,
+              "mae": 15.3490347195145,
+              "n": 174,
+              "rmse": 18.6724394143463
+            }
+          }
+        },
+        "n": 174
+      },
+      "middle": {
+        "metrics": {
+          "coupled": {
+            "away_score": {
+              "bias": -0.6775391261693466,
+              "mae": 8.892407609152977,
+              "n": 468,
+              "rmse": 11.280884733740251
+            },
+            "home_score": {
+              "bias": -0.9145717342646933,
+              "mae": 9.72331345626324,
+              "n": 468,
+              "rmse": 12.140587932211622
+            },
+            "margin": {
+              "bias": -0.23703260809534626,
+              "mae": 11.304351536524866,
+              "n": 468,
+              "rmse": 14.380887118368952
+            },
+            "total": {
+              "bias": -1.5921108604340402,
+              "mae": 14.626965066006385,
+              "n": 468,
+              "rmse": 18.506608471573674
+            }
+          },
+          "score_fixed": {
+            "away_score": {
+              "bias": -0.11318615950481514,
+              "mae": 9.14010751740898,
+              "n": 468,
+              "rmse": 11.431393391865079
+            },
+            "home_score": {
+              "bias": 0.33720608166061267,
+              "mae": 9.552224398521634,
+              "n": 468,
+              "rmse": 11.986198728295944
+            },
+            "margin": {
+              "bias": 0.4503922411654276,
+              "mae": 11.20262156903471,
+              "n": 468,
+              "rmse": 14.300934920392338
+            },
+            "total": {
+              "bias": 0.2240199221557973,
+              "mae": 14.810457078755809,
+              "n": 468,
+              "rmse": 18.55194572195226
+            }
+          },
+          "split_specialized_points": {
+            "away_score": {
+              "bias": -0.5196635553000915,
+              "mae": 8.892737655913193,
+              "n": 468,
+              "rmse": 11.219787037251853
+            },
+            "home_score": {
+              "bias": -0.7186888043018086,
+              "mae": 9.673378511532748,
+              "n": 468,
+              "rmse": 12.087746554055146
+            },
+            "margin": {
+              "bias": -0.199025249001717,
+              "mae": 11.285356661774404,
+              "n": 468,
+              "rmse": 14.360460331578969
+            },
+            "total": {
+              "bias": -1.2383523596019004,
+              "mae": 14.551308177162522,
+              "n": 468,
+              "rmse": 18.37856509355016
+            }
+          }
+        },
+        "n": 468
+      }
+    },
+    "validation_metrics": {
+      "coupled": {
+        "away_ppp": {
+          "bias": -0.002821977805477723,
+          "mae": 0.08720079260966353,
+          "n": 1224,
+          "rmse": 0.10908859213871476
+        },
+        "away_score": {
+          "bias": -0.48812114350452007,
+          "mae": 9.051227448557334,
+          "n": 1224,
+          "rmse": 11.431899899518877
+        },
+        "home_ppp": {
+          "bias": -0.0020114684595176472,
+          "mae": 0.08708658362808226,
+          "n": 1224,
+          "rmse": 0.10782934848682209
+        },
+        "home_score": {
+          "bias": -0.3989587388066584,
+          "mae": 9.04838964533618,
+          "n": 1224,
+          "rmse": 11.250066113990359
+        },
+        "margin": {
+          "bias": 0.08916240469786199,
+          "mae": 10.960880612395544,
+          "n": 1224,
+          "rmse": 14.029353030681042
+        },
+        "total": {
+          "bias": -0.8870798823111785,
+          "mae": 14.390871707756494,
+          "n": 1224,
+          "rmse": 17.823633167905705
+        }
+      },
+      "coupled_elo": {
+        "away_ppp": {
+          "bias": -0.0029041944933223,
+          "mae": 0.08717250017834711,
+          "n": 1224,
+          "rmse": 0.10914604083127337
+        },
+        "away_score": {
+          "bias": -0.4966659311733229,
+          "mae": 9.0441351154392,
+          "n": 1224,
+          "rmse": 11.442460054471137
+        },
+        "home_ppp": {
+          "bias": -0.0019499604370839835,
+          "mae": 0.08715136074875723,
+          "n": 1224,
+          "rmse": 0.10778983319616849
+        },
+        "home_score": {
+          "bias": -0.3923761734370269,
+          "mae": 9.052815694123314,
+          "n": 1224,
+          "rmse": 11.243469027678449
+        },
+        "margin": {
+          "bias": 0.10428975773629628,
+          "mae": 10.973075202026221,
+          "n": 1224,
+          "rmse": 14.039151083661107
+        },
+        "total": {
+          "bias": -0.8890421046103499,
+          "mae": 14.389160443056193,
+          "n": 1224,
+          "rmse": 17.821145097866232
+        }
+      },
+      "orthogonal_shared": {
+        "away_ppp": {
+          "bias": -0.002821977805477726,
+          "mae": 0.08720079260966355,
+          "n": 1224,
+          "rmse": 0.10908859213871486
+        },
+        "away_score": {
+          "bias": -0.4881211435045203,
+          "mae": 9.051227448557336,
+          "n": 1224,
+          "rmse": 11.431899899518882
+        },
+        "home_ppp": {
+          "bias": -0.002011468459517587,
+          "mae": 0.08708658362808226,
+          "n": 1224,
+          "rmse": 0.10782934848682213
+        },
+        "home_score": {
+          "bias": -0.39895873880665195,
+          "mae": 9.048389645336185,
+          "n": 1224,
+          "rmse": 11.250066113990362
+        },
+        "margin": {
+          "bias": 0.08916240469786846,
+          "mae": 10.960880612395542,
+          "n": 1224,
+          "rmse": 14.029353030681055
+        },
+        "total": {
+          "bias": -0.8870798823111722,
+          "mae": 14.390871707756492,
+          "n": 1224,
+          "rmse": 17.823633167905708
+        }
+      },
+      "split_both_points": {
+        "away_ppp": {
+          "bias": 0.0013358127523007473,
+          "mae": 0.08768487638025206,
+          "n": 1224,
+          "rmse": 0.10960863870696627
+        },
+        "away_score": {
+          "bias": -0.07047058089869548,
+          "mae": 9.028049051847479,
+          "n": 1224,
+          "rmse": 11.380325218791668
+        },
+        "home_ppp": {
+          "bias": 0.0022295608618462105,
+          "mae": 0.08726408786704429,
+          "n": 1224,
+          "rmse": 0.1082314764321086
+        },
+        "home_score": {
+          "bias": 0.026831061216092505,
+          "mae": 8.992139139396981,
+          "n": 1224,
+          "rmse": 11.19926751541355
+        },
+        "margin": {
+          "bias": 0.09730164211478808,
+          "mae": 10.993379130933855,
+          "n": 1224,
+          "rmse": 14.064413394516027
+        },
+        "total": {
+          "bias": -0.043639519682603004,
+          "mae": 14.261605740834542,
+          "n": 1224,
+          "rmse": 17.665306841452935
+        }
+      },
+      "split_elo": {
+        "away_ppp": {
+          "bias": -0.002909404299205226,
+          "mae": 0.08717424414565421,
+          "n": 1224,
+          "rmse": 0.10920330543453396
+        },
+        "away_score": {
+          "bias": -0.4977837335044652,
+          "mae": 9.058299999853595,
+          "n": 1224,
+          "rmse": 11.451583936807173
+        },
+        "home_ppp": {
+          "bias": -0.0019454414252635522,
+          "mae": 0.08710615458933561,
+          "n": 1224,
+          "rmse": 0.1078622526791516
+        },
+        "home_score": {
+          "bias": -0.39213382097683264,
+          "mae": 9.066638663032633,
+          "n": 1224,
+          "rmse": 11.26197242665837
+        },
+        "margin": {
+          "bias": 0.10564991252763316,
+          "mae": 10.987401112493586,
+          "n": 1224,
+          "rmse": 14.056477631919178
+        },
+        "total": {
+          "bias": -0.8899175544812978,
+          "mae": 14.400457291771236,
+          "n": 1224,
+          "rmse": 17.84256236599617
+        }
+      },
+      "split_margin_points": {
+        "away_ppp": {
+          "bias": -0.002874296917007132,
+          "mae": 0.08723560273492258,
+          "n": 1224,
+          "rmse": 0.10913759076301682
+        },
+        "away_score": {
+          "bias": -0.49360959829804446,
+          "mae": 9.060425606680038,
+          "n": 1224,
+          "rmse": 11.437764937745106
+        },
+        "home_ppp": {
+          "bias": -0.0019805488074616695,
+          "mae": 0.08713309100024172,
+          "n": 1224,
+          "rmse": 0.10800397448499853
+        },
+        "home_score": {
+          "bias": -0.3963079561832564,
+          "mae": 9.071804348187083,
+          "n": 1224,
+          "rmse": 11.280953469766684
+        },
+        "margin": {
+          "bias": 0.09730164211478796,
+          "mae": 10.993379130933855,
+          "n": 1224,
+          "rmse": 14.064413394516027
+        },
+        "total": {
+          "bias": -0.8899175544813009,
+          "mae": 14.40045729177124,
+          "n": 1224,
+          "rmse": 17.84256236599617
+        }
+      },
+      "split_points_elo": {
+        "away_ppp": {
+          "bias": 0.0012748986596954053,
+          "mae": 0.08757753721771895,
+          "n": 1224,
+          "rmse": 0.10964519624657823
+        },
+        "away_score": {
+          "bias": -0.07692304020834567,
+          "mae": 9.022983628025703,
+          "n": 1224,
+          "rmse": 11.388771304455567
+        },
+        "home_ppp": {
+          "bias": 0.002290474954451544,
+          "mae": 0.08728090463377806,
+          "n": 1224,
+          "rmse": 0.10820015902334057
+        },
+        "home_score": {
+          "bias": 0.03328352052574222,
+          "mae": 8.999336319314422,
+          "n": 1224,
+          "rmse": 11.193292328047363
+        },
+        "margin": {
+          "bias": 0.11020656073408779,
+          "mae": 10.996098075671487,
+          "n": 1224,
+          "rmse": 14.068572924427881
+        },
+        "total": {
+          "bias": -0.043639519682603496,
+          "mae": 14.261605740834542,
+          "n": 1224,
+          "rmse": 17.66530684145293
+        }
+      },
+      "split_ppp": {
+        "away_ppp": {
+          "bias": -0.0028434597477729907,
+          "mae": 0.08723355570255423,
+          "n": 1224,
+          "rmse": 0.10915412304679158
+        },
+        "away_score": {
+          "bias": -0.49082349843935585,
+          "mae": 9.065154072037627,
+          "n": 1224,
+          "rmse": 11.442142202069302
+        },
+        "home_ppp": {
+          "bias": -0.0020113859766958107,
+          "mae": 0.08703633372744096,
+          "n": 1224,
+          "rmse": 0.10789959438207979
+        },
+        "home_score": {
+          "bias": -0.39909405604194503,
+          "mae": 9.06138828564635,
+          "n": 1224,
+          "rmse": 11.268210063128075
+        },
+        "margin": {
+          "bias": 0.09172944239741067,
+          "mae": 10.982252940541532,
+          "n": 1224,
+          "rmse": 14.051096776189732
+        },
+        "total": {
+          "bias": -0.8899175544813009,
+          "mae": 14.40045729177124,
+          "n": 1224,
+          "rmse": 17.84256236599617
+        }
+      },
+      "split_specialized": {
+        "away_ppp": {
+          "bias": -0.0026202972954676475,
+          "mae": 0.08735214524154357,
+          "n": 1224,
+          "rmse": 0.10925722021971342
+        },
+        "away_score": {
+          "bias": -0.46756485038474527,
+          "mae": 9.073125515861163,
+          "n": 1224,
+          "rmse": 11.445879922540831
+        },
+        "home_ppp": {
+          "bias": -0.0017882235243904655,
+          "mae": 0.08704693664525878,
+          "n": 1224,
+          "rmse": 0.10793714267898115
+        },
+        "home_score": {
+          "bias": -0.37583540798733434,
+          "mae": 9.061333111579657,
+          "n": 1224,
+          "rmse": 11.265011022939813
+        },
+        "margin": {
+          "bias": 0.09172944239741089,
+          "mae": 10.982252940541532,
+          "n": 1224,
+          "rmse": 14.051096776189732
+        },
+        "total": {
+          "bias": -0.8434002583720795,
+          "mae": 14.401884407551014,
+          "n": 1224,
+          "rmse": 17.843316969737103
+        }
+      },
+      "split_specialized_points": {
+        "away_ppp": {
+          "bias": 0.002325672532823383,
+          "mae": 0.08825275377285599,
+          "n": 1224,
+          "rmse": 0.11024629861891017
+        },
+        "away_score": {
+          "bias": 0.033667992123722464,
+          "mae": 9.051560848511631,
+          "n": 1224,
+          "rmse": 11.400214061844004
+        },
+        "home_ppp": {
+          "bias": 0.0032194206423688462,
+          "mae": 0.08743133008971057,
+          "n": 1224,
+          "rmse": 0.10859764697539458
+        },
+        "home_score": {
+          "bias": 0.13096963423851052,
+          "mae": 8.984210409105579,
+          "n": 1224,
+          "rmse": 11.190875896243908
+        },
+        "margin": {
+          "bias": 0.09730164211478809,
+          "mae": 10.993379130933855,
+          "n": 1224,
+          "rmse": 14.064413394516027
+        },
+        "total": {
+          "bias": 0.16463762636223295,
+          "mae": 14.241687056463734,
+          "n": 1224,
+          "rmse": 17.68031232275481
+        }
+      }
+    },
+    "validation_n": 1224,
+    "validation_ranking": [
+      {
+        "id": "split_specialized_points",
+        "objective": 0.9962991691736651
+      },
+      {
+        "id": "split_both_points",
+        "objective": 0.9969912288617544
+      },
+      {
+        "id": "split_points_elo",
+        "objective": 0.9971152583459619
+      },
+      {
+        "id": "coupled",
+        "objective": 1.0
+      },
+      {
+        "id": "coupled_elo",
+        "objective": 1.0004968212206309
+      },
+      {
+        "id": "split_ppp",
+        "objective": 1.00130798053398
+      },
+      {
+        "id": "split_specialized",
+        "objective": 1.001357564597015
+      },
+      {
+        "id": "split_elo",
+        "objective": 1.0015428235239778
+      },
+      {
+        "id": "split_margin_points",
+        "objective": 1.0018155214326436
+      }
+    ]
+  },
+  "venue_additional_neutral": [],
+  "venue_archive_attribution": "NBA.com official schedule facts via SportsDataverse / hoopR NBA Stats raw archive (CC BY 4.0 publisher notice); fixed five completed seasons; transformed to game identity and venue labels only.",
+  "venue_archive_commit": "02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a",
+  "venue_archive_scope": "sdv-five-season-venue-archive-v187",
+  "venue_checks": [
+    {
+      "bytes": 4066743,
+      "excluded_non_regular_rows": 163,
+      "extra_ids": [],
+      "git_blob_sha1": "54ee928b87be64459644e340b3fbb0174d3de921",
+      "identity_conflicts": [],
+      "invalid_rows": [],
+      "matched": 1230,
+      "missing_ids": [],
+      "neutral_ids": [],
+      "regular_rows": 1230,
+      "retrieved_at_utc": "2026-11-25T18:36:26.117136Z",
+      "season": 2021,
+      "sha256": "84eda5a111af54fcd29f6abeb44fe8b75b849a3d23191951a3e11a9e05ab264d",
+      "status": "matched",
+      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/scheduleleaguev2/2022.json"
+    },
+    {
+      "bytes": 4074771,
+      "excluded_non_regular_rows": 164,
+      "extra_ids": [],
+      "git_blob_sha1": "94608b19cb29ba9d830dd15844538f668e5480db",
+      "identity_conflicts": [],
+      "invalid_rows": [],
+      "matched": 1230,
+      "missing_ids": [],
+      "neutral_ids": [],
+      "regular_rows": 1230,
+      "retrieved_at_utc": "2026-11-25T18:36:26.188068Z",
+      "season": 2022,
+      "sha256": "6c0baed9b4c8904aa16422df794d4d549849e8765794347f49b76193c890cb69",
+      "status": "matched",
+      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/scheduleleaguev2/2023.json"
+    },
+    {
+      "bytes": 4661172,
+      "excluded_non_regular_rows": 166,
+      "extra_ids": [],
+      "git_blob_sha1": "2eb81dad44ea250fb6ffd92009858f2caf276c30",
+      "identity_conflicts": [],
+      "invalid_rows": [],
+      "matched": 1230,
+      "missing_ids": [],
+      "neutral_ids": [],
+      "regular_rows": 1230,
+      "retrieved_at_utc": "2026-11-25T18:36:26.463192Z",
+      "season": 2023,
+      "sha256": "fe6bf5f335c271bfdcc6b58ac12930232921c2bcd0276ee756246119f5218d1f",
+      "status": "matched",
+      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/scheduleleaguev2/2024.json"
+    },
+    {
+      "bytes": 4555545,
+      "excluded_non_regular_rows": 170,
+      "extra_ids": [],
+      "git_blob_sha1": "6be4b946426329c58b140bff02b59b7801387a9f",
+      "identity_conflicts": [],
+      "invalid_rows": [],
+      "matched": 1230,
+      "missing_ids": [],
+      "neutral_ids": [
+        "0022400147",
+        "0022400621",
+        "0022400633",
+        "0022401229",
+        "0022401230"
+      ],
+      "regular_rows": 1230,
+      "retrieved_at_utc": "2026-11-25T18:36:26.378525Z",
+      "season": 2024,
+      "sha256": "d7e2afbca404b368920a77878edf652b49ac2a1fcf1f589f187da3977d20b8de",
+      "status": "matched",
+      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/scheduleleaguev2/2025.json"
+    },
+    {
+      "bytes": 4770257,
+      "excluded_non_regular_rows": 170,
+      "extra_ids": [],
+      "git_blob_sha1": "2d2d1d00128afa422171b5ec711706ff81e79dea",
+      "identity_conflicts": [],
+      "invalid_rows": [],
+      "matched": 1230,
+      "missing_ids": [],
+      "neutral_ids": [
+        "0022500147",
+        "0022500578",
+        "0022500602",
+        "0022501229",
+        "0022501230"
+      ],
+      "regular_rows": 1230,
+      "retrieved_at_utc": "2026-11-25T18:36:26.572921Z",
+      "season": 2025,
+      "sha256": "b0a0bdcad7eefb7b240fc51be20776caf588191eab335b89f78114e55320d210",
+      "status": "matched",
+      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/scheduleleaguev2/2026.json"
+    }
+  ],
+  "venue_gate_passed": true,
+  "venue_known_neutral_missing": [],
+  "venue_label_reconciliation": {
+    "additional_neutral": [],
+    "archive_neutral_count": 10,
+    "arena_market_counts": [
+      {
+        "arena": "State Farm Arena",
+        "city": "Atlanta",
+        "designated_home": "ATL",
+        "n": 204,
+        "neutral": false
+      },
+      {
+        "arena": "Barclays Center",
+        "city": "Brooklyn",
+        "designated_home": "BKN",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "TD Garden",
+        "city": "Boston",
+        "designated_home": "BOS",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Spectrum Center",
+        "city": "Charlotte",
+        "designated_home": "CHA",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "United Center",
+        "city": "Chicago",
+        "designated_home": "CHI",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Rocket Arena",
+        "city": "Cleveland",
+        "designated_home": "CLE",
+        "n": 53,
+        "neutral": false
+      },
+      {
+        "arena": "Rocket Mortgage FieldHouse",
+        "city": "Cleveland",
+        "designated_home": "CLE",
+        "n": 151,
+        "neutral": false
+      },
+      {
+        "arena": "Accor Arena",
+        "city": "Paris",
+        "designated_home": "CLE",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "American Airlines Center",
+        "city": "Dallas",
+        "designated_home": "DAL",
+        "n": 204,
+        "neutral": false
+      },
+      {
+        "arena": "Ball Arena",
+        "city": "Denver",
+        "designated_home": "DEN",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Little Caesars Arena",
+        "city": "Detroit",
+        "designated_home": "DET",
+        "n": 202,
+        "neutral": false
+      },
+      {
+        "arena": "Arena CDMX",
+        "city": "Mexico City",
+        "designated_home": "DET",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "Accor Arena",
+        "city": "Paris",
+        "designated_home": "DET",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "Chase Center",
+        "city": "San Francisco",
+        "designated_home": "GSW",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Toyota Center",
+        "city": "Houston",
+        "designated_home": "HOU",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Gainbridge Fieldhouse",
+        "city": "Indianapolis",
+        "designated_home": "IND",
+        "n": 204,
+        "neutral": false
+      },
+      {
+        "arena": "Accor Arena",
+        "city": "Paris",
+        "designated_home": "IND",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "Intuit Dome",
+        "city": "Inglewood",
+        "designated_home": "LAC",
+        "n": 82,
+        "neutral": false
+      },
+      {
+        "arena": "Crypto.com Arena",
+        "city": "Los Angeles",
+        "designated_home": "LAC",
+        "n": 103,
+        "neutral": false
+      },
+      {
+        "arena": "STAPLES Center",
+        "city": "Los Angeles",
+        "designated_home": "LAC",
+        "n": 20,
+        "neutral": false
+      },
+      {
+        "arena": "T-Mobile Arena",
+        "city": "Las Vegas",
+        "designated_home": "LAL",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "Crypto.com Arena",
+        "city": "Los Angeles",
+        "designated_home": "LAL",
+        "n": 186,
+        "neutral": false
+      },
+      {
+        "arena": "STAPLES Center",
+        "city": "Los Angeles",
+        "designated_home": "LAL",
+        "n": 19,
+        "neutral": false
+      },
+      {
+        "arena": "The O2 Arena",
+        "city": "London",
+        "designated_home": "MEM",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "FedExForum",
+        "city": "Memphis",
+        "designated_home": "MEM",
+        "n": 204,
+        "neutral": false
+      },
+      {
+        "arena": "FTX Arena",
+        "city": "Miami",
+        "designated_home": "MIA",
+        "n": 63,
+        "neutral": false
+      },
+      {
+        "arena": "Kaseya Center",
+        "city": "Miami",
+        "designated_home": "MIA",
+        "n": 124,
+        "neutral": false
+      },
+      {
+        "arena": "Miami-Dade Arena",
+        "city": "Miami",
+        "designated_home": "MIA",
+        "n": 18,
+        "neutral": false
+      },
+      {
+        "arena": "T-Mobile Arena",
+        "city": "Las Vegas",
+        "designated_home": "MIL",
+        "n": 2,
+        "neutral": true
+      },
+      {
+        "arena": "Fiserv Forum",
+        "city": "Milwaukee",
+        "designated_home": "MIL",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Target Center",
+        "city": "Minneapolis",
+        "designated_home": "MIN",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Smoothie King Center",
+        "city": "New Orleans",
+        "designated_home": "NOP",
+        "n": 204,
+        "neutral": false
+      },
+      {
+        "arena": "Madison Square Garden",
+        "city": "New York",
+        "designated_home": "NYK",
+        "n": 204,
+        "neutral": false
+      },
+      {
+        "arena": "T-Mobile Arena",
+        "city": "Las Vegas",
+        "designated_home": "OKC",
+        "n": 2,
+        "neutral": true
+      },
+      {
+        "arena": "Paycom Center",
+        "city": "Oklahoma City",
+        "designated_home": "OKC",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Uber Arena",
+        "city": "Berlin",
+        "designated_home": "ORL",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "T-Mobile Arena",
+        "city": "Las Vegas",
+        "designated_home": "ORL",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "Arena CDMX",
+        "city": "Mexico City",
+        "designated_home": "ORL",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "Amway Center",
+        "city": "Orlando",
+        "designated_home": "ORL",
+        "n": 94,
+        "neutral": false
+      },
+      {
+        "arena": "Kia Center",
+        "city": "Orlando",
+        "designated_home": "ORL",
+        "n": 109,
+        "neutral": false
+      },
+      {
+        "arena": "Wells Fargo Center",
+        "city": "Philadelphia",
+        "designated_home": "PHI",
+        "n": 164,
+        "neutral": false
+      },
+      {
+        "arena": "Xfinity Mobile Arena",
+        "city": "Philadelphia",
+        "designated_home": "PHI",
+        "n": 41,
+        "neutral": false
+      },
+      {
+        "arena": "Footprint Center",
+        "city": "Phoenix",
+        "designated_home": "PHX",
+        "n": 150,
+        "neutral": false
+      },
+      {
+        "arena": "Mortgage Matchup Center",
+        "city": "Phoenix",
+        "designated_home": "PHX",
+        "n": 41,
+        "neutral": false
+      },
+      {
+        "arena": "PHX Arena",
+        "city": "Phoenix",
+        "designated_home": "PHX",
+        "n": 14,
+        "neutral": false
+      },
+      {
+        "arena": "Moda Center",
+        "city": "Portland",
+        "designated_home": "POR",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Golden 1 Center",
+        "city": "Sacramento",
+        "designated_home": "SAC",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Moody Center",
+        "city": "Austin",
+        "designated_home": "SAS",
+        "n": 8,
+        "neutral": false
+      },
+      {
+        "arena": "Mexico City Arena",
+        "city": "Mexico City, Mexico",
+        "designated_home": "SAS",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "Accor Arena",
+        "city": "Paris",
+        "designated_home": "SAS",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "AT&T Center",
+        "city": "San Antonio",
+        "designated_home": "SAS",
+        "n": 78,
+        "neutral": false
+      },
+      {
+        "arena": "Alamodome",
+        "city": "San Antonio",
+        "designated_home": "SAS",
+        "n": 1,
+        "neutral": false
+      },
+      {
+        "arena": "Frost Bank Center",
+        "city": "San Antonio",
+        "designated_home": "SAS",
+        "n": 115,
+        "neutral": false
+      },
+      {
+        "arena": "Scotiabank Arena",
+        "city": "Toronto",
+        "designated_home": "TOR",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Delta Center",
+        "city": "Salt Lake City",
+        "designated_home": "UTA",
+        "n": 123,
+        "neutral": false
+      },
+      {
+        "arena": "Vivint Arena",
+        "city": "Salt Lake City",
+        "designated_home": "UTA",
+        "n": 82,
+        "neutral": false
+      },
+      {
+        "arena": "Arena CDMX",
+        "city": "Mexico City",
+        "designated_home": "WAS",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "Capital One Arena",
+        "city": "Washington",
+        "designated_home": "WAS",
+        "n": 204,
+        "neutral": false
+      }
+    ],
+    "corrected_neutral_count": 16,
+    "label_overrides": [
+      {
+        "city": "Mexico City, Mexico",
+        "id": "0022200439",
+        "official_announcement": "https://www.nba.com/news/nba-unveils-2022-23-regular-season-schedule",
+        "original_flag": false,
+        "pdf_sha256": "c4da1e59136d0929d0d6aed5b7bcc8675edf34f89a066e1687c8eef207c5f365",
+        "pdf_url": "https://statsdmz.nba.com/pdfs/20221217/20221217_MIASAS.pdf",
+        "research_flag": true
+      },
+      {
+        "city": "Paris",
+        "id": "0022200678",
+        "official_announcement": "https://www.nba.com/news/nba-unveils-2022-23-regular-season-schedule",
+        "original_flag": false,
+        "pdf_sha256": "1b405c1936780516440d1ae957ecc6e1bfa6e0ae7e4a4ec024bf5018a5ac0895",
+        "pdf_url": "https://statsdmz.nba.com/pdfs/20230119/20230119_CHIDET.pdf",
+        "research_flag": true
+      },
+      {
+        "city": "Mexico City",
+        "id": "0022300172",
+        "official_announcement": "https://pr.nba.com/atlanta-hawks-and-orlando-magic-to-play-in-regular-season-game-in-mexico-city-on-nov-9/",
+        "original_flag": false,
+        "pdf_sha256": "293f1ee8ea7bee990abcdcb7b25a3841fb9f8b750248181a820f2d125ffa7e84",
+        "pdf_url": "https://statsdmz.nba.com/pdfs/20231109/20231109_ATLORL.pdf",
+        "research_flag": true
+      },
+      {
+        "city": "Paris",
+        "id": "0022300527",
+        "official_announcement": "https://pr.nba.com/paris-game-2024-nets-cavaliers/",
+        "original_flag": false,
+        "pdf_sha256": "c5bd39a36270c11e44486daca5fb812debe2c721d6226f8b54148aceed6a2426",
+        "pdf_url": "https://statsdmz.nba.com/pdfs/20240111/20240111_BKNCLE.pdf",
+        "research_flag": true
+      },
+      {
+        "city": "Las Vegas",
+        "id": "0022301229",
+        "official_announcement": "https://www.nba.com/news/2023-nba-in-season-tournament-tracker",
+        "original_flag": false,
+        "pdf_sha256": "8de05c23e84779ef1c964dad190ee43513c9762f6eba0f430d326af36a54f6b5",
+        "pdf_url": "https://statsdmz.nba.com/pdfs/20231207/20231207_INDMIL.pdf",
+        "research_flag": true
+      },
+      {
+        "city": "Las Vegas",
+        "id": "0022301230",
+        "official_announcement": "https://www.nba.com/news/2023-nba-in-season-tournament-tracker",
+        "original_flag": false,
+        "pdf_sha256": "24109854fe15eb8bea053e55b268bbc8477b2c10d13a24eee7c0d55ed8334e79",
+        "pdf_url": "https://statsdmz.nba.com/pdfs/20231207/20231207_NOPLAL.pdf",
+        "research_flag": true
+      }
+    ],
+    "missing_expected": [],
+    "passed": true,
+    "regional_home_evidence": [
+      "https://www.nba.com/spurs/news/san-antonio-spurs-to-host-home-games-in-mexico-city-at-the-alamodome-and-in-austin",
+      "https://www.nba.com/news/spurs-victor-wembanyama-austin-community",
+      "https://pr.nba.com/2024-25-nba-regular-season-schedule/",
+      "https://www.nba.com/spurs/news/san-antonio-spurs-announce-2025-26-season-schedule"
+    ],
+    "regional_home_policy": "San Antonio Austin home series is designated regional home, not international/league-event neutral; no claim that its home effect equals ordinary arena.",
+    "unclassified": [],
+    "venue_rows_screened": 6150
+  },
+  "venue_pdf_crosscheck": {
+    "matched": 77,
+    "mismatches": [],
+    "n": 77
+  },
+  "venue_verified_games": 6150,
+  "version": "1.8.9.3"
+}
