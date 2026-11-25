@@ -126,5 +126,8 @@ def publish(root,books,ledger,latest,forecasts):
     save(root/"reports/automation/handoff.json",build_handoff(root,books,ledger,obs,forecasts,STAMP()))
     from reliability import publish as publish_reliability
     publish_reliability(root,ledger,books,STAMP())
+    if (root/"config/quantitative.json").exists():
+        from quantitative import build as build_quantitative
+        build_quantitative(root,ledger,books,STAMP(),archive=True)
     md.extend(["","[自动研究交接：待办、逐版数值复盘和知识回读](../reports/automation/handoff.json)"])
     (path.parent/"README.md").write_text("\n".join(md)+"\n",encoding="utf-8")
