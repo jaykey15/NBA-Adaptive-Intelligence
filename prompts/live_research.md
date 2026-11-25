@@ -7,3 +7,5 @@
 对未冻结的比赛只记录观察，不补造前瞻预测。现有实时概率模型仍为探索性；不得自行发明校准概率，不把回放计入实时成绩。阶段总结使用已有 reports/automation/ 路径的独立说明及原始记录引用；不修改冻结预测、旧观察或赛后正式 review。赛后交给 postgame.md 统一验收。
 
 V1.4.2 Player Role Transition: 读 player_role_transition.md，用实际追踪或标记录像核验原角色，缺直接证据则未知，不以助攻或输赢证明角色。
+
+V1.8.5: inspect live/dynamic_v185 and reports/market/live_dynamic_v185.json as separate uncalibrated shadow research. Do not equate replay with actual live freeze. Player status flags do not numerically adjust probabilities. No verified total line, no inferred live market probabilities or real-money actions. Overtime tail not modeled.

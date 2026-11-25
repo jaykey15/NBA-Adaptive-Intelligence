@@ -1,0 +1,59 @@
+{
+  "version": "1.8.5",
+  "mode": "private_forecast_research_only",
+  "production_active": false,
+  "static": {
+    "fit_season": 2024,
+    "evaluation_season": 2025,
+    "fit_date_fraction": 0.7,
+    "minimum_fit": 600,
+    "minimum_calibration": 200,
+    "minimum_test": 1000,
+    "ridge_lambda": 25,
+    "minimum_sd": 5,
+    "market_hashes": {
+      "2024": "e756b4c09c3ac56070f95ad8b6de78fc1b95a1df1049825a5f329d7ce57968cc",
+      "2025": "9ff4950cd96dc97da58dd64632444e5865d39f1e02a0673533a924f895d1ecae"
+    }
+  },
+  "live": {
+    "version": "possessions-shadow-1",
+    "minimum_elapsed_minutes": 6,
+    "prior_possessions": 98,
+    "pace_prior_minutes": 24,
+    "efficiency_prior_possessions": 50,
+    "margin_sd": 13,
+    "total_sd": 19,
+    "min_remaining_sd": 2,
+    "max_lag_seconds": 300,
+    "minimum_possessions": 5,
+    "prospective_min_games": 100,
+    "notes": "Fixed exploratory assumptions, no fitted live parameters; regulation-only future score approximation; overtime and tied-at-regulation tail not modeled; no automatic adjustment for player status."
+  },
+  "sources": {
+    "mode": "metadata_and_documentation_only",
+    "approved_live_market_sources": [],
+    "candidates": [
+      {
+        "name": "Polymarket Institute",
+        "url": "https://institute.polymarket.com/data",
+        "terms": "https://polymarket.com/tos",
+        "status": "research_access_documented_scope_review_pending",
+        "note": "Historical time series is not executable bid/ask depth. Sports identity, settlement, retention scope and geographic eligibility remain to be verified."
+      },
+      {
+        "name": "Kalshi",
+        "url": "https://docs.kalshi.com/api-reference/historical/get-historical-market-candlesticks",
+        "terms": "https://kalshi-public-docs.s3.amazonaws.com/kalshi-data-terms-of-service.pdf",
+        "status": "terms_review_pending",
+        "note": "Candlesticks not guaranteed executable quotes or depth."
+      },
+      {
+        "name": "The Odds API",
+        "url": "https://the-odds-api.com/historical-odds-data/",
+        "status": "paid_history_excluded",
+        "note": "No key or paid subscription requested."
+      }
+    ]
+  }
+}

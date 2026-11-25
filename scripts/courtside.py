@@ -195,7 +195,7 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
             return current,events,local,proposal
         except (ValueError,KeyError,TypeError,IndexError) as exc:
             return None,[],local+[f"{gid}: {exc}"],None
-    newobs,newevents,newfc=[],[],[]
+    newobs,newevents,newfc,newdynamic=[],[],[],[]
     seen_checkpoints={(f["pregame_prediction_id"],f.get("checkpoint",f["period"])) for f in fcs}
     with ThreadPoolExecutor(max_workers=cfg["max_workers"]) as pool:
         for obs,events,issues,result in pool.map(capture,active):
@@ -235,6 +235,11 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
                 f=forecast(d,obs,prev,STAMP())
                 if f and (d["prediction_id"],f["checkpoint"]) not in seen_checkpoints:
                     newfc.append(f)
+                    shadow_cfg=root/"config/totals_live_v185.json"
+                    if shadow_cfg.exists():
+                        from live_dynamic import build as dynamic_build
+                        shadow=dynamic_build(d,obs,STAMP(),read(shadow_cfg)["live"])
+                        if shadow:newdynamic.append(shadow)
             from court_alerts import watches
             newevents.extend(watches(obs,prior,d,f))
     if probe:
@@ -246,7 +251,7 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
             except (ValueError,TypeError,KeyError,OSError) as exc:
                 errors.append(f"Historical replay: {exc}")
     stop=STAMP()
-    for name,items in (("observations",newobs),("events",newevents),("forecasts",newfc)):
+    for name,items in (("observations",newobs),("events",newevents),("forecasts",newfc),("dynamic_v185",newdynamic)):
         batch(root/"live"/name,items,stop)
     finals=set(ledger.rows["result"])|{gid for gid,o in latest.items() if o["game_status"]==3}
     notices=decisions(root)

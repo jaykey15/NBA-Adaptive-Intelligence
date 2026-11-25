@@ -132,6 +132,9 @@ def publish(root,books,ledger,latest,forecasts):
     if (root/"config/market_benchmark.json").exists():
         from market_benchmark import prospective as build_market_benchmark
         build_market_benchmark(root,ledger,STAMP())
+    if (root/"config/totals_live_v185.json").exists():
+        from live_dynamic import evaluate as evaluate_dynamic
+        evaluate_dynamic(root,ledger,STAMP(),read(root/"config/totals_live_v185.json")["live"])
     md.extend(["","[自动研究交接：待办、逐版数值复盘和知识回读](../reports/automation/handoff.json)"])
     (path.parent/"README.md").write_text("\n".join(md)+"\n",encoding="utf-8")
 

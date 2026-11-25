@@ -13,7 +13,7 @@ def git(*args):
 
 def protected(path):
     parts = path.split("/")
-    if parts[:2] in (["live","observations"],["live","events"],["live","forecasts"],["jobs","decisions"],["schedules","revisions"]):
+    if parts[:2] in (["live","observations"],["live","events"],["live","forecasts"],["live","dynamic_v185"],["jobs","decisions"],["schedules","revisions"]):
         return len(parts)>=3
     if parts[0] in ("match_packets","research_briefs") or parts[:2] in (["warehouse","snapshots"],["warehouse","teams"],["warehouse","quant_forecasts"],["warehouse","quant_receipts"],["warehouse","historical"],["market","benchmark_observations"],["market","benchmark_receipts"]):
         return len(parts)>=3

@@ -203,3 +203,6 @@ See docs/market-benchmark-v183.md, config/market_benchmark.json and reports/mark
 
 ### V1.8.4 market residual and virtual exposure laboratory
 See docs/market-residual-v184.md and reports/market/residual_v184.json. Frozen two-season historical exploration, regularized market-logit offset, equal-exposure synthetic payoff risk experiment, no production deployment or real-money transactions.
+
+### V1.8.5 totals and live shadow research
+See reports/market/totals_v185.json, live_dynamic_v185.json and live_source_inventory.json. Fixed historical total distribution and separate live remaining possessions shadow; no production change, no real-money or current market collection. Historical totals-side prices are unavailable; centered line baseline is assumed, not a measured market probability.
