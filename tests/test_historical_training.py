@@ -1,11 +1,16 @@
 import sys,unittest,json
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from historical_training import game,audit,bdl_fetch,feature_rows,reconcile,approved,boxscore_parse
+from historical_training import game,audit,bdl_fetch,feature_rows,reconcile,approved,boxscore_parse,ege_team_map,ege_resolve
 from records import read,PROJECT
 CFG=read(PROJECT/"config/historical_training.json")
 class HistoryTests(unittest.TestCase):
     def g(self,id,d,h="DEN",a="DAL",hp=110,ap=100):return game(id,2021,d,h,a,hp,ap)
+    def test_exact_ege_identity(self):
+        ids,n=ege_team_map([{"team_id":"source-1","abbreviation":None,"bbref_slug":"BRK","nba_stats_team_id":"1610612751"},{"team_id":"source-2","abbreviation":"DEN","nba_stats_team_id":"1610612742"}])
+        self.assertEqual(ids,{"source-1":"BKN"});self.assertEqual(n,1)
+        self.assertEqual(ege_resolve("t_nba_1610612743",ids),"DEN")
+        with self.assertRaises(ValueError):ege_resolve("unknown",ids)
     def test_duplicate_and_incomplete(self):
         g=self.g("x","2021-10-21")
         v=audit([g,g],2021,CFG)

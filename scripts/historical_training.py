@@ -16,6 +16,31 @@ def team(x):
     require(t in TEAMS,"Unmapped team")
     return t
 
+# Exact NBA IDs and source-declared BBR slugs; no venue/name-prefix guessing.
+NBA_ID={str(1610612737+i):v for i,v in enumerate("ATL BOS CLE NOP CHI DAL DEN GSW HOU LAC LAL MIA MIL MIN BKN NYK ORL IND PHI PHX POR SAC SAS OKC TOR UTA MEM WAS DET CHA".split())}
+def ege_team_map(rows):
+    ids={};conflicts=0
+    for x in rows:
+        ident=str(x["team_id"]);candidates=set()
+        for v in (x.get("abbreviation"),x.get("bbref_slug")):
+            try:candidates.add(team(v))
+            except (ValueError,TypeError):pass
+        n=str(x.get("nba_stats_team_id") or "")
+        if n in NBA_ID:candidates.add(NBA_ID[n])
+        if ident.startswith("t_nba_") and ident[6:] in NBA_ID:candidates.add(NBA_ID[ident[6:]])
+        if len(candidates)==1:
+            v=next(iter(candidates))
+            if ident in ids and ids[ident]!=v:raise ValueError("Conflicting exact EGE team identity")
+            ids[ident]=v
+        elif len(candidates)>1:conflicts+=1
+    return ids,conflicts
+
+def ege_resolve(ident,ids):
+    k=str(ident)
+    if k in ids:return ids[k]
+    if k.startswith("t_nba_") and k[6:] in NBA_ID:return NBA_ID[k[6:]]
+    raise ValueError("Unresolved exact EGE team identity")
+
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 def season_label(y):return str(y)+"-"+str(y+1)[-2:]
 def integer(x):
@@ -67,26 +92,22 @@ def ege_audit(cfg,at,download=request):
                 p=pq.ParquetFile(io.BytesIO(arc.extractfile(matches[0]).read(s["max_member_bytes"]+1)))
                 require(set(cols)<=set(p.schema_arrow.names) and p.metadata.num_rows<=100000,"Unrecognized table")
                 return p.read(columns=cols).to_pylist()
-            teams=table("teams.parquet",["team_id","abbreviation"])
-            ids={}
-            for t in teams:
-                try:v=team(t["abbreviation"])
-                except (ValueError,TypeError):continue
-                k=str(t["team_id"])
-                require(k not in ids or ids[k]==v,"Ambiguous team map");ids[k]=v
+            teams=table("teams.parquet",["team_id","abbreviation","bbref_slug","nba_stats_team_id"])
+            ids,conflicts=ege_team_map(teams)
             rows=table("games.parquet",["game_id","game_date","season_id","game_type","home_team_id","away_team_id","home_score","away_score"])
-        by=defaultdict(list);rejected=Counter();types=Counter()
+        by=defaultdict(list);rejected=Counter();types=Counter();reject_reasons=defaultdict(Counter)
         labels={season_label(y):y for y in cfg["seasons"]}
         for x in rows:
             y=labels.get(x["season_id"])
             if y is None:continue
             types[str(y)+"/"+str(x["game_type"])]+=1
             if x["game_type"]!="regular":continue
-            try:by[y].append(game(x["game_id"],y,x["game_date"],ids[str(x["home_team_id"])],ids[str(x["away_team_id"])],x["home_score"],x["away_score"]))
-            except (ValueError,KeyError,TypeError):rejected[y]+=1
+            try:by[y].append(game(x["game_id"],y,x["game_date"],ege_resolve(x["home_team_id"],ids),ege_resolve(x["away_team_id"],ids),x["home_score"],x["away_score"]))
+            except (ValueError,KeyError,TypeError) as exc:
+                rejected[y]+=1;reject_reasons[y][str(exc)[:80]]+=1
         for y in cfg["seasons"]:
-            a=audit(by[y],y,cfg);a["rejected_rows"]=rejected[y];a["complete"]=a["complete"] and not rejected[y];out["season_coverage"][str(y)]=a
-        out.update(status="coverage_audited",sha256=sha(raw),release_rows=len(rows),team_mapping_count=len(ids),game_types=dict(types),
+            a=audit(by[y],y,cfg);a["source_regular_rows"]=types[str(y)+"/regular"];a["rejected_rows"]=rejected[y];a["reject_reasons"]=dict(reject_reasons[y]);a["complete"]=a["complete"] and not rejected[y];out["season_coverage"][str(y)]=a
+        out.update(status="coverage_audited",sha256=sha(raw),release_rows=len(rows),team_mapping_count=len(ids),conflicting_team_mappings=conflicts,game_types=dict(types),
                    usable_training_rows=0,raw_rows_persisted=0)
     except Exception as exc:out["reason"]=str(exc)[:220]
     return out
