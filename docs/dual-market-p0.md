@@ -1,3 +1,8 @@
+# 现行方案：公开网页优先（用户确认，2026-11-26）
+此前 API-first 调研保留为历史参考，不再作为公开网页研究前置条件。执行 config/dual_market_p0.json.web_research 和 prompts/evidence_lifecycle.md 新增双平台说明。只在既有 T60 初版、T25 临场、实际触发的赛中研究及赛后复盘中复用联网检索。实际时点单独记录，缺失填 null，原始页面无法核验不使用旧搜索摘要。赛后对照已有快照与官方终场，不补录。公开网页观察是独立描述性报告，严格时点计分/研究数据准入仍独立、原100单位实验仍未激活。无 API、WebSocket、新任务或交易执行要求。允许的最少量来源记录而非无条件持久化数据；不规避访问或存储条款。以下旧文档中的 API/持续采集前置仅针对未来独立自动行情工程与严格数值准入，不再阻塞本次网页研究。
+
+---
+
 # Dual-Market Dynamic Intelligence P0 — data-source admission
 Date: 2026-11-26. This is a dependency for the 100-unit offline paper research. It is not a live decision system or a portfolio allocation module.
 
