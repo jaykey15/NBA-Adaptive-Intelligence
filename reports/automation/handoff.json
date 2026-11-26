@@ -21,369 +21,73 @@
       "schedule_count": 0
     }
   },
-  "generated_at_utc": "2026-11-26T09:34:30.037391Z",
+  "generated_at_utc": "2026-11-26T10:03:23.815812Z",
   "learning_coverage": {
-    "cases": {
-      "0022600052-v12-initial": {
-        "correct": 1,
-        "dimension_verdicts": {
-          "injuries": "missed",
-          "margin": "mixed",
-          "players": "mixed",
-          "pressure": "mixed",
-          "quarters": "missed",
-          "score": "missed",
-          "tactics": "mixed",
-          "total": "missed",
-          "winner": "supported"
-        },
-        "error_codes": [
-          "E01",
-          "E02",
-          "E06",
-          "E13",
-          "E14"
-        ],
-        "evidence_verdict_counts": {},
-        "freeze_utc": "2026-11-24T22:21:48.276445Z",
-        "game_id": "0022600052",
-        "hypothesis_verdicts": {
-          "H1": "mixed",
-          "H2": "missed"
-        },
-        "knowledge_entry_ids": [
-          "orl-20261125-turnover-second-quarter-observation"
-        ],
-        "margin_error": 14,
-        "prediction_id": "0022600052-v12-initial",
-        "prediction_path": "predictions/0022600052-v12-initial/data.json",
-        "result_path": "results/0022600052/data.json",
-        "result_receipt_utc": "2026-11-25T06:25:06.843867Z",
-        "review_path": "reviews/0022600052-v12-initial/data.json",
-        "review_receipt_utc": "2026-11-25T08:43:28.331789Z",
-        "status": "reviewed",
-        "status_note": "Single-game review, not a validated causal rule.",
-        "supported_findings": {
-          "winner": "预测DET胜率0.621，实际DET 104:86获胜；Brier=(1−0.621)^2=0.143641，仅是一场。"
-        },
-        "teams": [
-          "ORL",
-          "DET"
-        ],
-        "total_error": 30,
-        "unresolved_or_failed_findings": {
-          "injuries": "Cunningham冻结时为probable，实际未出场；最终伤病字段仍为空，赛报仅能核实缺席事实。缺少临场版本。",
-          "margin": "冻结主队分差−4，实际−18，方向正确但有符号误差14。",
-          "players": "Cunningham未出现在官方实际出场记录，赛报称膝伤缺席；Bane 21分、5助攻、33.97分钟在区间内，1篮板低于3–9。",
-          "pressure": "ORL前场篮板率10/(10+34)=22.73%，未触发30%；双方三分均不低于30%；Cunningham未出场触发可用性风险。",
-          "quarters": "冻结半场DET 55:54，实际DET 48:36；首节DET落后6分，第二节32:14反超，末节也未进入一球决胜。",
-          "score": "DET预计112实际104，误差8；ORL预计108实际86，误差22；两队均在冻结区间内但点估计总体高估。",
-          "tactics": "ORL 34/83投篮、20失误，DET 39/79且三分15/36；官方球队赛报与独立报道支持失误和低效同时出现，但冻结分析未量化该路径，因果仍未知。",
-          "total": "预计220，实际190，高估30。"
-        }
-      },
-      "0022600053-pre01": {
-        "correct": 1,
-        "dimension_verdicts": {
-          "injuries": "mixed",
-          "margin": "mixed",
-          "players": "mixed",
-          "pressure": "mixed",
-          "quarters": "mixed",
-          "score": "mixed",
-          "tactics": "mixed",
-          "total": "missed",
-          "winner": "supported"
-        },
-        "error_codes": [
-          "E02",
-          "E05",
-          "E06",
-          "E13",
-          "E15"
-        ],
-        "evidence_verdict_counts": {},
-        "freeze_utc": "2026-11-24T17:16:28.754466Z",
-        "game_id": "0022600053",
-        "hypothesis_verdicts": {
-          "H1": "missed",
-          "H2": "supported"
-        },
-        "knowledge_entry_ids": [],
-        "margin_error": 8,
-        "prediction_id": "0022600053-pre01",
-        "prediction_path": "predictions/0022600053-pre01/data.json",
-        "result_path": "results/0022600053/data.json",
-        "result_receipt_utc": "2026-11-25T06:25:07.041472Z",
-        "review_path": "reviews/0022600053-pre01/data.json",
-        "review_receipt_utc": "2026-11-25T08:43:28.483563Z",
-        "status": "reviewed",
-        "status_note": "Single-game review, not a validated causal rule.",
-        "supported_findings": {
-          "winner": "预测BOS胜率0.70，实际BOS 131:116获胜；Brier=0.09，仅是一场。"
-        },
-        "teams": [
-          "WAS",
-          "BOS"
-        ],
-        "total_error": -28,
-        "unresolved_or_failed_findings": {
-          "injuries": "独立赛报确认Robinson缺席并记录Hauser首发；正式result仍未确认完整首发/最终伤病，旧预测没有临场版本。",
-          "margin": "冻结主队分差−7，实际−15，方向正确但有符号误差8。",
-          "players": "Tatum 41分超22–34、6篮板低于7–12、8助攻及37.13分钟在区间；Davis 33分略超18–30、13篮板及36.63分钟在区间；Trae 17分、12助攻、34.75分钟在区间，0篮板低于1–5。",
-          "pressure": "篮板阈值触发；BOS并未外线低迷，反而投进22记三分；Queta四犯与末段被追近被报道，但犯规时序不足以量化整场因果。",
-          "quarters": "首节BOS领先6接近五分内；半场80:49远超小幅领先；WAS第三节40:24追分符合方向，末节27平且一度追到5分。",
-          "score": "BOS预计113实际131，低估18且超出100–126区间；WAS预计106实际116，误差10且在93–119区间内。",
-          "tactics": "BOS三分22/51=43.14%、估算进攻效率121.3；WAS得116，冻结的半场限制机制失败。WAS ORB率14/(14+33)=29.79%触发风险，但不证明Robinson缺阵的因果。",
-          "total": "预计219，实际247，低估28。"
-        }
-      },
-      "0022600053-pre02": {
-        "correct": 1,
-        "dimension_verdicts": {
-          "injuries": "mixed",
-          "margin": "mixed",
-          "players": "mixed",
-          "pressure": "mixed",
-          "quarters": "mixed",
-          "score": "mixed",
-          "tactics": "mixed",
-          "total": "missed",
-          "winner": "supported"
-        },
-        "error_codes": [
-          "E02",
-          "E05",
-          "E06",
-          "E13",
-          "E15"
-        ],
-        "evidence_verdict_counts": {},
-        "freeze_utc": "2026-11-24T17:29:01.627063Z",
-        "game_id": "0022600053",
-        "hypothesis_verdicts": {
-          "H1": "missed",
-          "H2": "supported"
-        },
-        "knowledge_entry_ids": [
-          "bos-20261125-robinson-out-rebound-risk-observation",
-          "was-20261125-initiation-role-observation"
-        ],
-        "margin_error": 8,
-        "prediction_id": "0022600053-pre02",
-        "prediction_path": "predictions/0022600053-pre02/data.json",
-        "result_path": "results/0022600053/data.json",
-        "result_receipt_utc": "2026-11-25T06:25:07.041472Z",
-        "review_path": "reviews/0022600053-pre02/data.json",
-        "review_receipt_utc": "2026-11-25T08:43:28.639663Z",
-        "status": "reviewed",
-        "status_note": "Single-game review, not a validated causal rule.",
-        "supported_findings": {
-          "winner": "预测BOS胜率0.70，实际BOS 131:116获胜；Brier=0.09，仅是一场。"
-        },
-        "teams": [
-          "WAS",
-          "BOS"
-        ],
-        "total_error": -28,
-        "unresolved_or_failed_findings": {
-          "injuries": "独立赛报确认Robinson缺席并记录Hauser首发；正式result仍未确认完整首发/最终伤病，旧预测没有临场版本。",
-          "margin": "冻结主队分差−7，实际−15，方向正确但有符号误差8。",
-          "players": "Tatum 41分超22–34、6篮板低于7–12、8助攻及37.13分钟在区间；Davis 33分略超18–30、13篮板及36.63分钟在区间；Trae 17分、12助攻、34.75分钟在区间，0篮板低于1–5。",
-          "pressure": "篮板阈值触发；BOS并未外线低迷，反而投进22记三分；Queta四犯与末段被追近被报道，但犯规时序不足以量化整场因果。",
-          "quarters": "首节BOS领先6接近五分内；半场80:49远超小幅领先；WAS第三节40:24追分符合方向，末节27平且一度追到5分。",
-          "score": "BOS预计113实际131，低估18且超出100–126区间；WAS预计106实际116，误差10且在93–119区间内。",
-          "tactics": "BOS三分22/51=43.14%、估算进攻效率121.3；WAS得116，冻结的半场限制机制失败。WAS ORB率14/(14+33)=29.79%触发风险，但不证明Robinson缺阵的因果。",
-          "total": "预计219，实际247，低估28。"
-        }
-      },
-      "0022600054-v12-initial": {
+    "archive_case_count": 6,
+    "eligible_finished_versions": 6,
+    "note": "Full counts use all eligible games; recent index capped at ten unique games. Complete reviews/knowledge remain in the immutable ledger; use targeted context or explicit historical research.",
+    "recent_case_index": [
+      {
         "correct": 0,
-        "dimension_verdicts": {
-          "injuries": "mixed",
-          "margin": "missed",
-          "players": "mixed",
-          "pressure": "mixed",
-          "quarters": "missed",
-          "score": "missed",
-          "tactics": "mixed",
-          "total": "mixed",
-          "winner": "missed"
-        },
-        "error_codes": [
-          "E02",
-          "E03",
-          "E04",
-          "E10",
-          "E13",
-          "E14",
-          "E15"
-        ],
-        "evidence_verdict_counts": {},
-        "freeze_utc": "2026-11-24T22:21:48.381766Z",
-        "game_id": "0022600054",
-        "hypothesis_verdicts": {
-          "H1": "missed",
-          "H2": "mixed"
-        },
-        "knowledge_entry_ids": [
-          "dal-20261125-functional-role-observation",
-          "den-20261125-structural-risk-observation"
-        ],
-        "margin_error": 24,
-        "prediction_id": "0022600054-v12-initial",
-        "prediction_path": "predictions/0022600054-v12-initial/data.json",
-        "result_path": "results/0022600054/data.json",
-        "result_receipt_utc": "2026-11-25T06:25:18.098644Z",
-        "review_path": "reviews/0022600054-v12-initial/data.json",
-        "review_receipt_utc": "2026-11-25T06:29:43.339377Z",
-        "status": "reviewed",
-        "status_note": "Single-game review, not a validated causal rule.",
-        "supported_findings": {},
-        "teams": [
-          "DEN",
-          "DAL"
-        ],
-        "total_error": 10,
-        "unresolved_or_failed_findings": {
-          "injuries": "Lively赛前out；Washington赛前questionable，实际24.617分钟14分6板；替代贡献存在。不能据此认定当时已能确定出战；临场版本缺失。",
-          "margin": "主队预计+5，实际−19，有符号误差+24。",
-          "players": "约基奇18分(22–35外)、11篮板(9–17内)、5助攻(6–13外)、32.5分钟(31–39内)；弗拉格24分(18–31内)、6篮板(4–11内)、12助攻(3–9外)、31.45分钟(30–39内)。名称Jokic/Jokić旧程序漏评，独立核对。",
-          "pressure": "赛前识别二次进攻风险但未量化多数条件胜率；实际ORB阈值触发、非三分爆发路径。原常规领先路径失败，其他机制证据不全。",
-          "quarters": "主队Q1 17:24、半场39:58而非59:56；Q3赢12分追至77:84，Q4再输12分。半场主队分差误差22。",
-          "score": "DEN 118→101，高估17；DAL 113→120，低估7。主队得分区间未覆盖。",
-          "tactics": "官方计数：DEN 34/85 FG、12/39三分、18失误、12 ORB、29 DRB；DAL 48/98 FG、11/37三分、12失误、14 ORB、34 DRB。两分22/46对37/61；DAL 31助攻/13抢断。报道快攻35:7、内线68:38；这些结果支持转换与内线差距，未证明具体防守轮换机制。",
-          "total": "231→221，高估10；仅是单场误差。",
-          "winner": "预测DEN胜率0.65，实际DAL胜120:101；Brier=0.4225，不代表长期校准。"
-        }
-      },
-      "0022600062-initial": {
-        "correct": 1,
-        "dimension_verdicts": {
-          "injuries": "mixed",
-          "margin": "mixed",
-          "players": "mixed",
-          "pressure": "mixed",
-          "quarters": "unknown",
-          "score": "missed",
-          "tactics": "mixed",
-          "total": "missed",
-          "winner": "supported"
-        },
-        "error_codes": [
-          "E02",
-          "E14",
-          "E15"
-        ],
-        "evidence_verdict_counts": {
-          "mixed": 4,
-          "not_testable": 1,
-          "supported": 3,
-          "unknown": 2
-        },
-        "freeze_utc": "2026-11-26T02:29:26.331378Z",
-        "game_id": "0022600062",
-        "hypothesis_verdicts": {
-          "H1": "mixed",
-          "H2": "mixed",
-          "H3": "missed"
-        },
-        "knowledge_entry_ids": [
-          "gsw-20261126-depleted-perimeter-bench-observation"
-        ],
-        "margin_error": -8,
-        "prediction_id": "0022600062-initial",
-        "prediction_path": "predictions/0022600062-initial/data.json",
-        "result_path": "results/0022600062/data.json",
-        "result_receipt_utc": "2026-11-26T07:24:19.902850Z",
-        "review_path": "reviews/0022600062-initial/data.json",
-        "review_receipt_utc": "2026-11-26T07:36:11.519625Z",
-        "status": "reviewed",
-        "status_note": "Single-game review, not a validated causal rule.",
-        "supported_findings": {
-          "winner": "预测GSW胜率0.80，实际GSW 129:110获胜；单场结果不证明校准。"
-        },
-        "teams": [
-          "GSW",
-          "SAC"
-        ],
-        "total_error": -26,
-        "unresolved_or_failed_findings": {
-          "injuries": "赛前疑问球员Lendeborg实际31.483分钟15分8板，Brandon Williams 12.733分钟14分；最终伤病和首发字段仍缺失，其他赛前状态不回填。",
-          "margin": "主队预计+11，实际+19，有符号误差−8（预测减实际）。方向正确、幅度低估。",
-          "players": "Brandin Podziemski: points 13 (10–24 内), rebounds 2 (4–10 外), assists 6 (3–8 内), minutes 32.017 (28–38 内). Draymond Green: points 6 (6–17 内), rebounds 4 (5–12 外), assists 11 (4–10 外), minutes 26.467 (26–36 内). Darius Acuff Jr.: points 22 (18–33 内), rebounds 4 (2–8 内), assists 9 (4–10 内), minutes 36.517 (32–40 内). Domantas Sabonis: points 27 (14–28 内), rebounds 10 (9–18 内), assists 6 (4–10 内), minutes 36.667 (31–39 内).",
-          "pressure": "主队最终净胜19，符合expanded结果方向；favorite三分低于30%未触发，其他回合、末段和进攻篮板阈值缺分母。",
-          "quarters": "冻结记录只有逐节观察任务，没有逐节数值预测；实际19:44、34:28、36:29、21:28，不事后补造逐节概率。",
-          "score": "SAC 101→110，低估9；GSW 112→129，低估17。",
-          "tactics": "GSW三分45.45%对SAC 35.00%，总篮板率50.63%对49.37%，与主队效率优势一致；但回合、失误率、内线得分及具体防守机制缺失，不能建立因果。",
-          "total": "预计213，实际239，低估26。"
-        }
-      },
-      "0022600063-initial": {
-        "correct": 0,
-        "dimension_verdicts": {
-          "injuries": "mixed",
-          "margin": "missed",
-          "players": "mixed",
-          "pressure": "supported",
-          "quarters": "unknown",
-          "score": "mixed",
-          "tactics": "mixed",
-          "total": "supported",
-          "winner": "missed"
-        },
-        "error_codes": [
-          "E02",
-          "E14",
-          "E15"
-        ],
-        "evidence_verdict_counts": {
-          "missed": 4,
-          "mixed": 3,
-          "not_testable": 1,
-          "unknown": 2
-        },
-        "freeze_utc": "2026-11-26T02:29:26.784970Z",
         "game_id": "0022600063",
-        "hypothesis_verdicts": {
-          "H1": "missed",
-          "H2": "mixed",
-          "H3": "mixed"
-        },
-        "knowledge_entry_ids": [
-          "por-20261126-perimeter-upset-observation"
-        ],
         "margin_error": -11,
         "prediction_id": "0022600063-initial",
-        "prediction_path": "predictions/0022600063-initial/data.json",
-        "result_path": "results/0022600063/data.json",
-        "result_receipt_utc": "2026-11-26T07:24:20.674813Z",
         "review_path": "reviews/0022600063-initial/data.json",
-        "review_receipt_utc": "2026-11-26T07:36:12.012451Z",
-        "status": "reviewed",
-        "status_note": "Single-game review, not a validated causal rule.",
-        "supported_findings": {
-          "pressure": "赛前favorite低于30%三分的压力阈值实际为SAS 27.78%，同时发生POR爆冷；仅支持触发路径，不证明因果。",
-          "total": "预计230，实际227，高估3；仅为单场误差。"
-        },
         "teams": [
           "POR",
           "SAS"
         ],
-        "total_error": 3,
-        "unresolved_or_failed_findings": {
-          "injuries": "Wembanyama实际34.667分钟44分16板，确认可用；Fox没有已入库出场行，不能把缺行默认为0或自行确定最终伤情；最终首发字段缺失。",
-          "margin": "主队预计−6，实际+5，有符号误差−11（预测减实际）。方向错误。",
-          "players": "Victor Wembanyama: points 44 (0–34 外), rebounds 16 (0–16 内), assists 3 (0–6 内), minutes 34.667 (0–36 内). De'Aaron Fox: official active-player row not established; not scored as zero. Deni Avdija: points 33 (19–34 内), rebounds 12 (5–12 内), assists 7 (4–10 内), minutes 36.283 (32–40 内). Donovan Clingan: points 5 (8–20 外), rebounds 8 (8–17 内), assists 2 (1–5 内), minutes 21.083 (26–37 外).",
-          "quarters": "冻结记录只有逐节观察任务，没有逐节数值预测；实际35:38、22:22、30:24、24:32，不事后补造逐节概率。",
-          "score": "SAS 118→111，高估7；POR 112→116，低估4。",
-          "tactics": "POR三分38.00%对SAS 27.78%，SAS总篮板率52.38%仍未转化为胜利；回合、内线得分、失误率和具体挡拆/护筐机制缺失。",
-          "winner": "预测SAS胜率0.68，实际POR 116:111获胜；单场结果不证明长期校准。"
-        }
+        "total_error": 3
+      },
+      {
+        "correct": 1,
+        "game_id": "0022600062",
+        "margin_error": -8,
+        "prediction_id": "0022600062-initial",
+        "review_path": "reviews/0022600062-initial/data.json",
+        "teams": [
+          "GSW",
+          "SAC"
+        ],
+        "total_error": -26
+      },
+      {
+        "correct": 1,
+        "game_id": "0022600053",
+        "margin_error": 8,
+        "prediction_id": "0022600053-pre02",
+        "review_path": "reviews/0022600053-pre02/data.json",
+        "teams": [
+          "WAS",
+          "BOS"
+        ],
+        "total_error": -28
+      },
+      {
+        "correct": 1,
+        "game_id": "0022600052",
+        "margin_error": 14,
+        "prediction_id": "0022600052-v12-initial",
+        "review_path": "reviews/0022600052-v12-initial/data.json",
+        "teams": [
+          "ORL",
+          "DET"
+        ],
+        "total_error": 30
+      },
+      {
+        "correct": 0,
+        "game_id": "0022600054",
+        "margin_error": 24,
+        "prediction_id": "0022600054-v12-initial",
+        "review_path": "reviews/0022600054-v12-initial/data.json",
+        "teams": [
+          "DEN",
+          "DAL"
+        ],
+        "total_error": 10
       }
-    },
-    "eligible_finished_versions": 6,
-    "note": "Version-level learning coverage; never count multiple versions as independent games. Original reviews remain the evidence; explicit knowledge entries may expire.",
+    ],
     "review_coverage": 1.0,
     "reviewed_versions": 6,
     "reviewed_versions_with_explicit_knowledge": 5,
@@ -2237,7 +1941,7 @@
   },
   "pregame_contexts": {},
   "quantitative_shadow": {
-    "as_of_utc": "2026-11-26T09:34:30.037391Z",
+    "as_of_utc": "2026-11-26T10:03:23.815812Z",
     "fixture_scope": [
       "0022600064"
     ],
