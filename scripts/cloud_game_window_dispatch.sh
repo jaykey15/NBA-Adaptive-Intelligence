@@ -10,12 +10,13 @@ cleanup() {
   rm -rf "$tmp"
 }
 trap cleanup EXIT
-git fetch -q origin "refs/heads/$GITHUB_REF_NAME" "refs/heads/$branch:refs/remotes/origin/$branch"
-git worktree add --quiet --detach "$tmp/main" FETCH_HEAD
-# FETCH_HEAD may list both refs. Explicitly select the current main remote SHA.
-git fetch -q origin "refs/heads/$GITHUB_REF_NAME"
-git -C "$tmp/main" checkout -q --detach FETCH_HEAD
-git worktree add --quiet --detach "$tmp/dispatch" "refs/remotes/origin/$branch"
+# Resolve both remote branch refs to concrete commits before creating either worktree.
+# FETCH_HEAD is shared by worktrees and is ambiguous after a multi-ref fetch.
+git fetch -q --no-tags origin "refs/heads/$GITHUB_REF_NAME:refs/remotes/origin/$GITHUB_REF_NAME" "refs/heads/$branch:refs/remotes/origin/$branch"
+main_sha=$(git rev-parse --verify "refs/remotes/origin/$GITHUB_REF_NAME^{commit}")
+dispatch_sha=$(git rev-parse --verify "refs/remotes/origin/$branch^{commit}")
+git worktree add --quiet --detach "$tmp/main" "$main_sha"
+git worktree add --quiet --detach "$tmp/dispatch" "$dispatch_sha"
 (
   cd "$tmp/main"
   python scripts/game_window_dispatch.py --previous "$tmp/dispatch/jobs/chatgpt-dispatch.json" --output "$tmp/batch.json"

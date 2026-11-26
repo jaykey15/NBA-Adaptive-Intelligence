@@ -13,3 +13,6 @@ V1.4.2 Player Role Transition: 读取 context/handoff.prior_role_transitions，�
 
 ### 正确预测与错误预测同样可回读
 优先读取 handoff.pregame_contexts[game_id].review_learning_cases 和 learning_coverage。逐场去重，最新版本与早期版本分开。检查 supported_findings、unresolved_or_failed_findings、hypothesis_verdicts 与原始 review；不因胜负猜中就认定机制正确，也不因猜错就否定所有判断。对实际用于当前判断的案例说明可迁移条件和反例；无直接适用案例则说明，不强行新增知识。每个合格已复盘版本自然成为可检索案例，只有有独立来源且有适用条件的观察才追加正式 knowledge。
+
+### 认知复利：实际应用，不增加模板负担
+先读 docs/predictive-mainline.md 的当前跨场研究问题及 handoff.learning_coverage；即使本场两队没有直接历史复盘，也可从其他球队案例提取**待检验的研究问题**，但不能把其他队事实当作本队事实。每场选择最多两个最有价值的适用线索，使用既有 evidence_trace / research.sections 写清原案例 prediction_id 与原始 review 来源、当前支持或反证、对本场判断是维持/改变/无影响/不确定，以及一个赛后可观察的反证条件；没有适用案例则写无。不要求额外新字段或新报告，不因无法量化而阻塞初版，不凭案例自动加减分。先保障所有到期场次，后进行可选的深度扩展。优先研究功能替代、对手交互、节奏与效率，而非重复堆积同类数据。

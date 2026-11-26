@@ -35,3 +35,6 @@ Use reports/automation/reliability.json review tasks across all dates, not just 
 
 ### 量化研究影子复盘（不进入正式计分）
 读取 handoff.quantitative_shadow。对 numeric_review_ready 的同场双模型比较，报告分差/总分有符号及绝对误差、人员修正的独立变化；有同定义官方计数才读取 pace/PPP 和误差拆解。把本场原始预测、冻结回执、官方结果作为证据；区分数值误差与真实原因。若仅有影子预测，不编造正式 prediction_id 或 review。产出可读的研究观察、替代解释及下一场可检验的问题，留给知识回读；不自动晋升规则。
+
+### 检验本场实际应用过的历史认知
+针对赛前已注明原案例的判断，用原有 evidence_review / hypothesis_checks 逐项核验当前观察及反证条件。区分原观察能否迁移、本场结果是否与该机制一致、以及预测是否改善（没有同截点独立对照时不得声称增量）。成功和失败都保留，优先更新已有知识的适用条件、反例或失效情况；不为每场新增泛泛规律。若只有相关性或无直接证据，保留为候选问题。不得事后补写赛前未做的认知应用。
