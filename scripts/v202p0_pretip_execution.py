@@ -9,7 +9,7 @@ from v202b1_capture_pilot import fetch,pdf_candidates,ET
 from dayfeed import daily
 from player_availability_table_v1921 import table_rows
 from player_availability_v1921_retry2 import namekey
-from v202p0_capture_cutoff import roster
+from v202p0_pretip_capture import roster
 from providers import instant
 def capture(c,lead=None):
     f=c["fixture"];started=utc(now());cutoff=None

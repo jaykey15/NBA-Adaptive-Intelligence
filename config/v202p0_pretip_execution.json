@@ -16,7 +16,8 @@
     "scripts/v202p0_forward.py": "b23ac52e7d44bfdac7af83f6fa639913cbc4a237",
     "scripts/v202p0_capture_cutoff.py": "226c36975ba0d74ec356411eb40182ba3421244c",
     "config/v202p0_pretip_trajectory.json": "a2b0fe4a6d212f28357237b97150e735fe2d213d",
-    "reports/quantitative/v202p0_current_rolling_state.json": "5201c840dbe5e7d2ba1bd92ef2d4260d39c9a725"
+    "reports/quantitative/v202p0_current_rolling_state.json": "5201c840dbe5e7d2ba1bd92ef2d4260d39c9a725",
+    "scripts/v202p0_pretip_capture.py": "3e8dfc3b660ffbd6d3158dfed31d40e88b11eac6"
   },
   "fixture": {
     "away_team": "MIA",
@@ -79,5 +80,12 @@
   "training_active": false,
   "market_linkage": false,
   "raw_rows_persisted": 0,
-  "admission_path": "config/v202p0_admitted_bundle.json"
+  "admission_path": "config/v202p0_admitted_bundle.json",
+  "roster_parser_revision": {
+    "prior_module": "scripts/v202p0_capture_cutoff.py",
+    "selected_module": "scripts/v202p0_pretip_capture.py",
+    "validated_receipt": "reports/quantitative/v202p0_roster_retry.json",
+    "reason": "Prior successful roster-only retry used current roster column signature and deduplicated identical responsive tables; canonical trajectory entry still used legacy broad header match, which failed both teams in early actual capture.",
+    "no_model_or_scope_change": true
+  }
 }
