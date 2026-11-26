@@ -1,0 +1,157 @@
+{
+  "version": "2.0.2-P1",
+  "status": "game_tracking_source_metadata_and_five_game_schema_pilot_complete",
+  "source": {
+    "repo": "sportsdataverse/hoopR-nba-stats-raw",
+    "commit": "02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a",
+    "license": "https://github.com/sportsdataverse/hoopR-nba-stats-raw/blob/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/LICENSE.md",
+    "license_blob": "f8bb53085de4b8f89276879c3931f292a5e32f37",
+    "terms": "https://www.nba.com/termsofuse",
+    "scope": "five exact sample files and matched traditional references inspected, metadata of six season trees only; private noncommercial, no bulk 6150 access or new training permission, no raw persistence; common NBA upstream",
+    "inventory": [
+      {
+        "season_end": 2022,
+        "tree_sha": "2f7075d9def42866bd6178e6a9f9d1ac647ea165",
+        "truncated": false,
+        "regular_files": 1230,
+        "total_bytes": 26440159
+      },
+      {
+        "season_end": 2023,
+        "tree_sha": "f7d63708099aa2f852c1dfe50ecf2caf663377fd",
+        "truncated": false,
+        "regular_files": 1230,
+        "total_bytes": 26622206
+      },
+      {
+        "season_end": 2024,
+        "tree_sha": "29c571926673f5545d1c8949ae862dcb9ad9c9d4",
+        "truncated": false,
+        "regular_files": 1230,
+        "total_bytes": 27286430
+      },
+      {
+        "season_end": 2025,
+        "tree_sha": "48ce3b4603f979990a4a0a7a882f7ff31d859ac2",
+        "truncated": false,
+        "regular_files": 1230,
+        "total_bytes": 27385550
+      },
+      {
+        "season_end": 2026,
+        "tree_sha": "f5d042b6f54f1fe561332e14d0db78230fa65a92",
+        "truncated": false,
+        "regular_files": 1230,
+        "total_bytes": 27125833
+      },
+      {
+        "season_end": 2027,
+        "tree_sha": "c0c72429ee4d8f66f32407a96b13b078fd07a65c",
+        "truncated": false,
+        "regular_files": 261,
+        "total_bytes": 6025922
+      }
+    ],
+    "samples": [
+      {
+        "id": "0022100616",
+        "season_end": 2022,
+        "track_blob": "030298f3aa64b264c5749bc453a1da75c47bc1fa",
+        "traditional_blob": "14af69372e1a364b67d7c9578a5a101f548b874f",
+        "positive_minute_rows": 20,
+        "matched_identity": 20,
+        "exact_minutes_string": 20,
+        "exact_assists": 20,
+        "valid_nonnegative_integer_counts": 20,
+        "positive_touches": 20
+      },
+      {
+        "id": "0022200616",
+        "season_end": 2023,
+        "track_blob": "1ac4296a4473a46a9ab268c80092c671889f9f63",
+        "traditional_blob": "ab5b89f6a208d549e462e421916b8c1e41ca7a89",
+        "positive_minute_rows": 20,
+        "matched_identity": 20,
+        "exact_minutes_string": 20,
+        "exact_assists": 20,
+        "valid_nonnegative_integer_counts": 20,
+        "positive_touches": 19
+      },
+      {
+        "id": "0022300616",
+        "season_end": 2024,
+        "track_blob": "74d10dad034b102c95867968e3d31f4214be5628",
+        "traditional_blob": "ad09fa165abac7dad55e94ef464ede9d40e3df79",
+        "positive_minute_rows": 24,
+        "matched_identity": 24,
+        "exact_minutes_string": 24,
+        "exact_assists": 24,
+        "valid_nonnegative_integer_counts": 24,
+        "positive_touches": 24
+      },
+      {
+        "id": "0022400616",
+        "season_end": 2025,
+        "track_blob": "0bb555d9c256e7400dd3e5494c8ec226db825185",
+        "traditional_blob": "4abd89aa9d2c8cbcdf5b6c96e16075cd82109e87",
+        "positive_minute_rows": 23,
+        "matched_identity": 23,
+        "exact_minutes_string": 23,
+        "exact_assists": 23,
+        "valid_nonnegative_integer_counts": 23,
+        "positive_touches": 23
+      },
+      {
+        "id": "0022500616",
+        "season_end": 2026,
+        "track_blob": "9039a879719e41c765a698534ef417ea99f5a7d8",
+        "traditional_blob": "0c24e16753f59c554635465a2c1268e234488ab2",
+        "positive_minute_rows": 19,
+        "matched_identity": 19,
+        "exact_minutes_string": 19,
+        "exact_assists": 19,
+        "valid_nonnegative_integer_counts": 19,
+        "positive_touches": 19
+      }
+    ]
+  },
+  "fields": {
+    "verified": [
+      "touches",
+      "passes",
+      "secondaryAssists",
+      "freeThrowAssists",
+      "assists",
+      "minutes"
+    ],
+    "missing_from_per_game_endpoint": [
+      "time_of_possession",
+      "drives",
+      "pick_roll_handler_possessions",
+      "pick_roll_rollman_possessions"
+    ],
+    "definitions": "Counts are involvement and passing measures, not duration or identified primary handler; do not replace time of possession with estimated value."
+  },
+  "other_sources": [
+    {
+      "name": "LeagueDashPtStats",
+      "evidence": "https://github.com/swar/nba_api/blob/master/docs/nba_api/stats/endpoints/leaguedashptstats.md",
+      "status": "DateFrom/DateTo documented; actual day-filter enforcement and source permission not verified. Existing archive season aggregates not eligible for retrospective game-level use."
+    },
+    {
+      "name": "SynergyPlayTypes",
+      "evidence": "https://github.com/swar/nba_api/blob/master/docs/nba_api/stats/endpoints/synergyplaytypes.md",
+      "status": "Season aggregate archive; no verified historical per-game playtype source. No backdating."
+    }
+  ],
+  "analysis_plan": {
+    "question": "Does observed pre-existing functional redistribution during prior core-player absences add independent predictive information beyond V1924 FGA/AST responsibility, minute and availability weights?",
+    "core_definition": "Before each historical index date, prior 10 completed team games with at least 5 valid, rank touch share; top player with >=20 mean minutes is core. Core absent games defined by actual zero minutes as historical outcome, not pregame-known status; confirmed Out at target from observed pretip records only. Match within player/team/season, prior opponent strength and home/rest strata, separate injury from trades where known; if absent reason unverified no causal claim.",
+    "primary_role_measures": "touch share, pass share, secondary assist share and per-36 rates for replacement group; separate minute redistribution vs per-minute role intensity; missing zero denominator -> unknown.",
+    "future_prediction": "Construct features strictly from completed earlier dates, use frozen original V1924 and matched same-information correction, one block; no retrospective target realized role data. Frozen 596/1040 reused history diagnostic only, >=95% common coverage and +2% joint MAE priority reference. Before training obtain explicit scope, archive timestamp/quality audit on intended cohort, confirm no season-definition shift; no full 6150 permission implied.",
+    "negative": "Stop if coverage or independent predictive signal fails; no repeatedly retuned role definition."
+  },
+  "training_active": false,
+  "production_active": false,
+  "raw_rows_persisted": 0
+}
