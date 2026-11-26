@@ -1,0 +1,68 @@
+{
+  "version": "1.9.2.3",
+  "scope": "bounded retrospective minute allocation, same fixed assets and corrected labels; no score or production changes",
+  "production_active": false,
+  "market_linkage": false,
+  "recurring_refresh": false,
+  "parent": "reports/quantitative/player_participation_v1922.json",
+  "probability": {
+    "fit_seasons": [
+      2021,
+      2022,
+      2023
+    ],
+    "history": "history_logistic_raw",
+    "report": "trajectory_raw",
+    "cutoffs": [
+      120,
+      30
+    ],
+    "delays": [
+      0,
+      15,
+      30,
+      60
+    ],
+    "no_refit": true
+  },
+  "minutes": {
+    "rolling_days": 180,
+    "min_rows": 200,
+    "lambda": 10,
+    "total": 240,
+    "cap": 48,
+    "scenario_draws": 64,
+    "ratio_floor": 0.05,
+    "conditional": "same six prior features, positive target minutes only, same rolling window and penalty"
+  },
+  "models": [
+    "simple",
+    "learned",
+    "history_direct",
+    "history_hurdle",
+    "history_scenario",
+    "T120_direct",
+    "T120_ratio",
+    "T120_hurdle",
+    "T120_scenario",
+    "T30_direct",
+    "T30_ratio",
+    "T30_hurdle",
+    "T30_scenario",
+    "oracle"
+  ],
+  "selection": "separately for each cutoff, minimum team L1 on second half 2024-25 dates matching parent selection start; compare frozen selected report method with learned and selected history-only candidate; keep all results. No selection on 2025-26.",
+  "primary": "team-game union absolute minute error; paired date cluster CI vs original and matched history method",
+  "secondary": [
+    "minutes allocated to actual nonparticipants",
+    "unseen actual minutes",
+    "prior core candidate individual MAE (prior mean >=20 normalized minutes)",
+    "scenario capacity repair frequency",
+    "delay sensitivity of selected report method"
+  ],
+  "notes": [
+    "Unconditional ridge already includes zero-minute labels; direct multiplication is diagnostic. Ratio adjusts relative to historical participation propensity; hurdle estimates positive minutes separately. Scenario model draws independent Bernoulli candidates, enforces at least five by highest predicted p among absent candidates, then allocates capped 240; report fallback frequency. Independence/capacity repair can distort joint and marginal probabilities.",
+    "Oracle uses actual positive-minute participants including previously unseen, same unconditional ridge, diagnostic only. Actual minutes normalized to regulation-equivalent 240; not literal OT minutes.",
+    "2025-26 repeatedly examined, no independent prospective admission; nominal printed clock/scheduled tip only. No raw rows or coefficients persisted."
+  ]
+}
