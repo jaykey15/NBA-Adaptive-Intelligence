@@ -43,3 +43,6 @@ V1.5：按 config/research_pipeline.json.longitudinal_database 读取动态数�
 
 ## 主线优先（研究影子模式）
 以真实预测、同场对照、赛后误差与可检验的认知增量为开发目标，参见 docs/predictive-mainline.md。历史名义时点档案可用于已限定的独立影子研究，不自动进入正式成绩；正式准入、来源范围、模型冻结和独立试验规则不变。每轮只处理实质阻塞；不把文件哈希、格式或边缘数据问题变成无限研究主线。不额外增加轮询和 ChatGPT 自动任务。先产出可复核的实际预测，再由误差决定创新优先级。
+
+## 单场研究边界
+执行 prompts/pregame.md 的强制单场隔离与新预测 matchup_scope 校验。日常研究按 game_id 读取 reports/automation/matchups/<game_id>.json、该场 PACKET/BRIEF 及当前两队官方证据；不得将全局交接或其他比赛的事实当作本场信息。完整名单不可得时只使用真实已核实归属球员，保留未知。旧冻结不修改。

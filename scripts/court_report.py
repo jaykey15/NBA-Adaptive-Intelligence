@@ -123,7 +123,10 @@ def publish(root,books,ledger,latest,forecasts):
     from research_brief import build_index
     build_index(root,STAMP())
     from operational_handoff import build_handoff
-    save(root/"reports/automation/handoff.json",build_handoff(root,books,ledger,obs,forecasts,STAMP()))
+    handoff=build_handoff(root,books,ledger,obs,forecasts,STAMP())
+    from matchup_scope import publish as publish_matchups
+    publish_matchups(root,handoff)
+    save(root/"reports/automation/handoff.json",handoff)
     from reliability import publish as publish_reliability
     publish_reliability(root,ledger,books,STAMP())
     if (root/"config/quantitative.json").exists():

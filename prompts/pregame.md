@@ -3,6 +3,11 @@
 输入双方和北京时间。先读 SYSTEM_STATE、正式规则、当前球队/球员条目、相似案例、表现与校准；用 context 指令或 reports/context_index.json。核对时间，已开赛只做赛中/历史研究。逐节填写 research.sections，分析正文用 render 生成，结构化数值与证据同步提交。
 
 
+## 强制单场信息隔离（所有新正式预测及影子挑战者）
+先锁定 game_id、home_team、away_team、scheduled_tipoff_utc、实际截点；必须与官方赛程、PACKET/BRIEF 完全一致。优先打开 `reports/automation/matchups/<game_id>.json`（由现有运行自动生成）；若尚未生成，仅按该 game_id 精确查索引的对应条目和 PACKET/BRIEF，不加载其他场次内容。每场独立工作区，切换比赛时丢弃上一场的临时数据、球队名、球员名、比分和证据编号；公共规则和来源可以复用，其他比赛事实不能复用为当前事实。主客队分别建表；两队历史对手只用于近期表现/赛程强度，明确原 game_id、原球队和时点。全联盟统计或外队规律仅在有明确用途时调用，不混入本场当前阵容。
+新预测必须填写 schema 的 `matchup_scope`：game_id、home_team、away_team、scheduled_tipoff_utc、roster_status（两队代码分别 complete/partial/unavailable）、players、limitations。players 只收录已核验当前归属的球员，每项 team、player（统一官方姓名）、source_id、source_kind（team_roster/game_roster/injury_report）、locator（实际球队/姓名及原网页或报告行定位）；如来源明确给 NBA player_id，再填数字字符串，不能猜测。源需是实际读取的 NBA 官方对应球队 roster URL（含官方 team ID）、本场 game URL 或当前官方伤病报告；source_references 的 covers 包含 matchup_scope，applies_to 为本场 game_id、该队代码或 game_id:team，且源 ID 纳入 research.audit.checks.player_affiliation.source_ids。球队名单来源实际检索不超过24小时，伤病报告检索不超过6小时，同时遵守原始发布时效和截止；完整 roster 必须实际核验完整当日名单，不把部分伤病名单当完整阵容。旧统计、历史出场、另一队历史阵容不证明当前归属。
+所有当前结构化球员（伤病、预测、research.players、首发、轮换、expected_players）必须能在本场 matchup_scope.players 同队唯一对应，程序拒绝未核验名字、跨队重复身份和错误队伍来源。历史 baseline_players 仅历史背景。当前归属无法核验则不列入当前结构化球员，相关字段用既有 null/unknown 表示并说明；不因缺完整名单阻塞球队级研究，不将未知写成健康/可用。证据检查不自动证明网页真实性或AI正文语义，必须实际核对原文。两队都读取与核验后，先做交叉检查（主客方向、球员归属、指标日期、来源绑定），再生成本场判断和预测。禁止为通过校验编造名单或来源。
+
 ## 执行门禁：当前正式版本与覆盖对账（V2.0 运维修复，非模型升级）
 
 - 每次任务开始和每个 inbox 提交前，直接读取当前 main 的 `config/policy.json`、`SYSTEM_STATE.json`、当前 schema 与实际开球时间。新正式记录的 system_version 使用 policy.system_version、rule_version 使用 policy.rule_version、schema_version 使用当前 prediction_schema；若版本记录冲突先停止写入并报告。研究模板版本、研究候选 V1.9.2.4/V2.0、战术模块版本 1.4.2 均不是 rule_version；model_name 另按有效注册研究要求填写。不得更改 policy 来放行请求。当前例：1.2.0 / 1.0.0 / 1.1，实际以本次读取为准。

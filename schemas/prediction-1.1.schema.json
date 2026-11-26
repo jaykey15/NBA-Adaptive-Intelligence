@@ -3563,6 +3563,221 @@
         "selection_reason"
       ],
       "additionalProperties": false
+    },
+    "matchup_scope": {
+      "type": "object",
+      "properties": {
+        "game_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+        },
+        "home_team": {
+          "enum": [
+            "ATL",
+            "BOS",
+            "BKN",
+            "CHA",
+            "CHI",
+            "CLE",
+            "DAL",
+            "DEN",
+            "DET",
+            "GSW",
+            "HOU",
+            "IND",
+            "LAC",
+            "LAL",
+            "MEM",
+            "MIA",
+            "MIL",
+            "MIN",
+            "NOP",
+            "NYK",
+            "OKC",
+            "ORL",
+            "PHI",
+            "PHX",
+            "POR",
+            "SAC",
+            "SAS",
+            "TOR",
+            "UTA",
+            "WAS"
+          ]
+        },
+        "away_team": {
+          "enum": [
+            "ATL",
+            "BOS",
+            "BKN",
+            "CHA",
+            "CHI",
+            "CLE",
+            "DAL",
+            "DEN",
+            "DET",
+            "GSW",
+            "HOU",
+            "IND",
+            "LAC",
+            "LAL",
+            "MEM",
+            "MIA",
+            "MIL",
+            "MIN",
+            "NOP",
+            "NYK",
+            "OKC",
+            "ORL",
+            "PHI",
+            "PHX",
+            "POR",
+            "SAC",
+            "SAS",
+            "TOR",
+            "UTA",
+            "WAS"
+          ]
+        },
+        "scheduled_tipoff_utc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "roster_status": {
+          "type": "object",
+          "minProperties": 2,
+          "maxProperties": 2,
+          "propertyNames": {
+            "enum": [
+              "ATL",
+              "BOS",
+              "BKN",
+              "CHA",
+              "CHI",
+              "CLE",
+              "DAL",
+              "DEN",
+              "DET",
+              "GSW",
+              "HOU",
+              "IND",
+              "LAC",
+              "LAL",
+              "MEM",
+              "MIA",
+              "MIL",
+              "MIN",
+              "NOP",
+              "NYK",
+              "OKC",
+              "ORL",
+              "PHI",
+              "PHX",
+              "POR",
+              "SAC",
+              "SAS",
+              "TOR",
+              "UTA",
+              "WAS"
+            ]
+          },
+          "additionalProperties": {
+            "enum": [
+              "complete",
+              "partial",
+              "unavailable"
+            ]
+          }
+        },
+        "players": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "team": {
+                "enum": [
+                  "ATL",
+                  "BOS",
+                  "BKN",
+                  "CHA",
+                  "CHI",
+                  "CLE",
+                  "DAL",
+                  "DEN",
+                  "DET",
+                  "GSW",
+                  "HOU",
+                  "IND",
+                  "LAC",
+                  "LAL",
+                  "MEM",
+                  "MIA",
+                  "MIL",
+                  "MIN",
+                  "NOP",
+                  "NYK",
+                  "OKC",
+                  "ORL",
+                  "PHI",
+                  "PHX",
+                  "POR",
+                  "SAC",
+                  "SAS",
+                  "TOR",
+                  "UTA",
+                  "WAS"
+                ]
+              },
+              "player": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "player_id": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "source_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+              },
+              "source_kind": {
+                "enum": [
+                  "team_roster",
+                  "game_roster",
+                  "injury_report"
+                ]
+              },
+              "locator": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "team",
+              "player",
+              "source_id",
+              "source_kind",
+              "locator"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "limitations": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "game_id",
+        "home_team",
+        "away_team",
+        "scheduled_tipoff_utc",
+        "roster_status",
+        "players",
+        "limitations"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

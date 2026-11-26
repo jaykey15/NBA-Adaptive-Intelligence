@@ -68,7 +68,7 @@ def build_handoff(root,books,ledger,observations,forecasts,at):
             if asof<instant(g["scheduled_tipoff_utc"]) and g.get("status_code") not in (2,3):
                 c=context(ledger,(g["home_team"],g["away_team"]),asof=at)
                 from warehouse import latest_packets
-                contexts[gid]={"longitudinal_catalog":"reports/warehouse/longitudinal.json" if (root/"reports/warehouse/longitudinal.json").exists() else None,"research_brief":briefs.get(gid),"match_packet":latest_packets(root).get(gid),"teams":[g["home_team"],g["away_team"]],"as_of_utc":at,
+                contexts[gid]={"game_lock":{k:g[k] for k in ("game_id","home_team","away_team","scheduled_tipoff_utc")},"longitudinal_catalog":"reports/warehouse/longitudinal.json" if (root/"reports/warehouse/longitudinal.json").exists() else None,"research_brief":briefs.get(gid),"match_packet":latest_packets(root).get(gid),"teams":[g["home_team"],g["away_team"]],"as_of_utc":at,
                     "knowledge":c["knowledge"],"prior_role_transitions":c["prior_role_transitions"],"prior_media_intelligence":c["prior_media_intelligence"],"reviewed_cases":c["similar_reviewed_games"],
                     "recent_verified_games":c["recent_verified_games"],"source_audits":c["source_audits"],
                     "knowledge_entry_ids":[k["entry_id"] for k in c["knowledge"]],

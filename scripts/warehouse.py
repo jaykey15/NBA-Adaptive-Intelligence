@@ -223,6 +223,8 @@ def validate_packet_reference(root,p,stamp):
     d=read(file)
     require(digest(file.read_bytes())==name[:-5],"Packet checksum mismatch")
     require((d["game_id"],d["home_team"],d["away_team"],d["scheduled_tipoff_utc"])==(p["game_id"],p["home_team"],p["away_team"],p["scheduled_tipoff_utc"]),"Packet identity mismatch")
+    from matchup_scope import packet_scope
+    packet_scope(d,p)
     generated=instant(d["generated_at_utc"]);cutoff=instant(p["data_cutoff_utc"])
     require(generated<=instant(ref["retrieved_at_utc"])<=cutoff and generated<instant(p["scheduled_tipoff_utc"]),"Packet time leakage")
     cfg=read(root/"config/warehouse.json")

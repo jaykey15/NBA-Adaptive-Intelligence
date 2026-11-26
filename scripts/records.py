@@ -370,6 +370,9 @@ class Ledger:
                     media_gate(self,kind,d)
                     from research_brief import gate as data_gate
                     data_gate(self.root,d)
+                    if (self.root/"config/research_pipeline.json").exists():
+                        from matchup_scope import validate_affiliation
+                        validate_affiliation(d)
                     from evidence_trace import gate as trace_gate
                     trace_gate(self,kind,d)
                     from player_roles import gate as role_gate
