@@ -1,0 +1,21 @@
+{
+  "version": "2.0.1-R1-attachment",
+  "purpose": "One-time fixed 60-game cross-layer audit of publisher possession lineup attachment; no row repair persisted, no training or new assets.",
+  "pins": {
+    "config/v201_event_asset_scope.json": "894f773763bcbae0e87bd7bcb8f6478e0b4429d1",
+    "config/v201_data_admission.json": "acec3c7cf04f2877bf5d65e54632438c68d528fe",
+    "config/v201_r1_structure.json": "2bff63357c3341dd9fba147fa8ca6b65d51c9469",
+    "scripts/v201_event_quality_r1.py": "ab609146b0ed25c5947ec6600f946592325e6d1a",
+    "reports/quantitative/v201_event_quality.json": "d7b894ed8fd1cc93b4c654b6db497873d0f5973c"
+  },
+  "producer": {
+    "url": "https://github.com/sportsdataverse/sportsdataverse-py/blob/main/sportsdataverse/nba/nba_possessions.py",
+    "blob": "d00224cd0df260867a423923c7221a5dc881e812",
+    "function": "attach_possession_lineups",
+    "finding": "Maps start_order_index to action_number and then dictionary action_number to lineup; repeated action numbers may overwrite earlier lineups. Source code currently observed, not authenticated exact release build."
+  },
+  "comparison": "Same original asset hashes and sample. Compare reported off/def lineup to row-aligned event start and to predicted last-write action_number lookup. Count disagreements, ambiguity, missing players, and exact match; do not infer independent truth from same-upstream agreement.",
+  "training": false,
+  "production_active": false,
+  "raw_rows_persisted": 0
+}
