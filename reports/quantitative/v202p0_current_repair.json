@@ -1,0 +1,608 @@
+{
+  "checked_at_utc": "2026-11-26T04:59:26.216202Z",
+  "corrections": [
+    "0022600189",
+    "0022600231"
+  ],
+  "current_inference_ready": false,
+  "forecast_created": false,
+  "missing_from_snapshot_known": [
+    "0022600055",
+    "0022600057"
+  ],
+  "production": false,
+  "raw_rows_persisted": 0,
+  "scope": "fixed prior snapshot only, not the complete target cutoff history",
+  "snapshot": {
+    "actual_prior_acquisition_timestamps_verified": false,
+    "assets": {
+      "player_boxscores": {
+        "bytes": 164189,
+        "retrieved_at_utc": "2026-11-26T04:59:25.952633Z",
+        "sha256": "a50e85adc7c0f1753044d4fd863398257ae0867db478e6361950ceb3c986bd0e",
+        "source_rows": 7284
+      },
+      "player_game_logs": {
+        "bytes": 132338,
+        "retrieved_at_utc": "2026-11-26T04:59:25.728158Z",
+        "sha256": "1a890357eae9b11d7503e5806323e5e7285a413d6ff7d0ace1a95f639192a7b0",
+        "source_rows": 5842
+      },
+      "team": {
+        "bytes": 27370,
+        "retrieved_at_utc": "2026-11-26T04:59:25.586650Z",
+        "sha256": "d0597492e31d673585720c2bdc2882f916388794f48b53eaf4f57663405b37e7",
+        "source_rows": 522
+      }
+    },
+    "current_inference_eligible": false,
+    "current_training_scope_approved": false,
+    "estimator_errors": {},
+    "extra_game_ids": [],
+    "identity_conflicts": [],
+    "missing_final_game_ids": [],
+    "player_parse": {
+      "player_boxscores": {
+        "counts": {
+          "active_rows": 5842,
+          "comment_rows": 1448,
+          "nonplaying_rows": 1442,
+          "regular_rows": 7284,
+          "valid_rows": 7284
+        },
+        "errors": {},
+        "normalized_minute_notation": 12
+      },
+      "player_game_logs": {
+        "counts": {
+          "active_rows": 5842,
+          "comment_rows": 0,
+          "nonplaying_rows": 0,
+          "regular_rows": 5842,
+          "valid_rows": 5842
+        },
+        "errors": {},
+        "normalized_minute_notation": 0
+      }
+    },
+    "player_reconciliation": {
+      "by_season": {
+        "2026": {
+          "box_player_tov_gt_team": 1,
+          "box_team_drb": 2,
+          "box_team_fg3a": 4,
+          "box_team_fga": 6,
+          "box_team_orb": 3,
+          "individual_ast": 15,
+          "individual_blk": 6,
+          "individual_dreb": 14,
+          "individual_fg3a": 4,
+          "individual_fga": 11,
+          "individual_fgm": 2,
+          "individual_oreb": 11,
+          "individual_plus_minus": 35,
+          "individual_pts": 2,
+          "individual_stl": 20,
+          "individual_tov": 14,
+          "rounded_minutes_gt60s": 7
+        }
+      },
+      "counts": {
+        "box_active_rows": 5842,
+        "box_team_coverage": 522,
+        "box_team_fields_checked": 4698,
+        "box_team_fields_matched": 4683,
+        "box_team_minutes_checked": 522,
+        "box_team_minutes_within_1s_per_row": 522,
+        "cross_source_player_counts_checked": 87630,
+        "cross_source_player_counts_matched": 87496,
+        "log_active_rows": 5842,
+        "log_team_coverage": 522,
+        "log_team_fields_checked": 4698,
+        "log_team_fields_matched": 4698,
+        "log_team_minutes_rounding_bound": 522,
+        "paired_active_rows": 5842,
+        "team_games": 522
+      },
+      "example_game_ids": {
+        "box_player_tov_gt_team": [
+          {
+            "id": "0022600118",
+            "team": "SAC"
+          }
+        ],
+        "box_team_drb": [
+          {
+            "id": "0022600118",
+            "team": "MEM"
+          },
+          {
+            "id": "0022600218",
+            "team": "NYK"
+          }
+        ],
+        "box_team_fg3a": [
+          {
+            "id": "0022600091",
+            "team": "DAL"
+          },
+          {
+            "id": "0022600103",
+            "team": "SAC"
+          },
+          {
+            "id": "0022600118",
+            "team": "MEM"
+          },
+          {
+            "id": "0022600168",
+            "team": "UTA"
+          }
+        ],
+        "box_team_fga": [
+          {
+            "id": "0022600091",
+            "team": "DAL"
+          },
+          {
+            "id": "0022600109",
+            "team": "DAL"
+          },
+          {
+            "id": "0022600118",
+            "team": "SAC"
+          },
+          {
+            "id": "0022600118",
+            "team": "MEM"
+          },
+          {
+            "id": "0022600200",
+            "team": "BOS"
+          },
+          {
+            "id": "0022600209",
+            "team": "SAS"
+          }
+        ],
+        "box_team_orb": [
+          {
+            "id": "0022600118",
+            "team": "MEM"
+          },
+          {
+            "id": "0022600200",
+            "team": "BOS"
+          },
+          {
+            "id": "0022600209",
+            "team": "SAS"
+          }
+        ],
+        "individual_ast": [
+          {
+            "id": "0022600007",
+            "team": "DEN"
+          },
+          {
+            "id": "0022600007",
+            "team": "DEN"
+          },
+          {
+            "id": "0022600009",
+            "team": "HOU"
+          },
+          {
+            "id": "0022600094",
+            "team": "ATL"
+          },
+          {
+            "id": "0022600094",
+            "team": "ATL"
+          },
+          {
+            "id": "0022600104",
+            "team": "CHA"
+          },
+          {
+            "id": "0022600104",
+            "team": "CHA"
+          },
+          {
+            "id": "0022600108",
+            "team": "WAS"
+          },
+          {
+            "id": "0022600108",
+            "team": "WAS"
+          },
+          {
+            "id": "0022600118",
+            "team": "MEM"
+          }
+        ],
+        "individual_blk": [
+          {
+            "id": "0022600117",
+            "team": "DET"
+          },
+          {
+            "id": "0022600118",
+            "team": "MEM"
+          },
+          {
+            "id": "0022600195",
+            "team": "SAS"
+          },
+          {
+            "id": "0022600200",
+            "team": "MIL"
+          },
+          {
+            "id": "0022600209",
+            "team": "PHX"
+          },
+          {
+            "id": "0022600209",
+            "team": "SAS"
+          }
+        ],
+        "individual_dreb": [
+          {
+            "id": "0022600007",
+            "team": "OKC"
+          },
+          {
+            "id": "0022600007",
+            "team": "OKC"
+          },
+          {
+            "id": "0022600092",
+            "team": "PHX"
+          },
+          {
+            "id": "0022600092",
+            "team": "PHX"
+          },
+          {
+            "id": "0022600118",
+            "team": "SAC"
+          },
+          {
+            "id": "0022600118",
+            "team": "SAC"
+          },
+          {
+            "id": "0022600118",
+            "team": "MEM"
+          },
+          {
+            "id": "0022600118",
+            "team": "MEM"
+          },
+          {
+            "id": "0022600118",
+            "team": "MEM"
+          },
+          {
+            "id": "0022600200",
+            "team": "MIL"
+          }
+        ],
+        "individual_fg3a": [
+          {
+            "id": "0022600091",
+            "team": "DAL"
+          },
+          {
+            "id": "0022600103",
+            "team": "SAC"
+          },
+          {
+            "id": "0022600118",
+            "team": "MEM"
+          },
+          {
+            "id": "0022600168",
+            "team": "UTA"
+          }
+        ],
+        "individual_fga": [
+          {
+            "id": "0022600091",
+            "team": "DAL"
+          },
+          {
+            "id": "0022600109",
+            "team": "DAL"
+          },
+          {
+            "id": "0022600118",
+            "team": "SAC"
+          },
+          {
+            "id": "0022600118",
+            "team": "MEM"
+          },
+          {
+            "id": "0022600118",
+            "team": "MEM"
+          },
+          {
+            "id": "0022600121",
+            "team": "BOS"
+          },
+          {
+            "id": "0022600121",
+            "team": "BOS"
+          },
+          {
+            "id": "0022600138",
+            "team": "MIL"
+          },
+          {
+            "id": "0022600138",
+            "team": "MIL"
+          },
+          {
+            "id": "0022600200",
+            "team": "BOS"
+          }
+        ],
+        "individual_fgm": [
+          {
+            "id": "0022600118",
+            "team": "MEM"
+          },
+          {
+            "id": "0022600118",
+            "team": "MEM"
+          }
+        ],
+        "individual_oreb": [
+          {
+            "id": "0022600007",
+            "team": "DEN"
+          },
+          {
+            "id": "0022600007",
+            "team": "DEN"
+          },
+          {
+            "id": "0022600103",
+            "team": "POR"
+          },
+          {
+            "id": "0022600103",
+            "team": "POR"
+          },
+          {
+            "id": "0022600118",
+            "team": "MEM"
+          },
+          {
+            "id": "0022600125",
+            "team": "HOU"
+          },
+          {
+            "id": "0022600125",
+            "team": "HOU"
+          },
+          {
+            "id": "0022600139",
+            "team": "MIN"
+          },
+          {
+            "id": "0022600139",
+            "team": "MIN"
+          },
+          {
+            "id": "0022600200",
+            "team": "BOS"
+          }
+        ],
+        "individual_plus_minus": [
+          {
+            "id": "0022600009",
+            "team": "SAS"
+          },
+          {
+            "id": "0022600009",
+            "team": "SAS"
+          },
+          {
+            "id": "0022600009",
+            "team": "SAS"
+          },
+          {
+            "id": "0022600009",
+            "team": "SAS"
+          },
+          {
+            "id": "0022600009",
+            "team": "SAS"
+          },
+          {
+            "id": "0022600009",
+            "team": "HOU"
+          },
+          {
+            "id": "0022600009",
+            "team": "HOU"
+          },
+          {
+            "id": "0022600118",
+            "team": "SAC"
+          },
+          {
+            "id": "0022600142",
+            "team": "DAL"
+          },
+          {
+            "id": "0022600142",
+            "team": "DAL"
+          }
+        ],
+        "individual_pts": [
+          {
+            "id": "0022600118",
+            "team": "MEM"
+          },
+          {
+            "id": "0022600118",
+            "team": "MEM"
+          }
+        ],
+        "individual_stl": [
+          {
+            "id": "0022600007",
+            "team": "OKC"
+          },
+          {
+            "id": "0022600007",
+            "team": "OKC"
+          },
+          {
+            "id": "0022600009",
+            "team": "HOU"
+          },
+          {
+            "id": "0022600009",
+            "team": "HOU"
+          },
+          {
+            "id": "0022600085",
+            "team": "ORL"
+          },
+          {
+            "id": "0022600085",
+            "team": "ORL"
+          },
+          {
+            "id": "0022600087",
+            "team": "BKN"
+          },
+          {
+            "id": "0022600087",
+            "team": "BKN"
+          },
+          {
+            "id": "0022600088",
+            "team": "CHI"
+          },
+          {
+            "id": "0022600088",
+            "team": "CHI"
+          }
+        ],
+        "individual_tov": [
+          {
+            "id": "0022600003",
+            "team": "OKC"
+          },
+          {
+            "id": "0022600015",
+            "team": "CHA"
+          },
+          {
+            "id": "0022600018",
+            "team": "NYK"
+          },
+          {
+            "id": "0022600018",
+            "team": "NYK"
+          },
+          {
+            "id": "0022600102",
+            "team": "LAC"
+          },
+          {
+            "id": "0022600102",
+            "team": "LAC"
+          },
+          {
+            "id": "0022600118",
+            "team": "SAC"
+          },
+          {
+            "id": "0022600118",
+            "team": "SAC"
+          },
+          {
+            "id": "0022600118",
+            "team": "SAC"
+          },
+          {
+            "id": "0022600121",
+            "team": "BOS"
+          }
+        ],
+        "rounded_minutes_gt60s": [
+          {
+            "id": "0022600009",
+            "team": "SAS"
+          },
+          {
+            "id": "0022600009",
+            "team": "SAS"
+          },
+          {
+            "id": "0022600009",
+            "team": "SAS"
+          },
+          {
+            "id": "0022600009",
+            "team": "SAS"
+          },
+          {
+            "id": "0022600009",
+            "team": "SAS"
+          },
+          {
+            "id": "0022600142",
+            "team": "DAL"
+          },
+          {
+            "id": "0022600142",
+            "team": "DAL"
+          }
+        ]
+      },
+      "mismatches": {
+        "box_player_tov_gt_team": 1,
+        "box_team_drb": 2,
+        "box_team_fg3a": 4,
+        "box_team_fga": 6,
+        "box_team_orb": 3,
+        "individual_ast": 15,
+        "individual_blk": 6,
+        "individual_dreb": 14,
+        "individual_fg3a": 4,
+        "individual_fga": 11,
+        "individual_fgm": 2,
+        "individual_oreb": 11,
+        "individual_plus_minus": 35,
+        "individual_pts": 2,
+        "individual_stl": 20,
+        "individual_tov": 14,
+        "rounded_minutes_gt60s": 7
+      }
+    },
+    "reason": "Static current-season snapshot only; final availability history, exact prior-data admission time and target game-time roster/cutoff not established.",
+    "schedule_final_asof_count": 261,
+    "schedule_sha1": "b97a6927f7b6b15cc448d6b85e2d8ebec3a68867",
+    "snapshot_consistency_gate": false,
+    "status": "snapshot_compared_not_admitted",
+    "target_fixture_matches_snapshot": true,
+    "target_prior_valid_games": {
+      "MIA": 16,
+      "NYK": 17
+    },
+    "team_games_snapshot": 261,
+    "valid_estimator_games": 261,
+    "venue_independent_validation": false
+  },
+  "status": "corrected_snapshot_diagnostic_complete",
+  "training": false,
+  "version": "2.0.2-P0-current-input-repair"
+}
