@@ -2,7 +2,7 @@
 
 比分均按主队在前。时钟与比分对应最近一次采集。
 
-正式完赛样本 3 场 · 胜负准确率 0.6666666666666666 · Brier 0.2187136666666667。
+正式完赛样本 5 场 · 胜负准确率 0.6 · Brier 0.2317082。
 
 [累计成绩](../reports/latest.md) · [赛中独立评价](../live/evaluation/latest.json) · [最新采集时间与异常](../reports/automation/latest.json)
 
@@ -28,9 +28,9 @@
 | MIN @ OKC | 08:30 | — | — | 106–113 | Final | — | no_pregame_record |
 | LAC @ MEM | 09:00 | — | — | 115–97 | Final | — | no_pregame_record |
 | BKN @ MIL | 09:00 | — | — | 97–104 | Final | — | no_pregame_record |
-| PHX @ HOU | 09:30 | — | — | 116–104 | END Q4 | — | awaiting_final |
-| [SAC @ GSW](../predictions/0022600062-initial/report.md) | 11:00 | 80% | 112–101 | 70–51 | Q2 :28.7 | — | awaiting_final |
-| [SAS @ POR](../predictions/0022600063-initial/report.md) | 11:00 | 32% | 112–118 | 45–48 | Q2 6:02 | — | awaiting_final |
+| PHX @ HOU | 09:30 | — | — | 116–104 | Final | — | no_pregame_record |
+| [SAC @ GSW](../predictions/0022600062-initial/report.md) | 11:00 | 80% | 112–101 | 129–110 | Final | — | due |
+| [SAS @ POR](../predictions/0022600063-initial/report.md) | 11:00 | 32% | 112–118 | 116–111 | Final | — | due |
 
 ## 2026-11-27 · 北京时间
 

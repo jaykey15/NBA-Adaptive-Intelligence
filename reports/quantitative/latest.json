@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-11-26T04:06:18.048087Z",
+  "as_of_utc": "2026-11-26T07:24:22.330219Z",
   "free_source_status": {
     "configured_assets": 9,
     "permission_pending": 9,
@@ -24,10 +24,10 @@
     "Third-party approval required before recurring payload access."
   ],
   "mart_counts": {
-    "games": 3,
-    "periods": 12,
-    "player_games": 70,
-    "team_games": 6
+    "games": 5,
+    "periods": 20,
+    "player_games": 111,
+    "team_games": 10
   },
   "mode": "research_only",
   "operations": {
@@ -51,17 +51,17 @@
         "reviewed_within24h": 0,
         "started": 9,
         "status": "indexed",
-        "verified_predicted": 0
+        "verified_predicted": 2
       }
     },
     "note": "For games without admitted result uses scheduled tip, provisional; absent/stale days not silently counted as zero.",
     "prediction_coverage": 0.22727272727272727,
-    "review_coverage_of_verified": 1.0,
+    "review_coverage_of_verified": 0.6,
     "totals": {
       "covered": 5,
       "reviewed_within24h": 3,
       "started": 22,
-      "verified_predicted": 3
+      "verified_predicted": 5
     },
     "window_end": "2026-11-26",
     "window_start": "2026-11-13"
@@ -69,10 +69,35 @@
   "prospective": {
     "counts": {
       "archived": 8,
-      "awaiting_result": 3,
+      "awaiting_result": 1,
+      "scored_games": 2,
       "unconfirmed": 5
     },
-    "models": {},
+    "models": {
+      "efficiency": {
+        "brier": 0.22630957583708639,
+        "games": [
+          {
+            "brier": 0.10732378286511228,
+            "game_id": "0022600062",
+            "log_loss": 0.39690646905015253,
+            "margin_error": 13.194961087080529,
+            "total_error": 14.947826185844633
+          },
+          {
+            "brier": 0.3452953688090605,
+            "game_id": "0022600063",
+            "log_loss": 0.8858061133288165,
+            "margin_error": 7.878496654875434,
+            "total_error": 2.533589007340538
+          }
+        ],
+        "log_loss": 0.6413562911894846,
+        "margin_error": 10.536728870977981,
+        "n": 2,
+        "total_error": 8.740707596592586
+      }
+    },
     "note": "Remote readback before actual opening jump required. No preview or retroactive result scores."
   },
   "training": {
