@@ -10,6 +10,7 @@ from v202b1_capture_pilot import fetch,pdf_candidates,ET
 from dayfeed import daily
 from player_availability_table_v1921 import table_rows
 from player_availability_v1921_retry2 import namekey
+from player_availability_v1921_retry2 import namekey
 class RosterTables(HTMLParser):
     """Extract player links from an explicit roster table only."""
     def __init__(self):
@@ -39,7 +40,9 @@ def roster(raw):
     p=RosterTables();p.feed(raw.decode("utf-8",errors="replace"))
     candidates=[(r," ".join(h).upper()) for r,h in p.tables if 8<=len(r)<=25]
     # Require explicit roster-column signature, rather than choose a similarly sized history or leaders table.
-    typed=[r for r,h in candidates if all(re.search(r"\b"+k+r"\b",h) for k in ("PLAYER","POS","HT","WT"))]
+    typed=[r for r,h in candidates if re.search(r"\bPLAYER\b",h) and re.search(r"\b(?:POS|POSITION)\b",h) and re.search(r"\b(?:HT|HEIGHT)\b",h) and re.search(r"\b(?:WT|WEIGHT)\b",h)]
+    # Responsive duplicate tables are acceptable only if player identity and names are identical.
+    typed=list({tuple(sorted(r.items())):r for r in typed}.values())
     require(len(typed)==1,"no unique roster-column table; candidate header signatures: "+str([h[:100] for _,h in candidates])[:160])
     return [{"person_id":k,"name":v} for k,v in sorted(typed[0].items())]
 def capture(c,lead=None):
@@ -87,8 +90,17 @@ def capture(c,lead=None):
         require(printed<=utc(rec["retrieved_at_utc"]),"printed timestamp later than retrieval")
         rec["printed_report_time_et"]=printed.isoformat();out["sources"]["injury_pdf"]=rec
         rows,unknown,clocks,headers=table_rows(raw,f["away_team"]+"@"+f["home_team"],f["game_day_et"],f["team_names"])
-        statuses=[{"team":t,"player_key":n or None,"status":s,"count":v} for (t,n,s),v in sorted(rows.items())]
-        out["injury"]={"statuses":statuses,"unknown_cells":unknown,"printed_clocks":clocks,"both_teams_present":{t for t,n,s in rows}=={f["home_team"],f["away_team"]},"not_submitted":any(s=="NOT YET SUBMITTED" for t,n,s in rows),"unlisted_is_unknown":True}
+        statuses=[]
+        roster_keys={}
+        for t,rr in out["rosters"].items():
+            for q in rr:
+                roster_keys.setdefault((t,namekey(q["name"])),set()).add(q["person_id"])
+        unlinked=0
+        for (t,n,s),v in sorted(rows.items()):
+            ids=roster_keys.get((t,n),set());pid=next(iter(ids)) if len(ids)==1 else None
+            if n and pid is None:unlinked+=1
+            statuses.append({"team":t,"player_key":n or None,"status":s,"count":v,"person_id":pid})
+        out["injury"]={"statuses":statuses,"unknown_cells":unknown,"printed_clocks":clocks,"both_teams_present":{t for t,n,s in rows}=={f["home_team"],f["away_team"]},"not_submitted":any(s=="NOT YET SUBMITTED" for t,n,s in rows),"unlisted_is_unknown":True,"unlinked_names":unlinked}
     except Exception as e:out["errors"]["injury"]=str(e)[:200]
     # Exact same-team name match to official roster IDs only; no fuzzy identity merge.
     ids={}
