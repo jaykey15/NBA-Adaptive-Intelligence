@@ -4,7 +4,8 @@ from collections import Counter,defaultdict
 from datetime import datetime,timedelta
 from bisect import bisect_right
 from concurrent.futures import ThreadPoolExecutor
-from records import require,read,save,now
+from records import require,read
+from quantitative import save
 from historical_quality import canonical_digest
 from historical_training import team
 from player_availability_v1921_retry2 import get,eastern,namekey,compact,ET,STATUS
