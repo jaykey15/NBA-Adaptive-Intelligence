@@ -1,0 +1,46 @@
+{
+  "version": "2.0.2-P0-capture",
+  "parent_blob": "89b14ecaea041e5c2f7fe9fad9cb6c819fb21a81",
+  "fixture": {
+    "away_team": "MIA",
+    "espn_event_id": "401909326",
+    "game_day_et": "2026-11-27",
+    "game_id": "0022600064",
+    "home_team": "NYK",
+    "scheduled_tipoff_utc": "2026-11-28T00:00Z",
+    "team_names": {
+      "Miami Heat": "MIA",
+      "New York Knicks": "NYK"
+    }
+  },
+  "cutoffs": {
+    "T120": "2026-11-27T22:00:00Z",
+    "T30": "2026-11-27T23:30:00Z"
+  },
+  "scope": "Owner-requested single-game bounded source observation, one immediate roster probe plus two scheduled cutoff attempts. No recurring league-wide data, no raw payload, no medical reasons, no prediction, no scoring until actual tip and remote receipt independently verified; no annual repeat; no permission to bypass denied sources.",
+  "sources": {
+    "nba_day": "https://www.nba.com/games?date=2026-11-27",
+    "espn_day": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?limit=100&dates=20261127",
+    "injury_index": "https://www.nba.com/players/injury-report",
+    "injury_hosts": [
+      "ak-static.cms.nba.com",
+      "official.nba.com"
+    ],
+    "rosters": {
+      "MIA": "https://www.nba.com/team/1610612748/heat/roster",
+      "NYK": "https://www.nba.com/team/1610612752/knicks/roster"
+    },
+    "gamepage": "https://www.nba.com/game/mia-vs-nyk-0022600064"
+  },
+  "limits": {
+    "max_html_bytes": 4000000,
+    "max_pdf_bytes": 2000000,
+    "max_wait_seconds": 660,
+    "window_minutes": 12,
+    "max_report_candidates": 1
+  },
+  "timing": "start <= cutoff, actual acquisition <= cutoff, creation >= cutoff, remote readback before scheduled tip (actual tip evidence separate), never backfill. Changed fixture or schedule blocks, report absence means unknown. Capture game-time roster confirmation separately from official general team roster.",
+  "production_active": false,
+  "training_active": false,
+  "raw_rows_persisted": 0
+}
