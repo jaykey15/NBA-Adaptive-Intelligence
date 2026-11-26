@@ -1,0 +1,1936 @@
+{
+  "kind": "prediction",
+  "data": {
+    "game_id": "0022600063",
+    "synthetic": false,
+    "source_references": [
+      {
+        "source_id": "NBA",
+        "url": "https://www.nba.com/game/sas-vs-por-0022600063",
+        "title": "NBA official game page",
+        "published_at_utc": null,
+        "retrieved_at_utc": "2026-11-26T01:03:23Z",
+        "applies_to": "SAS@POR game identity and schedule",
+        "grade": "official",
+        "covers": [
+          "game_id",
+          "scheduled_tipoff_utc",
+          "venue",
+          "research",
+          "evidence_trace"
+        ]
+      },
+      {
+        "source_id": "PACKET",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/match_packets/0022600063/480c926e119a35e5e6fc65c1ceec9ddf2a09521e045db364dd42e1fef9a3d0d0.json",
+        "title": "Immutable match packet 0022600063",
+        "published_at_utc": "2026-11-25T02:26:10.993129Z",
+        "retrieved_at_utc": "2026-11-26T01:03:23Z",
+        "applies_to": "team strength, form, players, lineups, playtypes, shot zones and schedule",
+        "grade": "official",
+        "covers": [
+          "team_form",
+          "schedule_context",
+          "player_projections",
+          "research",
+          "data_utilization",
+          "evidence_trace",
+          "role_transition",
+          "blowout_analysis"
+        ]
+      },
+      {
+        "source_id": "BRIEF",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/research_briefs/0022600063/480c926e119a35e5e6fc65c1ceec9ddf2a09521e045db364dd42e1fef9a3d0d0.json",
+        "title": "Immutable research brief 0022600063",
+        "published_at_utc": "2026-11-25T02:26:10.993129Z",
+        "retrieved_at_utc": "2026-11-26T01:03:23Z",
+        "applies_to": "required anchors and key differences",
+        "grade": "official",
+        "covers": [
+          "research",
+          "data_utilization",
+          "evidence_trace"
+        ]
+      },
+      {
+        "source_id": "INJ",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-25_07_45PM.pdf",
+        "title": "NBA injury report 2026-11-25 7:45 PM ET",
+        "published_at_utc": "2026-11-26T00:45:00Z",
+        "retrieved_at_utc": "2026-11-26T01:03:23Z",
+        "applies_to": "SAS@POR current availability",
+        "grade": "official",
+        "covers": [
+          "injury_status",
+          "research",
+          "media_intelligence",
+          "data_utilization",
+          "evidence_trace",
+          "role_transition"
+        ]
+      },
+      {
+        "source_id": "NBA_PREVIEW",
+        "url": "https://www.nba.com/game/sas-vs-por-0022600063",
+        "title": "NBA official Spurs-Trail Blazers preview",
+        "published_at_utc": "2026-11-25T02:45:31Z",
+        "retrieved_at_utc": "2026-11-26T01:03:23Z",
+        "applies_to": "SAS/POR game context and attributed coach statement",
+        "grade": "official",
+        "covers": [
+          "research",
+          "media_intelligence",
+          "evidence_trace",
+          "role_transition",
+          "blowout_analysis"
+        ]
+      },
+      {
+        "source_id": "REUTERS_PREVIEW",
+        "url": "https://www.reuters.com/sports/basketball/spurs-hope-get-victor-wembanyama-back-against-trail-blazers--flm-2026-11-25/",
+        "title": "Attributed Spurs-Trail Blazers preview",
+        "published_at_utc": "2026-11-25T02:45:31Z",
+        "retrieved_at_utc": "2026-11-26T01:03:23Z",
+        "applies_to": "SAS availability and coach context",
+        "grade": "corroborated",
+        "covers": [
+          "research",
+          "media_intelligence",
+          "evidence_trace",
+          "role_transition"
+        ]
+      }
+    ],
+    "missing_data": {
+      "/market_snapshot": "No strict same-cutoff two-sided market timestamp was available; production remains independent of market data.",
+      "/projected_lineups/home": "Official starters and 240-minute allocation were not confirmed at cutoff.",
+      "/projected_lineups/away": "Official starters and 240-minute allocation were not confirmed at cutoff.",
+      "/research/two_way_odds": "No strict same-cutoff two-sided odds source was used.",
+      "/research/candidate_rule_id": "Production rule unchanged; shadow pairing was not forced.",
+      "/blowout_analysis/distribution/margin_probabilities/home_ge10": "No eligible completed sample.",
+      "/blowout_analysis/distribution/margin_probabilities/home_ge20": "No eligible completed sample.",
+      "/blowout_analysis/distribution/margin_probabilities/away_ge10": "No eligible completed sample.",
+      "/blowout_analysis/distribution/margin_probabilities/away_ge20": "No eligible completed sample.",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q1/single": "No eligible completed sample.",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q1/cumulative": "No eligible completed sample.",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q2/single": "No eligible completed sample.",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q2/cumulative": "No eligible completed sample.",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q3/single": "No eligible completed sample.",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q3/cumulative": "No eligible completed sample.",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q4/single": "No eligible completed sample.",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q4/cumulative": "No eligible completed sample."
+    },
+    "prediction_id": "0022600063-initial",
+    "prediction_created_at_utc": "2026-11-26T01:03:23Z",
+    "scheduled_tipoff_utc": "2026-11-26T03:00:00Z",
+    "data_cutoff_utc": "2026-11-26T01:03:23Z",
+    "model_name": "NBA-AI-production-v1.6",
+    "system_version": "1.2.0",
+    "rule_version": "1.0.0",
+    "schema_version": "1.1",
+    "home_team": "POR",
+    "away_team": "SAS",
+    "venue": "Moda Center",
+    "injury_status": [
+      {
+        "team": "SAS",
+        "player": "De'Aaron Fox",
+        "status": "questionable",
+        "functional_impact": "Primary guard creation may be unavailable or limited."
+      },
+      {
+        "team": "SAS",
+        "player": "Dylan Harper",
+        "status": "out",
+        "functional_impact": "Guard depth and secondary initiation reduced."
+      },
+      {
+        "team": "SAS",
+        "player": "Tobias Harris",
+        "status": "out",
+        "functional_impact": "Forward scoring and rebounding depth reduced."
+      },
+      {
+        "team": "SAS",
+        "player": "Jayden Quaintance",
+        "status": "out",
+        "functional_impact": "Frontcourt depth unavailable."
+      },
+      {
+        "team": "SAS",
+        "player": "Victor Wembanyama",
+        "status": "questionable",
+        "functional_impact": "Rim protection, finishing and matchup structure remain conditional."
+      },
+      {
+        "team": "POR",
+        "player": "Vit Krejci",
+        "status": "out",
+        "functional_impact": "Wing depth reduced."
+      },
+      {
+        "team": "POR",
+        "player": "Ja Morant",
+        "status": "out",
+        "functional_impact": "Primary guard pressure and creation unavailable."
+      },
+      {
+        "team": "POR",
+        "player": "Shaedon Sharpe",
+        "status": "out",
+        "functional_impact": "Scoring wing unavailable."
+      },
+      {
+        "team": "POR",
+        "player": "Chris Youngblood",
+        "status": "out",
+        "functional_impact": "Depth unavailable."
+      }
+    ],
+    "projected_lineups": {
+      "home": null,
+      "away": null
+    },
+    "team_form": {
+      "home": {
+        "season": {
+          "off_rating": 116.8,
+          "def_rating": 110.4,
+          "net_rating": 6.4,
+          "pace": 99.97,
+          "rebound_rate": 0.28251748251748254,
+          "turnover_rate": 0.15963945688005718,
+          "three_pct": null,
+          "paint_points": null,
+          "free_throw_rate": 0.3276216586703221
+        },
+        "last10": {
+          "off_rating": null,
+          "def_rating": null,
+          "net_rating": 3.1456432840515887,
+          "pace": null,
+          "rebound_rate": null,
+          "turnover_rate": null,
+          "three_pct": null,
+          "paint_points": null,
+          "free_throw_rate": null
+        },
+        "last5": {
+          "off_rating": null,
+          "def_rating": null,
+          "net_rating": 3.35385101010101,
+          "pace": null,
+          "rebound_rate": null,
+          "turnover_rate": null,
+          "three_pct": null,
+          "paint_points": null,
+          "free_throw_rate": null
+        }
+      },
+      "away": {
+        "season": {
+          "off_rating": 118.6,
+          "def_rating": 106.3,
+          "net_rating": 12.3,
+          "pace": 98.6,
+          "rebound_rate": 0.29207920792079206,
+          "turnover_rate": 0.12678097078000483,
+          "three_pct": null,
+          "paint_points": null,
+          "free_throw_rate": 0.2714546561168594
+        },
+        "last10": {
+          "off_rating": null,
+          "def_rating": null,
+          "net_rating": 15.424631018630533,
+          "pace": null,
+          "rebound_rate": null,
+          "turnover_rate": null,
+          "three_pct": null,
+          "paint_points": null,
+          "free_throw_rate": null
+        },
+        "last5": {
+          "off_rating": null,
+          "def_rating": null,
+          "net_rating": 9.509934846829347,
+          "pace": null,
+          "rebound_rate": null,
+          "turnover_rate": null,
+          "three_pct": null,
+          "paint_points": null,
+          "free_throw_rate": null
+        }
+      }
+    },
+    "schedule_context": {
+      "home": "Last packet game date 2026-11-23; two-day date-gap proxy, no B2B.",
+      "away": "Last packet game date 2026-11-23; two-day date-gap proxy, no B2B."
+    },
+    "data_quality": "Populated immutable packet/brief within 36h; current 7:45 PM ET injury report verified. The largest limitation is simultaneous uncertainty for SAS's two top creators/defenders and incomplete POR role confirmation.",
+    "home_win_probability": 0.32,
+    "away_win_probability": 0.68,
+    "probability_method": "Production margin equals the rounded season net-rating home-minus-away baseline from BRIEF; no separate injury delta was invented. Declared trial_mapping=logistic;scale=8.0 converts the signed home margin to probability. This heuristic is not independently calibrated.",
+    "projected_home_score": 112,
+    "projected_away_score": 118,
+    "projected_total": 230,
+    "projected_margin": -6,
+    "score_intervals": {
+      "home": [
+        100,
+        124
+      ],
+      "away": [
+        106,
+        130
+      ]
+    },
+    "player_projections": [
+      {
+        "team": "SAS",
+        "player": "Victor Wembanyama",
+        "points": [
+          0,
+          34
+        ],
+        "rebounds": [
+          0,
+          16
+        ],
+        "assists": [
+          0,
+          6
+        ],
+        "minutes": [
+          0,
+          36
+        ]
+      },
+      {
+        "team": "SAS",
+        "player": "De'Aaron Fox",
+        "points": [
+          0,
+          30
+        ],
+        "rebounds": [
+          0,
+          7
+        ],
+        "assists": [
+          0,
+          10
+        ],
+        "minutes": [
+          0,
+          36
+        ]
+      },
+      {
+        "team": "POR",
+        "player": "Deni Avdija",
+        "points": [
+          19,
+          34
+        ],
+        "rebounds": [
+          5,
+          12
+        ],
+        "assists": [
+          4,
+          10
+        ],
+        "minutes": [
+          32,
+          40
+        ]
+      },
+      {
+        "team": "POR",
+        "player": "Donovan Clingan",
+        "points": [
+          8,
+          20
+        ],
+        "rebounds": [
+          8,
+          17
+        ],
+        "assists": [
+          1,
+          5
+        ],
+        "minutes": [
+          26,
+          37
+        ]
+      }
+    ],
+    "quarter_projections": {
+      "Q1": "Verify starters, opening matchups and first substitution.",
+      "Q2": "Track bench initiation, turnover pressure and offensive rebounding.",
+      "Q3": "Test halftime tactical adjustment through shot zones and pick-and-roll coverage.",
+      "Q4": "Track late-game creation, foul path, turnovers and defensive rebounding."
+    },
+    "key_matchup_hypotheses": [
+      {
+        "id": "H1",
+        "claim": "SAS's rim-finishing and season efficiency edge can produce an away advantage if at least one primary star is functional.",
+        "test": "Check final availability, paint/rim finishing proxy, eFG and margin."
+      },
+      {
+        "id": "H2",
+        "claim": "POR's free-throw pressure and home offensive rebounding can keep the game competitive.",
+        "test": "Check FTA rate, offensive rebound rate and second-chance scoring."
+      },
+      {
+        "id": "H3",
+        "claim": "Wembanyama status changes POR's rim access and SAS pick-and-roll defense.",
+        "test": "Compare active status, minutes, opponent rim attempts/efficiency where available; score alone is not causal proof."
+      }
+    ],
+    "pressure_test_scenarios": {
+      "availability": "Wembanyama and/or Fox unavailable or limited; SAS initiation and rim protection shift.",
+      "rebounding": "Underdog offensive rebound rate at least 30%.",
+      "perimeter": "Favorite below 30% from three on at least 20 attempts.",
+      "pace_turnovers": "Estimated possessions below 94 or above 106; compare live-ball turnovers.",
+      "fatigue_rotation": "Unexpected starter minutes restriction or shortened rotation.",
+      "late_game": "Last five minutes margin within five; compare turnovers, free throws and shot quality."
+    },
+    "market_snapshot": null,
+    "primary_risk_factors": [
+      "Wembanyama questionable.",
+      "Fox questionable.",
+      "Morant and Sharpe out for POR.",
+      "No confirmed starters or minute limits.",
+      "Zero validated blowout sample."
+    ],
+    "confidence_level": "low",
+    "analysis_markdown": "SAS @ POR | home win probability 0.32 | POR 112, SAS 118 | home margin -6 | total 230\n\n## 1. Identity\nAt 2026-11-26T01:03:23Z, NBA official page still showed SAS@POR scheduled for 2026-11-26T03:00:00Z at Moda Center; no eligible freeze or pending import existed before the CAS claim.\n\n## 2. Team strength\nPACKET 480c926e119a35e5e6fc65c1ceec9ddf2a09521e045db364dd42e1fef9a3d0d0 (populated_bounded_research_snapshot) and BRIEF were fully read. Season net ratings and rolling windows support a baseline home-minus-away margin of -6; the estimate is bounded and not independently calibrated.\n\n## 3. Personnel\nOfficial 7:45 PM ET report lists Wembanyama and Fox questionable; Harper and Harris out; Portland lists Morant and Sharpe out. Starters and 240-minute allocations were not confirmed, so projections use wide ranges and conditional role paths.\n\n## 4. Tactics\nSAS owns the stronger season and recent net rating, with a major rim-finishing advantage in the packet. POR's free-throw pressure and home context provide resistance, while Wembanyama/Fox status determines the exact pick-and-roll and rim-protection structure.\n\n## 5. Schedule\nBoth teams have a two-day-or-greater date gap proxy and are not identified as back-to-back in the packet; travel and exact workload remain incompletely measured.\n\n## 6. Stress tests\nA-F scenarios and the original six pressure tests are retained; unvalidated conditional probabilities remain null.\n\n## 7. Prediction\nProjected POR 112-118 SAS, home margin -6, total 230. Probability uses a declared logistic mapping scale 8.0 on the same margin; this mapping is a transparent research heuristic, not fitted calibration.\n\n## 8. Quarter path\nQ1 verify starters and initial role allocation; Q2 monitor bench creation; Q3 test adjustment and shot-zone response; Q4 evaluate late-game turnover, rebounding and foul path.\n\n## 9. Counterargument\nIf Wembanyama and Fox are both unavailable or limited, the -6 away baseline can materially overstate SAS; POR can narrow the gap through free throws, offensive rebounding and forcing secondary creators.\n\n## 10. Conclusion\nLow-confidence production estimate only. A verified important availability/starting-lineup change before tip requires a distinct pretip version; no post-tip backfill.",
+    "research": {
+      "windows": {
+        "home": {
+          "season": {
+            "sample_games": 17,
+            "orb_pct": 0.28251748251748254,
+            "drb_pct": null,
+            "efg_pct": 0.5538039753255655,
+            "ts_pct": null,
+            "three_attempt_rate": null,
+            "rim_attempt_rate": null,
+            "rim_fg_pct": null,
+            "second_chance_points": null,
+            "opponent_strength": null,
+            "strength_definition": null,
+            "record": null,
+            "source_ids": [
+              "PACKET"
+            ]
+          },
+          "last10": {
+            "sample_games": 10,
+            "orb_pct": null,
+            "drb_pct": null,
+            "efg_pct": null,
+            "ts_pct": null,
+            "three_attempt_rate": null,
+            "rim_attempt_rate": null,
+            "rim_fg_pct": null,
+            "second_chance_points": null,
+            "opponent_strength": null,
+            "strength_definition": null,
+            "record": null,
+            "source_ids": [
+              "PACKET"
+            ]
+          },
+          "last5": {
+            "sample_games": 5,
+            "orb_pct": null,
+            "drb_pct": null,
+            "efg_pct": null,
+            "ts_pct": null,
+            "three_attempt_rate": null,
+            "rim_attempt_rate": null,
+            "rim_fg_pct": null,
+            "second_chance_points": null,
+            "opponent_strength": null,
+            "strength_definition": null,
+            "record": null,
+            "source_ids": [
+              "PACKET"
+            ]
+          },
+          "home": {
+            "sample_games": 5,
+            "orb_pct": null,
+            "drb_pct": null,
+            "efg_pct": null,
+            "ts_pct": null,
+            "three_attempt_rate": null,
+            "rim_attempt_rate": null,
+            "rim_fg_pct": null,
+            "second_chance_points": null,
+            "opponent_strength": null,
+            "strength_definition": null,
+            "record": "3-2",
+            "source_ids": [
+              "PACKET"
+            ]
+          },
+          "away": null
+        },
+        "away": {
+          "season": {
+            "sample_games": 18,
+            "orb_pct": 0.29207920792079206,
+            "drb_pct": null,
+            "efg_pct": 0.5340839926962873,
+            "ts_pct": null,
+            "three_attempt_rate": null,
+            "rim_attempt_rate": null,
+            "rim_fg_pct": null,
+            "second_chance_points": null,
+            "opponent_strength": null,
+            "strength_definition": null,
+            "record": null,
+            "source_ids": [
+              "PACKET"
+            ]
+          },
+          "last10": {
+            "sample_games": 10,
+            "orb_pct": null,
+            "drb_pct": null,
+            "efg_pct": null,
+            "ts_pct": null,
+            "three_attempt_rate": null,
+            "rim_attempt_rate": null,
+            "rim_fg_pct": null,
+            "second_chance_points": null,
+            "opponent_strength": null,
+            "strength_definition": null,
+            "record": null,
+            "source_ids": [
+              "PACKET"
+            ]
+          },
+          "last5": {
+            "sample_games": 5,
+            "orb_pct": null,
+            "drb_pct": null,
+            "efg_pct": null,
+            "ts_pct": null,
+            "three_attempt_rate": null,
+            "rim_attempt_rate": null,
+            "rim_fg_pct": null,
+            "second_chance_points": null,
+            "opponent_strength": null,
+            "strength_definition": null,
+            "record": null,
+            "source_ids": [
+              "PACKET"
+            ]
+          },
+          "home": null,
+          "away": {
+            "sample_games": 8,
+            "orb_pct": null,
+            "drb_pct": null,
+            "efg_pct": null,
+            "ts_pct": null,
+            "three_attempt_rate": null,
+            "rim_attempt_rate": null,
+            "rim_fg_pct": null,
+            "second_chance_points": null,
+            "opponent_strength": null,
+            "strength_definition": null,
+            "record": "8-0",
+            "source_ids": [
+              "PACKET"
+            ]
+          }
+        }
+      },
+      "players": [
+        {
+          "team": "SAS",
+          "player": "Victor Wembanyama",
+          "usage_rate": null,
+          "shot_locations": "PACKET shows 0-4 ft finishing and defensive pick-and-roll evidence; status remains questionable.",
+          "turnover_rate": null,
+          "defensive_assignment": "Expected rim protection role if active; direct matchup not confirmed.",
+          "lineup_units": "Starters not confirmed.",
+          "replacement_function": "If out, Kornet/Reed-type frontcourt minutes and team rim protection change; exact allocation unconfirmed.",
+          "source_ids": [
+            "PACKET",
+            "INJ",
+            "NBA_PREVIEW"
+          ]
+        },
+        {
+          "team": "POR",
+          "player": "Deni Avdija",
+          "usage_rate": null,
+          "shot_locations": "PACKET logs identify recent scoring and bounded shot-zone context.",
+          "turnover_rate": null,
+          "defensive_assignment": "Primary assignment not confirmed.",
+          "lineup_units": "Starters not confirmed.",
+          "replacement_function": "Candidate primary/secondary creator with Morant and Sharpe out; exact role needs live verification.",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "original_scenarios": {
+        "A_normal": {
+          "team": "SAS",
+          "trigger": "Reported available players assume expected roles and team shooting remains near season profile",
+          "mechanism": "Season and recent efficiency baseline governs most possessions",
+          "observable": "Final margin, estimated possessions, eFG and turnover rate",
+          "home_probability": 0.32,
+          "home_margin": -6,
+          "source_ids": [
+            "PACKET",
+            "BRIEF",
+            "INJ"
+          ]
+        },
+        "B_favorite_cold": {
+          "team": "SAS",
+          "trigger": "Favorite shoots below 30% from three on at least 20 attempts",
+          "mechanism": "Missed perimeter shots reduce half-court efficiency and increase transition chances",
+          "observable": "3PM/3PA and live-ball transition possessions",
+          "home_probability": null,
+          "home_margin": null,
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ]
+        },
+        "C_favorite_paint": {
+          "team": "POR",
+          "trigger": "Underdog reaches at least 30% offensive rebound rate",
+          "mechanism": "Second chances offset baseline efficiency gap",
+          "observable": "ORB/(ORB+opponent DRB), second-chance points and margin",
+          "home_probability": null,
+          "home_margin": null,
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ]
+        },
+        "D_star_limited": {
+          "team": "SAS",
+          "trigger": "Wembanyama and/or Fox unavailable or limited; SAS initiation and rim protection shift.",
+          "mechanism": "Creation and finishing responsibilities shift to secondary units",
+          "observable": "Final availability, starter minutes and on-court role distribution",
+          "home_probability": null,
+          "home_margin": null,
+          "source_ids": [
+            "INJ",
+            "PACKET"
+          ]
+        },
+        "E_role_breakout": {
+          "team": "POR",
+          "trigger": "A non-primary projected player scores at least 20 points or makes at least five threes",
+          "mechanism": "Unexpected secondary creation changes help and rotation choices",
+          "observable": "Player points, threes, assisted shots and lineup minutes",
+          "home_probability": null,
+          "home_margin": null,
+          "source_ids": [
+            "PACKET"
+          ]
+        },
+        "F_pace": {
+          "team": "POR",
+          "trigger": "Estimated possessions below 94 or above 106",
+          "mechanism": "Slow pace magnifies close-game variance; fast pace increases transition and depth exposure",
+          "observable": "FGA + 0.44*FTA - ORB + TOV estimate",
+          "home_probability": null,
+          "home_margin": null,
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ]
+        }
+      },
+      "sections": {
+        "identity": "At 2026-11-26T01:03:23Z, NBA official page still showed SAS@POR scheduled for 2026-11-26T03:00:00Z at Moda Center; no eligible freeze or pending import existed before the CAS claim.",
+        "team_strength": "PACKET 480c926e119a35e5e6fc65c1ceec9ddf2a09521e045db364dd42e1fef9a3d0d0 (populated_bounded_research_snapshot) and BRIEF were fully read. Season net ratings and rolling windows support a baseline home-minus-away margin of -6; the estimate is bounded and not independently calibrated.",
+        "personnel": "Official 7:45 PM ET report lists Wembanyama and Fox questionable; Harper and Harris out; Portland lists Morant and Sharpe out. Starters and 240-minute allocations were not confirmed, so projections use wide ranges and conditional role paths.",
+        "tactics": "SAS owns the stronger season and recent net rating, with a major rim-finishing advantage in the packet. POR's free-throw pressure and home context provide resistance, while Wembanyama/Fox status determines the exact pick-and-roll and rim-protection structure.",
+        "schedule": "Both teams have a two-day-or-greater date gap proxy and are not identified as back-to-back in the packet; travel and exact workload remain incompletely measured.",
+        "stress": "A-F scenarios and the original six pressure tests are retained; unvalidated conditional probabilities remain null.",
+        "prediction": "Projected POR 112-118 SAS, home margin -6, total 230. Probability uses a declared logistic mapping scale 8.0 on the same margin; this mapping is a transparent research heuristic, not fitted calibration.",
+        "quarters": "Q1 verify starters and initial role allocation; Q2 monitor bench creation; Q3 test adjustment and shot-zone response; Q4 evaluate late-game turnover, rebounding and foul path.",
+        "counterargument": "If Wembanyama and Fox are both unavailable or limited, the -6 away baseline can materially overstate SAS; POR can narrow the gap through free throws, offensive rebounding and forcing secondary creators.",
+        "conclusion": "Low-confidence production estimate only. A verified important availability/starting-lineup change before tip requires a distinct pretip version; no post-tip backfill."
+      },
+      "audit": {
+        "reviewer": "ChatGPT rolling research self-check",
+        "reviewed_at_utc": "2026-11-26T01:03:23Z",
+        "checks": {
+          "game_identity": {
+            "classification": "official_fact",
+            "finding": "NBA official page confirms game identity, teams, venue and scheduled tip.",
+            "status": "confirmed",
+            "source_ids": [
+              "NBA"
+            ],
+            "locator": "NBA official game page"
+          },
+          "player_affiliation": {
+            "classification": "official_fact",
+            "finding": "Current injury report and packet player identities cross-checked; full starters remain unconfirmed.",
+            "status": "partial",
+            "source_ids": [
+              "INJ",
+              "PACKET"
+            ],
+            "locator": "official injury report and PACKET"
+          },
+          "injury_time": {
+            "classification": "official_fact",
+            "finding": "7:45 PM ET NBA injury report used; it is not a confirmed starting lineup.",
+            "status": "confirmed",
+            "source_ids": [
+              "INJ"
+            ],
+            "locator": "Injury-Report_2026-11-25_07_45PM.pdf"
+          },
+          "metric_definitions": {
+            "classification": "third_party",
+            "finding": "PACKET and BRIEF windows, samples and denominators retained; player playtype is not team PPP.",
+            "status": "confirmed",
+            "source_ids": [
+              "PACKET",
+              "BRIEF"
+            ],
+            "locator": "immutable PACKET and BRIEF"
+          },
+          "source_mapping": {
+            "classification": "third_party",
+            "finding": "Every used source has an attributed ID and actual retrieval cutoff.",
+            "status": "confirmed",
+            "source_ids": [
+              "NBA",
+              "PACKET",
+              "BRIEF",
+              "INJ"
+            ],
+            "locator": "source_references"
+          },
+          "narrative_consistency": {
+            "classification": "ai_estimate",
+            "finding": "Score, margin and probability use the same signed home-minus-away baseline.",
+            "status": "confirmed",
+            "source_ids": [
+              "PACKET",
+              "BRIEF"
+            ],
+            "locator": "projected scores and margin_accounting"
+          }
+        }
+      },
+      "context_flags": {
+        "home_b2b": false,
+        "away_b2b": false,
+        "favorite": "SAS",
+        "key_absence": true,
+        "pace_band": "medium"
+      },
+      "two_way_odds": null,
+      "variant": "production",
+      "candidate_rule_id": null
+    },
+    "media_intelligence": {
+      "teams": [
+        {
+          "team": "SAS",
+          "checks": [
+            {
+              "channel": "official_team",
+              "status": "found",
+              "query_or_page": "SAS previous game postgame practice shootaround current pregame latest team news November 25 2026",
+              "checked_at_utc": "2026-11-26T01:03:23Z",
+              "detail": "Official game/team page and current NBA injury report checked."
+            },
+            {
+              "channel": "league_media",
+              "status": "found",
+              "query_or_page": "SAS previous game postgame practice shootaround current pregame latest team news November 25 2026",
+              "checked_at_utc": "2026-11-26T01:03:23Z",
+              "detail": "NBA official game page and 7:45 PM ET injury report checked."
+            },
+            {
+              "channel": "beat_reporting",
+              "status": "found",
+              "query_or_page": "SAS previous game postgame practice shootaround current pregame latest team news November 25 2026",
+              "checked_at_utc": "2026-11-26T01:03:23Z",
+              "detail": "Attributed preview/report located and read."
+            },
+            {
+              "channel": "player_media",
+              "status": "searched_no_relevant",
+              "query_or_page": "SAS previous game postgame practice shootaround current pregame latest team news November 25 2026",
+              "checked_at_utc": "2026-11-26T01:03:23Z",
+              "detail": "No accessible same-day player interview with verifiable content was located before cutoff."
+            }
+          ],
+          "items": [
+            {
+              "id": "SAS_INJURY",
+              "speaker": "NBA injury report",
+              "role": "team",
+              "topic": "availability",
+              "evidence_type": "official_action",
+              "source_ids": [
+                "INJ"
+              ],
+              "statement_summary": "Wembanyama and Fox are questionable; Harper, Harris and Quaintance are out.",
+              "observed_at_utc": "2026-11-26T00:45:00Z",
+              "event_time_status": "confirmed",
+              "interpretation": "Final star availability and role structure remain unresolved.",
+              "application": "verified_fact",
+              "test_indicator": "Final status, starters and actual minutes."
+            },
+            {
+              "id": "SAS_COACH_CONTEXT",
+              "speaker": "Mitch Johnson",
+              "role": "coach",
+              "topic": "rotation",
+              "evidence_type": "direct_statement",
+              "source_ids": [
+                "NBA_PREVIEW",
+                "REUTERS_PREVIEW"
+              ],
+              "statement_summary": "Johnson said prior experience without Wembanyama and time together help chemistry, while style can look different with major pieces out.",
+              "observed_at_utc": "2026-11-25T02:45:31Z",
+              "event_time_status": "confirmed",
+              "interpretation": "Supports a conditional replacement framework, not confirmed identical execution or a quantitative adjustment.",
+              "application": "conditional_hypothesis",
+              "test_indicator": "Actual initiation, frontcourt minutes, pace and rim protection if stars sit."
+            }
+          ],
+          "summary": "SAS has unresolved Wembanyama/Fox availability; coach context supports adaptability only as a hypothesis.",
+          "phase_checks": [
+            {
+              "phase": "previous_game_postgame",
+              "status": "searched_no_relevant",
+              "query_or_page": "SAS previous game postgame practice shootaround current pregame latest team news November 25 2026",
+              "checked_at_utc": "2026-11-26T01:03:23Z",
+              "detail": "Search completed; no accessible previous-game postgame coach/player item used.",
+              "source_ids": []
+            },
+            {
+              "phase": "practice_shootaround",
+              "status": "searched_no_relevant",
+              "query_or_page": "SAS previous game postgame practice shootaround current pregame latest team news November 25 2026",
+              "checked_at_utc": "2026-11-26T01:03:23Z",
+              "detail": "No accessible team-specific practice/shootaround item with verifiable content used.",
+              "source_ids": []
+            },
+            {
+              "phase": "current_pregame",
+              "status": "found",
+              "query_or_page": "SAS previous game postgame practice shootaround current pregame latest team news November 25 2026",
+              "checked_at_utc": "2026-11-26T01:03:23Z",
+              "detail": "Current 7:45 PM ET official injury designations checked; starters not yet confirmed.",
+              "source_ids": [
+                "INJ"
+              ]
+            },
+            {
+              "phase": "latest_team_news",
+              "status": "found",
+              "query_or_page": "SAS previous game postgame practice shootaround current pregame latest team news November 25 2026",
+              "checked_at_utc": "2026-11-26T01:03:23Z",
+              "detail": "Official/attributed game preview checked.",
+              "source_ids": [
+                "INJ",
+                "NBA_PREVIEW",
+                "REUTERS_PREVIEW"
+              ]
+            }
+          ]
+        },
+        {
+          "team": "POR",
+          "checks": [
+            {
+              "channel": "official_team",
+              "status": "found",
+              "query_or_page": "POR previous game postgame practice shootaround current pregame latest team news November 25 2026",
+              "checked_at_utc": "2026-11-26T01:03:23Z",
+              "detail": "Official game/team page and current NBA injury report checked."
+            },
+            {
+              "channel": "league_media",
+              "status": "found",
+              "query_or_page": "POR previous game postgame practice shootaround current pregame latest team news November 25 2026",
+              "checked_at_utc": "2026-11-26T01:03:23Z",
+              "detail": "NBA official game page and 7:45 PM ET injury report checked."
+            },
+            {
+              "channel": "beat_reporting",
+              "status": "found",
+              "query_or_page": "POR previous game postgame practice shootaround current pregame latest team news November 25 2026",
+              "checked_at_utc": "2026-11-26T01:03:23Z",
+              "detail": "Attributed preview/report located and read."
+            },
+            {
+              "channel": "player_media",
+              "status": "searched_no_relevant",
+              "query_or_page": "POR previous game postgame practice shootaround current pregame latest team news November 25 2026",
+              "checked_at_utc": "2026-11-26T01:03:23Z",
+              "detail": "No accessible same-day player interview with verifiable content was located before cutoff."
+            }
+          ],
+          "items": [
+            {
+              "id": "POR_INJURY",
+              "speaker": "NBA injury report",
+              "role": "team",
+              "topic": "availability",
+              "evidence_type": "official_action",
+              "source_ids": [
+                "INJ"
+              ],
+              "statement_summary": "Morant, Sharpe, Krejci and Youngblood are out.",
+              "observed_at_utc": "2026-11-26T00:45:00Z",
+              "event_time_status": "confirmed",
+              "interpretation": "Confirmed absences narrow perimeter creation and require role redistribution.",
+              "application": "verified_fact",
+              "test_indicator": "Final starters, Avdija/Lillard/Clingan minutes and initiation."
+            }
+          ],
+          "summary": "POR's major guard/wing absences are confirmed; no accessible same-day player interview was used.",
+          "phase_checks": [
+            {
+              "phase": "previous_game_postgame",
+              "status": "searched_no_relevant",
+              "query_or_page": "POR previous game postgame practice shootaround current pregame latest team news November 25 2026",
+              "checked_at_utc": "2026-11-26T01:03:23Z",
+              "detail": "Search completed; no accessible previous-game postgame coach/player item used.",
+              "source_ids": []
+            },
+            {
+              "phase": "practice_shootaround",
+              "status": "searched_no_relevant",
+              "query_or_page": "POR previous game postgame practice shootaround current pregame latest team news November 25 2026",
+              "checked_at_utc": "2026-11-26T01:03:23Z",
+              "detail": "No accessible team-specific practice/shootaround item with verifiable content used.",
+              "source_ids": []
+            },
+            {
+              "phase": "current_pregame",
+              "status": "found",
+              "query_or_page": "POR previous game postgame practice shootaround current pregame latest team news November 25 2026",
+              "checked_at_utc": "2026-11-26T01:03:23Z",
+              "detail": "Current 7:45 PM ET official injury designations checked; starters not yet confirmed.",
+              "source_ids": [
+                "INJ"
+              ]
+            },
+            {
+              "phase": "latest_team_news",
+              "status": "found",
+              "query_or_page": "POR previous game postgame practice shootaround current pregame latest team news November 25 2026",
+              "checked_at_utc": "2026-11-26T01:03:23Z",
+              "detail": "Official/attributed game preview checked.",
+              "source_ids": [
+                "INJ",
+                "NBA_PREVIEW"
+              ]
+            }
+          ]
+        }
+      ],
+      "impact_summary": "Current official availability changes conditional rotation paths; attributed statements are treated as context or hypotheses and receive no automatic point adjustment."
+    },
+    "data_utilization": {
+      "packet_sha256": "480c926e119a35e5e6fc65c1ceec9ddf2a09521e045db364dd42e1fef9a3d0d0",
+      "source_freshness": "within_age_limit",
+      "modules": [
+        {
+          "module": "four_factors",
+          "status": "used",
+          "values": {
+            "/away/windows/season/efg_pct": 0.5340839926962873,
+            "/away/windows/season/fta_rate": 0.2714546561168594,
+            "/away/windows/season/opp_efg_pct": 0.5090455396132252,
+            "/away/windows/season/opp_fta_rate": 0.2096069868995633,
+            "/away/windows/season/opp_orb_pct": 0.24154589371980675,
+            "/away/windows/season/opp_tov_per_est_possession": 0.14214836117758117,
+            "/away/windows/season/orb_pct": 0.29207920792079206,
+            "/away/windows/season/tov_per_est_possession": 0.12678097078000483,
+            "/home/windows/season/efg_pct": 0.5538039753255655,
+            "/home/windows/season/fta_rate": 0.3276216586703221,
+            "/home/windows/season/opp_efg_pct": 0.5128465179175118,
+            "/home/windows/season/opp_fta_rate": 0.30425963488843816,
+            "/home/windows/season/opp_orb_pct": 0.2536327608982827,
+            "/home/windows/season/opp_tov_per_est_possession": 0.13889209064293784,
+            "/home/windows/season/orb_pct": 0.28251748251748254,
+            "/home/windows/season/tov_per_est_possession": 0.15963945688005718
+          },
+          "interpretation": "Copied verbatim from BRIEF and used as bounded evidence for four_factors; differences are not additive weights.",
+          "limitations": "Snapshot is observational and cutoff-bounded; it does not prove current availability, causality or complete tactical execution."
+        },
+        {
+          "module": "injury_history",
+          "status": "unavailable",
+          "values": {},
+          "interpretation": "No immutable anchor was available for this module; current status was checked separately where applicable.",
+          "limitations": "Snapshot is observational and cutoff-bounded; it does not prove current availability, causality or complete tactical execution."
+        },
+        {
+          "module": "lineups_pairs",
+          "status": "used",
+          "values": {
+            "/away/player_pair_evidence/pairs/0/cells/a_only/poss": 182,
+            "/away/player_pair_evidence/pairs/0/cells/b_only/poss": 286,
+            "/away/player_pair_evidence/pairs/0/cells/both/poss": 757,
+            "/away/player_pair_evidence/pairs/0/cells/neither/poss": 416,
+            "/away/player_pair_evidence/pairs/0/player_ids/0": "1630170",
+            "/away/player_pair_evidence/pairs/0/player_ids/1": "1642264",
+            "/away/player_pair_evidence/pairs/0/raw_interaction_contrast": -12.457316972987384,
+            "/away/top_five_player_lineups_by_reported_poss/0/group_name": "D. Fox - D. Vassell - V. Wembanyama - S. Castle - D. Harper",
+            "/away/top_five_player_lineups_by_reported_poss/0/net_rating": 35,
+            "/away/top_five_player_lineups_by_reported_poss/0/poss": 267,
+            "/home/player_pair_evidence/pairs/0/cells/a_only/poss": 144,
+            "/home/player_pair_evidence/pairs/0/cells/b_only/poss": 195,
+            "/home/player_pair_evidence/pairs/0/cells/both/poss": 779,
+            "/home/player_pair_evidence/pairs/0/cells/neither/poss": 314,
+            "/home/player_pair_evidence/pairs/0/player_ids/0": "1641739",
+            "/home/player_pair_evidence/pairs/0/player_ids/1": "203081",
+            "/home/player_pair_evidence/pairs/0/raw_interaction_contrast": -23.75035315767879,
+            "/home/top_five_player_lineups_by_reported_poss/0/group_name": "D. Lillard - D. Avdija - S. Cissoko - T. Camara - D. Clingan",
+            "/home/top_five_player_lineups_by_reported_poss/0/net_rating": -3.9,
+            "/home/top_five_player_lineups_by_reported_poss/0/poss": 132
+          },
+          "interpretation": "Copied verbatim from BRIEF and used as bounded evidence for lineups_pairs; differences are not additive weights.",
+          "limitations": "Snapshot is observational and cutoff-bounded; it does not prove current availability, causality or complete tactical execution."
+        },
+        {
+          "module": "players",
+          "status": "used",
+          "values": {
+            "/away/players_from_logs/0/last5/games": 5,
+            "/away/players_from_logs/0/last5/min": 31.2,
+            "/away/players_from_logs/0/last5/pts": 19,
+            "/away/players_from_logs/0/player_name": "Dylan Harper",
+            "/home/players_from_logs/0/last5/games": 5,
+            "/home/players_from_logs/0/last5/min": 33.2,
+            "/home/players_from_logs/0/last5/pts": 28,
+            "/home/players_from_logs/0/player_name": "Deni Avdija"
+          },
+          "interpretation": "Copied verbatim from BRIEF and used as bounded evidence for players; differences are not additive weights.",
+          "limitations": "Snapshot is observational and cutoff-bounded; it does not prove current availability, causality or complete tactical execution."
+        },
+        {
+          "module": "playtypes",
+          "status": "used",
+          "values": {
+            "/away/playtype_player_evidence/synergy_prballhandler_defensive/player_rows/0/player_name": "Victor Wembanyama",
+            "/away/playtype_player_evidence/synergy_prballhandler_defensive/player_rows/0/poss": 189,
+            "/away/playtype_player_evidence/synergy_prballhandler_defensive/player_rows/0/ppp": 0.635,
+            "/away/playtype_player_evidence/synergy_spotup_offensive/player_rows/0/player_name": "Stephon Castle",
+            "/away/playtype_player_evidence/synergy_spotup_offensive/player_rows/0/poss": 92,
+            "/away/playtype_player_evidence/synergy_spotup_offensive/player_rows/0/ppp": 1.12,
+            "/home/playtype_player_evidence/synergy_prballhandler_defensive/player_rows/0/player_name": "Donovan Clingan",
+            "/home/playtype_player_evidence/synergy_prballhandler_defensive/player_rows/0/poss": 158,
+            "/home/playtype_player_evidence/synergy_prballhandler_defensive/player_rows/0/ppp": 0.835,
+            "/home/playtype_player_evidence/synergy_prballhandler_offensive/player_rows/0/player_name": "Damian Lillard",
+            "/home/playtype_player_evidence/synergy_prballhandler_offensive/player_rows/0/poss": 108,
+            "/home/playtype_player_evidence/synergy_prballhandler_offensive/player_rows/0/ppp": 1.176
+          },
+          "interpretation": "Copied verbatim from BRIEF and used as bounded evidence for playtypes; differences are not additive weights.",
+          "limitations": "Snapshot is observational and cutoff-bounded; it does not prove current availability, causality or complete tactical execution."
+        },
+        {
+          "module": "recent_form",
+          "status": "used",
+          "values": {
+            "/away/windows/last10/games": 10,
+            "/away/windows/last10/net_rating_est": 15.424631018630533,
+            "/away/windows/last15/games": 15,
+            "/away/windows/last15/net_rating_est": 14.512537772358586,
+            "/away/windows/last5/games": 5,
+            "/away/windows/last5/net_rating_est": 9.509934846829347,
+            "/home/windows/last10/games": 10,
+            "/home/windows/last10/net_rating_est": 3.1456432840515887,
+            "/home/windows/last15/games": 15,
+            "/home/windows/last15/net_rating_est": 3.992303362697488,
+            "/home/windows/last5/games": 5,
+            "/home/windows/last5/net_rating_est": 3.35385101010101
+          },
+          "interpretation": "Copied verbatim from BRIEF and used as bounded evidence for recent_form; differences are not additive weights.",
+          "limitations": "Snapshot is observational and cutoff-bounded; it does not prove current availability, causality or complete tactical execution."
+        },
+        {
+          "module": "shot_zones",
+          "status": "used",
+          "values": {
+            "/away/shot_zone_profile/data/defense/coverage_ratio": 1,
+            "/away/shot_zone_profile/data/defense/zones/noncorner_three/fg_pct": 0.36796536796536794,
+            "/away/shot_zone_profile/data/defense/zones/noncorner_three/fga": 462,
+            "/away/shot_zone_profile/data/defense/zones/noncorner_three/frequency": 0.28820960698689957,
+            "/away/shot_zone_profile/data/offense/coverage_ratio": 1.0006086427267193,
+            "/away/shot_zone_profile/data/offense/zones/two_0_to_lt4ft/fg_pct": 0.702355460385439,
+            "/away/shot_zone_profile/data/offense/zones/two_0_to_lt4ft/fga": 467,
+            "/away/shot_zone_profile/data/offense/zones/two_0_to_lt4ft/frequency": 0.2840632603406326,
+            "/home/shot_zone_profile/data/defense/coverage_ratio": 1,
+            "/home/shot_zone_profile/data/defense/zones/noncorner_three/fg_pct": 0.3333333333333333,
+            "/home/shot_zone_profile/data/defense/zones/noncorner_three/fga": 456,
+            "/home/shot_zone_profile/data/defense/zones/noncorner_three/frequency": 0.30831643002028397,
+            "/home/shot_zone_profile/data/offense/coverage_ratio": 0.9993145990404386,
+            "/home/shot_zone_profile/data/offense/zones/noncorner_three/fg_pct": 0.35611510791366907,
+            "/home/shot_zone_profile/data/offense/zones/noncorner_three/fga": 556,
+            "/home/shot_zone_profile/data/offense/zones/noncorner_three/frequency": 0.3813443072702332
+          },
+          "interpretation": "Copied verbatim from BRIEF and used as bounded evidence for shot_zones; differences are not additive weights.",
+          "limitations": "Snapshot is observational and cutoff-bounded; it does not prove current availability, causality or complete tactical execution."
+        },
+        {
+          "module": "strength",
+          "status": "used",
+          "values": {
+            "/away/official_season_advanced/def_rating": 106.3,
+            "/away/official_season_advanced/gp": 18,
+            "/away/official_season_advanced/net_rating": 12.3,
+            "/away/official_season_advanced/off_rating": 118.6,
+            "/away/official_season_advanced/pace": 98.6,
+            "/home/official_season_advanced/def_rating": 110.4,
+            "/home/official_season_advanced/gp": 17,
+            "/home/official_season_advanced/net_rating": 6.4,
+            "/home/official_season_advanced/off_rating": 116.8,
+            "/home/official_season_advanced/pace": 99.97
+          },
+          "interpretation": "Copied verbatim from BRIEF and used as bounded evidence for strength; differences are not additive weights.",
+          "limitations": "Snapshot is observational and cutoff-bounded; it does not prove current availability, causality or complete tactical execution."
+        },
+        {
+          "module": "venue_rest",
+          "status": "used",
+          "values": {
+            "/away/schedule_features/current_streak": 3,
+            "/away/schedule_features/last_game_date": "2026-11-23",
+            "/away/windows/away/games": 8,
+            "/away/windows/away/net_rating_est": 14.25712856428214,
+            "/away/windows/away/wins": 8,
+            "/fixture_context/POR/log_based/b2b_date_proxy": false,
+            "/fixture_context/POR/log_based/date_gap_to_fixture": 2,
+            "/fixture_context/SAS/log_based/b2b_date_proxy": false,
+            "/fixture_context/SAS/log_based/date_gap_to_fixture": 2,
+            "/home/schedule_features/current_streak": 1,
+            "/home/schedule_features/last_game_date": "2026-11-23",
+            "/home/windows/home/games": 5,
+            "/home/windows/home/net_rating_est": 5.483529826485449,
+            "/home/windows/home/wins": 3
+          },
+          "interpretation": "Copied verbatim from BRIEF and used as bounded evidence for venue_rest; differences are not additive weights.",
+          "limitations": "Snapshot is observational and cutoff-bounded; it does not prove current availability, causality or complete tactical execution."
+        }
+      ],
+      "current_injury_check": {
+        "status": "verified",
+        "source_ids": [
+          "INJ"
+        ],
+        "detail": "NBA 7:45 PM ET injury report read at actual cutoff; starters remained unconfirmed."
+      },
+      "synthesis": "All nine BRIEF modules were copied verbatim where populated; current injury evidence was separately checked. No stale-source refresh was needed.",
+      "adversarial_check": "Player playtype rows are not team PPP, lineup contrasts are observational, injury designations are not starter confirmations, and net-rating gaps are not causal weights."
+    },
+    "evidence_trace": {
+      "items": [
+        {
+          "id": "EV_FOUR_FACTORS",
+          "modules": [
+            "four_factors"
+          ],
+          "anchor_paths": [
+            "/away/windows/season/efg_pct",
+            "/away/windows/season/fta_rate",
+            "/away/windows/season/opp_efg_pct",
+            "/away/windows/season/opp_fta_rate",
+            "/away/windows/season/opp_orb_pct",
+            "/away/windows/season/opp_tov_per_est_possession",
+            "/away/windows/season/orb_pct",
+            "/away/windows/season/tov_per_est_possession",
+            "/home/windows/season/efg_pct",
+            "/home/windows/season/fta_rate",
+            "/home/windows/season/opp_efg_pct",
+            "/home/windows/season/opp_fta_rate",
+            "/home/windows/season/opp_orb_pct",
+            "/home/windows/season/opp_tov_per_est_possession",
+            "/home/windows/season/orb_pct",
+            "/home/windows/season/tov_per_est_possession"
+          ],
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ],
+          "media_item_ids": [],
+          "finding": "Immutable four_factors anchors were read at cutoff.",
+          "interpretation": "Evidence informs four_factors context without being treated as an independent additive weight.",
+          "target": "margin",
+          "impact": "supports_away",
+          "limitation": "Snapshot is observational and cutoff-bounded; it does not prove current availability, causality or complete tactical execution.",
+          "verification": "Compare against admitted result, box score and archived observations; single-game outcome does not prove mechanism."
+        },
+        {
+          "id": "EV_INJURY_HISTORY",
+          "modules": [
+            "injury_history"
+          ],
+          "anchor_paths": [],
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ],
+          "media_item_ids": [],
+          "finding": "No injury_history anchor was available.",
+          "interpretation": "Missing evidence increases uncertainty and is not filled with zero.",
+          "target": "data_quality",
+          "impact": "uncertain",
+          "limitation": "Snapshot is observational and cutoff-bounded; it does not prove current availability, causality or complete tactical execution.",
+          "verification": "Compare against admitted result, box score and archived observations; single-game outcome does not prove mechanism."
+        },
+        {
+          "id": "EV_LINEUPS_PAIRS",
+          "modules": [
+            "lineups_pairs"
+          ],
+          "anchor_paths": [
+            "/away/player_pair_evidence/pairs/0/cells/a_only/poss",
+            "/away/player_pair_evidence/pairs/0/cells/b_only/poss",
+            "/away/player_pair_evidence/pairs/0/cells/both/poss",
+            "/away/player_pair_evidence/pairs/0/cells/neither/poss",
+            "/away/player_pair_evidence/pairs/0/player_ids/0",
+            "/away/player_pair_evidence/pairs/0/player_ids/1",
+            "/away/player_pair_evidence/pairs/0/raw_interaction_contrast",
+            "/away/top_five_player_lineups_by_reported_poss/0/group_name",
+            "/away/top_five_player_lineups_by_reported_poss/0/net_rating",
+            "/away/top_five_player_lineups_by_reported_poss/0/poss",
+            "/home/player_pair_evidence/pairs/0/cells/a_only/poss",
+            "/home/player_pair_evidence/pairs/0/cells/b_only/poss",
+            "/home/player_pair_evidence/pairs/0/cells/both/poss",
+            "/home/player_pair_evidence/pairs/0/cells/neither/poss",
+            "/home/player_pair_evidence/pairs/0/player_ids/0",
+            "/home/player_pair_evidence/pairs/0/player_ids/1",
+            "/home/player_pair_evidence/pairs/0/raw_interaction_contrast",
+            "/home/top_five_player_lineups_by_reported_poss/0/group_name",
+            "/home/top_five_player_lineups_by_reported_poss/0/net_rating",
+            "/home/top_five_player_lineups_by_reported_poss/0/poss"
+          ],
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ],
+          "media_item_ids": [],
+          "finding": "Immutable lineups_pairs anchors were read at cutoff.",
+          "interpretation": "Evidence informs lineups_pairs context without being treated as an independent additive weight.",
+          "target": "rotation",
+          "impact": "supports_away",
+          "limitation": "Snapshot is observational and cutoff-bounded; it does not prove current availability, causality or complete tactical execution.",
+          "verification": "Compare against admitted result, box score and archived observations; single-game outcome does not prove mechanism."
+        },
+        {
+          "id": "EV_PLAYERS",
+          "modules": [
+            "players"
+          ],
+          "anchor_paths": [
+            "/away/players_from_logs/0/last5/games",
+            "/away/players_from_logs/0/last5/min",
+            "/away/players_from_logs/0/last5/pts",
+            "/away/players_from_logs/0/player_name",
+            "/home/players_from_logs/0/last5/games",
+            "/home/players_from_logs/0/last5/min",
+            "/home/players_from_logs/0/last5/pts",
+            "/home/players_from_logs/0/player_name"
+          ],
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ],
+          "media_item_ids": [],
+          "finding": "Immutable players anchors were read at cutoff.",
+          "interpretation": "Evidence informs players context without being treated as an independent additive weight.",
+          "target": "rotation",
+          "impact": "supports_away",
+          "limitation": "Snapshot is observational and cutoff-bounded; it does not prove current availability, causality or complete tactical execution.",
+          "verification": "Compare against admitted result, box score and archived observations; single-game outcome does not prove mechanism."
+        },
+        {
+          "id": "EV_PLAYTYPES",
+          "modules": [
+            "playtypes"
+          ],
+          "anchor_paths": [
+            "/away/playtype_player_evidence/synergy_prballhandler_defensive/player_rows/0/player_name",
+            "/away/playtype_player_evidence/synergy_prballhandler_defensive/player_rows/0/poss",
+            "/away/playtype_player_evidence/synergy_prballhandler_defensive/player_rows/0/ppp",
+            "/away/playtype_player_evidence/synergy_spotup_offensive/player_rows/0/player_name",
+            "/away/playtype_player_evidence/synergy_spotup_offensive/player_rows/0/poss",
+            "/away/playtype_player_evidence/synergy_spotup_offensive/player_rows/0/ppp",
+            "/home/playtype_player_evidence/synergy_prballhandler_defensive/player_rows/0/player_name",
+            "/home/playtype_player_evidence/synergy_prballhandler_defensive/player_rows/0/poss",
+            "/home/playtype_player_evidence/synergy_prballhandler_defensive/player_rows/0/ppp",
+            "/home/playtype_player_evidence/synergy_prballhandler_offensive/player_rows/0/player_name",
+            "/home/playtype_player_evidence/synergy_prballhandler_offensive/player_rows/0/poss",
+            "/home/playtype_player_evidence/synergy_prballhandler_offensive/player_rows/0/ppp"
+          ],
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ],
+          "media_item_ids": [],
+          "finding": "Immutable playtypes anchors were read at cutoff.",
+          "interpretation": "Evidence informs playtypes context without being treated as an independent additive weight.",
+          "target": "tactics",
+          "impact": "supports_away",
+          "limitation": "Snapshot is observational and cutoff-bounded; it does not prove current availability, causality or complete tactical execution.",
+          "verification": "Compare against admitted result, box score and archived observations; single-game outcome does not prove mechanism."
+        },
+        {
+          "id": "EV_RECENT_FORM",
+          "modules": [
+            "recent_form"
+          ],
+          "anchor_paths": [
+            "/away/windows/last10/games",
+            "/away/windows/last10/net_rating_est",
+            "/away/windows/last15/games",
+            "/away/windows/last15/net_rating_est",
+            "/away/windows/last5/games",
+            "/away/windows/last5/net_rating_est",
+            "/home/windows/last10/games",
+            "/home/windows/last10/net_rating_est",
+            "/home/windows/last15/games",
+            "/home/windows/last15/net_rating_est",
+            "/home/windows/last5/games",
+            "/home/windows/last5/net_rating_est"
+          ],
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ],
+          "media_item_ids": [],
+          "finding": "Immutable recent_form anchors were read at cutoff.",
+          "interpretation": "Evidence informs recent_form context without being treated as an independent additive weight.",
+          "target": "margin",
+          "impact": "supports_away",
+          "limitation": "Snapshot is observational and cutoff-bounded; it does not prove current availability, causality or complete tactical execution.",
+          "verification": "Compare against admitted result, box score and archived observations; single-game outcome does not prove mechanism."
+        },
+        {
+          "id": "EV_SHOT_ZONES",
+          "modules": [
+            "shot_zones"
+          ],
+          "anchor_paths": [
+            "/away/shot_zone_profile/data/defense/coverage_ratio",
+            "/away/shot_zone_profile/data/defense/zones/noncorner_three/fg_pct",
+            "/away/shot_zone_profile/data/defense/zones/noncorner_three/fga",
+            "/away/shot_zone_profile/data/defense/zones/noncorner_three/frequency",
+            "/away/shot_zone_profile/data/offense/coverage_ratio",
+            "/away/shot_zone_profile/data/offense/zones/two_0_to_lt4ft/fg_pct",
+            "/away/shot_zone_profile/data/offense/zones/two_0_to_lt4ft/fga",
+            "/away/shot_zone_profile/data/offense/zones/two_0_to_lt4ft/frequency",
+            "/home/shot_zone_profile/data/defense/coverage_ratio",
+            "/home/shot_zone_profile/data/defense/zones/noncorner_three/fg_pct",
+            "/home/shot_zone_profile/data/defense/zones/noncorner_three/fga",
+            "/home/shot_zone_profile/data/defense/zones/noncorner_three/frequency",
+            "/home/shot_zone_profile/data/offense/coverage_ratio",
+            "/home/shot_zone_profile/data/offense/zones/noncorner_three/fg_pct",
+            "/home/shot_zone_profile/data/offense/zones/noncorner_three/fga",
+            "/home/shot_zone_profile/data/offense/zones/noncorner_three/frequency"
+          ],
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ],
+          "media_item_ids": [],
+          "finding": "Immutable shot_zones anchors were read at cutoff.",
+          "interpretation": "Evidence informs shot_zones context without being treated as an independent additive weight.",
+          "target": "tactics",
+          "impact": "supports_away",
+          "limitation": "Snapshot is observational and cutoff-bounded; it does not prove current availability, causality or complete tactical execution.",
+          "verification": "Compare against admitted result, box score and archived observations; single-game outcome does not prove mechanism."
+        },
+        {
+          "id": "EV_STRENGTH",
+          "modules": [
+            "strength"
+          ],
+          "anchor_paths": [
+            "/away/official_season_advanced/def_rating",
+            "/away/official_season_advanced/gp",
+            "/away/official_season_advanced/net_rating",
+            "/away/official_season_advanced/off_rating",
+            "/away/official_season_advanced/pace",
+            "/home/official_season_advanced/def_rating",
+            "/home/official_season_advanced/gp",
+            "/home/official_season_advanced/net_rating",
+            "/home/official_season_advanced/off_rating",
+            "/home/official_season_advanced/pace"
+          ],
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ],
+          "media_item_ids": [],
+          "finding": "Immutable strength anchors were read at cutoff.",
+          "interpretation": "Evidence informs strength context without being treated as an independent additive weight.",
+          "target": "margin",
+          "impact": "supports_away",
+          "limitation": "Snapshot is observational and cutoff-bounded; it does not prove current availability, causality or complete tactical execution.",
+          "verification": "Compare against admitted result, box score and archived observations; single-game outcome does not prove mechanism."
+        },
+        {
+          "id": "EV_VENUE_REST",
+          "modules": [
+            "venue_rest"
+          ],
+          "anchor_paths": [
+            "/away/schedule_features/current_streak",
+            "/away/schedule_features/last_game_date",
+            "/away/windows/away/games",
+            "/away/windows/away/net_rating_est",
+            "/away/windows/away/wins",
+            "/fixture_context/POR/log_based/b2b_date_proxy",
+            "/fixture_context/POR/log_based/date_gap_to_fixture",
+            "/fixture_context/SAS/log_based/b2b_date_proxy",
+            "/fixture_context/SAS/log_based/date_gap_to_fixture",
+            "/home/schedule_features/current_streak",
+            "/home/schedule_features/last_game_date",
+            "/home/windows/home/games",
+            "/home/windows/home/net_rating_est",
+            "/home/windows/home/wins"
+          ],
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ],
+          "media_item_ids": [],
+          "finding": "Immutable venue_rest anchors were read at cutoff.",
+          "interpretation": "Evidence informs venue_rest context without being treated as an independent additive weight.",
+          "target": "margin",
+          "impact": "supports_away",
+          "limitation": "Snapshot is observational and cutoff-bounded; it does not prove current availability, causality or complete tactical execution.",
+          "verification": "Compare against admitted result, box score and archived observations; single-game outcome does not prove mechanism."
+        },
+        {
+          "id": "EV_INJURY_CURRENT",
+          "modules": [
+            "players"
+          ],
+          "anchor_paths": [],
+          "source_ids": [
+            "INJ"
+          ],
+          "media_item_ids": [
+            "SAS_INJURY",
+            "SAS_COACH_CONTEXT",
+            "POR_INJURY"
+          ],
+          "finding": "Official 7:45 PM ET report lists Wembanyama and Fox questionable; Harper and Harris out; Portland lists Morant and Sharpe out.",
+          "interpretation": "Official designations materially affect conditional rotations, but no separate point adjustment is made without an independently quantified effect.",
+          "target": "rotation",
+          "impact": "changes_rotation",
+          "limitation": "Questionable is not confirmed active/inactive and starters were not yet official.",
+          "verification": "Recheck final status and starters before tip; compare actual minutes and role allocation."
+        }
+      ],
+      "margin_accounting": {
+        "mode": "quantified",
+        "baseline_margin": -6,
+        "baseline_method": "Rounded BRIEF season net-rating home-minus-away gap; no unvalidated injury points added.",
+        "baseline_source_ids": [
+          "PACKET",
+          "BRIEF"
+        ],
+        "final_margin": -6,
+        "explanation": "No independently quantified current-availability delta was available, so baseline equals final; uncertainty is represented in wide intervals and low confidence."
+      }
+    },
+    "role_transition": {
+      "teams": [
+        {
+          "team": "POR",
+          "roles": [
+            {
+              "id": "POR_ROLE_1",
+              "role": "primary_initiator",
+              "status": "expected_change",
+              "baseline_players": [
+                "Deni Avdija",
+                "Donovan Clingan"
+              ],
+              "expected_players": [
+                "Deni Avdija",
+                "Donovan Clingan"
+              ],
+              "baseline_window": "2026-27 season through immutable PACKET cutoff",
+              "baseline_basis": "PACKET player logs/playtype and lineup rows are indirect proxies; no tracking or tagged video establishes the complete role.",
+              "change_basis": "official_assignment",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [],
+              "evidence_ids": [
+                "EV_INJURY_CURRENT"
+              ],
+              "measurements": [],
+              "mechanism": "Official availability changes who can plausibly absorb initiation and finishing, but the exact allocation remains unconfirmed.",
+              "matchup_effect": "Role effect remains a conditional hypothesis and is not assigned a separate numeric margin adjustment.",
+              "alternative_explanation": "Minutes, opponent coverage, lineup combinations and game state can create the same proxy pattern.",
+              "verification": "Verify starters, actual minutes, possessions initiated, pick-and-roll handling, shot locations, off-ball actions and primary defensive matchups."
+            },
+            {
+              "id": "POR_ROLE_2",
+              "role": "secondary_initiator",
+              "status": "expected_change",
+              "baseline_players": [
+                "Deni Avdija",
+                "Donovan Clingan"
+              ],
+              "expected_players": [
+                "Deni Avdija",
+                "Donovan Clingan"
+              ],
+              "baseline_window": "2026-27 season through immutable PACKET cutoff",
+              "baseline_basis": "PACKET player logs/playtype and lineup rows are indirect proxies; no tracking or tagged video establishes the complete role.",
+              "change_basis": "official_assignment",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [],
+              "evidence_ids": [
+                "EV_INJURY_CURRENT"
+              ],
+              "measurements": [],
+              "mechanism": "Official availability changes who can plausibly absorb initiation and finishing, but the exact allocation remains unconfirmed.",
+              "matchup_effect": "Role effect remains a conditional hypothesis and is not assigned a separate numeric margin adjustment.",
+              "alternative_explanation": "Minutes, opponent coverage, lineup combinations and game state can create the same proxy pattern.",
+              "verification": "Verify starters, actual minutes, possessions initiated, pick-and-roll handling, shot locations, off-ball actions and primary defensive matchups."
+            },
+            {
+              "id": "POR_ROLE_3",
+              "role": "pick_roll_handler",
+              "status": "expected_change",
+              "baseline_players": [
+                "Deni Avdija",
+                "Donovan Clingan"
+              ],
+              "expected_players": [
+                "Deni Avdija",
+                "Donovan Clingan"
+              ],
+              "baseline_window": "2026-27 season through immutable PACKET cutoff",
+              "baseline_basis": "PACKET player logs/playtype and lineup rows are indirect proxies; no tracking or tagged video establishes the complete role.",
+              "change_basis": "official_assignment",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [],
+              "evidence_ids": [
+                "EV_INJURY_CURRENT"
+              ],
+              "measurements": [],
+              "mechanism": "Official availability changes who can plausibly absorb initiation and finishing, but the exact allocation remains unconfirmed.",
+              "matchup_effect": "Role effect remains a conditional hypothesis and is not assigned a separate numeric margin adjustment.",
+              "alternative_explanation": "Minutes, opponent coverage, lineup combinations and game state can create the same proxy pattern.",
+              "verification": "Verify starters, actual minutes, possessions initiated, pick-and-roll handling, shot locations, off-ball actions and primary defensive matchups."
+            },
+            {
+              "id": "POR_ROLE_4",
+              "role": "primary_finisher",
+              "status": "expected_change",
+              "baseline_players": [
+                "Deni Avdija",
+                "Donovan Clingan"
+              ],
+              "expected_players": [
+                "Deni Avdija",
+                "Donovan Clingan"
+              ],
+              "baseline_window": "2026-27 season through immutable PACKET cutoff",
+              "baseline_basis": "PACKET player logs/playtype and lineup rows are indirect proxies; no tracking or tagged video establishes the complete role.",
+              "change_basis": "official_assignment",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [],
+              "evidence_ids": [
+                "EV_INJURY_CURRENT"
+              ],
+              "measurements": [],
+              "mechanism": "Official availability changes who can plausibly absorb initiation and finishing, but the exact allocation remains unconfirmed.",
+              "matchup_effect": "Role effect remains a conditional hypothesis and is not assigned a separate numeric margin adjustment.",
+              "alternative_explanation": "Minutes, opponent coverage, lineup combinations and game state can create the same proxy pattern.",
+              "verification": "Verify starters, actual minutes, possessions initiated, pick-and-roll handling, shot locations, off-ball actions and primary defensive matchups."
+            },
+            {
+              "id": "POR_ROLE_5",
+              "role": "off_ball",
+              "status": "unknown",
+              "baseline_players": [
+                "Deni Avdija",
+                "Donovan Clingan"
+              ],
+              "expected_players": [],
+              "baseline_window": "2026-27 season through immutable PACKET cutoff",
+              "baseline_basis": "PACKET player logs/playtype and lineup rows are indirect proxies; no tracking or tagged video establishes the complete role.",
+              "change_basis": "insufficient",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [],
+              "evidence_ids": [
+                "EV_INJURY_CURRENT"
+              ],
+              "measurements": [],
+              "mechanism": "Direct role evidence was not available at cutoff.",
+              "matchup_effect": "Role effect remains a conditional hypothesis and is not assigned a separate numeric margin adjustment.",
+              "alternative_explanation": "Minutes, opponent coverage, lineup combinations and game state can create the same proxy pattern.",
+              "verification": "Verify starters, actual minutes, possessions initiated, pick-and-roll handling, shot locations, off-ball actions and primary defensive matchups."
+            },
+            {
+              "id": "POR_ROLE_6",
+              "role": "defensive_assignment",
+              "status": "unknown",
+              "baseline_players": [
+                "Deni Avdija",
+                "Donovan Clingan"
+              ],
+              "expected_players": [],
+              "baseline_window": "2026-27 season through immutable PACKET cutoff",
+              "baseline_basis": "PACKET player logs/playtype and lineup rows are indirect proxies; no tracking or tagged video establishes the complete role.",
+              "change_basis": "insufficient",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [],
+              "evidence_ids": [
+                "EV_INJURY_CURRENT"
+              ],
+              "measurements": [],
+              "mechanism": "Direct role evidence was not available at cutoff.",
+              "matchup_effect": "Role effect remains a conditional hypothesis and is not assigned a separate numeric margin adjustment.",
+              "alternative_explanation": "Minutes, opponent coverage, lineup combinations and game state can create the same proxy pattern.",
+              "verification": "Verify starters, actual minutes, possessions initiated, pick-and-roll handling, shot locations, off-ball actions and primary defensive matchups."
+            },
+            {
+              "id": "POR_ROLE_7",
+              "role": "development_priority",
+              "status": "unknown",
+              "baseline_players": [
+                "Deni Avdija",
+                "Donovan Clingan"
+              ],
+              "expected_players": [],
+              "baseline_window": "2026-27 season through immutable PACKET cutoff",
+              "baseline_basis": "PACKET player logs/playtype and lineup rows are indirect proxies; no tracking or tagged video establishes the complete role.",
+              "change_basis": "insufficient",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [],
+              "evidence_ids": [
+                "EV_INJURY_CURRENT"
+              ],
+              "measurements": [],
+              "mechanism": "Direct role evidence was not available at cutoff.",
+              "matchup_effect": "Role effect remains a conditional hypothesis and is not assigned a separate numeric margin adjustment.",
+              "alternative_explanation": "Minutes, opponent coverage, lineup combinations and game state can create the same proxy pattern.",
+              "verification": "Verify starters, actual minutes, possessions initiated, pick-and-roll handling, shot locations, off-ball actions and primary defensive matchups."
+            }
+          ],
+          "summary": "POR: current role allocation remains conditional on official availability and is not assigned an unvalidated point value."
+        },
+        {
+          "team": "SAS",
+          "roles": [
+            {
+              "id": "SAS_ROLE_1",
+              "role": "primary_initiator",
+              "status": "unknown",
+              "baseline_players": [
+                "Victor Wembanyama",
+                "De'Aaron Fox"
+              ],
+              "expected_players": [],
+              "baseline_window": "2026-27 season through immutable PACKET cutoff",
+              "baseline_basis": "PACKET player logs/playtype and lineup rows are indirect proxies; no tracking or tagged video establishes the complete role.",
+              "change_basis": "insufficient",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [],
+              "evidence_ids": [
+                "EV_INJURY_CURRENT"
+              ],
+              "measurements": [],
+              "mechanism": "Direct role evidence was not available at cutoff.",
+              "matchup_effect": "Role effect remains a conditional hypothesis and is not assigned a separate numeric margin adjustment.",
+              "alternative_explanation": "Minutes, opponent coverage, lineup combinations and game state can create the same proxy pattern.",
+              "verification": "Verify starters, actual minutes, possessions initiated, pick-and-roll handling, shot locations, off-ball actions and primary defensive matchups."
+            },
+            {
+              "id": "SAS_ROLE_2",
+              "role": "secondary_initiator",
+              "status": "unknown",
+              "baseline_players": [
+                "Victor Wembanyama",
+                "De'Aaron Fox"
+              ],
+              "expected_players": [],
+              "baseline_window": "2026-27 season through immutable PACKET cutoff",
+              "baseline_basis": "PACKET player logs/playtype and lineup rows are indirect proxies; no tracking or tagged video establishes the complete role.",
+              "change_basis": "insufficient",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [],
+              "evidence_ids": [
+                "EV_INJURY_CURRENT"
+              ],
+              "measurements": [],
+              "mechanism": "Direct role evidence was not available at cutoff.",
+              "matchup_effect": "Role effect remains a conditional hypothesis and is not assigned a separate numeric margin adjustment.",
+              "alternative_explanation": "Minutes, opponent coverage, lineup combinations and game state can create the same proxy pattern.",
+              "verification": "Verify starters, actual minutes, possessions initiated, pick-and-roll handling, shot locations, off-ball actions and primary defensive matchups."
+            },
+            {
+              "id": "SAS_ROLE_3",
+              "role": "pick_roll_handler",
+              "status": "unknown",
+              "baseline_players": [
+                "Victor Wembanyama",
+                "De'Aaron Fox"
+              ],
+              "expected_players": [],
+              "baseline_window": "2026-27 season through immutable PACKET cutoff",
+              "baseline_basis": "PACKET player logs/playtype and lineup rows are indirect proxies; no tracking or tagged video establishes the complete role.",
+              "change_basis": "insufficient",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [],
+              "evidence_ids": [
+                "EV_INJURY_CURRENT"
+              ],
+              "measurements": [],
+              "mechanism": "Direct role evidence was not available at cutoff.",
+              "matchup_effect": "Role effect remains a conditional hypothesis and is not assigned a separate numeric margin adjustment.",
+              "alternative_explanation": "Minutes, opponent coverage, lineup combinations and game state can create the same proxy pattern.",
+              "verification": "Verify starters, actual minutes, possessions initiated, pick-and-roll handling, shot locations, off-ball actions and primary defensive matchups."
+            },
+            {
+              "id": "SAS_ROLE_4",
+              "role": "primary_finisher",
+              "status": "unknown",
+              "baseline_players": [
+                "Victor Wembanyama",
+                "De'Aaron Fox"
+              ],
+              "expected_players": [],
+              "baseline_window": "2026-27 season through immutable PACKET cutoff",
+              "baseline_basis": "PACKET player logs/playtype and lineup rows are indirect proxies; no tracking or tagged video establishes the complete role.",
+              "change_basis": "insufficient",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [],
+              "evidence_ids": [
+                "EV_INJURY_CURRENT"
+              ],
+              "measurements": [],
+              "mechanism": "Direct role evidence was not available at cutoff.",
+              "matchup_effect": "Role effect remains a conditional hypothesis and is not assigned a separate numeric margin adjustment.",
+              "alternative_explanation": "Minutes, opponent coverage, lineup combinations and game state can create the same proxy pattern.",
+              "verification": "Verify starters, actual minutes, possessions initiated, pick-and-roll handling, shot locations, off-ball actions and primary defensive matchups."
+            },
+            {
+              "id": "SAS_ROLE_5",
+              "role": "off_ball",
+              "status": "unknown",
+              "baseline_players": [
+                "Victor Wembanyama",
+                "De'Aaron Fox"
+              ],
+              "expected_players": [],
+              "baseline_window": "2026-27 season through immutable PACKET cutoff",
+              "baseline_basis": "PACKET player logs/playtype and lineup rows are indirect proxies; no tracking or tagged video establishes the complete role.",
+              "change_basis": "insufficient",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [],
+              "evidence_ids": [
+                "EV_INJURY_CURRENT"
+              ],
+              "measurements": [],
+              "mechanism": "Direct role evidence was not available at cutoff.",
+              "matchup_effect": "Role effect remains a conditional hypothesis and is not assigned a separate numeric margin adjustment.",
+              "alternative_explanation": "Minutes, opponent coverage, lineup combinations and game state can create the same proxy pattern.",
+              "verification": "Verify starters, actual minutes, possessions initiated, pick-and-roll handling, shot locations, off-ball actions and primary defensive matchups."
+            },
+            {
+              "id": "SAS_ROLE_6",
+              "role": "defensive_assignment",
+              "status": "unknown",
+              "baseline_players": [
+                "Victor Wembanyama",
+                "De'Aaron Fox"
+              ],
+              "expected_players": [],
+              "baseline_window": "2026-27 season through immutable PACKET cutoff",
+              "baseline_basis": "PACKET player logs/playtype and lineup rows are indirect proxies; no tracking or tagged video establishes the complete role.",
+              "change_basis": "insufficient",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [],
+              "evidence_ids": [
+                "EV_INJURY_CURRENT"
+              ],
+              "measurements": [],
+              "mechanism": "Direct role evidence was not available at cutoff.",
+              "matchup_effect": "Role effect remains a conditional hypothesis and is not assigned a separate numeric margin adjustment.",
+              "alternative_explanation": "Minutes, opponent coverage, lineup combinations and game state can create the same proxy pattern.",
+              "verification": "Verify starters, actual minutes, possessions initiated, pick-and-roll handling, shot locations, off-ball actions and primary defensive matchups."
+            },
+            {
+              "id": "SAS_ROLE_7",
+              "role": "development_priority",
+              "status": "unknown",
+              "baseline_players": [
+                "Victor Wembanyama",
+                "De'Aaron Fox"
+              ],
+              "expected_players": [],
+              "baseline_window": "2026-27 season through immutable PACKET cutoff",
+              "baseline_basis": "PACKET player logs/playtype and lineup rows are indirect proxies; no tracking or tagged video establishes the complete role.",
+              "change_basis": "insufficient",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [],
+              "evidence_ids": [
+                "EV_INJURY_CURRENT"
+              ],
+              "measurements": [],
+              "mechanism": "Direct role evidence was not available at cutoff.",
+              "matchup_effect": "Role effect remains a conditional hypothesis and is not assigned a separate numeric margin adjustment.",
+              "alternative_explanation": "Minutes, opponent coverage, lineup combinations and game state can create the same proxy pattern.",
+              "verification": "Verify starters, actual minutes, possessions initiated, pick-and-roll handling, shot locations, off-ball actions and primary defensive matchups."
+            }
+          ],
+          "summary": "SAS: current role allocation remains conditional on official availability and is not assigned an unvalidated point value."
+        }
+      ],
+      "summary": "Fourteen required roles were checked. Direct tracking/tagged-video confirmation was unavailable; injury-driven changes remain conditional and are not converted to margin points."
+    },
+    "blowout_analysis": {
+      "favorite": "SAS",
+      "scenarios": {
+        "expanded": {
+          "conditions": "Favorite maintains expected available creators, wins turnover/rebound margin and converts normal-quality shots.",
+          "mechanism": "Possession and efficiency advantages compound into double-digit separation.",
+          "observable_indicators": [
+            "margin reaches 10 and 20",
+            "eFG differential",
+            "turnover and offensive rebound rates"
+          ],
+          "source_ids": [
+            "PACKET",
+            "BRIEF",
+            "INJ"
+          ]
+        },
+        "normal": {
+          "conditions": "Availability and shooting remain near the cutoff assumptions.",
+          "mechanism": "Season efficiency baseline produces the central estimate.",
+          "observable_indicators": [
+            "final margin near projected margin",
+            "estimated possessions",
+            "team eFG"
+          ],
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ]
+        },
+        "upset": {
+          "conditions": "Questionable players are limited/out or underdog wins perimeter and extra-possession variance.",
+          "mechanism": "Creation loss and variance erase the baseline gap.",
+          "observable_indicators": [
+            "final active list and minutes",
+            "underdog three-point rate",
+            "turnover and rebound differential"
+          ],
+          "source_ids": [
+            "INJ",
+            "PACKET",
+            "BRIEF"
+          ]
+        }
+      },
+      "distribution": {
+        "method": "blowout-residual-v1",
+        "status": "insufficient_history",
+        "sample_games": 0,
+        "tail_status": "insufficient_history",
+        "quarter_status": "insufficient_history",
+        "margin_probabilities": {
+          "home_ge10": null,
+          "home_ge20": null,
+          "away_ge10": null,
+          "away_ge20": null
+        },
+        "quarter_margin_distributions": {
+          "Q1": {
+            "single": null,
+            "cumulative": null
+          },
+          "Q2": {
+            "single": null,
+            "cumulative": null
+          },
+          "Q3": {
+            "single": null,
+            "cumulative": null
+          },
+          "Q4": {
+            "single": null,
+            "cumulative": null
+          }
+        },
+        "basis": "home minus away; no eligible completed sample, so all tail and quarter estimates remain null"
+      }
+    }
+  }
+}
