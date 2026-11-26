@@ -1,0 +1,325 @@
+{
+  "baseline": {
+    "actual_inference_artifact_status": "not_built_for_current_season",
+    "git_blob_pins": {
+      "config/player_score_v1924.json": "b8bd77f587e7c8286878a27cbc9527af86fb1865",
+      "reports/quantitative/player_score_v1924.json": "5e656a8ca513f2c9977adf03569654d3bdcbfed9",
+      "reports/quantitative/system_audit_v193.json": "487462e9a84b1b630afd1d05df68b301ff0fbb21",
+      "scripts/decoupled_score_v1893.py": "c05fd554792e0c3caedb7910778c8be399b582f2",
+      "scripts/player_minutes_v1923.py": "6089fffc4eb275a75d749233a6265d207c44a016",
+      "scripts/player_participation_v1922.py": "f7f4d8df025233f4e24687f6d3f5dd1bd4d67460",
+      "scripts/player_score_v1924.py": "1b2cc30896f721128411829811097950ec17b34c"
+    },
+    "historical_n": 1040,
+    "independent_test": false,
+    "margin_mae": 11.442705170180671,
+    "selected": "T30_direct_refit",
+    "total_mae": 14.569568887420095,
+    "winner_sign_accuracy": 0.6855769230769231
+  },
+  "baseline_pins_verified": 7,
+  "blocks": [
+    {
+      "decision": "freeze; no refit",
+      "evidence": [
+        "scripts/elo_ppp_v1892.py",
+        "scripts/player_score_v1924.py",
+        "scripts/player_impact_v1901.py",
+        "scripts/player_value_v191.py",
+        "reports/quantitative/system_audit_v193.json"
+      ],
+      "grade": "existing",
+      "id": "A0",
+      "name": "Elo, recent score, rest, team pace and PPP, player minute/participation probabilities, eight rate features, continuity, concentration and dependency",
+      "novelty": "already used or tested",
+      "priority": "exclude"
+    },
+    {
+      "decision": "capture capability and rights/eligibility first; no historical injury fit",
+      "evidence": [
+        "config/v202_information_increment_prereg.json",
+        "reports/quantitative/v201_final_admission.json"
+      ],
+      "grade": "blocked",
+      "id": "B",
+      "name": "prospectively observed player availability transitions, confirmed lineup and minute-limit information",
+      "novelty": "historical printed status already used; real observed time, change from earlier report and independently confirmed restriction are distinct",
+      "priority": "P0"
+    },
+    {
+      "decision": "seek exact shot archive scope, game/date-level availability, coordinate/zone definitions and official FGA coverage; no payload or fit yet",
+      "evidence": [
+        "scripts/player_impact_v1901.py",
+        "config/warehouse.json"
+      ],
+      "grade": "sample_only_or_permission_pending",
+      "id": "E1",
+      "name": "prior-game shot spatial distribution and shot-quality proxies; opponent shot-location allowances",
+      "novelty": "spatial breakdown absent from selected 16 player features; must compare against team three-point and shooting summaries",
+      "priority": "P1"
+    },
+    {
+      "decision": "metadata and timestamp feasibility first; no full-season endpoint backdated to historical games",
+      "evidence": [
+        "config/source_candidates.json",
+        "config/warehouse.json"
+      ],
+      "grade": "permission_pending",
+      "id": "E2",
+      "name": "prior-game play-type frequencies, efficiency and tracking-based role (touches, possession time, passing, drives)",
+      "novelty": "role behavior beyond FGA/AST shares; use prior-game or as-of snapshots only",
+      "priority": "P1"
+    },
+    {
+      "decision": "defer until genuinely independent boundary and transition evidence or permission with prespecified validation; no repeated 60-game audit",
+      "evidence": [
+        "reports/quantitative/v201_final_admission.json"
+      ],
+      "grade": "restricted",
+      "id": "D",
+      "name": "five-man exposure and opponent-specific possession PPP",
+      "novelty": "conditional composition and tactical interactions beyond marginal player rates",
+      "priority": "P2"
+    },
+    {
+      "decision": "not a new information block",
+      "evidence": [
+        "reports/quantitative/v201_final_admission.json",
+        "scripts/player_impact_v1901.py"
+      ],
+      "grade": "sample_verified",
+      "id": "E0",
+      "name": "raw event totals duplicating official points, FGA, FTA, personal rebounds",
+      "novelty": "redundant aggregation",
+      "priority": "exclude"
+    }
+  ],
+  "capture_activated": false,
+  "capture_validator_implemented": true,
+  "checked_at_utc": "2026-11-26T04:10:13.467197Z",
+  "current_mart": {
+    "games": 3,
+    "periods": 12,
+    "player_games": 70,
+    "team_games": 6
+  },
+  "current_verified_lineup_games": 0,
+  "final_grades": [
+    {
+      "grade": "existing",
+      "module": "previously_admitted_team_player_basic_stats",
+      "scope": "Original exact authorized fields/sources only. No expansion."
+    },
+    {
+      "grade": "sample_verified",
+      "module": "historical_event_keys_order_final_period_scores",
+      "scope": "60-game field diagnostics only; no training"
+    },
+    {
+      "grade": "sample_verified",
+      "module": "personal_rebound_aggregates",
+      "scope": "60-game personal aggregate only; not possession rebound labels"
+    },
+    {
+      "grade": "restricted",
+      "module": "raw_rotation_and_oncourt_snapshots",
+      "scope": "48/60 all named seconds <=1 vs official PDF; 18 exceptions retained. Archive agreement is not independent clock truth."
+    },
+    {
+      "grade": "restricted",
+      "module": "possession_boundaries_lineup_ppp",
+      "scope": "Structural and aggregate checks only; no independent exact possession boundary truth"
+    },
+    {
+      "grade": "restricted",
+      "module": "historical_injury_content",
+      "scope": "Historical descriptive only; 120/120 printed-cutoff matched, 59/60 both teams submitted; identity and publication gaps"
+    },
+    {
+      "grade": "blocked",
+      "module": "strict_point_in_time_injury",
+      "scope": "Actual publication/acquisition time and actual tip UTC not proven"
+    }
+  ],
+  "free_source_scope": {
+    "configured_assets": 9,
+    "permission_pending": 9,
+    "production_imports": 0,
+    "quarantined_game_keys": 0,
+    "reconciled_game_keys": 0,
+    "schema_mapping_pending": 0,
+    "staged_assets": 0
+  },
+  "legacy_archive": {
+    "all_packet_source_times_pre_cutoff": 8,
+    "count": 8,
+    "items": [
+      {
+        "actual_tip_independently_verified_for_this_receipt": false,
+        "created_after_cutoff": true,
+        "cutoff_before_scheduled_tip": true,
+        "game_id": "0022600055",
+        "lead_minutes": 104.25649498333334,
+        "packet_source_count": 27,
+        "path": "warehouse/quant_forecasts/0022600055/3625ca49156f9542d8bc8f13869a385b6476e691b7ca09938c306bef5ebe8250.json",
+        "receipt_pre_scheduled_tip": true,
+        "receipt_present_hash_match": true,
+        "registered_T30_or_T120": false,
+        "source_rights_statuses": [
+          "publisher_cc_by_4_snapshot_only_upstream_scope_unresolved"
+        ],
+        "source_timestamp_before_cutoff": true,
+        "status": "recorded_pre_scheduled_tip",
+        "strict_current_training_scope_verified": false,
+        "strict_eligible": false,
+        "v1924_forecast": false
+      },
+      {
+        "actual_tip_independently_verified_for_this_receipt": false,
+        "created_after_cutoff": true,
+        "cutoff_before_scheduled_tip": true,
+        "game_id": "0022600057",
+        "lead_minutes": 6.0630442166666665,
+        "packet_source_count": 27,
+        "path": "warehouse/quant_forecasts/0022600057/d389a5c8c785ce88f9c7a687a0c6e6ed86b486325cef6aea5c0bb94dcf55f921.json",
+        "registered_T30_or_T120": false,
+        "source_rights_statuses": [
+          "publisher_cc_by_4_snapshot_only_upstream_scope_unresolved"
+        ],
+        "source_timestamp_before_cutoff": true,
+        "status": "unconfirmed",
+        "strict_current_training_scope_verified": false,
+        "strict_eligible": false,
+        "v1924_forecast": false
+      },
+      {
+        "actual_tip_independently_verified_for_this_receipt": false,
+        "created_after_cutoff": true,
+        "cutoff_before_scheduled_tip": true,
+        "game_id": "0022600058",
+        "lead_minutes": 6.0630442166666665,
+        "packet_source_count": 27,
+        "path": "warehouse/quant_forecasts/0022600058/65794c5dd066a008cad447e352fa5cff23b801ef8515156083ae242187d835c0.json",
+        "registered_T30_or_T120": false,
+        "source_rights_statuses": [
+          "publisher_cc_by_4_snapshot_only_upstream_scope_unresolved"
+        ],
+        "source_timestamp_before_cutoff": true,
+        "status": "unconfirmed",
+        "strict_current_training_scope_verified": false,
+        "strict_eligible": false,
+        "v1924_forecast": false
+      },
+      {
+        "actual_tip_independently_verified_for_this_receipt": false,
+        "created_after_cutoff": true,
+        "cutoff_before_scheduled_tip": true,
+        "game_id": "0022600059",
+        "lead_minutes": 36.06304421666667,
+        "packet_source_count": 27,
+        "path": "warehouse/quant_forecasts/0022600059/51164503812ea74b23a7ccd5e6e4e6beedce650271fb912c744e6af5949aa5e7.json",
+        "registered_T30_or_T120": false,
+        "source_rights_statuses": [
+          "publisher_cc_by_4_snapshot_only_upstream_scope_unresolved"
+        ],
+        "source_timestamp_before_cutoff": true,
+        "status": "unconfirmed",
+        "strict_current_training_scope_verified": false,
+        "strict_eligible": false,
+        "v1924_forecast": false
+      },
+      {
+        "actual_tip_independently_verified_for_this_receipt": false,
+        "created_after_cutoff": true,
+        "cutoff_before_scheduled_tip": true,
+        "game_id": "0022600060",
+        "lead_minutes": 36.06304421666667,
+        "packet_source_count": 27,
+        "path": "warehouse/quant_forecasts/0022600060/6242a6ac125d4392362fe6ef4d8e81de2c8f47e88b5f0be7359e45a72d9d3b47.json",
+        "registered_T30_or_T120": false,
+        "source_rights_statuses": [
+          "publisher_cc_by_4_snapshot_only_upstream_scope_unresolved"
+        ],
+        "source_timestamp_before_cutoff": true,
+        "status": "unconfirmed",
+        "strict_current_training_scope_verified": false,
+        "strict_eligible": false,
+        "v1924_forecast": false
+      },
+      {
+        "actual_tip_independently_verified_for_this_receipt": false,
+        "created_after_cutoff": true,
+        "cutoff_before_scheduled_tip": true,
+        "game_id": "0022600061",
+        "lead_minutes": 66.06304421666667,
+        "packet_source_count": 27,
+        "path": "warehouse/quant_forecasts/0022600061/d5dd5039dec176114f4b0ee0703fdcb5829defbfe487d3c20284d8f6588db035.json",
+        "registered_T30_or_T120": false,
+        "source_rights_statuses": [
+          "publisher_cc_by_4_snapshot_only_upstream_scope_unresolved"
+        ],
+        "source_timestamp_before_cutoff": true,
+        "status": "unconfirmed",
+        "strict_current_training_scope_verified": false,
+        "strict_eligible": false,
+        "v1924_forecast": false
+      },
+      {
+        "actual_tip_independently_verified_for_this_receipt": false,
+        "created_after_cutoff": true,
+        "cutoff_before_scheduled_tip": true,
+        "game_id": "0022600062",
+        "lead_minutes": 112.50437735,
+        "packet_source_count": 27,
+        "path": "warehouse/quant_forecasts/0022600062/624d3ef96d661252eb72906c19be034d5ec26c7d2e3b62f282e469cbae86660b.json",
+        "receipt_pre_scheduled_tip": true,
+        "receipt_present_hash_match": true,
+        "registered_T30_or_T120": false,
+        "source_rights_statuses": [
+          "publisher_cc_by_4_snapshot_only_upstream_scope_unresolved"
+        ],
+        "source_timestamp_before_cutoff": true,
+        "status": "recorded_pre_scheduled_tip",
+        "strict_current_training_scope_verified": false,
+        "strict_eligible": false,
+        "v1924_forecast": false
+      },
+      {
+        "actual_tip_independently_verified_for_this_receipt": false,
+        "created_after_cutoff": true,
+        "cutoff_before_scheduled_tip": true,
+        "game_id": "0022600063",
+        "lead_minutes": 112.50437735,
+        "packet_source_count": 27,
+        "path": "warehouse/quant_forecasts/0022600063/b3a3833feafdcc2dfa4da442b3eaec4bd9f84fe19df170fdb81504067d209b2d.json",
+        "receipt_pre_scheduled_tip": true,
+        "receipt_present_hash_match": true,
+        "registered_T30_or_T120": false,
+        "source_rights_statuses": [
+          "publisher_cc_by_4_snapshot_only_upstream_scope_unresolved"
+        ],
+        "source_timestamp_before_cutoff": true,
+        "status": "recorded_pre_scheduled_tip",
+        "strict_current_training_scope_verified": false,
+        "strict_eligible": false,
+        "v1924_forecast": false
+      }
+    ],
+    "receipt_hash_match": 3,
+    "registered_cutoffs": 0,
+    "statuses": {
+      "recorded_pre_scheduled_tip": 3,
+      "unconfirmed": 5
+    },
+    "strict_eligible": 0
+  },
+  "new_blocks_training_eligible": 0,
+  "new_source_payload_accessed": false,
+  "production_active": false,
+  "prospective_activation": false,
+  "raw_rows_persisted": 0,
+  "status": "information_screen_and_archive_preflight_complete",
+  "training_active": false,
+  "v1924_current_inference_ready": false,
+  "version": "2.0.2-A"
+}
