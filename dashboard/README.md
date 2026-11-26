@@ -18,7 +18,7 @@
 
 ## 2026-11-26 · 北京时间
 
-覆盖 published，赛程 9 场，已冻结 2 场，已复盘 0 场。
+覆盖 published，赛程 9 场，已冻结 2 场，已复盘 2 场。
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 赛中主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
@@ -29,8 +29,8 @@
 | LAC @ MEM | 09:00 | — | — | 115–97 | Final | — | no_pregame_record |
 | BKN @ MIL | 09:00 | — | — | 97–104 | Final | — | no_pregame_record |
 | PHX @ HOU | 09:30 | — | — | 116–104 | Final | — | no_pregame_record |
-| [SAC @ GSW](../predictions/0022600062-initial/report.md) | 11:00 | 80% | 112–101 | 129–110 | Final | — | due |
-| [SAS @ POR](../predictions/0022600063-initial/report.md) | 11:00 | 32% | 112–118 | 116–111 | Final | — | due |
+| [SAC @ GSW](../predictions/0022600062-initial/report.md) | 11:00 | 80% | 112–101 | 129–110 | Final | — | complete |
+| [SAS @ POR](../predictions/0022600063-initial/report.md) | 11:00 | 32% | 112–118 | 116–111 | Final | — | complete |
 
 ## 2026-11-27 · 北京时间
 
