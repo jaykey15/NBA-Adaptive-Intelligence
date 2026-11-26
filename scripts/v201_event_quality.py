@@ -1,0 +1,259 @@
+"""One-time V2.0.1 fixed-sample event/possession/reconstructed lineup diagnostics.
+The checks do not establish independent event-boundary truth or promote a model.
+Only per-game counts, pass/fail and source receipts are persisted.
+"""
+import io, json, re, hashlib, math, copy
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from records import PROJECT, read, require, now
+from v201_injury_and_metadata import blob_sha, fixtures
+from player_availability_v1921_retry2 import get
+from official_final_box_v1869 import dual, fitz_layout, NICKS, get_pdf
+from player_quality_v190 import load_asset
+from player_admission_v1901 import parse, named_lines
+from player_final_admit_v1901_retry2 import resolve_named, jersey
+
+PBP=["game_id","period","action_number","order_index","seconds_remaining","team_id","person_id","event_type","score_home","score_away","is_substitution"]
+POS=["game_id","period","possession_number","offense_team_id","defense_team_id","start_order_index","end_order_index","start_seconds_remaining","end_seconds_remaining","points","count_as_possession","fg2a","fg2m","fg3a","fg3m","fta","ftm","oreb","dreb","tov"]
+LUP=["game_id","period","action_number"]+[f"{side}_player_{i}" for side in ("home","away") for i in range(1,6)]
+FIELDS={"pbp":PBP,"possession":POS,"lineup":LUP}
+def intv(x):
+    require(x is not None and not isinstance(x,bool) and float(x).is_integer(),"invalid integer")
+    return int(x)
+def event_key(r):return intv(r["period"]),intv(r["action_number"])
+def length(p):return 720 if p<=4 else 300
+
+def acquire(a,ids,lim):
+    import pyarrow as pa
+    import pyarrow.compute as pc
+    import pyarrow.parquet as pq
+    raw=get(a["url"],a["bytes"],sha=a["sha256"])
+    f=pq.ParquetFile(io.BytesIO(raw));require(0<f.metadata.num_rows<=lim["max_rows_per_asset"],"row cap")
+    cols=FIELDS[a["kind"]]
+    require(set(cols)<=set(f.schema_arrow.names),"required columns missing: "+str(sorted(set(cols)-set(f.schema_arrow.names))))
+    if "lineup_source" in f.schema_arrow.names:cols=cols+["lineup_source"]
+    typ=f.schema_arrow.field("game_id").type
+    require(pa.types.is_string(typ) or pa.types.is_large_string(typ),"game_id not documented string")
+    values=pa.array(sorted(ids),type=typ)
+    groups=defaultdict(list)
+    for batch in f.iter_batches(columns=cols,batch_size=20000):
+        subset=batch.filter(pc.is_in(batch.column(batch.schema.get_field_index("game_id")),value_set=values))
+        for r in subset.to_pylist():groups[r["game_id"]].append(r)
+    return groups,{"kind":a["kind"],"season_end":a["season_end"],"asset_id":a["id"],"bytes":len(raw),"sha256":a["sha256"],"source_rows":f.metadata.num_rows,"sample_rows":sum(map(len,groups.values())),"sample_games":len(groups),"schema":str(f.schema_arrow),"status":"hash_and_schema_verified"}
+
+def reference_periods(txt,ref):
+    rows=list(re.finditer(r"(?m)^\s*(\d{3}):00[ \t]+((?:-?\d+[ \t]+){15}-?\d+)[ \t]*$",txt))
+    require(len(rows)==2,"missing team total anchors")
+    tail=txt[rows[-1].end():];result={}
+    for t,b in ref["teams"].items():
+        nick=re.escape(NICKS[t]) if t!="POR" else r"(?:Trail\s+)?Blazers"
+        hits=re.findall(r"(?im)^\s*"+nick+r"[ \t]+((?:\d+[ \t]+){4,10}\d+)(?:[ \t]*$|[ \t]+(?=[A-Za-z]))",tail)
+        require(len(hits)==1,"ambiguous period score row")
+        nums=list(map(int,hits[0].split()))
+        require(len(nums)==5+ref["overtime"] and sum(nums[:-1])==nums[-1]==b["pts"],"period sums")
+        result[t]=nums[:-1]
+    return result
+
+def ref_one(r,g,groups,names,lognames,logs):
+    out={"id":g["id"],"source_url":r["source_url"],"reference_status":"unavailable"}
+    try:
+        from pypdf import PdfReader
+        import fitz
+        raw=get_pdf(r["source_url"]);sha=hashlib.sha256(raw).hexdigest()
+        require(sha==r["pdf_sha256"],"official reference hash changed")
+        ref,page=dual(raw,g["day"],{g["home"],g["away"]})
+        require(ref["team_order"]==[g["away"],g["home"]],"official side mismatch")
+        require(ref["overtime"]==r["overtime_periods"],"official overtime changed")
+        a=PdfReader(io.BytesIO(raw)).pages[page-1].extract_text(extraction_mode="layout")
+        with fitz.open(stream=raw,filetype="pdf") as d:b=fitz_layout(d[page-1])
+        out.update(reference_status="verified",pdf_sha256=sha,reference_page=page,official_duration_seconds=(48+5*ref["overtime"])*60)
+        periods=[]
+        for txt in (a,b):
+            try:periods.append(reference_periods(txt,ref))
+            except Exception:pass
+        if periods and all(x==periods[0] for x in periods):ref["period_points"]=periods[0]
+        # Use independently parsed official named box rows to map player IDs.
+        player_ref={}
+        try:
+            x,y=[named_lines(z,g["day"],{g["home"],g["away"]}) for z in (a,b)]
+            require({t:Counter(v) for t,v in x.items()}=={t:Counter(v) for t,v in y.items()},"named extractors disagree")
+            for t,ls in x.items():
+                cand=groups[g["id"],t];j=Counter(jersey(z[1]) for z in ls)
+                for line in ls:
+                    q,method=resolve_named(line,cand,names,lognames,logs,j)
+                    require(q is not None and q["counts"][:-1]==line[3][:-1],"unresolved independent player identity")
+                    k=q["key"];require(k[2] not in player_ref,"duplicate player identity")
+                    player_ref[k[2]]={"team":t,"seconds":line[2],"points":line[3][-2]}
+            require(len(player_ref)==sum(map(len,x.values())),"incomplete identity map")
+            ref["players"]=player_ref
+            out["named_reference_players"]=len(player_ref)
+        except Exception as e:out["named_reference_reason"]=str(e)[:180]
+        return ref,out
+    except Exception as e:out["reason"]=str(e)[:180];return None,out
+
+def scorecell(v,old):
+    if v is None or str(v).strip()=="":return old
+    z=intv(v);require(z>=0,"negative scoreboard");return z
+
+def pbp_check(rows,g,ref):
+    require(rows,"no PBP rows")
+    ordered=sorted(rows,key=lambda r:intv(r["order_index"]))
+    require(len({intv(r["order_index"]) for r in ordered})==len(ordered),"duplicate order index")
+    require(len({event_key(r) for r in ordered})==len(ordered),"duplicate event key")
+    ids={int(k):v for k,v in g["teams"].items()};byperiod=defaultdict(list);scores={g["home"]:0,g["away"]:0}
+    end_scores={};errors=Counter();subs=Counter();actor_pts=Counter();unassigned=0;last_period=0;last_clock=0.0
+    for r in ordered:
+        p=intv(r["period"]);c=float(r["seconds_remaining"])
+        require(p>=1 and math.isfinite(c) and 0<=c<=length(p),"invalid period clock")
+        require(p>=last_period and (p!=last_period or c<=last_clock+1e-7),"clock goes backwards")
+        last_period,last_clock=p,c;byperiod[p].append(r)
+        if r["team_id"] not in (None,0) and intv(r["team_id"]) not in ids:errors["unknown_team_id"]+=1
+        if r["is_substitution"] is True:subs[p,c]+=1
+        new={g["home"]:scorecell(r["score_home"],scores[g["home"]]),g["away"]:scorecell(r["score_away"],scores[g["away"]])}
+        diff={t:new[t]-scores[t] for t in new};changes=[t for t,z in diff.items() if z!=0]
+        if any(z<0 for z in diff.values()):errors["score_correction"]+=1
+        if len(changes)==1 and diff[changes[0]]>0 and diff[changes[0]]<=4 and r["team_id"] in ids and ids[r["team_id"]]==changes[0] and r["person_id"] not in (None,0) and str(r["event_type"]) in ("made_shot","free_throw"):
+            actor_pts[intv(r["person_id"])]+=diff[changes[0]]
+        elif changes:unassigned+=1
+        scores=new;end_scores[p]=dict(scores)
+    maxp=4+ref["overtime"]
+    final_ok=all(scores[t]==b["pts"] for t,b in ref["teams"].items())
+    period_coverage=sorted(byperiod)==list(range(1,maxp+1))
+    period_score_match=None
+    if ref.get("period_points") and period_coverage:
+        period_score_match=all(end_scores[p][t]==sum(vals[:p]) for t,vals in ref["period_points"].items() for p in range(1,maxp+1))
+    player_points_match=None
+    if ref.get("players") and unassigned==0:
+        player_points_match=all(actor_pts[k]==q["points"] for k,q in ref["players"].items()) and not (set(actor_pts)-set(ref["players"]))
+    o={"rows":len(rows),"clock_and_key_check":True,"period_coverage":period_coverage,"final_score_match":final_ok,"period_score_match":period_score_match,"player_points_match":player_points_match,"unassigned_score_change_events":unassigned,"score_or_identity_flags":dict(errors),"substitution_events_candidate":sum(subs.values()),"same_clock_multi_sub_clusters_candidate":sum(v>1 for v in subs.values())}
+    return ordered,o
+
+def possession_check(rows,ordered,g,ref):
+    require(rows,"no possession rows")
+    byorder={intv(r["order_index"]):r for r in ordered}
+    ids=g["teams"];nums=set();intervals=[];tot=defaultdict(Counter);flags=Counter();source_labels=Counter()
+    for r in rows:
+        n=intv(r["possession_number"]);require(n not in nums,"duplicate possession number");nums.add(n)
+        a,b=intv(r["start_order_index"]),intv(r["end_order_index"])
+        require(a<=b and a in byorder and b in byorder,"invalid event boundary")
+        p=intv(r["period"]);x,y=byorder[a],byorder[b]
+        require(x["period"]==y["period"]==p,"possession spans periods")
+        require(abs(float(r["start_seconds_remaining"])-float(x["seconds_remaining"]))<=1e-6 and abs(float(r["end_seconds_remaining"])-float(y["seconds_remaining"]))<=1e-6,"possession clock mismatch")
+        off,defn=intv(r["offense_team_id"]),intv(r["defense_team_id"])
+        require(off in ids and defn in ids and off!=defn,"invalid offense/defense team")
+        require(type(r["count_as_possession"]) is bool,"count flag missing")
+        intervals.append((a,b,n));z=tot[ids[off]];z["counted"]+=int(r["count_as_possession"]);z["uncounted"]+=int(not r["count_as_possession"])
+        points=intv(r["points"]);z["pts"]+=points
+        if points<0:flags["negative_points"]+=1
+        for k in ("fg2a","fg2m","fg3a","fg3m","fta","ftm","oreb","dreb","tov"):
+            v=intv(r[k]);require(v>=0,"negative event count")
+            tot[ids[defn] if k=="dreb" else ids[off]][k]+=v
+        if points!=2*intv(r["fg2m"])+3*intv(r["fg3m"])+intv(r["ftm"]):flags["points_not_shot_identity"]+=1
+        if r.get("lineup_source"):source_labels[str(r["lineup_source"])]+=1
+    s=sorted(intervals);require(all(a[1]<b[0] for a,b in zip(s,s[1:])),"overlapping event ranges")
+    mismatches=Counter()
+    for t,z in tot.items():
+        b=ref["teams"][t]
+        for k,v in dict(pts=z["pts"],fga=z["fg2a"]+z["fg3a"],fgm=z["fg2m"]+z["fg3m"],fg3a=z["fg3a"],fg3m=z["fg3m"],fta=z["fta"],ftm=z["ftm"],orb=z["oreb"],drb=z["dreb"],tov=z["tov"]).items():
+            if b[k]!=v:mismatches[k]+=1
+    return {"rows":len(rows),"key_event_boundary_check":True,"both_teams_present":set(tot)==set(ref["teams"]),"final_score_match":set(tot)==set(ref["teams"]) and mismatches["pts"]==0,"official_box_field_mismatch_counts":dict(mismatches),"counted_possessions_per_team":{t:z["counted"] for t,z in tot.items()},"uncounted_groups_per_team":{t:z["uncounted"] for t,z in tot.items()},"event_detail_flags":dict(flags),"lineup_source_counts":dict(source_labels),"independent_possession_boundary_verified":False}
+
+def lineup_check(rows,ordered,g,ref):
+    require(rows,"no lineup rows")
+    mp={}
+    for r in rows:
+        k=event_key(r);require(k not in mp,"duplicate lineup event");mp[k]=r
+    require(set(mp)=={event_key(r) for r in ordered},"lineup vs PBP action coverage")
+    groups=defaultdict(list)
+    for r in ordered:groups[intv(r["period"])].append(r)
+    secs=defaultdict(float);covered=Counter();bad=Counter();players=ref.get("players")
+    for p,rr in groups.items():
+        clockgroups=[]
+        for r in rr:
+            c=float(r["seconds_remaining"])
+            if clockgroups and c==clockgroups[-1][0]:clockgroups[-1][1].append(r)
+            else:clockgroups.append((c,[r]))
+        if clockgroups[0][0]!=length(p) or clockgroups[-1][0]!=0:bad["period_edge_gap"]+=1
+        for (a,items),(b,_) in zip(clockgroups,clockgroups[1:]):
+            delta=a-b
+            if delta<=0:continue
+            # Use last ordered action at the same clock for the following
+            # positive interval. This is a diagnostic interpretation, not
+            # evidence that the provider's substitution-side semantics are correct.
+            z=mp[event_key(items[-1])];v={}
+            for side in ("home","away"):
+                q=[z[f"{side}_player_{i}"] for i in range(1,6)]
+                if any(x is None or not isinstance(x,int) or x<=0 for x in q) or len(set(q))!=5:
+                    bad["invalid_five_positive_interval"]+=1;continue
+                v[side]=q
+            if len(v)!=2 or set(v["home"])&set(v["away"]):
+                bad["invalid_ten_positive_interval"]+=1;continue
+            for side,q in v.items():
+                t=g[side]
+                if players and any(i not in players or players[i]["team"]!=t for i in q):bad["player_team_not_verified"]+=1
+                for i in q:secs[t,i]+=delta
+                covered[t]+=delta
+    duration=(48+5*ref["overtime"])*60
+    duration_ok=all(abs(covered[t]-duration)<=1e-6 and abs(sum(z for (tm,i),z in secs.items() if tm==t)-5*duration)<=1e-5 for t in (g["home"],g["away"]))
+    deltas=[]
+    if players:
+        deltas=[abs(secs.get((q["team"],i),0)-q["seconds"]) for i,q in players.items()]
+    within1=sum(d<=1.000001 for d in deltas)
+    return {"rows":len(rows),"event_key_coverage":True,"positive_interval_coverage_seconds":dict(covered),"duration_5x_check":duration_ok,"interval_flags":dict(bad),"official_named_players_checked":len(deltas),"official_minutes_within_1_second":within1,"official_minutes_max_abs_seconds":max(deltas) if deltas else None,"all_named_minutes_within_1_second":bool(players) and within1==len(deltas) and not bad and duration_ok,"independent_same_clock_stint_truth_verified":False}
+
+def run():
+    cfg=read(PROJECT/"config/v201_event_asset_scope.json");lim=cfg["limits"]
+    require(cfg["decision"]=="owner-requested_one_time_fixed_60_game_private_noncommercial_quality_only","scope")
+    require(not any(lim[k] for k in ("raw_rows_persisted","production_active","recurring_refresh","market_linkage","wagering_use","training")),"isolation")
+    require(all(blob_sha(PROJECT/p)==sha for p,sha in cfg["reference_pins"].items()),"reference pin changed")
+    plan=read(PROJECT/"config/v201_data_admission.json")
+    require(all(blob_sha(PROJECT/p["path"])==p["expected"] for p in plan["baseline_pins"]),"baseline changed")
+    sample=plan["reference_cohort"]["sample"];require(len(sample)==len({z["id"] for z in sample})==60,"fixed sample")
+    assets=cfg["assets"];require(len(assets)==lim["max_assets"]==15 and len({(a["kind"],a["season_end"]) for a in assets})==15,"asset inventory")
+    require(sum(a["bytes"] for a in assets)==lim["max_total_bytes"] and all(a["bytes"]<=lim["max_asset_bytes"] for a in assets),"asset cap")
+    refs=read(PROJECT/"reports/quantitative/sdv_advanced_audit_v1869_retry1.json")["reference_receipts"]
+    require(len(refs)==lim["official_final_box_max_pdfs"]==60 and {r["id"] for r in refs}=={s["id"] for s in sample},"official references changed")
+    idx=fixtures(sample);prior={r["id"]:r for r in refs}
+    for gid,g in idx.items():g["duration_minutes"]=48+5*prior[gid]["overtime_periods"]
+    players=copy.deepcopy(read(PROJECT/"config/player_scope_v190.json"))
+    for k,v in read(PROJECT/"config/player_admission_v1901.json")["additional_identity_columns"].items():players["columns"][k]+=v
+    require(sum(a["bytes"] for a in players["assets"])<=players["limits"]["max_total_bytes"],"player reference cap")
+    rows={k:{} for k in players["columns"]};groups={k:{} for k in players["columns"]};names={k:{} for k in players["columns"]}
+    player_errors=[]
+    for a in players["assets"]:
+        try:
+            raw,rec=load_asset(a,players)
+            r,g,q,n,_=parse([x for x in raw if str(x["game_id"]).zfill(10) in idx],a["kind"],a["season"],idx)
+            rows[a["kind"]].update(r);groups[a["kind"]].update(g);names[a["kind"]].update(n)
+            if q["errors"]:player_errors.append({"kind":a["kind"],"season":a["season"],"errors":q["errors"]})
+        except Exception as e:player_errors.append({"kind":a["kind"],"season":a["season"],"reason":str(e)[:180]})
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        rr=list(pool.map(lambda r:ref_one(r,idx[r["id"]],groups["player_boxscores"],names["player_boxscores"],names["player_game_logs"],rows["player_game_logs"]),refs))
+    refdata={z["id"]:d for d,z in rr};refreceipts={z["id"]:z for d,z in rr}
+    result=[];receipts=[]
+    for y in range(2022,2027):
+        ids={k for k,v in idx.items() if v["season"]==y-1};layer={}
+        for a in [a for a in assets if a["season_end"]==y]:
+            try:layer[a["kind"]],receipt=acquire(a,ids,lim)
+            except Exception as e:layer[a["kind"]]={};receipt={"kind":a["kind"],"season_end":y,"asset_id":a["id"],"status":"unavailable","reason":str(e)[:220]}
+            receipts.append(receipt)
+        for gid in sorted(ids):
+            g=idx[gid];ref=refdata[gid];z={"id":gid,"season_end":y,"reference":refreceipts[gid],"pbp":{"status":"unresolved"},"possession":{"status":"unresolved"},"lineup":{"status":"unresolved"}}
+            if ref is None:result.append(z);continue
+            ordered=None
+            try:ordered,check=pbp_check(layer["pbp"].get(gid,[]),g,ref);z["pbp"]={"status":"diagnostic_executed",**check}
+            except Exception as e:z["pbp"]["reason"]=str(e)[:180]
+            if ordered is not None:
+                for name,fn in (("possession",possession_check),("lineup",lineup_check)):
+                    try:z[name]={"status":"diagnostic_executed",**fn(layer[name].get(gid,[]),ordered,g,ref)}
+                    except Exception as e:z[name]["reason"]=str(e)[:180]
+            result.append(z)
+    require(len(result)==len({z["id"] for z in result})==60,"sample coverage")
+    return {"version":"2.0.1","status":"fixed_sample_event_quality_diagnostics_complete","checked_at_utc":now(),"sample_games":60,"asset_receipts":receipts,"player_reference_errors":player_errors,"games":result,"counts":{"official_reference_verified":sum(z["reference"]["reference_status"]=="verified" for z in result),"pbp_clock_keys":sum(z["pbp"].get("clock_and_key_check") is True for z in result),"pbp_final_score":sum(z["pbp"].get("final_score_match") is True for z in result),"pbp_period_score":sum(z["pbp"].get("period_score_match") is True for z in result),"pbp_player_points":sum(z["pbp"].get("player_points_match") is True for z in result),"possession_event_boundaries_structural":sum(z["possession"].get("key_event_boundary_check") is True for z in result),"possession_final_score":sum(z["possession"].get("final_score_match") is True for z in result),"lineup_action_coverage":sum(z["lineup"].get("event_key_coverage") is True for z in result),"lineup_5x_duration":sum(z["lineup"].get("duration_5x_check") is True for z in result),"lineup_official_named_minutes":sum(z["lineup"].get("all_named_minutes_within_1_second") is True for z in result)},"limitations":["Candidate PBP substitution counts are not independent high-complexity reference strata.","Structural possession checks and final-box agreement do not prove each boundary; technical/end-period exceptions require event-level adjudication.","Lineups are reconstructed per action. Last same-clock action exposure is a test interpretation; independent stint/transition verification remains required.","No source data used for prediction, raw rows not persisted."],"independent_event_truth_complete":False,"complexity_gate_passed":False,"admission_passed":False,"production_active":False,"training":False,"raw_rows_persisted":0}
+
+if __name__=="__main__":
+    p=PROJECT/"reports/quantitative/v201_event_quality.json"
+    require(not p.exists(),"immutable receipt exists")
+    try:out=run()
+    except Exception as e:out={"version":"2.0.1","status":"blocked","checked_at_utc":now(),"reason":str(e)[:250],"admission_passed":False,"raw_rows_persisted":0,"training":False,"production_active":False}
+    p.write_text(json.dumps(out,ensure_ascii=False,indent=2,sort_keys=True)+"\n",encoding="utf-8")
