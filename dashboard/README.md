@@ -23,14 +23,14 @@
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 赛中主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
 | MIA @ PHI | 06:00 | — | — | 111–104 | Final | — | no_pregame_record |
-| CHI @ CHA | 08:00 | — | — | 101–104 | Q4 :23.2 | — | awaiting_final |
-| CLE @ NYK | 08:30 | — | — | 75–78 | Q3 3:37 | — | awaiting_final |
-| MIN @ OKC | 08:30 | — | — | 80–73 | Q3 2:53 | — | awaiting_final |
-| LAC @ MEM | 09:00 | — | — | 50–43 | Half | — | awaiting_final |
-| BKN @ MIL | 09:00 | — | — | 47–51 | Half | — | awaiting_final |
-| PHX @ HOU | 09:30 | — | — | 29–35 | Q2 11:40 | — | awaiting_final |
-| [SAC @ GSW](../predictions/0022600062-initial/report.md) | 11:00 | 80% | 112–101 | — | Scheduled | — | awaiting_final |
-| [SAS @ POR](../predictions/0022600063-initial/report.md) | 11:00 | 32% | 112–118 | — | Scheduled | — | awaiting_final |
+| CHI @ CHA | 08:00 | — | — | 105–107 | Final | — | no_pregame_record |
+| CLE @ NYK | 08:30 | — | — | 121–102 | Final | — | no_pregame_record |
+| MIN @ OKC | 08:30 | — | — | 106–113 | Final | — | no_pregame_record |
+| LAC @ MEM | 09:00 | — | — | 115–97 | Final | — | no_pregame_record |
+| BKN @ MIL | 09:00 | — | — | 97–104 | Final | — | no_pregame_record |
+| PHX @ HOU | 09:30 | — | — | 116–104 | END Q4 | — | awaiting_final |
+| [SAC @ GSW](../predictions/0022600062-initial/report.md) | 11:00 | 80% | 112–101 | 70–51 | Q2 :28.7 | — | awaiting_final |
+| [SAS @ POR](../predictions/0022600063-initial/report.md) | 11:00 | 32% | 112–118 | 45–48 | Q2 6:02 | — | awaiting_final |
 
 ## 2026-11-27 · 北京时间
 
