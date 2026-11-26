@@ -1,0 +1,101 @@
+name: V2.0.2-P0 one-fixture observation and cutoff freeze
+on:
+  push:
+    paths:
+      - '.github/workflows/v202p0-cutoff-pilot.yml'
+  schedule:
+    - cron: '50 21 27 11 *'
+    - cron: '20 23 27 11 *'
+permissions:
+  contents: write
+concurrency:
+  group: v202p0-cutoff-pilot
+  cancel-in-progress: false
+jobs:
+  pilot:
+    if: github.event.repository.private && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Select bounded pilot slot
+        id: slot
+        env:
+          EVENT: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          mode=probe
+          if [ "$EVENT" = schedule ]; then
+            if [ "$(date -u +%Y-%m-%d)" != 2026-11-27 ]; then
+              echo "active=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            case "$CRON" in
+              '50 21 27 11 *') mode=T120 ;;
+              '20 23 27 11 *') mode=T30 ;;
+              *) exit 1 ;;
+            esac
+          fi
+          if [ -f "reports/quantitative/v202p0_capture_$mode.json" ]; then
+            echo "active=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "active=true" >> "$GITHUB_OUTPUT"
+            echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.slot.outputs.active == 'true'
+        with:
+          python-version: '3.12'
+      - if: steps.slot.outputs.active == 'true'
+        run: python -m pip install -r requirements.txt pypdf==5.9.0 pymupdf==1.26.5 pdfplumber==0.11.7
+      - name: Observe real sources
+        if: steps.slot.outputs.active == 'true'
+        env:
+          SLOT: ${{ steps.slot.outputs.mode }}
+        run: |
+          python -m py_compile scripts/v202p0_capture_cutoff.py
+          python scripts/v202p0_capture_cutoff.py "$SLOT"
+      - name: Freeze observation
+        if: steps.slot.outputs.active == 'true'
+        env:
+          SLOT: ${{ steps.slot.outputs.mode }}
+        run: |
+          git add "reports/quantitative/v202p0_capture_$SLOT.json"
+          git -c user.name='NBA quality research' -c user.email='github-actions[bot]@users.noreply.github.com' commit -qm "Freeze V2.0.2-P0 $SLOT observation"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then exit 0; fi
+            git fetch origin "$GITHUB_REF_NAME"
+            git -c user.name='NBA quality research' -c user.email='github-actions[bot]@users.noreply.github.com' rebase FETCH_HEAD
+          done
+          exit 1
+      - name: Verify remote readback
+        if: steps.slot.outputs.active == 'true'
+        env:
+          SLOT: ${{ steps.slot.outputs.mode }}
+        run: |
+          git fetch origin "$GITHUB_REF_NAME"
+          python - <<'PY'
+          import json, subprocess, hashlib, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          slot=os.environ["SLOT"]
+          path=f"reports/quantitative/v202p0_capture_{slot}.json"
+          raw=subprocess.check_output(["git","show","FETCH_HEAD:"+path])
+          assert raw==Path(path).read_bytes()
+          obs=json.loads(raw)
+          at=datetime.now(timezone.utc)
+          tip=datetime.fromisoformat("2026-11-28T00:00:00+00:00")
+          p=Path(f"reports/quantitative/v202p0_capture_{slot}_readback.json")
+          assert not p.exists()
+          p.write_text(json.dumps({"source_path":path,"sha256":hashlib.sha256(raw).hexdigest(),"remote_commit_sha":subprocess.check_output(["git","rev-parse","FETCH_HEAD"],text=True).strip(),"remote_readback_at_utc":at.isoformat(),"registered_cutoff":obs.get("registered_cutoff",False),"remote_before_scheduled_tip":at<tip,"actual_tip_verified":False,"eligible_for_scoring":False},indent=2)+"\n")
+          PY
+          git add "reports/quantitative/v202p0_capture_${SLOT}_readback.json"
+          git -c user.name='NBA quality research' -c user.email='github-actions[bot]@users.noreply.github.com' commit -qm "Verify V2.0.2-P0 $SLOT remote receipt"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then exit 0; fi
+            git fetch origin "$GITHUB_REF_NAME"
+            git -c user.name='NBA quality research' -c user.email='github-actions[bot]@users.noreply.github.com' rebase FETCH_HEAD
+          done
+          exit 1
