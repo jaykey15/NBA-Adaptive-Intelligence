@@ -12,30 +12,35 @@ from player_availability_table_v1921 import table_rows
 class RosterTables(HTMLParser):
     """Extract player links from an explicit roster table only."""
     def __init__(self):
-        super().__init__(convert_charrefs=True);self.tables=[];self.depth=0;self.rows=None;self.anchor=None
+        super().__init__(convert_charrefs=True);self.tables=[];self.depth=0;self.rows=None;self.anchor=None;self.headers=[];self.in_header=False
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         if tag=="table":
-            if self.depth==0:self.rows={}
+            if self.depth==0:self.rows={};self.headers=[]
             self.depth+=1
+        if self.depth and tag=="th":self.in_header=True
         if self.depth and tag=="a":
             m=re.match(r"^(?:https://www\.nba\.com)?/player/(\d+)(?:/|$)",a.get("href",""))
             if m:self.anchor=[int(m[1]),[]]
     def handle_data(self,d):
         if self.anchor is not None:self.anchor[1].append(d)
+        if self.in_header:self.headers.append(d)
     def handle_endtag(self,tag):
+        if tag=="th":self.in_header=False
         if tag=="a" and self.anchor is not None:
             p,parts=self.anchor;name=" ".join("".join(parts).split())
             if name and not name.isdigit():self.rows[p]=name
             self.anchor=None
         if tag=="table" and self.depth:
             self.depth-=1
-            if not self.depth:self.tables.append(self.rows);self.rows=None
+            if not self.depth:self.tables.append((self.rows,list(self.headers)));self.rows=None
 def roster(raw):
     p=RosterTables();p.feed(raw.decode("utf-8",errors="replace"))
-    candidates=[r for r in p.tables if 8<=len(r)<=25]
-    require(len(candidates)==1,"no unique explicit roster table")
-    return [{"person_id":k,"name":v} for k,v in sorted(candidates[0].items())]
+    candidates=[(r," ".join(h).upper()) for r,h in p.tables if 8<=len(r)<=25]
+    # Require explicit roster-column signature, rather than choose a similarly sized history or leaders table.
+    typed=[r for r,h in candidates if all(re.search(r"\b"+k+r"\b",h) for k in ("PLAYER","POS","HT","WT"))]
+    require(len(typed)==1,"no unique roster-column table; candidate header signatures: "+str([h[:100] for _,h in candidates])[:160])
+    return [{"person_id":k,"name":v} for k,v in sorted(typed[0].items())]
 def capture(c,lead=None):
     f=c["fixture"];started=utc(now());cutoff=None
     if lead is not None:
