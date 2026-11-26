@@ -22,10 +22,10 @@
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 赛中主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
-| MIA @ PHI | 06:00 | — | — | — | Scheduled | — | awaiting_final |
-| CHI @ CHA | 08:00 | — | — | — | Scheduled | — | awaiting_final |
-| CLE @ NYK | 08:30 | — | — | — | Scheduled | — | awaiting_final |
-| MIN @ OKC | 08:30 | — | — | — | Scheduled | — | awaiting_final |
+| MIA @ PHI | 06:00 | — | — | 106–95 | Q4 4:22 | — | awaiting_final |
+| CHI @ CHA | 08:00 | — | — | 12–9 | Q1 4:29 | — | awaiting_final |
+| CLE @ NYK | 08:30 | — | — | 0–0 | pregame | — | awaiting_final |
+| MIN @ OKC | 08:30 | — | — | 0–0 | pregame | — | awaiting_final |
 | LAC @ MEM | 09:00 | — | — | — | Scheduled | — | awaiting_final |
 | BKN @ MIL | 09:00 | — | — | — | Scheduled | — | awaiting_final |
 | PHX @ HOU | 09:30 | — | — | — | Scheduled | — | awaiting_final |
