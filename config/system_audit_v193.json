@@ -1,0 +1,57 @@
+{
+  "version": "1.9.3",
+  "scope": "isolated unified historical audit and first batch screen, same fixed five-season assets, no new source or deployment",
+  "parent": "reports/quantitative/player_score_v1924.json",
+  "production_active": false,
+  "recurring_refresh": false,
+  "market_linkage": false,
+  "selection": "same second half 2024-25 596 games; 2025-26 1040 previously examined games diagnostic only; freeze candidate grid now; baseline eligible",
+  "fit": {
+    "rolling_days": 180,
+    "minimum_games": 100,
+    "weekly": true,
+    "targets": "total/margin residual from V1.8.9.3 team baseline; fit only prior 2024+ out-of-development rows",
+    "ridge_lambda": 20,
+    "hgb": {
+      "max_iter": 60,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 40,
+      "l2_regularization": 10,
+      "early_stopping": false
+    },
+    "robust": {
+      "loss": "absolute_error",
+      "max_iter": 60,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 40,
+      "l2_regularization": 10,
+      "early_stopping": false
+    }
+  },
+  "models": [
+    "frozen_v1924",
+    "ridge_full",
+    "ridge_delta",
+    "hgb_team",
+    "hgb_full",
+    "hgb_delta",
+    "hgb_median_full",
+    "hgb_shrink_full"
+  ],
+  "features": "team score/predicted pace and both PPP, existing 16 historical and T30 person summaries; delta explicitly subtracts historical summaries; no target outcomes, new data or player IDs",
+  "audit": [
+    "legacy receipt exact replay",
+    "same-row residual correlations",
+    "historical vs updated feature correlations and cross-block collinearity",
+    "same-row realized pace/PPP diagnostic substitutions",
+    "tail error share, prespecified pregame absolute gap strata",
+    "model batch paired MAE, RMSE/bias, directional accuracy",
+    "non-OT sensitivity"
+  ],
+  "gate": "screen exploratory: at least 2% mean relative total/margin MAE improvement on validation vs frozen V1924 for priority, no test-based selection, report all. Subsequent truly unseen prospective sample required. 0.5% to 2% retain low-cost candidate only. No thresholds claimed statistically universal.",
+  "notes": [
+    "No new role/lineup labels exist in admitted archive; nonlinear screen is only same-information capacity test, not tactical breakthrough. Further novel information requires separate source admission.",
+    "Repeated test set cannot establish independent validity; actual report public time/tip not verified. Scores regulation-equivalent. No persisted row-level features or models."
+  ]
+}
