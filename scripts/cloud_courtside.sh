@@ -9,18 +9,27 @@ python scripts/archive_result_recovery.py --apply
 code=0
 python scripts/courtside.py "${args[@]}" || code=$?
 if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
+# Exit 2 is partial schedule coverage, not a failed archive. Only allow the
+# next dispatch step after archive validation and successful publication.
+# The dispatcher independently filters stale/missing books and active leases.
+finish_archive() {
+  if [ "$code" -eq 2 ]; then
+    echo "::warning::Partial schedule coverage; only verified fresh date books may be dispatched."
+  fi
+  exit 0
+}
 python scripts/archive_result_recovery.py --apply
 # Cheap read-only shadow comparison; no new polling or LLM calls.
 python scripts/v202p0_shadow_review.py || echo 'Shadow review blocked; formal archive unaffected' >&2
 python scripts/nba.py check
 python scripts/check_courtside.py
 git add -A -- .
-if git diff --cached --quiet; then exit "$code"; fi
+if git diff --cached --quiet; then finish_archive; fi
 git config user.name 'NBA research operations'
 git config user.email 'github-actions[bot]@users.noreply.github.com'
 git commit -qm "Record NBA schedule and observation batch from run $GITHUB_RUN_ID"
 for attempt in 1 2 3; do
-  if git push -q origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then exit "$code"; fi
+  if git push -q origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then finish_archive; fi
   git fetch -q origin "$GITHUB_REF_NAME"
   if ! git merge --no-commit --no-ff FETCH_HEAD; then
     while IFS= read -r -d '' file; do
