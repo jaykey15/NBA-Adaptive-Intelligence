@@ -6,10 +6,10 @@
 
 赛后采访若在正式复盘后才发布，可按现有 knowledge schema 另行提交有来源和有效期的补充知识，依赖此前已正式入库的复盘。尚无合格复盘则先在阶段报告留待核验，不绕过入库门禁。新经验必须说明是单场观察还是已验证规律。独立检验前不晋升为正式规则。
 
-V1.4.2 Player Role Transition: 读取 context/handoff.prior_role_transitions，核对原角色ID、复盘、来源、当前阵容与教练及适用条件。
+V1.4.2 Player Role Transition: 读取本场双方 team_contexts 的 prior_role_index，核对原角色ID、复盘、来源、当前阵容与教练及适用条件。
 
 ### 量化研究反馈
-读取 handoff 本场 quantitative_shadow_current 与 quantitative_shadow_prior_feedback（若存在），明确标注研究影子，不当作正式预测或已验证规律。对当前比赛，先独立完成AI战术判断，之后才比较量化基准与人员调整，避免机械锚定。引用原预测、回执及结果路径。仅用在当前截点之前已冻结/已入库的记录；历史反馈须检查适用性。不得因单场表现改变模型。
+读取本场独立文件的 quantitative_shadow_current 与双方 quantitative_shadow_prior_index（若存在，只读匹配的原始反馈），明确标注研究影子，不当作正式预测或已验证规律。对当前比赛，先独立完成AI战术判断，之后才比较量化基准与人员调整，避免机械锚定。引用原预测、回执及结果路径。仅用在当前截点之前已冻结/已入库的记录；历史反馈须检查适用性。不得因单场表现改变模型。
 
 ### 正确预测与错误预测同样可回读
 优先读取本场 team_contexts 中的 recent_review_index，只打开实际相关的原始复盘。逐场去重，最新版本与早期版本分开。检查 supported_findings、unresolved_or_failed_findings、hypothesis_verdicts 与原始 review；不因胜负猜中就认定机制正确，也不因猜错就否定所有判断。对实际用于当前判断的案例说明可迁移条件和反例；无直接适用案例则说明，不强行新增知识。每个合格已复盘版本自然成为可检索案例，只有有独立来源且有适用条件的观察才追加正式 knowledge。

@@ -6,7 +6,7 @@ AT="2026-11-27T23:00:00Z"
 def source(t,tid):
     return {"source_id":t,"url":"https://www.nba.com/team/"+tid+"/roster","grade":"official","covers":["matchup_scope"],"retrieved_at_utc":AT,"applies_to":t}
 def player(t,n,pid):
-    return {"team":t,"player":n,"player_id":pid,"source_id":t,"source_kind":"team_roster","locator":t+" "+n}
+    return {"team":t,"player":n,"player_id":pid,"source_id":t,"source_kind":"team_roster","locator":t+" "+n+" "+pid}
 def prediction():
     return {**G,"data_cutoff_utc":AT,"source_references":[source("NYK","1610612752"),source("MIA","1610612748")],"matchup_scope":{**G,"roster_status":{"NYK":"partial","MIA":"partial"},"players":[player("NYK","A Player","1"),player("MIA","B Player","2")],"limitations":"Partial roster"},"player_projections":[{"team":"NYK","player":"A Player"}],"research":{"audit":{"checks":{"player_affiliation":{"status":"partial","source_ids":["NYK","MIA"]}}}}}
 def packet():
@@ -30,7 +30,7 @@ class ScopeTests(unittest.TestCase):
         d=prediction();self.assertTrue(validate_affiliation(d))
         q=copy.deepcopy(d);q["player_projections"][0]["team"]="MIA"
         with self.assertRaisesRegex(ValueError,"unverified current player"):validate_affiliation(q)
-        q=copy.deepcopy(d);q["matchup_scope"]["players"][1]["player_id"]="1"
+        q=copy.deepcopy(d);q["matchup_scope"]["players"][1]["player_id"]="1";q["matchup_scope"]["players"][1]["locator"]="MIA B Player 1"
         with self.assertRaisesRegex(ValueError,"player ID"):validate_affiliation(q)
         q=copy.deepcopy(d);q["source_references"][0]["url"]="https://www.nba.com/team/1610612747/roster"
         with self.assertRaisesRegex(ValueError,"wrong official team roster"):validate_affiliation(q)
@@ -52,6 +52,8 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(x["team_contexts"]["NYK"]["recent_results"][0]["historical_opponent"],"BOS")
         self.assertEqual(x["team_contexts"]["NYK"]["recent_results"][0]["team_stats"],{"pts":103})
         self.assertFalse(x["team_contexts"]["MIA"]["recent_results"])
+        q=copy.deepcopy(c);q["match_packet"]={"path":"match_packets/0022600065/other.json"}
+        with self.assertRaisesRegex(ValueError,"other game pointer"):isolated_context(G["game_id"],q)
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);report={"pregame_contexts":{G["game_id"]:c}}
             publish(root,report);p=root/c["isolated_context_path"];self.assertTrue(p.exists())

@@ -43,14 +43,16 @@ def official_affiliation(ref,row,fixture,cutoff):
     elif kind=="game_roster":
         require(gid in path and "/game/" in path,"Matchup scope: wrong official game roster URL")
     elif kind=="injury_report":
-        require("injury" in path and (path.endswith(".pdf") or "injury-report" in path),"Matchup scope: invalid official injury report URL")
+        require("injury" in path and path.endswith(".pdf"),"Matchup scope: cite actual official injury PDF, not the index")
         require(utc(cutoff)-utc(ref["retrieved_at_utc"])<=timedelta(hours=6),"Matchup scope: injury source too old")
     else:
         require(False,"Matchup scope: invalid affiliation source kind")
     require(ref["applies_to"] in (gid,t,gid+":"+t),"Matchup scope: source belongs to another fixture/team")
     # Locator is an attributed human/AI transcription; program checks its binding,
     # not whether the remote web page actually contains that text.
-    require(row["locator"].strip() and namekey(row["player"]) in namekey(row["locator"]),"Matchup scope: missing player-specific source locator")
+    require(row["locator"].strip() and namekey(row["player"]) in namekey(row["locator"]) and re.search(r"(?<![A-Za-z0-9])"+re.escape(t)+r"(?![A-Za-z0-9])",row["locator"]),"Matchup scope: missing team/player-specific source locator")
+    if "player_id" in row:
+        require(re.search(r"(?<![0-9])"+re.escape(row["player_id"])+r"(?![0-9])",row["locator"]),"Matchup scope: supplied player ID needs explicit source locator")
 
 def current_player_claims(d):
     for field in ("player_projections","injury_status"):
@@ -111,11 +113,17 @@ def old_pair(x):
 def case_stub(x):
     return {k:x[k] for k in ("game_id","prediction_id","review","review_path","prediction_path","correct","margin_error","total_error","freeze_utc","final_at_utc","review_receipt_utc") if k in x}
 
+def check_pointer(item,gid,folder):
+    if item is None:return None
+    require(item["path"].startswith(folder+"/"+gid+"/"),"Matchup scope: other game pointer")
+    return item
+
 def isolated_context(gid,c):
     h,a=c["game_lock"]["home_team"],c["game_lock"]["away_team"]
     require(c["game_lock"]["game_id"]==gid and c["teams"]==[h,a],"Matchup scope: handoff identity mismatch")
     require(h!=a and h in TEAM_IDS and a in TEAM_IDS,"Matchup scope: invalid handoff teams")
-    out={"game_lock":c["game_lock"],"as_of_utc":c["as_of_utc"],"match_packet":c["match_packet"],"research_brief":c["research_brief"],
+    out={"game_lock":c["game_lock"],"as_of_utc":c["as_of_utc"],"match_packet":check_pointer(c["match_packet"],gid,"match_packets"),"research_brief":check_pointer(c["research_brief"],gid,"research_briefs"),
+         "quantitative_shadow_current":[x for x in c.get("quantitative_shadow_current",[]) if x["game_id"]==gid],
          "team_contexts":{},"note":"Only these two current teams. Historical opponents are labeled reference evidence, never current roster/strength. Verify official current roster and availability; cross-team research only by explicit question."}
     for t in (h,a):
         hist=[]
@@ -123,7 +131,7 @@ def isolated_context(gid,c):
             pair=old_pair(x)
             if t not in pair or x["game_id"]==gid:continue
             side="home" if x["home_team"]==t else "away";other="away" if side=="home" else "home"
-            hist.append({"game_id":x["game_id"],"subject_team":t,"historical_opponent":x[other+"_team"],"historical_side":side,"final_at_utc":x["final_at_utc"],"score_for":x["final_score"][side],"score_against":x["final_score"][other],"team_stats":x["team_stats"].get(side,x["team_stats"].get(t,{})),"result_path":"results/"+x["game_id"]+"/data.json"})
+            hist.append({"game_id":x["game_id"],"subject_team":t,"historical_opponent":x[other+"_team"],"historical_side":side,"final_at_utc":x["final_at_utc"],"score_for":x["final_score"][side],"score_against":x["final_score"][other],"team_stats":(x.get("team_stats") or {}).get(side,(x.get("team_stats") or {}).get(t,{})),"result_path":"results/"+x["game_id"]+"/data.json"})
         roles=[]
         for x in c["prior_role_transitions"]:
             subset=[v for v in x["roles"] if v["team"]==t]
@@ -134,13 +142,13 @@ def isolated_context(gid,c):
         for x in c["prior_media_intelligence"]:
             subset=[v for v in x["teams"] if v["team"]==t]
             if not subset:continue
-            media.append({"game_id":x["game_id"],"prediction_id":x["prediction_id"],"subject_team":t,"recorded_at_utc":x["recorded_at_utc"],"teams":subset,"source_references":x["source_references"],"note":"Historical media only; verify current affiliation and role."})
+            media.append({"game_id":x["game_id"],"prediction_id":x["prediction_id"],"subject_team":t,"recorded_at_utc":x["recorded_at_utc"],"teams":subset,"source_references":[r for r in x["source_references"] if r["source_id"] in {i for v in subset for item in v["items"] for i in item["source_ids"]}],"note":"Historical media only; verify current affiliation and role."})
         cases=[]
         for group in c.get("review_learning_cases",[]):
             x=group["latest_reviewed_version"];pair=old_pair(x)
             if t not in pair or x["game_id"]==gid:continue
             cases.append({**case_stub(x),"subject_team":t,"historical_opponents":sorted(pair-{t})})
-        out["team_contexts"][t]={"side":"home" if t==h else "away","knowledge":[x for x in c["knowledge"] if x["team"]==t],"recent_results":hist,"prior_role_index":roles,"prior_media":media,"recent_review_index":cases}
+        out["team_contexts"][t]={"side":"home" if t==h else "away","knowledge":[x for x in c["knowledge"] if x["team"]==t],"recent_results":hist,"prior_role_index":roles,"prior_media":media,"recent_review_index":cases,"quantitative_shadow_prior_index":[{"game_id":x["game_id"],"stage":x["stage"],"subject_team":t,"historical_opponents":sorted(set(x["teams"])-{t}),"feedback_path":"reports/quantitative/shadow/"+x["game_id"]+"/ai-feedback.md"} for x in c.get("quantitative_shadow_prior_feedback",[]) if t in x["teams"] and x["game_id"]!=gid]}
     return out
 
 def publish(root,report):
