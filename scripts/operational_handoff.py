@@ -109,7 +109,10 @@ def build_handoff(root,books,ledger,observations,forecasts,at):
     for gid,c in contexts.items():
         c["quantitative_shadow_current"]=[x for x in shadow["items"] if x["game_id"]==gid and x["status"]=="await_result"]
         c["quantitative_shadow_prior_feedback"]=[x for x in feedback_for_teams(shadow,c["teams"]) if x["game_id"]!=gid]
-    return {"generated_at_utc":at,"mode":"external_ai_plus_free_deterministic_tools","quantitative_shadow":shadow,
+    from learning_feedback import build_learning,for_teams
+    learning=build_learning(ledger,at)
+    for gid,c in contexts.items():c["review_learning_cases"]=for_teams(learning,c["teams"],gid)
+    return {"generated_at_utc":at,"mode":"external_ai_plus_free_deterministic_tools","quantitative_shadow":shadow,"learning_coverage":learning,
             "daily_coverage":days,"tasks":tasks,"pregame_contexts":contexts,"postgame_numeric_audits":audits,
             "limitations":["No paid API calls; external ChatGPT performs deep research.",
                            "Numeric audits do not substitute for formal reviews or new knowledge.",

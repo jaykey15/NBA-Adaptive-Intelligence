@@ -10,3 +10,6 @@ V1.4.2 Player Role Transition: 读取 context/handoff.prior_role_transitions，�
 
 ### 量化研究反馈
 读取 handoff 本场 quantitative_shadow_current 与 quantitative_shadow_prior_feedback（若存在），明确标注研究影子，不当作正式预测或已验证规律。对当前比赛，先独立完成AI战术判断，之后才比较量化基准与人员调整，避免机械锚定。引用原预测、回执及结果路径。仅用在当前截点之前已冻结/已入库的记录；历史反馈须检查适用性。不得因单场表现改变模型。
+
+### 正确预测与错误预测同样可回读
+优先读取 handoff.pregame_contexts[game_id].review_learning_cases 和 learning_coverage。逐场去重，最新版本与早期版本分开。检查 supported_findings、unresolved_or_failed_findings、hypothesis_verdicts 与原始 review；不因胜负猜中就认定机制正确，也不因猜错就否定所有判断。对实际用于当前判断的案例说明可迁移条件和反例；无直接适用案例则说明，不强行新增知识。每个合格已复盘版本自然成为可检索案例，只有有独立来源且有适用条件的观察才追加正式 knowledge。

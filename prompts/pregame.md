@@ -81,3 +81,6 @@ Functional trial: see docs/operations-v162-v163.md deterministic shadow gate; in
 Read prompts/quantitative_research.md and reports/quantitative/latest.json. Compare actual available Elo/efficiency baselines with the AI estimate; preserve different assumptions and clearly report missing/stale baselines. No automatic blending, retrospective benchmark admission, or changes to current production rule.
 
 V1.8.3 market comparison: read reports/market/prospective.json and config/market_benchmark.json. Separate market effective timestamp from actual retrieval and source publication. Existing two_way_odds observation timestamp alone is not strict evidence. Do not invent time or use close as T-120/T-60. Continue production independent of unavailable market data. No financial actions, automatic blends, or retrospective edits.
+
+### 覆盖率主线
+同批先覆盖所有到期比赛的合格初版，再增加单场可选分析；只使用实际截止前证据，不降低既有正式门禁。读取 policy 的 system_version / rule_version、SYSTEM_STATE 的 prediction_schema，禁止把研究模块版本当成正式规则版本。对每场记真实冻结回执或具体阻塞，不因同批第一场深入研究而遗漏其余比赛。已完成研究可共享本批同一时点合法通用来源，不重复全库读取；球队专属证据仍逐场核验。
