@@ -117,12 +117,12 @@ def team_baselines(games,fixture,protocol,cfg,ff):
         st.update(group)
     raise ValueError("target not reached")
 
-def rotations(games,fixture,bg,report_info,probability_coefs):
+def rotations(games,fixture,bg,report_info,probability_coefs,lead):
     """Original current/previous status encoding and ratio allocation, no oracle branches.
     report_info is separately admitted map (game_id,team,person_id,lead)->(state,previous,age).
     """
     import numpy as np
-    validate_prior(games,fixture)
+    validate_prior(games,fixture);require(lead in LEADS,"lead")
     by=defaultdict(list);th=defaultdict(list);tc=defaultdict(list);ph=defaultdict(list);latest={};last={};samples=[];out={}
     for g in games:by[g["day"]].append(g)
     by[fixture["day"]]=[fixture]
@@ -148,17 +148,18 @@ def rotations(games,fixture,bg,report_info,probability_coefs):
                             base[p]=[(sum(m>0 for m in mins)+1)/(n+2),float(mins[-1]>0),fmean(mins)/30,min(30,day-last[p])/30,n/10,len(pool)/20]
                         hist={p:probability(base[p],probability_coefs["history_logistic"]) for p in pool}
                         feat={}
-                        for lead in LEADS:
+                        # At T120 the target T30 report does not yet exist; evaluate only the requested lead.
+                        for c in (lead,):
                             w={}
                             for p in pool:
-                                key=(gid,t,p,lead)
+                                key=(gid,t,p,c)
                                 require(key in report_info,"missing admitted trajectory: "+str(key))
                                 s,previous,age=report_info[key]
                                 require(s in STATES and previous in STATES and 0<=age<=1,"invalid trajectory")
                                 z=base[p]+encode(s)+encode(previous)+[age,float(s!=previous)]
-                                pr=probability(z,probability_coefs[f"T{lead}_trajectory"])
+                                pr=probability(z,probability_coefs[f"T{c}_trajectory"])
                                 w[p]=raw[p]*pr/max(.05,hist[p])
-                            w=allocate(w);label=f"T{lead}"
+                            w=allocate(w);label=f"T{c}"
                             feat[label+"_rate"]=rotation_features(w,forms,h[-1][1])
                             feat[label+"_dep"]=dependency(w,ref,shares,forms)
                         out[gid,t]=feat
@@ -210,5 +211,5 @@ def forward(games,fixture,bg,report_info,coefs,protocol,cfg,ff,lead,admission):
     require(all(admission.get(k) is True for k in required),"admitted source/chronology bundle incomplete")
     validate_prior(games,fixture)
     base=team_baselines(games,fixture,protocol,cfg,ff)
-    rot=rotations(games,fixture,bg,report_info,coefs)
+    rot=rotations(games,fixture,bg,report_info,coefs,lead)
     return final_forward(games,fixture,base,rot,lead)
