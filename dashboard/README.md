@@ -23,12 +23,12 @@
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 赛中主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
 | MIA @ PHI | 06:00 | — | — | 111–104 | Final | — | no_pregame_record |
-| CHI @ CHA | 08:00 | — | — | 74–73 | Q4 11:05 | — | awaiting_final |
-| CLE @ NYK | 08:30 | — | — | 56–61 | Half | — | awaiting_final |
-| MIN @ OKC | 08:30 | — | — | 53–47 | Half | — | awaiting_final |
-| LAC @ MEM | 09:00 | — | — | 42–28 | Q2 5:49 | — | awaiting_final |
-| BKN @ MIL | 09:00 | — | — | 30–41 | Q2 7:27 | — | awaiting_final |
-| PHX @ HOU | 09:30 | — | — | 13–13 | Q1 7:18 | — | awaiting_final |
+| CHI @ CHA | 08:00 | — | — | 101–104 | Q4 :23.2 | — | awaiting_final |
+| CLE @ NYK | 08:30 | — | — | 75–78 | Q3 3:37 | — | awaiting_final |
+| MIN @ OKC | 08:30 | — | — | 80–73 | Q3 2:53 | — | awaiting_final |
+| LAC @ MEM | 09:00 | — | — | 50–43 | Half | — | awaiting_final |
+| BKN @ MIL | 09:00 | — | — | 47–51 | Half | — | awaiting_final |
+| PHX @ HOU | 09:30 | — | — | 29–35 | Q2 11:40 | — | awaiting_final |
 | SAC @ GSW | 11:00 | — | — | — | Scheduled | — | awaiting_final |
 | SAS @ POR | 11:00 | — | — | — | Scheduled | — | awaiting_final |
 
