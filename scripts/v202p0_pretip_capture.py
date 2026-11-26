@@ -1,0 +1,105 @@
+"""One fixed fixture pretip data capture, not a prediction or medical inference."""
+import argparse,hashlib,html,json,re,time
+from datetime import timedelta
+from html.parser import HTMLParser
+from collections import Counter
+from urllib.parse import urlsplit
+from records import PROJECT,read,require,now,utc
+from v201_injury_and_metadata import blob_sha,header
+from v202b1_capture_pilot import fetch,pdf_candidates,ET
+from dayfeed import daily
+from player_availability_table_v1921 import table_rows
+class RosterTables(HTMLParser):
+    """Extract player links from an explicit roster table only."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True);self.tables=[];self.depth=0;self.rows=None;self.anchor=None
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=="table":
+            if self.depth==0:self.rows={}
+            self.depth+=1
+        if self.depth and tag=="a":
+            m=re.match(r"^(?:https://www\.nba\.com)?/player/(\d+)(?:/|$)",a.get("href",""))
+            if m:self.anchor=[int(m[1]),[]]
+    def handle_data(self,d):
+        if self.anchor is not None:self.anchor[1].append(d)
+    def handle_endtag(self,tag):
+        if tag=="a" and self.anchor is not None:
+            p,parts=self.anchor;name=" ".join("".join(parts).split())
+            if name and not name.isdigit():self.rows[p]=name
+            self.anchor=None
+        if tag=="table" and self.depth:
+            self.depth-=1
+            if not self.depth:self.tables.append(self.rows);self.rows=None
+def roster(raw):
+    p=RosterTables();p.feed(raw.decode("utf-8",errors="replace"))
+    candidates=[r for r in p.tables if 8<=len(r)<=25]
+    require(len(candidates)==1,"no unique explicit roster table")
+    return [{"person_id":k,"name":v} for k,v in sorted(candidates[0].items())]
+def capture(c,lead=None):
+    f=c["fixture"];started=utc(now());cutoff=None
+    if lead is not None:
+        z=next(x for x in c["cutoffs"] if x["lead"]==lead);cutoff=utc(z["cutoff_utc"])
+        require(utc(z["earliest_capture_utc"])<=started<cutoff,"capture window missed; no backfill")
+        require(cutoff==utc(f["scheduled_tipoff_utc"])-timedelta(minutes=lead),"cutoff identity")
+    out={"version":c["version"],"fixture":f,"lead_minutes":lead,"cutoff_utc":cutoff.isoformat() if cutoff else None,"started_at_utc":now(),"sources":{},"errors":{},"rosters":{},"injury":None,"actual_tip_verified":False,"eligible_for_scoring":False,"forecast_created":False,"publication_time_verified":False,"raw_rows_persisted":0,"production_active":False}
+    cap=c["source_limits"]["max_page_bytes"]
+    class Feed:
+        def __init__(self):self.receipts=[]
+        def get(self,url,ttl=0):
+            require(url in c["schedule"].values(),"schedule URL scope")
+            raw,rec=fetch(url,cap,{"www.nba.com","nba.com","site.api.espn.com"});self.receipts.append(rec)
+            if url==c["schedule"]["NBA"]:
+                m=re.search(rb'<script[^>]+id="__NEXT_DATA__"[^>]*>(.*?)</script>',raw,re.S)
+                require(m is not None,"no structured dated NBA page");raw=m[1]
+            return {**rec,"payload":json.loads(raw)}
+    try:
+        feed=Feed();d=daily(feed,f["game_day_et"],"America/New_York")
+        match=[g for g in d["payload"]["gameDates"][0]["games"] if g["gameId"]==f["game_id"]]
+        require(len(match)==1,"fixture missing")
+        g=match[0]
+        require(g["homeTeam"]["teamTricode"]==f["home_team"] and g["awayTeam"]["teamTricode"]==f["away_team"] and g["gameStatus"]==1,"fixture not same pregame")
+        require(utc(g["gameDateTimeUTC"])==utc(f["scheduled_tipoff_utc"]),"schedule changed: cancel registered cutoff")
+        out["sources"]["schedule"]=feed.receipts
+    except Exception as e:out["errors"]["schedule"]=str(e)[:200]
+    for t,url in c["roster_pages"].items():
+        try:
+            raw,rec=fetch(url,cap,{"www.nba.com","nba.com"})
+            out["sources"]["roster_"+t]=rec
+            out["rosters"][t]=roster(raw)
+        except Exception as e:out["errors"]["roster_"+t]=str(e)[:200]
+    try:
+        raw,rec=fetch(c["injury_index"],cap,{"www.nba.com","nba.com"})
+        out["sources"]["injury_index"]=rec
+        urls=pdf_candidates(raw,utc(rec["retrieved_at_utc"]),set(c["injury_hosts"]))
+        require(urls,"no linked current report")
+        raw,rec=fetch(urls[0],c["source_limits"]["max_pdf_bytes"],set(c["injury_hosts"]))
+        printed=header(raw).replace(tzinfo=ET)
+        require(printed<=utc(rec["retrieved_at_utc"]),"printed timestamp later than retrieval")
+        rec["printed_report_time_et"]=printed.isoformat();out["sources"]["injury_pdf"]=rec
+        rows,unknown,clocks,headers=table_rows(raw,f["away_team"]+"@"+f["home_team"],f["game_day_et"],f["team_names"])
+        statuses=[{"team":t,"player_key":n or None,"status":s,"count":v} for (t,n,s),v in sorted(rows.items())]
+        out["injury"]={"statuses":statuses,"unknown_cells":unknown,"printed_clocks":clocks,"both_teams_present":{t for t,n,s in rows}=={f["home_team"],f["away_team"]},"not_submitted":any(s=="NOT YET SUBMITTED" for t,n,s in rows),"unlisted_is_unknown":True}
+    except Exception as e:out["errors"]["injury"]=str(e)[:200]
+    finished=utc(now());out["source_capture_finished_utc"]=finished.isoformat()
+    out["roster_is_team_membership_not_active_lineup"]=True
+    out["confirmed_starting_lineup"]=None
+    out["all_required_sources_present"]=bool(out["sources"].get("schedule")) and len(out["rosters"])==2 and bool(out["injury"] and out["injury"]["both_teams_present"] and not out["injury"]["not_submitted"] and not out["injury"]["unknown_cells"])
+    out["acquisition_by_cutoff"]=cutoff is not None and finished<=cutoff
+    if cutoff and finished<=cutoff:
+        time.sleep(max(0,(cutoff-utc(now())).total_seconds()))
+    out["created_at_utc"]=now()
+    out["status"]="source_capture_only" if lead is not None else "roster_source_probe"
+    out["registered_cutoff_capture_complete"]=bool(out["acquisition_by_cutoff"] and out["all_required_sources_present"])
+    return out
+def main():
+    a=argparse.ArgumentParser();a.add_argument("--lead",type=int,choices=[120,30]);args=a.parse_args()
+    c=read(PROJECT/"config/v202p0_pretip_pilot.json")
+    require(all(blob_sha(PROJECT/p)==v for p,v in c["pins"].items()),"scope changed")
+    require(not any(c[k] for k in ("production_active","training_active","market_linkage","raw_rows_persisted")),"research isolation")
+    path=PROJECT/"reports/quantitative"/("v202p0_roster_probe.json" if args.lead is None else f"v202p0_T{args.lead}.json")
+    if path.exists():return
+    try:r=capture(c,args.lead)
+    except Exception as e:r={"status":"blocked","reason":str(e)[:200],"fixture":c["fixture"],"lead_minutes":args.lead,"created_at_utc":now(),"eligible_for_scoring":False,"forecast_created":False}
+    path.write_text(json.dumps(r,ensure_ascii=False,indent=2,sort_keys=True)+"\n")
+if __name__=="__main__":main()
