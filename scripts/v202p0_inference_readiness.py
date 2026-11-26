@@ -12,6 +12,7 @@ from player_admission_v1901 import parse
 from player_quality_v190 import reconcile
 from sdv_venue_archive_v187 import game_rows,day_of
 from pace_efficiency import target
+from providers import instant
 
 SCALES={"total":10,"margin":10,"pace":5,"mean_ppp":.1,"gap_ppp":.1}
 def infer(base,x,co,mode):
@@ -48,7 +49,7 @@ def input_snapshot(cfg):
         require(gid not in sched,"duplicate fixture")
         sched[gid]=g
     asof=utc(cfg["snapshot_asof_utc"]);day=cfg["target_day_et"]
-    actual_final={gid for gid,g in sched.items() if g["gameStatus"] in (3,"3") and day_of(g["gameDateEst"])<day and utc(g["gameDateTimeUTC"])<asof}
+    actual_final={gid for gid,g in sched.items() if g["gameStatus"] in (3,"3") and day_of(g["gameDateEst"])<day and instant(g["gameDateTimeUTC"])<asof}
     team_cfg=read(PROJECT/"config/sdv_advanced_scope_v1868.json")
     g,_=parse_rows(load("team",team_cfg["allowed_columns"]),2026)
     idx={z["id"]:z for z in g};missing=actual_final-set(idx);extra=set(idx)-actual_final
