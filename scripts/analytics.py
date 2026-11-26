@@ -162,19 +162,11 @@ def context(ledger, teams, players=(), topics=(), limit=5, asof=None):
     at = asof or now()
     require(0 < limit <= 30 and utc(at) <= utc(now()), "Invalid limit or future context")
     report = summarize(ledger,at)
-    entries = []
-    for d,stamp in ledger.rows["knowledge"].values():
-        if utc(stamp) > utc(at):
-            continue
-        if d["team"] in teams or d["subject"] in players or d["topic"] in topics:
-            entries.append((d,stamp))
-    newest = {}
-    for d,t in sorted(entries,key=lambda row:utc(row[1])):
-        newest[(d["subject_type"],d["subject"],d["topic"])] = (d,t)
-    current = [d for d,t in reversed(list(sorted(newest.values(),key=lambda row:utc(row[1])))) if d["status"] != "retired" and utc(at) < utc(d["valid_until_utc"])]
+    from working_memory import current_knowledge,result_recent,RECENT_CASE_DAYS
+    current = current_knowledge(ledger,teams,players,topics,at,limit)
     cases = []
     for d,t in ledger.rows["review"].values():
-        if utc(t) > utc(at):
+        if utc(t) > utc(at) or not result_recent(ledger,d["game_id"],at,RECENT_CASE_DAYS):
             continue
         p,freeze = ledger.rows["prediction"][d["prediction_id"]]
         result,_ = ledger.rows["result"][d["game_id"]]
@@ -192,12 +184,12 @@ def context(ledger, teams, players=(), topics=(), limit=5, asof=None):
     for d,stamp in sorted(ledger.rows["audit"].values(),key=lambda item:utc(item[1]),reverse=True):
         if utc(stamp)<=utc(at):
             p,_ = ledger.rows["prediction"][d["prediction_id"]]
-            if {p["home_team"],p["away_team"]} & set(teams):
+            if {p["home_team"],p["away_team"]} & set(teams) and result_recent(ledger,p["game_id"],at,RECENT_CASE_DAYS):
                 audits.append(recheck(ledger,d,stamp))
     from operational_handoff import prior_results
     from media_intelligence import prior_media
     from player_roles import prior_roles
     return {"prior_role_transitions":prior_roles(ledger,teams,at,limit),"prior_media_intelligence":prior_media(ledger,teams,at,limit),"recent_verified_games":prior_results(ledger,teams,at,limit),"source_audits":audits[:limit],"as_of_utc":at,"state":state(ledger,at),"rules":(PROJECT/"knowledge/rules/v1.0.0.md").read_text(encoding="utf-8"),
             "teams":{t:(PROJECT/f"knowledge/teams/{t}.md").read_text(encoding="utf-8") for t in teams},
-            "knowledge":current[:limit*3],"similar_reviewed_games":list(ordered.values())[:limit],
+            "knowledge":current,"similar_reviewed_games":list(ordered.values())[:limit],
             "performance":report["metrics"],"calibration":{"status":"unfitted","bins":report["reliability_bins"]}}

@@ -71,12 +71,13 @@ def review_lines(d):
     for x in data["checks"]:lines.append(x["role_id"]+"｜执行："+x["execution"]+"；影响："+x["effect"]+"；"+x["finding"]+"；替代解释："+x["alternative_explanation"]+"；经验："+x["lesson"])
     return lines
 def prior_roles(ledger,teams,at,limit=5):
+    from working_memory import result_recent,ROLE_MEDIA_DAYS
     out=[];seen=set()
     for d,t in sorted(ledger.rows["review"].values(),key=lambda v:utc(v[1]),reverse=True):
         if utc(t)>utc(at) or d["game_id"] in seen or "role_transition_review" not in d:continue
         p,stamp=ledger.rows["prediction"][d["prediction_id"]]
         r,rs=ledger.rows["result"][d["game_id"]]
-        if utc(stamp)>=utc(r["actual_tipoff_utc"]) or utc(rs)>utc(at):continue
+        if utc(stamp)>=utc(r["actual_tipoff_utc"]) or utc(rs)>utc(at) or not result_recent(ledger,d["game_id"],at,ROLE_MEDIA_DAYS):continue
         subset=[x for x in p.get("role_transition",{}).get("teams",[]) if x["team"] in teams]
         if not subset:continue
         ids={x["id"] for team in subset for x in team["roles"]}

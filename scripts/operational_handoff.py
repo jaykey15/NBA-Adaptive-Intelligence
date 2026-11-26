@@ -24,8 +24,10 @@ def capture_due(game, at, last, predicted, verified, cfg):
 def prior_results(ledger, teams, asof, limit=5):
     """Only admitted results already available at the research cutoff, never future results."""
     at=instant(asof)
+    from working_memory import result_recent,RECENT_CASE_DAYS
     items=[]
     for gid,(r,stamp) in ledger.rows["result"].items():
+        if not result_recent(ledger,gid,asof,RECENT_CASE_DAYS):continue
         if not set(teams)&{r["home_team"],r["away_team"]} or instant(stamp)>at or instant(r["final_at_utc"])>at:
             continue
         items.append({"game_id":gid,"home_team":r["home_team"],"away_team":r["away_team"],
@@ -110,9 +112,12 @@ def build_handoff(root,books,ledger,observations,forecasts,at):
         c["quantitative_shadow_current"]=[x for x in shadow["items"] if x["game_id"]==gid and x["status"]=="await_result"]
         c["quantitative_shadow_prior_feedback"]=[x for x in feedback_for_teams(shadow,c["teams"]) if x["game_id"]!=gid]
     from learning_feedback import build_learning,for_teams
+    from working_memory import bounded_case_index,recent,RECENT_CASE_DAYS
     learning=build_learning(ledger,at)
-    for gid,c in contexts.items():c["review_learning_cases"]=for_teams(learning,c["teams"],gid)
-    return {"generated_at_utc":at,"mode":"external_ai_plus_free_deterministic_tools","quantitative_shadow":shadow,"learning_coverage":learning,
+    for gid,c in contexts.items():
+        c["review_learning_cases"]=for_teams(learning,c["teams"],gid,at=at)
+        c["quantitative_shadow_prior_feedback"]=[x for x in c["quantitative_shadow_prior_feedback"] if recent(x["result_receipt_utc"],at,RECENT_CASE_DAYS)][:3]
+    return {"generated_at_utc":at,"mode":"external_ai_plus_free_deterministic_tools","quantitative_shadow":shadow,"learning_coverage":bounded_case_index(learning,at),
             "daily_coverage":days,"tasks":tasks,"pregame_contexts":contexts,"postgame_numeric_audits":audits,
             "limitations":["No paid API calls; external ChatGPT performs deep research.",
                            "Numeric audits do not substitute for formal reviews or new knowledge.",

@@ -94,12 +94,15 @@ def render_lines(m):
 
 def prior_media(ledger,teams,at,limit=5):
     """Read prior reviews only if admitted before the new research cutoff; no carry-forward availability."""
-    result=[]
+    from working_memory import recent,result_recent,ROLE_MEDIA_DAYS
+    result=[];seen=set()
     for d,t in sorted(ledger.rows["review"].values(),key=lambda x:utc(x[1]),reverse=True):
-        if utc(t)>utc(at) or "media_intelligence" not in d:continue
+        if not recent(t,at,ROLE_MEDIA_DAYS) or d["game_id"] in seen or "media_intelligence" not in d:continue
+        if "result" in ledger.rows and not result_recent(ledger,d["game_id"],at,ROLE_MEDIA_DAYS):continue
         m=d["media_intelligence"]
         selected=[x for x in m["teams"] if x["team"] in teams]
         if not selected:continue
+        seen.add(d["game_id"])
         refs={x["source_id"]:x for x in d["source_references"]}
         result.append({"game_id":d["game_id"],"prediction_id":d["prediction_id"],"recorded_at_utc":t,
             "teams":selected,"source_references":[refs[i] for i in sorted({i for x in selected for y in x["items"] for i in y["source_ids"]})],
