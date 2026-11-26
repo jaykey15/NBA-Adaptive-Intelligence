@@ -1,0 +1,55 @@
+{
+  "version": "2.0.2-B1",
+  "decision": "Owner-requested bounded one-game operational source capture pilot, private noncommercial, not a comprehensive recurring database or production feed. Store only one game derived minimal public participation/roster evidence and hashes, no raw PDFs or JSON, medical reasons, markets or training. No implied NBA express consent.",
+  "pins": {
+    "config/v202a_screening.json": "8707467ba9f10182014104060f14ba38dc28c2bc",
+    "reports/quantitative/v202a_screening.json": "e9690990363302d84cd8755c6a5f36ba60d4cab2",
+    "config/v20_research_foundation.json": "a16a3987a81cde74d189e1de2b2dc961a319bc9a",
+    "scripts/v202a_screening.py": "20e6f908d55230ca6ed7b6b4cf4e69d720b7246a",
+    "scripts/providers.py": "25f2f93757fa252768c91c898dc673710298d77b",
+    "scripts/player_availability_table_v1921.py": "86b7722200f266db213ee9e661d0a76fa76264e6",
+    "scripts/result_capture.py": "06cde27d2294fc881eb16dcea46096979eac807c",
+    "config/v202b_capture_scope.json": "22efd9f20e2fb884e6c9092bedbe5bc6516c43c4",
+    "scripts/v202b_capture_pilot.py": "ec1ed2233d3bccfb0c03b071cef5aea83b635df7",
+    "reports/quantitative/v202b_capture_pilot.json": "d3b195a345cfa06fa2b21a394403c71fc9670f92",
+    "reports/quantitative/v202b_capture_readback.json": "0f4ce23828e230e429170ccd30b20aac0019fcdc",
+    "scripts/dayfeed.py": "7a11f35e1a2f0e11bfacb74025d283f4e83748a3"
+  },
+  "official": {
+    "schedule_urls": [
+      "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json",
+      "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json"
+    ],
+    "injury_index": "https://www.nba.com/players/injury-report",
+    "injury_pdf_hosts": [
+      "ak-static.cms.nba.com",
+      "official.nba.com"
+    ],
+    "box_prefix": "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_",
+    "terms": "https://www.nba.com/termsofuse",
+    "attribution": "NBA.com official schedule, injury report and pregame roster"
+  },
+  "limits": {
+    "max_games": 1,
+    "max_schedule_bytes": 12000000,
+    "max_index_bytes": 4000000,
+    "max_pdf_bytes": 2000000,
+    "max_box_bytes": 2000000,
+    "horizon_hours": 96,
+    "raw_rows_persisted": 0
+  },
+  "purpose": "Actual source acquisition and immutable remote readback demonstration, not T30/T120 unless exact registered cutoff and independent actual tip subsequently verified. If no fixture/report or unavailable roster, record explicit missing; no backfill, no absent=available.",
+  "production_active": false,
+  "recurring_refresh": false,
+  "training_active": false,
+  "market_linkage": false,
+  "fallback": {
+    "mode": "Public dated NBA game cards plus ESPN dated scoreboard, existing dayfeed adapter; no retries of forbidden CDN schedule routes, no circumventing access controls. Up to 4 ET dates; stop at first date with verified eligible fixture, no recurring sync.",
+    "nba_url": "https://www.nba.com/games?date=",
+    "espn_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?limit=100&dates=",
+    "max_days": 4,
+    "espn_terms": "https://disneytermsofuse.com/",
+    "scope": "one-game schedule corroboration only, no stats or markets",
+    "max_bytes_each": 4000000
+  }
+}
