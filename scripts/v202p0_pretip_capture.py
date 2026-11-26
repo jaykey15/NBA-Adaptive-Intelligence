@@ -9,6 +9,7 @@ from v201_injury_and_metadata import blob_sha,header
 from v202b1_capture_pilot import fetch,pdf_candidates,ET
 from dayfeed import daily
 from player_availability_table_v1921 import table_rows
+from player_availability_v1921_retry2 import namekey
 class RosterTables(HTMLParser):
     """Extract player links from an explicit roster table only."""
     def __init__(self):
@@ -67,6 +68,9 @@ def capture(c,lead=None):
         require(utc(g["gameDateTimeUTC"])==utc(f["scheduled_tipoff_utc"]),"schedule changed: cancel registered cutoff")
         out["sources"]["schedule"]=feed.receipts
     except Exception as e:out["errors"]["schedule"]=str(e)[:200]
+    if not out["sources"].get("schedule"):
+        out.update(status="fixture_unverified_no_capture",created_at_utc=now(),all_required_sources_present=False,registered_cutoff_capture_complete=False)
+        return out
     for t,url in c["roster_pages"].items():
         try:
             raw,rec=fetch(url,cap,{"www.nba.com","nba.com"})
@@ -86,10 +90,22 @@ def capture(c,lead=None):
         statuses=[{"team":t,"player_key":n or None,"status":s,"count":v} for (t,n,s),v in sorted(rows.items())]
         out["injury"]={"statuses":statuses,"unknown_cells":unknown,"printed_clocks":clocks,"both_teams_present":{t for t,n,s in rows}=={f["home_team"],f["away_team"]},"not_submitted":any(s=="NOT YET SUBMITTED" for t,n,s in rows),"unlisted_is_unknown":True}
     except Exception as e:out["errors"]["injury"]=str(e)[:200]
+    # Exact same-team name match to official roster IDs only; no fuzzy identity merge.
+    ids={}
+    for t,players in out["rosters"].items():
+        for p in players:ids.setdefault((t,namekey(p["name"])),set()).add(p["person_id"])
+    if out["injury"]:
+        unresolved=0
+        for row in out["injury"]["statuses"]:
+            if row["status"]=="NOT YET SUBMITTED":continue
+            z=ids.get((row["team"],row["player_key"]),set())
+            row["person_id"]=next(iter(z)) if len(z)==1 else None
+            unresolved+=int(len(z)!=1)
+        out["injury"]["unresolved_identity_rows"]=unresolved
     finished=utc(now());out["source_capture_finished_utc"]=finished.isoformat()
     out["roster_is_team_membership_not_active_lineup"]=True
     out["confirmed_starting_lineup"]=None
-    out["all_required_sources_present"]=bool(out["sources"].get("schedule")) and len(out["rosters"])==2 and bool(out["injury"] and out["injury"]["both_teams_present"] and not out["injury"]["not_submitted"] and not out["injury"]["unknown_cells"])
+    out["all_required_sources_present"]=bool(out["sources"].get("schedule")) and len(out["rosters"])==2 and bool(out["injury"] and out["injury"]["both_teams_present"] and not out["injury"]["not_submitted"] and not out["injury"]["unknown_cells"] and not out["injury"]["unresolved_identity_rows"])
     out["acquisition_by_cutoff"]=cutoff is not None and finished<=cutoff
     if cutoff and finished<=cutoff:
         time.sleep(max(0,(cutoff-utc(now())).total_seconds()))
