@@ -8,3 +8,6 @@ Merge all stages; every available audit anchor must match immutable packet and B
 ### Evidence lifecycle
 Read evidence_lifecycle.md. Before freezing check all four questions and canonical render; record actual version and receipt. Ensure each media finding is linked to its decision (including no change), and every frozen numeric test can be resolved against the result schema.
 Before freezing verify both teams' evidence-to-decision chains in existing sections/trace: prior relevant possession/coach/lineup evidence or explicit absence, actual current media query/status and findings, applicability/conflict, resulting matchup/rotation/pace/PPP/score judgment (including justified no change), and a postgame verification indicator. Reconcile stages 03/04 after 06. Use existing identifiers or observation path and game ID; no fabricated prediction IDs or mandatory numerical adjustments. Do not claim completion solely from copied source links.
+
+
+Before a new freeze record the stage 09 cross-target check in existing narrative/evidence fields. Use the same score/probability outcome basis, disclose unresolved warnings, and do not submit known arithmetic inconsistencies; no new schema field or forced probability adjustment. Optional film and independent AI research do not block timely eligible freezes.
