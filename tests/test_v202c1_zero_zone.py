@@ -1,7 +1,13 @@
-import sys,unittest
+import ast,re,unittest
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from v202c1_shot_increment import zone
+# Exercise the actual pure classifier without importing the optional research stack
+# into the standard-library CI lane.
+source=Path(__file__).resolve().parents[1]/"scripts"/"v202c1_shot_increment.py"
+tree=ast.parse(source.read_text(encoding="utf-8"))
+node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=="zone")
+ns={"re":re}
+exec(compile(ast.Module(body=[node],type_ignores=[]),str(source),"exec"),ns)
+zone=ns["zone"]
 class ShotZoneEvidence(unittest.TestCase):
     def z(self,sub,v=2,d=0,x=0,y=0):
         return zone(dict(shot_value=v,shot_distance=d,x_legacy=x,y_legacy=y,sub_type=sub))
