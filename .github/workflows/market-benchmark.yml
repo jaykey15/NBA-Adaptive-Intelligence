@@ -1,0 +1,54 @@
+name: Market benchmark research
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'config/market_benchmark.json'
+      - 'scripts/market_benchmark.py'
+      - '.github/workflows/market-benchmark.yml'
+  schedule:
+    - cron: '35 10 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: market-benchmark-research
+  cancel-in-progress: false
+jobs:
+  benchmark:
+    if: github.event.repository.private && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt -r requirements-warehouse.txt
+      - run: python -m unittest discover -s tests -q
+      - name: Fixed historical research
+        if: github.event_name != 'schedule'
+        run: python scripts/market_benchmark.py --historical
+      - name: Point-in-time audit
+        run: python scripts/market_benchmark.py
+      - name: Publish aggregate reports
+        run: |
+          # Only historical aggregate is unique to this job. Recompute prospective
+          # report from the latest remote ledger on every retry, never merge stale output.
+          tmp=$(mktemp -d)
+          if [ -f reports/market/historical.json ]; then cp reports/market/historical.json "$tmp/historical.json"; fi
+          for attempt in 1 2 3; do
+            git fetch origin "$GITHUB_REF_NAME"
+            git reset --hard FETCH_HEAD
+            if [ -f "$tmp/historical.json" ]; then
+              mkdir -p reports/market
+              cp "$tmp/historical.json" reports/market/historical.json
+            fi
+            python scripts/market_benchmark.py
+            git add reports/market
+            if git diff --cached --quiet; then exit 0; fi
+            git -c user.name='NBA market research' -c user.email='github-actions[bot]@users.noreply.github.com' commit -qm 'Publish market benchmark research'
+            if git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then exit 0; fi
+          done
+          exit 1

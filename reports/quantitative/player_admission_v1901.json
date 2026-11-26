@@ -1,0 +1,2458 @@
+{
+  "admission": {
+    "canonical_corrected_games_sha256": "1295409dbc711dc89eee03fe9187d1f59dc1240b1a8236e88513850d6f69add1",
+    "excluded_neutral": 16,
+    "excluded_primary_estimator_exceptions": [
+      "0022100954",
+      "0022400460"
+    ],
+    "policy": "Original 12 threshold unchanged; separate exception-aware experiment; no general registry expansion",
+    "protocol": {
+      "comparisons": [
+        "league_mean",
+        "raw_team_average",
+        "opponent_adjusted_team_effects"
+      ],
+      "efficiency": "team points per shared estimated possession",
+      "future_blocks": [
+        "offensive and defensive four factors",
+        "pre-tip expected player role and minutes",
+        "lineup and play-type interaction"
+      ],
+      "minimum_fit_games": 100,
+      "minimum_prior_team_games": 10,
+      "overtime": "separate observed extra periods; model predicts 48-minute regulation-equivalent scoring rate, not final overtime-inclusive distribution",
+      "pace": "average of team estimated possessions per 48 regulation-equivalent minutes; box approximation FGA+.44FTA-ORB+TOV",
+      "primary": [
+        "pace_mae",
+        "home_ppp_mae",
+        "away_ppp_mae",
+        "regulation_equivalent_total_mae"
+      ],
+      "promotion": "No production changes; future authorized data and independent validation required",
+      "ridge_lambda": 20,
+      "rolling_window_games": 30,
+      "training_dates": "earlier dates only; no same-day labels; do not use realized opponent, player minutes or current-game box as features",
+      "unit": "game"
+    },
+    "raw_file_scope": "sdv-fixed-five-seasons-advanced-audit-v1868",
+    "reference_receipt_digest": "b7b404650fd3e7b243cde538bc8e87e43150a0081bd1e2ee6cceaf5439d01059",
+    "sample_matches_after_overlay": 60,
+    "status": "accepted_for_isolated_v187_research_only"
+  },
+  "advanced_training_games": 0,
+  "audit_sha256": "6cf76baf2505d03b3552d4603e025bdacfe932c937823315a37d34655cb5e63c",
+  "checked_at_utc": "2026-11-25T18:44:29.963927Z",
+  "correction": {
+    "field": "IND.tov",
+    "id": "0022200323",
+    "official_final_box_value": 16,
+    "raw_asset_unchanged": true,
+    "reference_standard": "official scorer final-box total turnovers",
+    "references": [
+      {
+        "page": 1,
+        "retrieved_at_utc": "2026-11-25T18:08:53.914850Z",
+        "sha256": "7c185ec063450604f6c0259ad8ce45dd22927d1c479e4cd7d851a910bfb2e342",
+        "source_url": "https://statsdmz.nba.com/pdfs/20221130/20221130_INDSAC.pdf"
+      },
+      {
+        "page": 1,
+        "retrieved_at_utc": "2026-11-25T18:08:54.177862Z",
+        "sha256": "5dde2a49524215b02d41d308eb2bb2d2ddc83b122fbd4fe5329b2a35e7f260a2",
+        "source_url": "https://statsdmz.nba.com/pdfs/20221130/20221130_INDSAC_book.pdf"
+      }
+    ],
+    "source_value": 15,
+    "status": "official_final_box_overlay_verified_two_pdf_copies"
+  },
+  "decoupled_parent_sha256": "5af42daf2a4cf6276fedf33259bc159649a0e60287cdf07b385a633a694c6703",
+  "elo_parent_sha256": "e4e271d7c102273928452ba01f3d3878d03851b8e6e6db3b60237079ba6ef441",
+  "estimator_exceptions": [
+    {
+      "id": "0022100954",
+      "reason": "Unreconciled possession estimates"
+    },
+    {
+      "id": "0022400460",
+      "reason": "Unreconciled possession estimates"
+    }
+  ],
+  "original_fields_matched": 1319,
+  "original_matches": 59,
+  "parent_receipt_sha256": "4d194c56e21d536050ac267ef0a3eae9ca8d69ee82bd3decc1d91a90284b5c86",
+  "player_audit": {
+    "canonical_player_digest": {
+      "player_boxscores": "d5c932a1815d3efff1c9298cd3fdbbf9447502b32836e471964555e71ba24041",
+      "player_game_logs": "9cdd107045c3a762814a66bb5c93c2c71a6f5b229f5e47bfa29a788197b6b29d"
+    },
+    "gate": {
+      "all_non_pm_cross_source": false,
+      "all_official_named": false,
+      "all_pm_reviewed": true,
+      "all_team_counts": true,
+      "all_team_minutes": true,
+      "no_parse_errors": true,
+      "normalized_309": true
+    },
+    "official_aggregate": {
+      "identity_matched": 1256,
+      "identity_unmatched_or_ambiguous": 12,
+      "max_seconds_delta": 37,
+      "non_pm_fields_checked": 17584,
+      "non_pm_fields_matched": 17584,
+      "official_lines": 1268,
+      "seconds_exact": 1113,
+      "seconds_gt_1": 3,
+      "seconds_within_1": 1253,
+      "source_lines": 1268
+    },
+    "official_sample": [
+      {
+        "counts": {
+          "identity_matched": 20,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 280,
+          "non_pm_fields_matched": 280,
+          "official_lines": 20,
+          "seconds_exact": 18,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 20,
+          "source_lines": 20
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022100556",
+        "pdf_sha256": "d6e8ee9e582e255240fd0c7188f6dad0f1c7bbf752038faf7ef2a562cb87a19d",
+        "source_url": "https://statsdmz.nba.com/pdfs/20220103/20220103_DETMIL.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 25,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 350,
+          "non_pm_fields_matched": 350,
+          "official_lines": 25,
+          "seconds_exact": 23,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 25,
+          "source_lines": 25
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022101203",
+        "pdf_sha256": "0ea2726e073a705cde7fda1c89eb6d3c7fd2c96c8e8a1bbd9291df864fc6bf00",
+        "source_url": "https://statsdmz.nba.com/pdfs/20220408/20220408_MILDET.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 22,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 308,
+          "non_pm_fields_matched": 308,
+          "official_lines": 22,
+          "seconds_exact": 12,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 22,
+          "source_lines": 22
+        },
+        "extra_pm_review": false,
+        "field_differences": {
+          "plus_minus": 5
+        },
+        "id": "0022100926",
+        "pdf_sha256": "d279cbd155c49184ab169660c141909672e5809ead56be704b0d1d36bb248c38",
+        "source_url": "https://statsdmz.nba.com/pdfs/20220301/20220301_DETWAS.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 17,
+          "identity_unmatched_or_ambiguous": 1,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 238,
+          "non_pm_fields_matched": 238,
+          "official_lines": 18,
+          "seconds_exact": 17,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 17,
+          "source_lines": 18
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022101180",
+        "pdf_sha256": "f43e320dfbab52e1b892907184ad5f522c0131a25adcc735b6208333d2bb2a33",
+        "source_url": "https://statsdmz.nba.com/pdfs/20220405/20220405_HOUBKN.pdf",
+        "status": "mismatch"
+      },
+      {
+        "counts": {
+          "identity_matched": 22,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 308,
+          "non_pm_fields_matched": 308,
+          "official_lines": 22,
+          "seconds_exact": 22,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 22,
+          "source_lines": 22
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022100633",
+        "pdf_sha256": "e7549baa62d8c6b62abfb097e24bc52e35129bda752c6e8801b93d0d53b774e9",
+        "source_url": "https://statsdmz.nba.com/pdfs/20220114/20220114_TORDET.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 25,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 350,
+          "non_pm_fields_matched": 350,
+          "official_lines": 25,
+          "seconds_exact": 21,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 25,
+          "source_lines": 25
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022100317",
+        "pdf_sha256": "6a496c1c2ac6596917fc604b0d10e241568e73d5584690597a13687536d0db6d",
+        "source_url": "https://statsdmz.nba.com/pdfs/20211130/20211130_DETPOR.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 18,
+          "identity_unmatched_or_ambiguous": 2,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 252,
+          "non_pm_fields_matched": 252,
+          "official_lines": 20,
+          "seconds_exact": 14,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 18,
+          "source_lines": 20
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022101136",
+        "pdf_sha256": "5422c5f5016562a6edffff55b338dbfdf53a7c1d17303eb4066398f084a6f9fc",
+        "source_url": "https://statsdmz.nba.com/pdfs/20220330/20220330_DALCLE.pdf",
+        "status": "mismatch"
+      },
+      {
+        "counts": {
+          "identity_matched": 20,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 280,
+          "non_pm_fields_matched": 280,
+          "official_lines": 20,
+          "seconds_exact": 16,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 20,
+          "source_lines": 20
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022100161",
+        "pdf_sha256": "1916b9e23e311f757310671585db82e68a71c5bb25633b85094d4bfc7b4eb61c",
+        "source_url": "https://statsdmz.nba.com/pdfs/20211110/20211110_MILNYK.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 24,
+          "identity_unmatched_or_ambiguous": 1,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 336,
+          "non_pm_fields_matched": 336,
+          "official_lines": 25,
+          "seconds_exact": 24,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 24,
+          "source_lines": 25
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022101219",
+        "pdf_sha256": "60e9bd7701c518157891410fc3f5229d169b4d83f4f54a147ec53af9b0edc4c5",
+        "source_url": "https://statsdmz.nba.com/pdfs/20220410/20220410_SASDAL.pdf",
+        "status": "mismatch"
+      },
+      {
+        "counts": {
+          "identity_matched": 21,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 294,
+          "non_pm_fields_matched": 294,
+          "official_lines": 21,
+          "seconds_exact": 17,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 21,
+          "source_lines": 21
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022100848",
+        "pdf_sha256": "ea75f32106dd3722b6b069343926c27964e113ec32364c0c236e909ae3b7649d",
+        "source_url": "https://statsdmz.nba.com/pdfs/20220212/20220212_SASNOP.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 21,
+          "identity_unmatched_or_ambiguous": 1,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 294,
+          "non_pm_fields_matched": 294,
+          "official_lines": 22,
+          "seconds_exact": 20,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 21,
+          "source_lines": 22
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022201100",
+        "pdf_sha256": "0aeeae0fe0708516c72d1827ff9862d0a1d98380b18a972b6ee629e705b3a6d8",
+        "source_url": "https://statsdmz.nba.com/pdfs/20230324/20230324_HOUMEM.pdf",
+        "status": "mismatch"
+      },
+      {
+        "counts": {
+          "identity_matched": 20,
+          "identity_unmatched_or_ambiguous": 2,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 280,
+          "non_pm_fields_matched": 280,
+          "official_lines": 22,
+          "seconds_exact": 20,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 20,
+          "source_lines": 22
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022200686",
+        "pdf_sha256": "976739148ba715bb2fb0192da08fc98362fbc1371f8dcb06ce178e89e31d0288",
+        "source_url": "https://statsdmz.nba.com/pdfs/20230120/20230120_MIADAL.pdf",
+        "status": "mismatch"
+      },
+      {
+        "counts": {
+          "identity_matched": 25,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 350,
+          "non_pm_fields_matched": 350,
+          "official_lines": 25,
+          "seconds_exact": 25,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 25,
+          "source_lines": 25
+        },
+        "extra_pm_review": false,
+        "field_differences": {
+          "plus_minus": 4
+        },
+        "id": "0022200323",
+        "pdf_sha256": "7c185ec063450604f6c0259ad8ce45dd22927d1c479e4cd7d851a910bfb2e342",
+        "source_url": "https://statsdmz.nba.com/pdfs/20221130/20221130_INDSAC.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 25,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 350,
+          "non_pm_fields_matched": 350,
+          "official_lines": 25,
+          "seconds_exact": 23,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 25,
+          "source_lines": 25
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022200373",
+        "pdf_sha256": "b74e045e7f321f6dd6541cfb2bcbde5ed8a34101d2b73af00eb54430709f4e20",
+        "source_url": "https://statsdmz.nba.com/pdfs/20221207/20221207_BOSPHX.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 24,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 336,
+          "non_pm_fields_matched": 336,
+          "official_lines": 24,
+          "seconds_exact": 24,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 24,
+          "source_lines": 24
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022200559",
+        "pdf_sha256": "ee2113a9d3f89513d24f80206cf37d53e77248708d7de6f3df23d64d2806c4b9",
+        "source_url": "https://statsdmz.nba.com/pdfs/20230102/20230102_DETPOR.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 20,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 280,
+          "non_pm_fields_matched": 280,
+          "official_lines": 20,
+          "seconds_exact": 16,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 20,
+          "source_lines": 20
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022200691",
+        "pdf_sha256": "b133eadbf5dd6b175c806d61d7257b3d7ddeb588b2fe480225876e8e245eca89",
+        "source_url": "https://statsdmz.nba.com/pdfs/20230120/20230120_OKCSAC.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 20,
+          "max_seconds_delta": 2,
+          "non_pm_fields_checked": 280,
+          "non_pm_fields_matched": 280,
+          "official_lines": 20,
+          "seconds_exact": 11,
+          "seconds_gt_1": 1,
+          "seconds_within_1": 19,
+          "source_lines": 20
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022200372",
+        "pdf_sha256": "4de72bfca654948a575ba1b7ed7a2fd798053b5601f7c5220cb35352da92895d",
+        "source_url": "https://statsdmz.nba.com/pdfs/20221207/20221207_GSWUTA.pdf",
+        "status": "mismatch"
+      },
+      {
+        "counts": {
+          "identity_matched": 20,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 280,
+          "non_pm_fields_matched": 280,
+          "official_lines": 20,
+          "seconds_exact": 15,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 20,
+          "source_lines": 20
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022200600",
+        "pdf_sha256": "8b2044c00315b8e28e6aab856d2c2c723ab922190f6226974fb73fac335e9b68",
+        "source_url": "https://statsdmz.nba.com/pdfs/20230108/20230108_UTAMEM.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 20,
+          "max_seconds_delta": 2,
+          "non_pm_fields_checked": 280,
+          "non_pm_fields_matched": 280,
+          "official_lines": 20,
+          "seconds_exact": 17,
+          "seconds_gt_1": 1,
+          "seconds_within_1": 19,
+          "source_lines": 20
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022200232",
+        "pdf_sha256": "d57186205d61a3c1e905314132a62954663ac414655c465cfbe8788071c5869c",
+        "source_url": "https://statsdmz.nba.com/pdfs/20221118/20221118_PHXUTA.pdf",
+        "status": "mismatch"
+      },
+      {
+        "counts": {
+          "identity_matched": 18,
+          "identity_unmatched_or_ambiguous": 1,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 252,
+          "non_pm_fields_matched": 252,
+          "official_lines": 19,
+          "seconds_exact": 16,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 18,
+          "source_lines": 19
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022201066",
+        "pdf_sha256": "c86c1d2277740a0ac21a307a96f8410fde93e599579c41ba2d3006dbae53cc13",
+        "source_url": "https://statsdmz.nba.com/pdfs/20230319/20230319_MIADET.pdf",
+        "status": "mismatch"
+      },
+      {
+        "counts": {
+          "identity_matched": 22,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 308,
+          "non_pm_fields_matched": 308,
+          "official_lines": 22,
+          "seconds_exact": 15,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 22,
+          "source_lines": 22
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022300308",
+        "pdf_sha256": "c5de9d3d6c87e24f88945818a38390712e87af43ee4bd82e3ef9a6fc617c9613",
+        "source_url": "https://statsdmz.nba.com/pdfs/20231212/20231212_GSWPHX.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 19,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 266,
+          "non_pm_fields_matched": 266,
+          "official_lines": 19,
+          "seconds_exact": 19,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 19,
+          "source_lines": 19
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022300293",
+        "pdf_sha256": "cf9e7fb0a880931a0be48c25f3bc00b467c48df1e6ef40a2ede1181061f85e4d",
+        "source_url": "https://statsdmz.nba.com/pdfs/20231211/20231211_INDDET.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 22,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 308,
+          "non_pm_fields_matched": 308,
+          "official_lines": 22,
+          "seconds_exact": 14,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 22,
+          "source_lines": 22
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022301116",
+        "pdf_sha256": "f4bc59245f1acf9d911fb07866d0338936d4809c9666679d524581f9f470e5ea",
+        "source_url": "https://statsdmz.nba.com/pdfs/20240405/20240405_OKCIND.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 18,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 252,
+          "non_pm_fields_matched": 252,
+          "official_lines": 18,
+          "seconds_exact": 17,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 18,
+          "source_lines": 18
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022300024",
+        "pdf_sha256": "f28dd452613f51f7cf08b229b51db3393dd12387abf33f98024d45e86033aab9",
+        "source_url": "https://statsdmz.nba.com/pdfs/20231114/20231114_LACDEN.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 27,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 378,
+          "non_pm_fields_matched": 378,
+          "official_lines": 27,
+          "seconds_exact": 25,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 27,
+          "source_lines": 27
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022300103",
+        "pdf_sha256": "3f22ce8888aba5b09b4b93fb6849119eb5595fcef55497520b7a0cfda780c686",
+        "source_url": "https://statsdmz.nba.com/pdfs/20231030/20231030_BOSWAS.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 23,
+          "identity_unmatched_or_ambiguous": 1,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 322,
+          "non_pm_fields_matched": 322,
+          "official_lines": 24,
+          "seconds_exact": 23,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 23,
+          "source_lines": 24
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022300389",
+        "pdf_sha256": "62ca13d2b733078a2d2fb774debee01289628a03728cd4ef014ae7bd8b92c1d9",
+        "source_url": "https://statsdmz.nba.com/pdfs/20231223/20231223_BOSLAC.pdf",
+        "status": "mismatch"
+      },
+      {
+        "counts": {
+          "identity_matched": 26,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 364,
+          "non_pm_fields_matched": 364,
+          "official_lines": 26,
+          "seconds_exact": 26,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 26,
+          "source_lines": 26
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022301162",
+        "pdf_sha256": "30b4ca6c14b1634cdf295bca14002dd62745c8859fc20365530a2af239036234",
+        "source_url": "https://statsdmz.nba.com/pdfs/20240410/20240410_ORLMIL.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 24,
+          "identity_unmatched_or_ambiguous": 1,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 336,
+          "non_pm_fields_matched": 336,
+          "official_lines": 25,
+          "seconds_exact": 20,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 24,
+          "source_lines": 25
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022300601",
+        "pdf_sha256": "7ef6fe76aaffda85da33180fbeaa4b17523c492527f17eb0ed5613cf17a185d3",
+        "source_url": "https://statsdmz.nba.com/pdfs/20240121/20240121_MIAORL.pdf",
+        "status": "mismatch"
+      },
+      {
+        "counts": {
+          "identity_matched": 24,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 336,
+          "non_pm_fields_matched": 336,
+          "official_lines": 24,
+          "seconds_exact": 24,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 24,
+          "source_lines": 24
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022300482",
+        "pdf_sha256": "518ccf45558fb7007e3034bb737c025d2bdb69b0ed6f2df2d02f29f8164164d6",
+        "source_url": "https://statsdmz.nba.com/pdfs/20240105/20240105_WASCLE.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 19,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 266,
+          "non_pm_fields_matched": 266,
+          "official_lines": 19,
+          "seconds_exact": 19,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 19,
+          "source_lines": 19
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022300548",
+        "pdf_sha256": "e3d32c83db91507f4a6f1d2bdb263779edc8a1525240824aeefa1a7568cb8141",
+        "source_url": "https://statsdmz.nba.com/pdfs/20240113/20240113_CHISAS.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 19,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 266,
+          "non_pm_fields_matched": 266,
+          "official_lines": 19,
+          "seconds_exact": 19,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 19,
+          "source_lines": 19
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022400655",
+        "pdf_sha256": "fc6ca41de5c164d029741a99fabe4f8d42cca3a1b7f131bdadd41da35513ff57",
+        "source_url": "https://statsdmz.nba.com/pdfs/20250127/20250127_DENCHI.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 27,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 378,
+          "non_pm_fields_matched": 378,
+          "official_lines": 27,
+          "seconds_exact": 21,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 27,
+          "source_lines": 27
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022400727",
+        "pdf_sha256": "c7ab56d5cbce47fd6d70d78f7b3bb79cd9e5c23e4946795d1f8181ddb73c1b91",
+        "source_url": "https://statsdmz.nba.com/pdfs/20250205/20250205_ORLSAC.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 18,
+          "identity_unmatched_or_ambiguous": 1,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 252,
+          "non_pm_fields_matched": 252,
+          "official_lines": 19,
+          "seconds_exact": 14,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 18,
+          "source_lines": 19
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022400330",
+        "pdf_sha256": "d238f012bdfd3c79554947261a09ca79331588046f6b284fec2e25ea57528d58",
+        "source_url": "https://statsdmz.nba.com/pdfs/20241205/20241205_PHXNOP.pdf",
+        "status": "mismatch"
+      },
+      {
+        "counts": {
+          "identity_matched": 18,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 252,
+          "non_pm_fields_matched": 252,
+          "official_lines": 18,
+          "seconds_exact": 16,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 18,
+          "source_lines": 18
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022400356",
+        "pdf_sha256": "92bce48580fbd2a9a70eab7ba1d2292832ee3ae0df39029658da735ac86bb909",
+        "source_url": "https://statsdmz.nba.com/pdfs/20241208/20241208_HOULAC.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 21,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 294,
+          "non_pm_fields_matched": 294,
+          "official_lines": 21,
+          "seconds_exact": 19,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 21,
+          "source_lines": 21
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022400369",
+        "pdf_sha256": "4cf91f2baa27a9ddf3add1076dca0f3ccd1b817b26b4f69d400eea358bbaa4db",
+        "source_url": "https://statsdmz.nba.com/pdfs/20241219/20241219_INDPHX.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 18,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 252,
+          "non_pm_fields_matched": 252,
+          "official_lines": 18,
+          "seconds_exact": 16,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 18,
+          "source_lines": 18
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022400938",
+        "pdf_sha256": "1955e33555d4b16318ec8322ad1b2349511b4135a72b3eb90228af8da2026ab3",
+        "source_url": "https://statsdmz.nba.com/pdfs/20250310/20250310_PORGSW.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 18,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 252,
+          "non_pm_fields_matched": 252,
+          "official_lines": 18,
+          "seconds_exact": 12,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 18,
+          "source_lines": 18
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022401198",
+        "pdf_sha256": "6d26b648a48d71555bd9136addc5af6b5c2772c1f0402006bec7481beb7f8102",
+        "source_url": "https://statsdmz.nba.com/pdfs/20250413/20250413_LACGSW.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 20,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 280,
+          "non_pm_fields_matched": 280,
+          "official_lines": 20,
+          "seconds_exact": 14,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 20,
+          "source_lines": 20
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022400300",
+        "pdf_sha256": "2c5e88c0c7cd2a72ed9431dde73cff1722097015144ed7647cce5f74333a5742",
+        "source_url": "https://statsdmz.nba.com/pdfs/20241130/20241130_ATLCHA.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 24,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 336,
+          "non_pm_fields_matched": 336,
+          "official_lines": 24,
+          "seconds_exact": 21,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 24,
+          "source_lines": 24
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022400448",
+        "pdf_sha256": "df2c3cf353502185c23953570d8cd8a7ddd8e74e237dc51e477250bc3b10545a",
+        "source_url": "https://statsdmz.nba.com/pdfs/20241230/20241230_DALSAC.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 26,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 364,
+          "non_pm_fields_matched": 364,
+          "official_lines": 26,
+          "seconds_exact": 26,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 26,
+          "source_lines": 26
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022400805",
+        "pdf_sha256": "55893bf222499565cfe01a918aedbd81d69f4e305dc76642ff7e9314bd7875b1",
+        "source_url": "https://statsdmz.nba.com/pdfs/20250221/20250221_GSWSAC.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 21,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 294,
+          "non_pm_fields_matched": 294,
+          "official_lines": 21,
+          "seconds_exact": 21,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 21,
+          "source_lines": 21
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022500408",
+        "pdf_sha256": "70ba29832aa70574272e636c1fce92b662705bd1d7ce8eaff8ae3fb81446ab7c",
+        "source_url": "https://statsdmz.nba.com/pdfs/20251222/20251222_DETPOR.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 19,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 266,
+          "non_pm_fields_matched": 266,
+          "official_lines": 19,
+          "seconds_exact": 19,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 19,
+          "source_lines": 19
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022501201",
+        "pdf_sha256": "50e20d9d1b1a4a6a6148bd06253c22965a87f928442024ea1c00d04b3a129d81",
+        "source_url": "https://statsdmz.nba.com/pdfs/20251209/20251209_MIAORL.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 19,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 266,
+          "non_pm_fields_matched": 266,
+          "official_lines": 19,
+          "seconds_exact": 19,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 19,
+          "source_lines": 19
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022501230",
+        "pdf_sha256": "f42d4e769bbc64896fb1c88221c8860d03495160dd4fc3d5a5e768060d94f1b7",
+        "source_url": "https://statsdmz.nba.com/pdfs/20251213/20251213_SASOKC.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 21,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 294,
+          "non_pm_fields_matched": 294,
+          "official_lines": 21,
+          "seconds_exact": 21,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 21,
+          "source_lines": 21
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022500548",
+        "pdf_sha256": "f0faaa44f15daf8180b5545553d95820f5a9abffbc7fa14d19cc8e01a6d3da07",
+        "source_url": "https://statsdmz.nba.com/pdfs/20260111/20260111_NOPORL.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 21,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 294,
+          "non_pm_fields_matched": 294,
+          "official_lines": 21,
+          "seconds_exact": 21,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 21,
+          "source_lines": 21
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022500473",
+        "pdf_sha256": "0d6489fc5822df2c61d885d02fd890c0b34e1bbcc0f7c2e4d1343dac47b270d3",
+        "source_url": "https://statsdmz.nba.com/pdfs/20260101/20260101_PHIDAL.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 19,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 266,
+          "non_pm_fields_matched": 266,
+          "official_lines": 19,
+          "seconds_exact": 19,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 19,
+          "source_lines": 19
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022500884",
+        "pdf_sha256": "f3ae43922211a85fb4e7c177eae06d45401fc5854c45174c8c783f5354a09484",
+        "source_url": "https://statsdmz.nba.com/pdfs/20260303/20260303_DETCLE.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 22,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 308,
+          "non_pm_fields_matched": 308,
+          "official_lines": 22,
+          "seconds_exact": 22,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 22,
+          "source_lines": 22
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022501140",
+        "pdf_sha256": "cb4f0673c10831e9ff9b2fa1dd69f6f5e60ac5e8970a6529b527498145306080",
+        "source_url": "https://statsdmz.nba.com/pdfs/20260405/20260405_LALDAL.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 20,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 280,
+          "non_pm_fields_matched": 280,
+          "official_lines": 20,
+          "seconds_exact": 20,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 20,
+          "source_lines": 20
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022501099",
+        "pdf_sha256": "fc1a6b21c8eb914590e6ce3a1a881cd2c06df9d645af864c2c64e39d5a7ce619",
+        "source_url": "https://statsdmz.nba.com/pdfs/20260331/20260331_PHXORL.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 24,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 336,
+          "non_pm_fields_matched": 336,
+          "official_lines": 24,
+          "seconds_exact": 24,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 24,
+          "source_lines": 24
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022500344",
+        "pdf_sha256": "64837f15fa8f961833bb45a26546959ef501b13a9765f87b2fcfc72e5f0f0103",
+        "source_url": "https://statsdmz.nba.com/pdfs/20251205/20251205_CHATOR.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 20,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 280,
+          "non_pm_fields_matched": 280,
+          "official_lines": 20,
+          "seconds_exact": 20,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 20,
+          "source_lines": 20
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022500701",
+        "pdf_sha256": "19b8030365b4419902a94b893c315cc618fdfe27eb2beea9034eb33736740157",
+        "source_url": "https://statsdmz.nba.com/pdfs/20260131/20260131_DALHOU.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 20,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 280,
+          "non_pm_fields_matched": 280,
+          "official_lines": 20,
+          "seconds_exact": 17,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 20,
+          "source_lines": 20
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022200009",
+        "pdf_sha256": "819d82a4bb0ad40e326a0530dd52934e4516b1a442c282e29059d410215435d5",
+        "source_url": "https://statsdmz.nba.com/pdfs/20221019/20221019_NYKMEM.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 19,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 266,
+          "non_pm_fields_matched": 266,
+          "official_lines": 19,
+          "seconds_exact": 12,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 19,
+          "source_lines": 19
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022200225",
+        "pdf_sha256": "498b7af9435bcf58b95b6bf590c54025f25476f5933cdf97c2fe5afb3a737e8e",
+        "source_url": "https://statsdmz.nba.com/pdfs/20221118/20221118_CHACLE.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 16,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 224,
+          "non_pm_fields_matched": 224,
+          "official_lines": 16,
+          "seconds_exact": 13,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 16,
+          "source_lines": 16
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022101130",
+        "pdf_sha256": "87c33e1d37c99d86ed75fda7ad63e92731260daf8524884bb9f55b22089a6f4d",
+        "source_url": "https://statsdmz.nba.com/pdfs/20220328/20220328_OKCPOR.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 20,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 280,
+          "non_pm_fields_matched": 280,
+          "official_lines": 20,
+          "seconds_exact": 14,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 20,
+          "source_lines": 20
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022100897",
+        "pdf_sha256": "32186e940fedd515fda22a503a47ceae99ba3d59203aa62f4a041dd19117fc71",
+        "source_url": "https://statsdmz.nba.com/pdfs/20220225/20220225_OKCIND.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 22,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 308,
+          "non_pm_fields_matched": 308,
+          "official_lines": 22,
+          "seconds_exact": 22,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 22,
+          "source_lines": 22
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022401192",
+        "pdf_sha256": "75d45f8db78c8cbca061c866f08ddffdde79353c2dd764b25cca971ba644d267",
+        "source_url": "https://statsdmz.nba.com/pdfs/20250413/20250413_DETMIL.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 19,
+          "max_seconds_delta": 2,
+          "non_pm_fields_checked": 266,
+          "non_pm_fields_matched": 266,
+          "official_lines": 19,
+          "seconds_exact": 13,
+          "seconds_gt_1": 1,
+          "seconds_within_1": 18,
+          "source_lines": 19
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022300650",
+        "pdf_sha256": "3f97578f386ca2b066265583c56ee8487330c5e22b83b2090c07dbb7b1b69dcf",
+        "source_url": "https://statsdmz.nba.com/pdfs/20240127/20240127_LALGSW.pdf",
+        "status": "mismatch"
+      },
+      {
+        "counts": {
+          "identity_matched": 21,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 294,
+          "non_pm_fields_matched": 294,
+          "official_lines": 21,
+          "seconds_exact": 21,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 21,
+          "source_lines": 21
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022500525",
+        "pdf_sha256": "a53c277a43d2ecc96997cc39f151b14730e4072854d778bcdf99e853cb3b94e3",
+        "source_url": "https://statsdmz.nba.com/pdfs/20260107/20260107_UTAOKC.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 17,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 238,
+          "non_pm_fields_matched": 238,
+          "official_lines": 17,
+          "seconds_exact": 13,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 17,
+          "source_lines": 17
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022401151",
+        "pdf_sha256": "a0267b14d35692b783cc1cb608314d51b30a707062de78db924d3b52c6006463",
+        "source_url": "https://statsdmz.nba.com/pdfs/20250408/20250408_BOSNYK.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 19,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 266,
+          "non_pm_fields_matched": 266,
+          "official_lines": 19,
+          "seconds_exact": 19,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 19,
+          "source_lines": 19
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022401004",
+        "pdf_sha256": "12912f00f8c65bef537e645964a6c97d9a47f2b9b5a5e366d841a71b0535b4bf",
+        "source_url": "https://statsdmz.nba.com/pdfs/20250213/20250213_LACUTA.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 17,
+          "identity_unmatched_or_ambiguous": 1,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 238,
+          "non_pm_fields_matched": 238,
+          "official_lines": 18,
+          "seconds_exact": 12,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 17,
+          "source_lines": 18
+        },
+        "extra_pm_review": false,
+        "field_differences": {},
+        "id": "0022200440",
+        "pdf_sha256": "4bf94ef1afba85ddaf809424678973079fb71981b2c62c74c6d3be717f9ca0d5",
+        "source_url": "https://statsdmz.nba.com/pdfs/20221217/20221217_DALCLE.pdf",
+        "status": "mismatch"
+      }
+    ],
+    "official_sample_counts": {
+      "match_training_fields": 47,
+      "mismatch": 13
+    },
+    "partitions": [
+      {
+        "counts": {
+          "active_rows": 26039,
+          "comment_rows": 0,
+          "non_regular": 1892,
+          "nonplaying_rows": 0,
+          "regular_rows": 26039,
+          "valid_rows": 26039
+        },
+        "errors": {},
+        "kind": "player_game_logs",
+        "normalized_seconds60": 0,
+        "season": 2021,
+        "sha256": "2ae7a54707aa8d4dc7f96f872bd0e0202be87cdeef480d7bfccc67122414f6db"
+      },
+      {
+        "counts": {
+          "active_rows": 25895,
+          "comment_rows": 0,
+          "non_regular": 1728,
+          "nonplaying_rows": 0,
+          "regular_rows": 25895,
+          "valid_rows": 25895
+        },
+        "errors": {},
+        "kind": "player_game_logs",
+        "normalized_seconds60": 0,
+        "season": 2022,
+        "sha256": "bb3dcb90e87f197b1e12a17e69307771ba8582726ab136ad88ab5fb00a457038"
+      },
+      {
+        "counts": {
+          "active_rows": 26401,
+          "comment_rows": 0,
+          "non_regular": 1685,
+          "nonplaying_rows": 0,
+          "regular_rows": 26401,
+          "valid_rows": 26401
+        },
+        "errors": {},
+        "kind": "player_game_logs",
+        "normalized_seconds60": 0,
+        "season": 2023,
+        "sha256": "dc2d5f339c7d95c7f5bd69de70aaf122d670df6459e28f02e4fb71967c24dea7"
+      },
+      {
+        "counts": {
+          "active_rows": 26306,
+          "comment_rows": 0,
+          "non_regular": 1804,
+          "nonplaying_rows": 0,
+          "regular_rows": 26306,
+          "valid_rows": 26306
+        },
+        "errors": {},
+        "kind": "player_game_logs",
+        "normalized_seconds60": 0,
+        "season": 2024,
+        "sha256": "09358c6f028bfdeea25dca4932aae7322e47f431644e334e61e8f3210f60a6a2"
+      },
+      {
+        "counts": {
+          "active_rows": 26651,
+          "comment_rows": 0,
+          "non_regular": 1921,
+          "nonplaying_rows": 0,
+          "regular_rows": 26651,
+          "valid_rows": 26651
+        },
+        "errors": {},
+        "kind": "player_game_logs",
+        "normalized_seconds60": 0,
+        "season": 2025,
+        "sha256": "54b69b0e1cd4b4d69f65b7273f4cc9370a42e9b36361baf04b2df272d5490289"
+      },
+      {
+        "counts": {
+          "active_rows": 26039,
+          "comment_rows": 5282,
+          "non_regular": 2527,
+          "nonplaying_rows": 5282,
+          "regular_rows": 31321,
+          "valid_rows": 31321
+        },
+        "errors": {},
+        "kind": "player_boxscores",
+        "normalized_seconds60": 60,
+        "season": 2021,
+        "sha256": "bda38f2f66cb88b326cb4651e8a62e1926cbc297cd56c25eeab51617653da793"
+      },
+      {
+        "counts": {
+          "active_rows": 25894,
+          "comment_rows": 5648,
+          "non_regular": 2482,
+          "nonplaying_rows": 5648,
+          "regular_rows": 31542,
+          "valid_rows": 31542
+        },
+        "errors": {},
+        "kind": "player_boxscores",
+        "normalized_seconds60": 57,
+        "season": 2022,
+        "sha256": "59f698fb5130b276037e805183501b3a54732dd14583bedfb2eec42d0705bb0f"
+      },
+      {
+        "counts": {
+          "active_rows": 26401,
+          "comment_rows": 5983,
+          "non_regular": 2458,
+          "nonplaying_rows": 5984,
+          "regular_rows": 32385,
+          "valid_rows": 32385
+        },
+        "errors": {},
+        "kind": "player_boxscores",
+        "normalized_seconds60": 65,
+        "season": 2023,
+        "sha256": "fd77145e9a05b0564a7cc008f9fe9d3850be93cbc55ababf33c4bbd05a1a2338"
+      },
+      {
+        "counts": {
+          "active_rows": 26306,
+          "comment_rows": 6209,
+          "non_regular": 2599,
+          "nonplaying_rows": 6209,
+          "regular_rows": 32515,
+          "valid_rows": 32515
+        },
+        "errors": {},
+        "kind": "player_boxscores",
+        "normalized_seconds60": 50,
+        "season": 2024,
+        "sha256": "414480718d58be6eb88db2c642d3d6469ee3be6320eb3bec3631667c7ded966d"
+      },
+      {
+        "counts": {
+          "active_rows": 26651,
+          "comment_rows": 5528,
+          "non_regular": 2607,
+          "nonplaying_rows": 5528,
+          "regular_rows": 32179,
+          "valid_rows": 32179
+        },
+        "errors": {},
+        "kind": "player_boxscores",
+        "normalized_seconds60": 77,
+        "season": 2025,
+        "sha256": "a0b280ebb0c955e501c0e6feab3f6d726bd9f1b7c2d13f5b5c0746049459132e"
+      }
+    ],
+    "pm_adjudication": {
+      "pm_disputed_reviewed": 37,
+      "pm_official_agrees_box": 14,
+      "pm_official_agrees_log": 23,
+      "pm_official_neither": 0
+    },
+    "pm_disputed_games": [
+      "0022200085",
+      "0022201045",
+      "0022400726",
+      "0022400771",
+      "0022400827",
+      "0022400834",
+      "0022400883",
+      "0022400896",
+      "0022401080",
+      "0022401086",
+      "0022500393"
+    ],
+    "pm_disputed_rows": 37,
+    "pm_extra_refs": [
+      {
+        "counts": {
+          "identity_matched": 21,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 294,
+          "non_pm_fields_matched": 294,
+          "official_lines": 21,
+          "pm_disputed_reviewed": 6,
+          "pm_official_agrees_box": 0,
+          "pm_official_agrees_log": 6,
+          "pm_official_neither": 0,
+          "seconds_exact": 19,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 21,
+          "source_lines": 21
+        },
+        "extra_pm_review": true,
+        "field_differences": {
+          "plus_minus": 6
+        },
+        "id": "0022200085",
+        "pdf_sha256": "aa73ff3aa162931cc59432c6f235ae77780e1e7eaa50043c6a567f3714a0de25",
+        "source_url": "https://statsdmz.nba.com/pdfs/20221029/20221029_ATLMIL.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 22,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 308,
+          "non_pm_fields_matched": 308,
+          "official_lines": 22,
+          "pm_disputed_reviewed": 10,
+          "pm_official_agrees_box": 0,
+          "pm_official_agrees_log": 10,
+          "pm_official_neither": 0,
+          "seconds_exact": 22,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 22,
+          "source_lines": 22
+        },
+        "extra_pm_review": true,
+        "field_differences": {
+          "plus_minus": 10
+        },
+        "id": "0022201045",
+        "pdf_sha256": "2e11482f596fcbbd9c36316d5f09198d04455bfcdcaf86ce6ae80472791936f3",
+        "source_url": "https://statsdmz.nba.com/pdfs/20230316/20230316_INDMIL.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 24,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 336,
+          "non_pm_fields_matched": 336,
+          "official_lines": 24,
+          "pm_disputed_reviewed": 2,
+          "pm_official_agrees_box": 2,
+          "pm_official_agrees_log": 0,
+          "pm_official_neither": 0,
+          "seconds_exact": 16,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 24,
+          "source_lines": 24
+        },
+        "extra_pm_review": true,
+        "field_differences": {},
+        "id": "0022400726",
+        "pdf_sha256": "3461429ea2a9ed2197ab2a11d07687fd87f57b9e8383d58c8534e072e0f17d61",
+        "source_url": "https://statsdmz.nba.com/pdfs/20250205/20250205_NOPDEN.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 21,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 294,
+          "non_pm_fields_matched": 294,
+          "official_lines": 21,
+          "pm_disputed_reviewed": 2,
+          "pm_official_agrees_box": 2,
+          "pm_official_agrees_log": 0,
+          "pm_official_neither": 0,
+          "seconds_exact": 15,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 21,
+          "source_lines": 21
+        },
+        "extra_pm_review": true,
+        "field_differences": {},
+        "id": "0022400771",
+        "pdf_sha256": "e8b5c9b9dc74d3966e2b667ae91caabec98eef75ae6028b7faf1c9d3ea0822fc",
+        "source_url": "https://statsdmz.nba.com/pdfs/20250212/20250212_INDWAS.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 19,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 266,
+          "non_pm_fields_matched": 266,
+          "official_lines": 19,
+          "pm_disputed_reviewed": 2,
+          "pm_official_agrees_box": 0,
+          "pm_official_agrees_log": 2,
+          "pm_official_neither": 0,
+          "seconds_exact": 18,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 19,
+          "source_lines": 19
+        },
+        "extra_pm_review": true,
+        "field_differences": {
+          "plus_minus": 2
+        },
+        "id": "0022400827",
+        "pdf_sha256": "0e4eee6e0508daa78515ed7c3169b4a7e53e5c53314a9559f8bc5f6f059919d9",
+        "source_url": "https://statsdmz.nba.com/pdfs/20250224/20250224_PORUTA.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 23,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 322,
+          "non_pm_fields_matched": 322,
+          "official_lines": 23,
+          "pm_disputed_reviewed": 4,
+          "pm_official_agrees_box": 0,
+          "pm_official_agrees_log": 4,
+          "pm_official_neither": 0,
+          "seconds_exact": 23,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 23,
+          "source_lines": 23
+        },
+        "extra_pm_review": true,
+        "field_differences": {
+          "plus_minus": 4
+        },
+        "id": "0022400834",
+        "pdf_sha256": "50e3b2ae7fa09f2ac22b5b4fe7c0b8a3848bee8a1d5a7dcb174c8d40b92bffae",
+        "source_url": "https://statsdmz.nba.com/pdfs/20250225/20250225_CHAGSW.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 20,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 280,
+          "non_pm_fields_matched": 280,
+          "official_lines": 20,
+          "pm_disputed_reviewed": 2,
+          "pm_official_agrees_box": 2,
+          "pm_official_agrees_log": 0,
+          "pm_official_neither": 0,
+          "seconds_exact": 20,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 20,
+          "source_lines": 20
+        },
+        "extra_pm_review": true,
+        "field_differences": {},
+        "id": "0022400883",
+        "pdf_sha256": "00b2a72b868ad5865b8334f499df6d6da8cfa682f81724fb0a412962d6a6249f",
+        "source_url": "https://statsdmz.nba.com/pdfs/20250304/20250304_TORORL.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 18,
+          "max_seconds_delta": 1,
+          "non_pm_fields_checked": 252,
+          "non_pm_fields_matched": 252,
+          "official_lines": 18,
+          "pm_disputed_reviewed": 1,
+          "pm_official_agrees_box": 0,
+          "pm_official_agrees_log": 1,
+          "pm_official_neither": 0,
+          "seconds_exact": 8,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 18,
+          "source_lines": 18
+        },
+        "extra_pm_review": true,
+        "field_differences": {
+          "plus_minus": 1
+        },
+        "id": "0022400896",
+        "pdf_sha256": "88f9b178beb01a8bae3a4f73afb48532ad42f04a9fa6f236006869397adf8da5",
+        "source_url": "https://statsdmz.nba.com/pdfs/20250305/20250305_SACDEN.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 17,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 238,
+          "non_pm_fields_matched": 238,
+          "official_lines": 17,
+          "pm_disputed_reviewed": 2,
+          "pm_official_agrees_box": 2,
+          "pm_official_agrees_log": 0,
+          "pm_official_neither": 0,
+          "seconds_exact": 17,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 17,
+          "source_lines": 17
+        },
+        "extra_pm_review": true,
+        "field_differences": {},
+        "id": "0022401080",
+        "pdf_sha256": "a695929b1087e78b110e11e385f72f28397153b61a58d173cb3293db9396ee77",
+        "source_url": "https://statsdmz.nba.com/pdfs/20250329/20250329_BOSSAS.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 25,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 350,
+          "non_pm_fields_matched": 350,
+          "official_lines": 25,
+          "pm_disputed_reviewed": 4,
+          "pm_official_agrees_box": 4,
+          "pm_official_agrees_log": 0,
+          "pm_official_neither": 0,
+          "seconds_exact": 25,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 25,
+          "source_lines": 25
+        },
+        "extra_pm_review": true,
+        "field_differences": {},
+        "id": "0022401086",
+        "pdf_sha256": "aef380063ead1da1c56c461f408940238192e333119d2f73e3fe81758fff2fde",
+        "source_url": "https://statsdmz.nba.com/pdfs/20250330/20250330_GSWSAS.pdf",
+        "status": "match_training_fields"
+      },
+      {
+        "counts": {
+          "identity_matched": 21,
+          "max_seconds_delta": 0,
+          "non_pm_fields_checked": 294,
+          "non_pm_fields_matched": 294,
+          "official_lines": 21,
+          "pm_disputed_reviewed": 2,
+          "pm_official_agrees_box": 2,
+          "pm_official_agrees_log": 0,
+          "pm_official_neither": 0,
+          "seconds_exact": 21,
+          "seconds_gt_1": 0,
+          "seconds_within_1": 21,
+          "source_lines": 21
+        },
+        "extra_pm_review": true,
+        "field_differences": {},
+        "id": "0022500393",
+        "pdf_sha256": "5a0dc58764ca065e0203a9f537ff3f23a699e00a4fc605a105735694f1a38ab0",
+        "source_url": "https://statsdmz.nba.com/pdfs/20251220/20251220_ORLUTA.pdf",
+        "status": "match_training_fields"
+      }
+    ],
+    "quality": {
+      "by_season": {
+        "2022": {
+          "active_player_id_set_diff": 1,
+          "individual_plus_minus": 16
+        },
+        "2024": {
+          "individual_plus_minus": 19
+        },
+        "2025": {
+          "individual_plus_minus": 2
+        }
+      },
+      "counts": {
+        "box_active_rows": 131291,
+        "box_team_coverage": 12300,
+        "box_team_fields_checked": 110700,
+        "box_team_fields_matched": 110700,
+        "box_team_minutes_checked": 12300,
+        "box_team_minutes_within_1s_per_row": 12300,
+        "cross_source_player_counts_checked": 1969365,
+        "cross_source_player_counts_matched": 1969328,
+        "log_active_rows": 131292,
+        "log_team_coverage": 12300,
+        "log_team_fields_checked": 110700,
+        "log_team_fields_matched": 110700,
+        "log_team_minutes_rounding_bound": 12300,
+        "paired_active_rows": 131291,
+        "team_games": 12300
+      },
+      "example_game_ids": {
+        "active_player_id_set_diff": [
+          {
+            "id": "0022200140",
+            "team": "LAL"
+          }
+        ],
+        "individual_plus_minus": [
+          {
+            "id": "0022200085",
+            "team": "ATL"
+          },
+          {
+            "id": "0022200085",
+            "team": "ATL"
+          },
+          {
+            "id": "0022200085",
+            "team": "ATL"
+          },
+          {
+            "id": "0022200085",
+            "team": "ATL"
+          },
+          {
+            "id": "0022200085",
+            "team": "ATL"
+          },
+          {
+            "id": "0022200085",
+            "team": "ATL"
+          },
+          {
+            "id": "0022201045",
+            "team": "MIL"
+          },
+          {
+            "id": "0022201045",
+            "team": "MIL"
+          },
+          {
+            "id": "0022201045",
+            "team": "MIL"
+          },
+          {
+            "id": "0022201045",
+            "team": "MIL"
+          }
+        ]
+      },
+      "mismatches": {
+        "active_player_id_set_diff": 1,
+        "individual_plus_minus": 37
+      }
+    },
+    "raw_rows_persisted": 0,
+    "status": "player_admission_blocked",
+    "training": {
+      "reason": "Training requires completed named audit; PM excluded regardless of adjudication.",
+      "status": "blocked"
+    }
+  },
+  "player_scope_sha256": "17223697c2a5c21b503c98f0837c701718458b0f036ad0056ca95b38c07b22ba",
+  "post_overlay_quality": {
+    "coverage": {
+      "2021": {
+        "complete": false,
+        "max_team_games": 82,
+        "min_team_games": 81,
+        "overtime_games": 58,
+        "teams": 30,
+        "valid_games": 1229
+      },
+      "2022": {
+        "complete": true,
+        "max_team_games": 82,
+        "min_team_games": 82,
+        "overtime_games": 79,
+        "teams": 30,
+        "valid_games": 1230
+      },
+      "2023": {
+        "complete": true,
+        "max_team_games": 82,
+        "min_team_games": 82,
+        "overtime_games": 59,
+        "teams": 30,
+        "valid_games": 1230
+      },
+      "2024": {
+        "complete": false,
+        "max_team_games": 82,
+        "min_team_games": 81,
+        "overtime_games": 60,
+        "teams": 30,
+        "valid_games": 1229
+      },
+      "2025": {
+        "complete": true,
+        "max_team_games": 82,
+        "min_team_games": 82,
+        "overtime_games": 54,
+        "teams": 30,
+        "valid_games": 1230
+      }
+    },
+    "errors": {
+      "Unreconciled possession estimates": 2
+    },
+    "input_games": 6150,
+    "passed": false,
+    "valid_games": 6148
+  },
+  "production_active": false,
+  "raw_digest": "ec102f45af032f64f0b4a21b93e59fc7c3bf301e5263d224c0a245aae33ef3ee",
+  "raw_games": 6150,
+  "raw_rows_persisted": 0,
+  "sample_sha256": "b30e5d0ffd453433d9bc20c48e905a483d746cb1c5be0a0e0238113bf3a98001",
+  "schedule_parent_sha256": "ea4cc3d715c8b7f1b72a35b615ba780a5f5586cb610339abec2034d1f82e7e3b",
+  "scope_id": "sdv-fixed-five-seasons-advanced-audit-v1868",
+  "statistical_gate": {
+    "arithmetic_pass_except_two": true,
+    "corrected_sample_matches": 60,
+    "exception_evidence_ok": true
+  },
+  "status": "player_admission_blocked",
+  "training": {
+    "status": "blocked"
+  },
+  "venue_additional_neutral": [],
+  "venue_archive_attribution": "NBA.com official schedule facts via SportsDataverse / hoopR NBA Stats raw archive (CC BY 4.0 publisher notice); fixed five completed seasons; transformed to game identity and venue labels only.",
+  "venue_archive_commit": "02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a",
+  "venue_archive_scope": "sdv-five-season-venue-archive-v187",
+  "venue_checks": [
+    {
+      "bytes": 4066743,
+      "excluded_non_regular_rows": 163,
+      "extra_ids": [],
+      "git_blob_sha1": "54ee928b87be64459644e340b3fbb0174d3de921",
+      "identity_conflicts": [],
+      "invalid_rows": [],
+      "matched": 1230,
+      "missing_ids": [],
+      "neutral_ids": [],
+      "regular_rows": 1230,
+      "retrieved_at_utc": "2026-11-25T18:44:32.071532Z",
+      "season": 2021,
+      "sha256": "84eda5a111af54fcd29f6abeb44fe8b75b849a3d23191951a3e11a9e05ab264d",
+      "status": "matched",
+      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/scheduleleaguev2/2022.json"
+    },
+    {
+      "bytes": 4074771,
+      "excluded_non_regular_rows": 164,
+      "extra_ids": [],
+      "git_blob_sha1": "94608b19cb29ba9d830dd15844538f668e5480db",
+      "identity_conflicts": [],
+      "invalid_rows": [],
+      "matched": 1230,
+      "missing_ids": [],
+      "neutral_ids": [],
+      "regular_rows": 1230,
+      "retrieved_at_utc": "2026-11-25T18:44:32.178840Z",
+      "season": 2022,
+      "sha256": "6c0baed9b4c8904aa16422df794d4d549849e8765794347f49b76193c890cb69",
+      "status": "matched",
+      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/scheduleleaguev2/2023.json"
+    },
+    {
+      "bytes": 4661172,
+      "excluded_non_regular_rows": 166,
+      "extra_ids": [],
+      "git_blob_sha1": "2eb81dad44ea250fb6ffd92009858f2caf276c30",
+      "identity_conflicts": [],
+      "invalid_rows": [],
+      "matched": 1230,
+      "missing_ids": [],
+      "neutral_ids": [],
+      "regular_rows": 1230,
+      "retrieved_at_utc": "2026-11-25T18:44:32.262770Z",
+      "season": 2023,
+      "sha256": "fe6bf5f335c271bfdcc6b58ac12930232921c2bcd0276ee756246119f5218d1f",
+      "status": "matched",
+      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/scheduleleaguev2/2024.json"
+    },
+    {
+      "bytes": 4555545,
+      "excluded_non_regular_rows": 170,
+      "extra_ids": [],
+      "git_blob_sha1": "6be4b946426329c58b140bff02b59b7801387a9f",
+      "identity_conflicts": [],
+      "invalid_rows": [],
+      "matched": 1230,
+      "missing_ids": [],
+      "neutral_ids": [
+        "0022400147",
+        "0022400621",
+        "0022400633",
+        "0022401229",
+        "0022401230"
+      ],
+      "regular_rows": 1230,
+      "retrieved_at_utc": "2026-11-25T18:44:32.381844Z",
+      "season": 2024,
+      "sha256": "d7e2afbca404b368920a77878edf652b49ac2a1fcf1f589f187da3977d20b8de",
+      "status": "matched",
+      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/scheduleleaguev2/2025.json"
+    },
+    {
+      "bytes": 4770257,
+      "excluded_non_regular_rows": 170,
+      "extra_ids": [],
+      "git_blob_sha1": "2d2d1d00128afa422171b5ec711706ff81e79dea",
+      "identity_conflicts": [],
+      "invalid_rows": [],
+      "matched": 1230,
+      "missing_ids": [],
+      "neutral_ids": [
+        "0022500147",
+        "0022500578",
+        "0022500602",
+        "0022501229",
+        "0022501230"
+      ],
+      "regular_rows": 1230,
+      "retrieved_at_utc": "2026-11-25T18:44:32.669761Z",
+      "season": 2025,
+      "sha256": "b0a0bdcad7eefb7b240fc51be20776caf588191eab335b89f78114e55320d210",
+      "status": "matched",
+      "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/scheduleleaguev2/2026.json"
+    }
+  ],
+  "venue_gate_passed": true,
+  "venue_known_neutral_missing": [],
+  "venue_label_reconciliation": {
+    "additional_neutral": [],
+    "archive_neutral_count": 10,
+    "arena_market_counts": [
+      {
+        "arena": "State Farm Arena",
+        "city": "Atlanta",
+        "designated_home": "ATL",
+        "n": 204,
+        "neutral": false
+      },
+      {
+        "arena": "Barclays Center",
+        "city": "Brooklyn",
+        "designated_home": "BKN",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "TD Garden",
+        "city": "Boston",
+        "designated_home": "BOS",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Spectrum Center",
+        "city": "Charlotte",
+        "designated_home": "CHA",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "United Center",
+        "city": "Chicago",
+        "designated_home": "CHI",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Rocket Arena",
+        "city": "Cleveland",
+        "designated_home": "CLE",
+        "n": 53,
+        "neutral": false
+      },
+      {
+        "arena": "Rocket Mortgage FieldHouse",
+        "city": "Cleveland",
+        "designated_home": "CLE",
+        "n": 151,
+        "neutral": false
+      },
+      {
+        "arena": "Accor Arena",
+        "city": "Paris",
+        "designated_home": "CLE",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "American Airlines Center",
+        "city": "Dallas",
+        "designated_home": "DAL",
+        "n": 204,
+        "neutral": false
+      },
+      {
+        "arena": "Ball Arena",
+        "city": "Denver",
+        "designated_home": "DEN",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Little Caesars Arena",
+        "city": "Detroit",
+        "designated_home": "DET",
+        "n": 202,
+        "neutral": false
+      },
+      {
+        "arena": "Arena CDMX",
+        "city": "Mexico City",
+        "designated_home": "DET",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "Accor Arena",
+        "city": "Paris",
+        "designated_home": "DET",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "Chase Center",
+        "city": "San Francisco",
+        "designated_home": "GSW",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Toyota Center",
+        "city": "Houston",
+        "designated_home": "HOU",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Gainbridge Fieldhouse",
+        "city": "Indianapolis",
+        "designated_home": "IND",
+        "n": 204,
+        "neutral": false
+      },
+      {
+        "arena": "Accor Arena",
+        "city": "Paris",
+        "designated_home": "IND",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "Intuit Dome",
+        "city": "Inglewood",
+        "designated_home": "LAC",
+        "n": 82,
+        "neutral": false
+      },
+      {
+        "arena": "Crypto.com Arena",
+        "city": "Los Angeles",
+        "designated_home": "LAC",
+        "n": 103,
+        "neutral": false
+      },
+      {
+        "arena": "STAPLES Center",
+        "city": "Los Angeles",
+        "designated_home": "LAC",
+        "n": 20,
+        "neutral": false
+      },
+      {
+        "arena": "T-Mobile Arena",
+        "city": "Las Vegas",
+        "designated_home": "LAL",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "Crypto.com Arena",
+        "city": "Los Angeles",
+        "designated_home": "LAL",
+        "n": 186,
+        "neutral": false
+      },
+      {
+        "arena": "STAPLES Center",
+        "city": "Los Angeles",
+        "designated_home": "LAL",
+        "n": 19,
+        "neutral": false
+      },
+      {
+        "arena": "The O2 Arena",
+        "city": "London",
+        "designated_home": "MEM",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "FedExForum",
+        "city": "Memphis",
+        "designated_home": "MEM",
+        "n": 204,
+        "neutral": false
+      },
+      {
+        "arena": "FTX Arena",
+        "city": "Miami",
+        "designated_home": "MIA",
+        "n": 63,
+        "neutral": false
+      },
+      {
+        "arena": "Kaseya Center",
+        "city": "Miami",
+        "designated_home": "MIA",
+        "n": 124,
+        "neutral": false
+      },
+      {
+        "arena": "Miami-Dade Arena",
+        "city": "Miami",
+        "designated_home": "MIA",
+        "n": 18,
+        "neutral": false
+      },
+      {
+        "arena": "T-Mobile Arena",
+        "city": "Las Vegas",
+        "designated_home": "MIL",
+        "n": 2,
+        "neutral": true
+      },
+      {
+        "arena": "Fiserv Forum",
+        "city": "Milwaukee",
+        "designated_home": "MIL",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Target Center",
+        "city": "Minneapolis",
+        "designated_home": "MIN",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Smoothie King Center",
+        "city": "New Orleans",
+        "designated_home": "NOP",
+        "n": 204,
+        "neutral": false
+      },
+      {
+        "arena": "Madison Square Garden",
+        "city": "New York",
+        "designated_home": "NYK",
+        "n": 204,
+        "neutral": false
+      },
+      {
+        "arena": "T-Mobile Arena",
+        "city": "Las Vegas",
+        "designated_home": "OKC",
+        "n": 2,
+        "neutral": true
+      },
+      {
+        "arena": "Paycom Center",
+        "city": "Oklahoma City",
+        "designated_home": "OKC",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Uber Arena",
+        "city": "Berlin",
+        "designated_home": "ORL",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "T-Mobile Arena",
+        "city": "Las Vegas",
+        "designated_home": "ORL",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "Arena CDMX",
+        "city": "Mexico City",
+        "designated_home": "ORL",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "Amway Center",
+        "city": "Orlando",
+        "designated_home": "ORL",
+        "n": 94,
+        "neutral": false
+      },
+      {
+        "arena": "Kia Center",
+        "city": "Orlando",
+        "designated_home": "ORL",
+        "n": 109,
+        "neutral": false
+      },
+      {
+        "arena": "Wells Fargo Center",
+        "city": "Philadelphia",
+        "designated_home": "PHI",
+        "n": 164,
+        "neutral": false
+      },
+      {
+        "arena": "Xfinity Mobile Arena",
+        "city": "Philadelphia",
+        "designated_home": "PHI",
+        "n": 41,
+        "neutral": false
+      },
+      {
+        "arena": "Footprint Center",
+        "city": "Phoenix",
+        "designated_home": "PHX",
+        "n": 150,
+        "neutral": false
+      },
+      {
+        "arena": "Mortgage Matchup Center",
+        "city": "Phoenix",
+        "designated_home": "PHX",
+        "n": 41,
+        "neutral": false
+      },
+      {
+        "arena": "PHX Arena",
+        "city": "Phoenix",
+        "designated_home": "PHX",
+        "n": 14,
+        "neutral": false
+      },
+      {
+        "arena": "Moda Center",
+        "city": "Portland",
+        "designated_home": "POR",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Golden 1 Center",
+        "city": "Sacramento",
+        "designated_home": "SAC",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Moody Center",
+        "city": "Austin",
+        "designated_home": "SAS",
+        "n": 8,
+        "neutral": false
+      },
+      {
+        "arena": "Mexico City Arena",
+        "city": "Mexico City, Mexico",
+        "designated_home": "SAS",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "Accor Arena",
+        "city": "Paris",
+        "designated_home": "SAS",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "AT&T Center",
+        "city": "San Antonio",
+        "designated_home": "SAS",
+        "n": 78,
+        "neutral": false
+      },
+      {
+        "arena": "Alamodome",
+        "city": "San Antonio",
+        "designated_home": "SAS",
+        "n": 1,
+        "neutral": false
+      },
+      {
+        "arena": "Frost Bank Center",
+        "city": "San Antonio",
+        "designated_home": "SAS",
+        "n": 115,
+        "neutral": false
+      },
+      {
+        "arena": "Scotiabank Arena",
+        "city": "Toronto",
+        "designated_home": "TOR",
+        "n": 205,
+        "neutral": false
+      },
+      {
+        "arena": "Delta Center",
+        "city": "Salt Lake City",
+        "designated_home": "UTA",
+        "n": 123,
+        "neutral": false
+      },
+      {
+        "arena": "Vivint Arena",
+        "city": "Salt Lake City",
+        "designated_home": "UTA",
+        "n": 82,
+        "neutral": false
+      },
+      {
+        "arena": "Arena CDMX",
+        "city": "Mexico City",
+        "designated_home": "WAS",
+        "n": 1,
+        "neutral": true
+      },
+      {
+        "arena": "Capital One Arena",
+        "city": "Washington",
+        "designated_home": "WAS",
+        "n": 204,
+        "neutral": false
+      }
+    ],
+    "corrected_neutral_count": 16,
+    "label_overrides": [
+      {
+        "city": "Mexico City, Mexico",
+        "id": "0022200439",
+        "official_announcement": "https://www.nba.com/news/nba-unveils-2022-23-regular-season-schedule",
+        "original_flag": false,
+        "pdf_sha256": "c4da1e59136d0929d0d6aed5b7bcc8675edf34f89a066e1687c8eef207c5f365",
+        "pdf_url": "https://statsdmz.nba.com/pdfs/20221217/20221217_MIASAS.pdf",
+        "research_flag": true
+      },
+      {
+        "city": "Paris",
+        "id": "0022200678",
+        "official_announcement": "https://www.nba.com/news/nba-unveils-2022-23-regular-season-schedule",
+        "original_flag": false,
+        "pdf_sha256": "1b405c1936780516440d1ae957ecc6e1bfa6e0ae7e4a4ec024bf5018a5ac0895",
+        "pdf_url": "https://statsdmz.nba.com/pdfs/20230119/20230119_CHIDET.pdf",
+        "research_flag": true
+      },
+      {
+        "city": "Mexico City",
+        "id": "0022300172",
+        "official_announcement": "https://pr.nba.com/atlanta-hawks-and-orlando-magic-to-play-in-regular-season-game-in-mexico-city-on-nov-9/",
+        "original_flag": false,
+        "pdf_sha256": "293f1ee8ea7bee990abcdcb7b25a3841fb9f8b750248181a820f2d125ffa7e84",
+        "pdf_url": "https://statsdmz.nba.com/pdfs/20231109/20231109_ATLORL.pdf",
+        "research_flag": true
+      },
+      {
+        "city": "Paris",
+        "id": "0022300527",
+        "official_announcement": "https://pr.nba.com/paris-game-2024-nets-cavaliers/",
+        "original_flag": false,
+        "pdf_sha256": "c5bd39a36270c11e44486daca5fb812debe2c721d6226f8b54148aceed6a2426",
+        "pdf_url": "https://statsdmz.nba.com/pdfs/20240111/20240111_BKNCLE.pdf",
+        "research_flag": true
+      },
+      {
+        "city": "Las Vegas",
+        "id": "0022301229",
+        "official_announcement": "https://www.nba.com/news/2023-nba-in-season-tournament-tracker",
+        "original_flag": false,
+        "pdf_sha256": "8de05c23e84779ef1c964dad190ee43513c9762f6eba0f430d326af36a54f6b5",
+        "pdf_url": "https://statsdmz.nba.com/pdfs/20231207/20231207_INDMIL.pdf",
+        "research_flag": true
+      },
+      {
+        "city": "Las Vegas",
+        "id": "0022301230",
+        "official_announcement": "https://www.nba.com/news/2023-nba-in-season-tournament-tracker",
+        "original_flag": false,
+        "pdf_sha256": "24109854fe15eb8bea053e55b268bbc8477b2c10d13a24eee7c0d55ed8334e79",
+        "pdf_url": "https://statsdmz.nba.com/pdfs/20231207/20231207_NOPLAL.pdf",
+        "research_flag": true
+      }
+    ],
+    "missing_expected": [],
+    "passed": true,
+    "regional_home_evidence": [
+      "https://www.nba.com/spurs/news/san-antonio-spurs-to-host-home-games-in-mexico-city-at-the-alamodome-and-in-austin",
+      "https://www.nba.com/news/spurs-victor-wembanyama-austin-community",
+      "https://pr.nba.com/2024-25-nba-regular-season-schedule/",
+      "https://www.nba.com/spurs/news/san-antonio-spurs-announce-2025-26-season-schedule"
+    ],
+    "regional_home_policy": "San Antonio Austin home series is designated regional home, not international/league-event neutral; no claim that its home effect equals ordinary arena.",
+    "unclassified": [],
+    "venue_rows_screened": 6150
+  },
+  "venue_pdf_crosscheck": {
+    "matched": 77,
+    "mismatches": [],
+    "n": 77
+  },
+  "venue_verified_games": 6150,
+  "version": "1.9.0.1"
+}

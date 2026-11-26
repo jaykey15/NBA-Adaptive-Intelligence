@@ -1,0 +1,55 @@
+{
+  "version": "1.8.4",
+  "mode": "static_exploratory_paper_research_only",
+  "source_scope": "same pinned publisher-derived consensus and score-only facts as V1.8.3; no recurring collection or raw rows retained",
+  "fit_season": 2024,
+  "evaluation_season": 2025,
+  "minimum_train": 1000,
+  "minimum_evaluation": 1000,
+  "market_hashes": {
+    "2024": "e756b4c09c3ac56070f95ad8b6de78fc1b95a1df1049825a5f329d7ce57968cc",
+    "2025": "9ff4950cd96dc97da58dd64632444e5865d39f1e02a0673533a924f895d1ecae"
+  },
+  "model": {
+    "ridge_lambda": 25,
+    "max_iter": 200,
+    "features": [
+      "intercept",
+      "market_logit",
+      "math_minus_market_logit",
+      "recent_margin_difference_scaled",
+      "recent_total_scaled",
+      "rest_difference_scaled"
+    ],
+    "baseline": "opening_probability_fixed_offset",
+    "primary": "brier",
+    "comparison": [
+      "open",
+      "calibration_only",
+      "math"
+    ],
+    "note": "2025-26 previously inspected for V1.8.3; exploratory temporal evaluation, not untouched test. No hyperparameter tuning or selection based on evaluation."
+  },
+  "paper": {
+    "initial_virtual_units": 1000,
+    "daily_exposure_cap_units": 4,
+    "per_game_cap_units": 2,
+    "synthetic_payout_discount": [
+      0,
+      0.03,
+      0.05
+    ],
+    "protocols": [
+      "market_flat",
+      "residual_flat",
+      "residual_confidence_weighted",
+      "residual_disagreement_weighted"
+    ],
+    "weight_floor": 1,
+    "weight_multiplier": 4,
+    "bootstrap_replicates": 1000,
+    "seed": 1834,
+    "note": "Fixed arbitrary research units, not stake advice. Equal total daily exposure, same residual selections across weighting arms, daily batch settlement, no compounding. Synthetic payout from no-vig consensus, not executable prices; no order, exchange or actual odds API."
+  },
+  "production_active": false
+}

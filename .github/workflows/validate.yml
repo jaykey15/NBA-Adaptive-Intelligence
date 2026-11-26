@@ -1,0 +1,29 @@
+name: Validate research archive
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/nba.py check
+      - run: python scripts/check_courtside.py
+      - name: Check immutable history and first admission time
+        if: github.event_name != 'workflow_dispatch'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export RUN_CREATED_UTC="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)"
+          test -n "$RUN_CREATED_UTC"
+          python scripts/history_guard.py "$BASE"

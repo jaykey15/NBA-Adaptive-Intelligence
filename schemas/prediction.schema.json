@@ -1,0 +1,1705 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "prediction",
+  "type": "object",
+  "properties": {
+    "game_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "source_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://[^\\s/]+",
+            "format": "uri"
+          },
+          "title": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1
+          },
+          "published_at_utc": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "Z$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "retrieved_at_utc": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$"
+          },
+          "applies_to": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1
+          },
+          "grade": {
+            "enum": [
+              "official",
+              "corroborated",
+              "single_source",
+              "synthetic"
+            ]
+          },
+          "covers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "source_id",
+          "url",
+          "title",
+          "published_at_utc",
+          "retrieved_at_utc",
+          "applies_to",
+          "grade",
+          "covers"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "missing_data": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "\\S",
+        "minLength": 1
+      }
+    },
+    "prediction_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+    },
+    "prediction_created_at_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "scheduled_tipoff_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "data_cutoff_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "model_name": {
+      "type": "string",
+      "pattern": "\\S",
+      "minLength": 1
+    },
+    "system_version": {
+      "type": "string",
+      "pattern": "\\S",
+      "minLength": 1
+    },
+    "rule_version": {
+      "type": "string",
+      "pattern": "\\S",
+      "minLength": 1
+    },
+    "home_team": {
+      "enum": [
+        "ATL",
+        "BOS",
+        "BKN",
+        "CHA",
+        "CHI",
+        "CLE",
+        "DAL",
+        "DEN",
+        "DET",
+        "GSW",
+        "HOU",
+        "IND",
+        "LAC",
+        "LAL",
+        "MEM",
+        "MIA",
+        "MIL",
+        "MIN",
+        "NOP",
+        "NYK",
+        "OKC",
+        "ORL",
+        "PHI",
+        "PHX",
+        "POR",
+        "SAC",
+        "SAS",
+        "TOR",
+        "UTA",
+        "WAS"
+      ]
+    },
+    "away_team": {
+      "enum": [
+        "ATL",
+        "BOS",
+        "BKN",
+        "CHA",
+        "CHI",
+        "CLE",
+        "DAL",
+        "DEN",
+        "DET",
+        "GSW",
+        "HOU",
+        "IND",
+        "LAC",
+        "LAL",
+        "MEM",
+        "MIA",
+        "MIL",
+        "MIN",
+        "NOP",
+        "NYK",
+        "OKC",
+        "ORL",
+        "PHI",
+        "PHX",
+        "POR",
+        "SAC",
+        "SAS",
+        "TOR",
+        "UTA",
+        "WAS"
+      ]
+    },
+    "venue": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "injury_status": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "team": {
+                "enum": [
+                  "ATL",
+                  "BOS",
+                  "BKN",
+                  "CHA",
+                  "CHI",
+                  "CLE",
+                  "DAL",
+                  "DEN",
+                  "DET",
+                  "GSW",
+                  "HOU",
+                  "IND",
+                  "LAC",
+                  "LAL",
+                  "MEM",
+                  "MIA",
+                  "MIL",
+                  "MIN",
+                  "NOP",
+                  "NYK",
+                  "OKC",
+                  "ORL",
+                  "PHI",
+                  "PHX",
+                  "POR",
+                  "SAC",
+                  "SAS",
+                  "TOR",
+                  "UTA",
+                  "WAS"
+                ]
+              },
+              "player": {
+                "type": "string",
+                "pattern": "\\S",
+                "minLength": 1
+              },
+              "status": {
+                "enum": [
+                  "out",
+                  "doubtful",
+                  "questionable",
+                  "probable",
+                  "available",
+                  "limited"
+                ]
+              },
+              "functional_impact": {
+                "type": "string",
+                "pattern": "\\S",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "team",
+              "player",
+              "status",
+              "functional_impact"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "projected_lineups": {
+      "type": "object",
+      "properties": {
+        "home": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "starters": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "minLength": 1
+                  },
+                  "minItems": 5,
+                  "maxItems": 5,
+                  "uniqueItems": true
+                },
+                "rotation": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "player": {
+                        "type": "string",
+                        "pattern": "\\S",
+                        "minLength": 1
+                      },
+                      "minutes": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "role": {
+                        "type": "string",
+                        "pattern": "\\S",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "player",
+                      "minutes",
+                      "role"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "starters",
+                "rotation"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "away": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "starters": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "minLength": 1
+                  },
+                  "minItems": 5,
+                  "maxItems": 5,
+                  "uniqueItems": true
+                },
+                "rotation": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "player": {
+                        "type": "string",
+                        "pattern": "\\S",
+                        "minLength": 1
+                      },
+                      "minutes": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "role": {
+                        "type": "string",
+                        "pattern": "\\S",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "player",
+                      "minutes",
+                      "role"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "starters",
+                "rotation"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "home",
+        "away"
+      ],
+      "additionalProperties": false
+    },
+    "team_form": {
+      "type": "object",
+      "properties": {
+        "home": {
+          "type": "object",
+          "properties": {
+            "season": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "off_rating": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "def_rating": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "net_rating": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "pace": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "rebound_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "turnover_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "three_pct": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "paint_points": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "free_throw_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "off_rating",
+                    "def_rating",
+                    "net_rating",
+                    "pace",
+                    "rebound_rate",
+                    "turnover_rate",
+                    "three_pct",
+                    "paint_points",
+                    "free_throw_rate"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "last10": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "off_rating": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "def_rating": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "net_rating": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "pace": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "rebound_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "turnover_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "three_pct": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "paint_points": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "free_throw_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "off_rating",
+                    "def_rating",
+                    "net_rating",
+                    "pace",
+                    "rebound_rate",
+                    "turnover_rate",
+                    "three_pct",
+                    "paint_points",
+                    "free_throw_rate"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "last5": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "off_rating": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "def_rating": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "net_rating": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "pace": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "rebound_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "turnover_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "three_pct": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "paint_points": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "free_throw_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "off_rating",
+                    "def_rating",
+                    "net_rating",
+                    "pace",
+                    "rebound_rate",
+                    "turnover_rate",
+                    "three_pct",
+                    "paint_points",
+                    "free_throw_rate"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "season",
+            "last10",
+            "last5"
+          ],
+          "additionalProperties": false
+        },
+        "away": {
+          "type": "object",
+          "properties": {
+            "season": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "off_rating": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "def_rating": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "net_rating": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "pace": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "rebound_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "turnover_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "three_pct": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "paint_points": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "free_throw_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "off_rating",
+                    "def_rating",
+                    "net_rating",
+                    "pace",
+                    "rebound_rate",
+                    "turnover_rate",
+                    "three_pct",
+                    "paint_points",
+                    "free_throw_rate"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "last10": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "off_rating": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "def_rating": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "net_rating": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "pace": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "rebound_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "turnover_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "three_pct": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "paint_points": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "free_throw_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "off_rating",
+                    "def_rating",
+                    "net_rating",
+                    "pace",
+                    "rebound_rate",
+                    "turnover_rate",
+                    "three_pct",
+                    "paint_points",
+                    "free_throw_rate"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "last5": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "off_rating": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "def_rating": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "net_rating": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "pace": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "rebound_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "turnover_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "three_pct": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "paint_points": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "free_throw_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "off_rating",
+                    "def_rating",
+                    "net_rating",
+                    "pace",
+                    "rebound_rate",
+                    "turnover_rate",
+                    "three_pct",
+                    "paint_points",
+                    "free_throw_rate"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "season",
+            "last10",
+            "last5"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "home",
+        "away"
+      ],
+      "additionalProperties": false
+    },
+    "schedule_context": {
+      "type": "object",
+      "properties": {
+        "home": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "away": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "home",
+        "away"
+      ],
+      "additionalProperties": false
+    },
+    "data_quality": {
+      "type": "string",
+      "pattern": "\\S",
+      "minLength": 1
+    },
+    "home_win_probability": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "away_win_probability": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "probability_method": {
+      "type": "string",
+      "pattern": "\\S",
+      "minLength": 1
+    },
+    "projected_home_score": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "projected_away_score": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "projected_total": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "projected_margin": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "score_intervals": {
+      "type": "object",
+      "properties": {
+        "home": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "away": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "home",
+        "away"
+      ],
+      "additionalProperties": false
+    },
+    "player_projections": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "team": {
+                "enum": [
+                  "ATL",
+                  "BOS",
+                  "BKN",
+                  "CHA",
+                  "CHI",
+                  "CLE",
+                  "DAL",
+                  "DEN",
+                  "DET",
+                  "GSW",
+                  "HOU",
+                  "IND",
+                  "LAC",
+                  "LAL",
+                  "MEM",
+                  "MIA",
+                  "MIL",
+                  "MIN",
+                  "NOP",
+                  "NYK",
+                  "OKC",
+                  "ORL",
+                  "PHI",
+                  "PHX",
+                  "POR",
+                  "SAC",
+                  "SAS",
+                  "TOR",
+                  "UTA",
+                  "WAS"
+                ]
+              },
+              "player": {
+                "type": "string",
+                "pattern": "\\S",
+                "minLength": 1
+              },
+              "points": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "rebounds": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "assists": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "minutes": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "team",
+              "player",
+              "points",
+              "rebounds",
+              "assists",
+              "minutes"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "quarter_projections": {
+      "type": "object",
+      "properties": {
+        "Q1": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "Q2": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "Q3": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "Q4": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "additionalProperties": false
+    },
+    "key_matchup_hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+          },
+          "claim": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1
+          },
+          "test": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "claim",
+          "test"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "pressure_test_scenarios": {
+      "type": "object",
+      "properties": {
+        "availability": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1
+        },
+        "rebounding": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1
+        },
+        "perimeter": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1
+        },
+        "pace_turnovers": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1
+        },
+        "fatigue_rotation": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1
+        },
+        "late_game": {
+          "type": "string",
+          "pattern": "\\S",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "availability",
+        "rebounding",
+        "perimeter",
+        "pace_turnovers",
+        "fatigue_rotation",
+        "late_game"
+      ],
+      "additionalProperties": false
+    },
+    "market_snapshot": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "observed_at_utc": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "minLength": 1
+            },
+            "home_probability": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "observed_at_utc",
+            "description",
+            "home_probability"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "primary_risk_factors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "confidence_level": {
+      "enum": [
+        "low",
+        "moderate",
+        "high"
+      ]
+    },
+    "analysis_markdown": {
+      "type": "string",
+      "pattern": "\\S",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "game_id",
+    "synthetic",
+    "source_references",
+    "missing_data",
+    "prediction_id",
+    "prediction_created_at_utc",
+    "scheduled_tipoff_utc",
+    "data_cutoff_utc",
+    "model_name",
+    "system_version",
+    "rule_version",
+    "home_team",
+    "away_team",
+    "venue",
+    "injury_status",
+    "projected_lineups",
+    "team_form",
+    "schedule_context",
+    "data_quality",
+    "home_win_probability",
+    "away_win_probability",
+    "probability_method",
+    "projected_home_score",
+    "projected_away_score",
+    "projected_total",
+    "projected_margin",
+    "score_intervals",
+    "player_projections",
+    "quarter_projections",
+    "key_matchup_hypotheses",
+    "pressure_test_scenarios",
+    "market_snapshot",
+    "primary_risk_factors",
+    "confidence_level",
+    "analysis_markdown"
+  ],
+  "additionalProperties": false
+}

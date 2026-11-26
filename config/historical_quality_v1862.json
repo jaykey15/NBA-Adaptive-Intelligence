@@ -1,0 +1,46 @@
+{
+  "version": "1.8.6.2",
+  "mode": "isolated_noncommercial_basketball_science_only",
+  "production_active": false,
+  "seed": 1862,
+  "advanced": {
+    "registry": "config/pace_source_review_v1861.json",
+    "expected_seasons": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "games_per_season": 1230,
+    "teams_per_season": 30,
+    "games_per_team": 82,
+    "random_per_season": 10,
+    "extra_overtime": 10,
+    "required_fields": [
+      "pts",
+      "fga",
+      "fgm",
+      "fg3a",
+      "fg3m",
+      "fta",
+      "ftm",
+      "orb",
+      "drb",
+      "tov"
+    ],
+    "minimum_evaluation_games": 1000,
+    "mode": "blocked_until_exact_asset_and_reference_scope_approved"
+  },
+  "score_audit": {
+    "mode": "one_time_existing_pinned_score_facts_only",
+    "random_per_season": 2,
+    "scope": "Only already admitted closed-season score facts; separate private research quality audit; no advanced stats, no market linkage, no recurring payload refresh or raw rows stored",
+    "reference_policy": "Official NBA final score pages with verified game ID, source URL and actual retrieval timestamp; no substitution for failed sample; no inferred values"
+  },
+  "notes": [
+    "Deterministic sample before inspecting official reference values.",
+    "Accuracy does not establish usage permission.",
+    "No model deployment or real-money use."
+  ]
+}

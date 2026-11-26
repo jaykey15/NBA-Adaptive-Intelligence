@@ -1,0 +1,95 @@
+{
+  "version": "1.9.2.1",
+  "decision": "bounded_fixed_closed_season_availability_quality_only",
+  "assets": [
+    {
+      "season": 2021,
+      "id": 692942340,
+      "bytes": 707330,
+      "sha256": "9788575c97862f931a55e6582c0e6b2a5c0e0b49af2d34b4d364e73992485dc4",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_injury_report/injury_report_2022.parquet"
+    },
+    {
+      "season": 2022,
+      "id": 692943440,
+      "bytes": 679990,
+      "sha256": "a11e69bbd37ae8e9f77cd5b39b52177e6c0a46a9813558d5fe1b3f01f1516dff",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_injury_report/injury_report_2023.parquet"
+    },
+    {
+      "season": 2023,
+      "id": 692944688,
+      "bytes": 693426,
+      "sha256": "884da7cfacefaafa8be7e54f98fffa80b11b9dcc328a9a822fb3450f6534539c",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_injury_report/injury_report_2024.parquet"
+    },
+    {
+      "season": 2024,
+      "id": 692946102,
+      "bytes": 710391,
+      "sha256": "b48be65101c922683a745f6b81c87f019c9b6c990fa41dfc24863492037d1cf8",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_injury_report/injury_report_2025.parquet"
+    },
+    {
+      "season": 2025,
+      "id": 692948288,
+      "bytes": 891273,
+      "sha256": "c81116b17c0059c70d3592a83b8869b34aa5e56c9a5072628ab31c828ab501fa",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_injury_report/injury_report_2026.parquet"
+    }
+  ],
+  "producer_commit": "698fb851d42cf7f81bd27966c998d0e3dc33b1e4",
+  "license": "https://github.com/sportsdataverse/hoopR-nba-stats-data/blob/698fb851d42cf7f81bd27966c998d0e3dc33b1e4/LICENSE.md",
+  "docs": "https://github.com/sportsdataverse/hoopR-nba-stats-data/blob/698fb851d42cf7f81bd27966c998d0e3dc33b1e4/docs/datasets/injury_report.md",
+  "upstream": "https://www.nba.com/termsofuse",
+  "columns": [
+    "season",
+    "report_datetime",
+    "game_date",
+    "game_time",
+    "report_matchup",
+    "away_team_abbr",
+    "home_team_abbr",
+    "team",
+    "report_player_name",
+    "current_status",
+    "reason",
+    "game_id",
+    "team_id",
+    "person_id",
+    "match_method"
+  ],
+  "schedule_fields": [
+    "gameId",
+    "gameDateEst",
+    "gameDateTimeUTC",
+    "gameDateTimeEst",
+    "gameTimeUTC",
+    "gameTimeEst",
+    "homeTeam",
+    "awayTeam"
+  ],
+  "cutoffs_minutes": [
+    120,
+    30
+  ],
+  "max_snapshot_age_hours": 24,
+  "sample": {
+    "method": "first two existing frozen sample games per season in original order, T120/T30 latest report; no replacement; max 20 unique PDFs",
+    "max_pdfs": 20
+  },
+  "limits": {
+    "max_injury_bytes": 4000000,
+    "max_rows_per_season": 600000,
+    "raw_rows_persisted": 0,
+    "production_active": false,
+    "recurring_refresh": false,
+    "market_linkage": false,
+    "wagering_use": false
+  },
+  "notes": [
+    "Official printed report time is not independently verified actual public availability; scheduled tip is not actual tip. Archive may contain post-tip versions. No forward fill across missing team or stale report. Not listed is not Available. NOT YET SUBMITTED distinct from empty list. No medical details retained.",
+    "Player ID matching from archived retrospective boxscores is a linkage audit only; no future roster membership or target box as pregame predictor. Name+ID must agree with prior-day same-team appearance to classify as prior-linked; other rows explicitly unconfirmed, not silently dropped.",
+    "Scope uses private noncommercial fixed archive, not authorization for ongoing statistics service; publisher license only grantor rights. No training."
+  ]
+}

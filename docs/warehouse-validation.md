@@ -1,0 +1,9 @@
+# V1.3.2 acceptance plan
+
+1. Source permission and download success are separate. Keep source provenance and explicit applicable rights; no automated comprehensive NBA Stats archive before permission. Free BALLDONTLIE requires an account/key and review of third-party rights. No paid subscriptions.
+2. Inspect 11 offensive and 7 published defensive player play-type splits; missing team-level play types stay unknown. Compare shot-zone counts with game FGA, do not fill uncovered possessions. Actual tracking taxonomy changes are separate.
+3. Rest: use date-based proxy and verified schedules; compare HH/HA/AH/AA and days off, report samples and previous minutes. Streak: use signed length, opponent-adjusted results and shooting; no deterministic reversal.
+4. Pair effect: four exposure cells, min 100 reported possessions each, observational contrast; confirm exposure and per-mode. Later fit regularized adjusted lineup model on possession-level data, with held-out games. Do not convert contrast into automatic score bonus.
+5. Formal quality audit: python scripts/packet_quality.py. Report coverage and completed prediction metrics by immutable packet class. A packet with missing sources is not full. For incremental predictive value, register paired prospective baseline vs enriched forecasts on same games, same cutoff, frozen methods, no post-tip edits. Primary Brier difference; secondary log loss, margin/total MAE, calibration, interval coverage, missingness. Use game/date grouping, prespecified horizon and independent validation; no model activation on one success. Existing governance handles candidate trials. No profit claims.
+
+The published 2027 shot sample has no official zone labels or event identifier. Custom buckets use distance and legacy coordinates and preserve explicit coverage ratios against the team box scores. Do not equate <4 ft to the official restricted area; corner three is a geometry proxy. Ambiguous duplicate identities are counted.

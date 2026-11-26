@@ -1,0 +1,38 @@
+{
+  "version": "1.9.0.2",
+  "production_active": false,
+  "source_scope": "unchanged ten fixed player assets and admitted five-season team cohort",
+  "parent": "reports/quantitative/player_final_admit_v1901_retry2.json",
+  "rotation": "learned",
+  "score_parent": "form_rotation",
+  "cohort": {
+    "validation": 1037,
+    "test": 1040
+  },
+  "variants": [
+    "team_baseline",
+    "historical",
+    "availability_oracle",
+    "minutes_oracle",
+    "availability_refit",
+    "minutes_refit",
+    "historical_change",
+    "minutes_change"
+  ],
+  "primary": [
+    "availability_oracle minus historical",
+    "minutes_oracle minus availability_oracle",
+    "minutes_refit minus team_baseline"
+  ],
+  "secondary": [
+    "minutes_refit minus minutes_oracle",
+    "minutes_change minus historical_change"
+  ],
+  "notes": [
+    "Actual participants means positive recorded minutes, not pretip availability; Oracle is postgame only.",
+    "Use exact original learned rotation ridge and lagged rate features. Availability oracle predicts all actually participating players with original coefficients and past-only features; unseen player receives same zero-history feature and fixed rate prior. Allocate 240 minutes with cap 48. Actual normalized minutes used only in diagnostic branches.",
+    "Fixed coefficient substitution versus separate chronological refits distinguish existing mapping sensitivity from information value under same functional form.",
+    "Change-centered value probes use minute-weighted lagged player rates minus last-team-game allocation weighted by same lagged rates; turnover of roster and rotation features retained. No actual target box performance, plus-minus, causal claim or model selection. All candidates fixed, no deployment.",
+    "Historical test previously seen. All comparisons paired by game/day, exploratory no multiplicity correction. No row-level persistence."
+  ]
+}

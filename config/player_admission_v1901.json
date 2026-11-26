@@ -1,0 +1,22 @@
+{
+  "version": "1.9.0.1",
+  "production_active": false,
+  "base_scope": "config/player_scope_v190.json",
+  "additional_identity_columns": {
+    "player_game_logs": [
+      "player_name"
+    ],
+    "player_boxscores": [
+      "first_name",
+      "family_name",
+      "name_i",
+      "jersey_num"
+    ]
+  },
+  "minute_policy": "Normalize only literal seconds=60; verify full team seconds, exact/near official seconds reported separately; no guessed correction.",
+  "official_policy": "60 original frozen IDs, same PDF digest and two extractors; exact normalized player names or jersey plus first initial/surname, unique ID mapping; additional official reports only for observed plus-minus differences. No plus-minus in any model, even if reconciled.",
+  "model_gate": "Strict player-level admission for score/minutes features: all active sets and non-PM counts match, team sums complete, 60 official name+count matches with <=1 second per player as declared rounding tolerance; any unresolved discrepancies block training. Plus-minus permanently excluded in this version, record differences and official adjudication separately.",
+  "notes": [
+    "No actual target-game availability or minutes used in prediction. No raw rows or player names persisted. No production or market use."
+  ]
+}

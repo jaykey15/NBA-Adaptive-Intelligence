@@ -1,0 +1,791 @@
+[
+  {
+    "narrative_check": "canonical_lead_and_sections_match",
+    "prediction_id": "0022600052-v12-initial",
+    "research_quality": "incomplete",
+    "review": {
+      "checks": {
+        "game_identity": {
+          "classification": "official_fact",
+          "finding": "官方比赛页及赛程一致。",
+          "locator": "game_identity / 当日对阵或球队行",
+          "source_ids": [
+            "NBA"
+          ],
+          "status": "confirmed"
+        },
+        "injury_time": {
+          "classification": "official_fact",
+          "finding": "PDF印发16:30 ET，未宣称最终首发。",
+          "locator": "injury_time / 当日对阵或球队行",
+          "source_ids": [
+            "INJ"
+          ],
+          "status": "confirmed"
+        },
+        "metric_definitions": {
+          "classification": "third_party",
+          "finding": "场均得分和每百回合分别记录。",
+          "locator": "metric_definitions / 当日对阵或球队行",
+          "source_ids": [
+            "STATS",
+            "FORM"
+          ],
+          "status": "partial"
+        },
+        "narrative_consistency": {
+          "classification": "ai_estimate",
+          "finding": "主客比分、概率和正文从同一估计生成。",
+          "locator": "narrative_consistency / 当日对阵或球队行",
+          "source_ids": [
+            "FORM",
+            "STATS"
+          ],
+          "status": "confirmed"
+        },
+        "player_affiliation": {
+          "classification": "official_fact",
+          "finding": "伤员和重点人选核对，完整轮换未知。",
+          "locator": "player_affiliation / 当日对阵或球队行",
+          "source_ids": [
+            "INJ",
+            "STATS"
+          ],
+          "status": "partial"
+        },
+        "source_mapping": {
+          "classification": "third_party",
+          "finding": "来源按字段与日期登记；未独立复算全部统计。",
+          "locator": "source_mapping / 当日对阵或球队行",
+          "source_ids": [
+            "NBA",
+            "INJ",
+            "FORM",
+            "STATS"
+          ],
+          "status": "partial"
+        }
+      },
+      "reviewed_at_utc": "2026-11-24T22:21:09.759256Z",
+      "reviewer": "Codex self-check"
+    },
+    "review_scope": "URL/ID mapping and timing are machine-checked; semantic support is the named reviewer's assessment.",
+    "schema": "1.1",
+    "source_verification": "attributed_review",
+    "sources": {
+      "FORM": {
+        "covers": [
+          "research",
+          "schedule_context"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-24T22:21:09.759256Z",
+        "url": "https://buzzerbeaternews.com/news/nba-games-tonight-preview-2026-11-24/"
+      },
+      "INJ": {
+        "covers": [
+          "injury_status",
+          "research"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-24T22:21:09.759256Z",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-24_04_30PM.pdf"
+      },
+      "NBA": {
+        "covers": [
+          "scheduled_tipoff_utc",
+          "venue",
+          "game_id"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-24T22:21:09.759256Z",
+        "url": "https://www.nba.com/game/det-vs-orl-0022600052"
+      },
+      "STATS": {
+        "covers": [
+          "team_form",
+          "market_snapshot",
+          "research"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-24T22:21:09.759256Z",
+        "url": "https://dknetwork.draftkings.com/2026/11/24/nba-public-betting-trends-tuesday-november-24/"
+      }
+    },
+    "structural_validation": "passed",
+    "unavailable_fields": {
+      "/projected_lineups/away": "替补轮换未获官方确认。",
+      "/projected_lineups/home": "替补轮换未获官方确认。",
+      "/research/candidate_rule_id": "本次没有同口径样本或可靠的条件估计。",
+      "/research/context_flags/away_b2b": "本次没有同口径样本或可靠的条件估计。",
+      "/research/context_flags/home_b2b": "本次没有同口径样本或可靠的条件估计。",
+      "/research/context_flags/pace_band": "本次没有同口径样本或可靠的条件估计。",
+      "/research/original_scenarios/B_favorite_cold/home_margin": "本次没有同口径样本或可靠的条件估计。",
+      "/research/original_scenarios/B_favorite_cold/home_probability": "本次没有同口径样本或可靠的条件估计。",
+      "/research/original_scenarios/C_favorite_paint/home_margin": "本次没有同口径样本或可靠的条件估计。",
+      "/research/original_scenarios/C_favorite_paint/home_probability": "本次没有同口径样本或可靠的条件估计。",
+      "/research/original_scenarios/D_star_limited/home_margin": "本次没有同口径样本或可靠的条件估计。",
+      "/research/original_scenarios/D_star_limited/home_probability": "本次没有同口径样本或可靠的条件估计。",
+      "/research/original_scenarios/E_role_breakout/home_margin": "本次没有同口径样本或可靠的条件估计。",
+      "/research/original_scenarios/E_role_breakout/home_probability": "本次没有同口径样本或可靠的条件估计。",
+      "/research/original_scenarios/F_pace/home_margin": "本次没有同口径样本或可靠的条件估计。",
+      "/research/original_scenarios/F_pace/home_probability": "本次没有同口径样本或可靠的条件估计。",
+      "/research/players/0/shot_locations": "本次没有同口径样本或可靠的条件估计。",
+      "/research/players/0/turnover_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/players/0/usage_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/players/1/shot_locations": "本次没有同口径样本或可靠的条件估计。",
+      "/research/players/1/turnover_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/players/1/usage_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/away/drb_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/away/efg_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/away/opponent_strength": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/away/orb_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/away/rim_attempt_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/away/rim_fg_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/away/second_chance_points": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/away/strength_definition": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/away/three_attempt_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/away/ts_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/home": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/last10/drb_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/last10/efg_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/last10/opponent_strength": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/last10/orb_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/last10/rim_attempt_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/last10/rim_fg_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/last10/second_chance_points": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/last10/strength_definition": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/last10/three_attempt_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/last10/ts_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/last5": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/season/drb_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/season/efg_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/season/opponent_strength": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/season/orb_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/season/rim_attempt_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/season/rim_fg_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/season/second_chance_points": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/season/strength_definition": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/season/three_attempt_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/season/ts_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/away": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/home/drb_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/home/efg_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/home/opponent_strength": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/home/orb_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/home/rim_attempt_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/home/rim_fg_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/home/second_chance_points": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/home/strength_definition": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/home/three_attempt_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/home/ts_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/last10/drb_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/last10/efg_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/last10/opponent_strength": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/last10/orb_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/last10/rim_attempt_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/last10/rim_fg_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/last10/second_chance_points": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/last10/strength_definition": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/last10/three_attempt_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/last10/ts_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/last5": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/season/drb_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/season/efg_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/season/opponent_strength": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/season/orb_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/season/rim_attempt_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/season/rim_fg_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/season/second_chance_points": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/season/strength_definition": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/season/three_attempt_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/season/ts_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/source_references/0/published_at_utc": "该来源未给出明确发布时间，登记检索时间。",
+      "/source_references/2/published_at_utc": "该来源未给出明确发布时间，登记检索时间。",
+      "/source_references/3/published_at_utc": "该来源未给出明确发布时间，登记检索时间。",
+      "/team_form/away/last10": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/away/last5": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/away/season/free_throw_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/away/season/pace": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/away/season/paint_points": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/away/season/rebound_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/away/season/turnover_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/home/last10": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/home/last5": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/home/season/free_throw_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/home/season/pace": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/home/season/paint_points": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/home/season/rebound_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/home/season/turnover_rate": "本次没有同口径样本或可靠的条件估计。"
+    }
+  },
+  {
+    "prediction_id": "0022600053-pre01",
+    "research_quality": "ungraded",
+    "schema": "1.0",
+    "source_verification": "legacy_no_structured_attestation",
+    "sources": {
+      "CUP": {
+        "covers": [
+          "scheduled_tipoff_utc"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-24T17:16:11Z",
+        "url": "https://www.nba.com/news/emirates-nba-cup-key-dates-schedule"
+      },
+      "FLM": {
+        "covers": [
+          "key_matchup_hypotheses"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-24T17:16:11Z",
+        "url": "https://www.nba.com/celtics/news/gamepreview-20261124-boswas"
+      },
+      "FORM": {
+        "covers": [
+          "schedule_context",
+          "probability_method"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-24T17:16:11Z",
+        "url": "https://picks.parlayperfection.com/games/nba-bos-was-2026-11-24"
+      },
+      "INJ": {
+        "covers": [
+          "injury_status"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-24T17:16:11Z",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-24_09_45AM.pdf"
+      },
+      "NBA": {
+        "covers": [
+          "game_id",
+          "scheduled_tipoff_utc",
+          "venue"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-24T17:16:11Z",
+        "url": "https://www.nba.com/celtics/game/0022600053-celtics-vs-wizards-washington-dc-11-24-2026/event-details"
+      },
+      "NBC": {
+        "covers": [
+          "market_snapshot",
+          "player_projections"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-24T17:16:11Z",
+        "url": "https://www.nbcsports.com/nba/news/celtics-vs-wizards-predictions-odds-recent-stats-trends-and-best-bets-for-november-24"
+      }
+    },
+    "structural_validation": "passed",
+    "unavailable_fields": {
+      "/projected_lineups/away": "仅有预计五人，未取得完整轮换分钟。",
+      "/projected_lineups/home": "仅有预计五人，未取得完整轮换分钟。",
+      "/source_references/0/published_at_utc": "来源没有可确认时区的精确发布时间，采用此次读到的时点。",
+      "/source_references/1/published_at_utc": "来源没有可确认时区的精确发布时间，采用此次读到的时点。",
+      "/source_references/4/published_at_utc": "来源没有可确认时区的精确发布时间，采用此次读到的时点。",
+      "/source_references/5/published_at_utc": "来源没有可确认时区的精确发布时间，采用此次读到的时点。",
+      "/team_form/away/last10": "未能核实该统计窗口的统一百回合/回合口径，常规得失分见报告。",
+      "/team_form/away/last5": "未能核实该统计窗口的统一百回合/回合口径，常规得失分见报告。",
+      "/team_form/away/season": "未能核实该统计窗口的统一百回合/回合口径，常规得失分见报告。",
+      "/team_form/home/last10": "未能核实该统计窗口的统一百回合/回合口径，常规得失分见报告。",
+      "/team_form/home/last5": "未能核实该统计窗口的统一百回合/回合口径，常规得失分见报告。",
+      "/team_form/home/season": "未能核实该统计窗口的统一百回合/回合口径，常规得失分见报告。"
+    }
+  },
+  {
+    "narrative_check": "canonical_lead_and_sections_match",
+    "prediction_id": "0022600053-pre02",
+    "research_quality": "incomplete",
+    "review": {
+      "checks": {
+        "game_identity": {
+          "classification": "official_fact",
+          "finding": "主客两队官方页面同一比赛ID、场馆和时间。",
+          "locator": "两队Game Info / Date & Start Time",
+          "source_ids": [
+            "NBA",
+            "WASGAME"
+          ],
+          "status": "confirmed"
+        },
+        "injury_time": {
+          "classification": "official_fact",
+          "finding": "使用实际读到的09:45 ET；未取得午间版本，未确定临场状态。",
+          "locator": "PDF页眉及BOS@WAS行",
+          "source_ids": [
+            "INJ"
+          ],
+          "status": "partial"
+        },
+        "metric_definitions": {
+          "classification": "third_party",
+          "finding": "命中率和篮板率可追溯，未核齐限制区半径、48分钟节奏及TS分母。",
+          "locator": "Key offensive/defensive stats, Three Point Rate",
+          "source_ids": [
+            "TR"
+          ],
+          "status": "partial"
+        },
+        "narrative_consistency": {
+          "classification": "ai_estimate",
+          "finding": "确认最终113–106及70%客胜与首版一致；情景概率为假设。",
+          "locator": "近10场得失分与人工旅行折减，见 probability_method",
+          "source_ids": [
+            "FORM"
+          ],
+          "status": "confirmed"
+        },
+        "player_affiliation": {
+          "classification": "third_party",
+          "finding": "NBC预计首发有交叉参考，双向球员名单的分页归属仍有冲突。",
+          "locator": "预计首发段及官方伤病表第1–2页",
+          "source_ids": [
+            "NBC",
+            "INJ"
+          ],
+          "status": "partial"
+        },
+        "source_mapping": {
+          "classification": "third_party",
+          "finding": "逐项复核比赛、伤病、市场及新增统计各自引用；市场观察时点是读到周一报价的时间。",
+          "locator": "Game Info、NBA报告、NBC Odds、TR效率页",
+          "source_ids": [
+            "NBA",
+            "INJ",
+            "NBC",
+            "TR"
+          ],
+          "status": "confirmed"
+        }
+      },
+      "reviewed_at_utc": "2026-11-24T17:23:19Z",
+      "reviewer": "Codex source cross-check pass (same analyst)"
+    },
+    "review_scope": "URL/ID mapping and timing are machine-checked; semantic support is the named reviewer's assessment.",
+    "schema": "1.1",
+    "source_verification": "attributed_review",
+    "sources": {
+      "CUP": {
+        "covers": [
+          "scheduled_tipoff_utc"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-24T17:16:11Z",
+        "url": "https://www.nba.com/news/emirates-nba-cup-key-dates-schedule"
+      },
+      "FLM": {
+        "covers": [
+          "key_matchup_hypotheses"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-24T17:16:11Z",
+        "url": "https://www.nba.com/celtics/news/gamepreview-20261124-boswas"
+      },
+      "FORM": {
+        "covers": [
+          "schedule_context",
+          "probability_method"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-24T17:16:11Z",
+        "url": "https://picks.parlayperfection.com/games/nba-bos-was-2026-11-24"
+      },
+      "INJ": {
+        "covers": [
+          "injury_status"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-24T17:16:11Z",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-24_09_45AM.pdf"
+      },
+      "NBA": {
+        "covers": [
+          "game_id",
+          "scheduled_tipoff_utc",
+          "venue"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-24T17:16:11Z",
+        "url": "https://www.nba.com/celtics/game/0022600053-celtics-vs-wizards-washington-dc-11-24-2026/event-details"
+      },
+      "NBC": {
+        "covers": [
+          "market_snapshot",
+          "player_projections"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-24T17:16:11Z",
+        "url": "https://www.nbcsports.com/nba/news/celtics-vs-wizards-predictions-odds-recent-stats-trends-and-best-bets-for-november-24"
+      },
+      "TR": {
+        "covers": [
+          "team_form",
+          "research"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-24T17:23:19Z",
+        "url": "https://www.teamrankings.com/nba/matchup/celtics-wizards-2026-11-24/efficiency"
+      },
+      "WASGAME": {
+        "covers": [
+          "game_id",
+          "scheduled_tipoff_utc",
+          "venue"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-24T17:23:19Z",
+        "url": "https://www.nba.com/wizards/game/0022600053-celtics-vs-wizards-washington-dc-11-24-2026"
+      }
+    },
+    "structural_validation": "passed",
+    "unavailable_fields": {
+      "/projected_lineups/away": "仅有预计五人，未取得完整轮换分钟。",
+      "/projected_lineups/home": "仅有预计五人，未取得完整轮换分钟。",
+      "/research/candidate_rule_id": "正式通道无候选规则。",
+      "/research/context_flags/pace_band": "来源仅给每场回合，未取得每48分钟回合。",
+      "/research/original_scenarios/F_pace/home_margin": "快慢节奏影响方向不同，缺少分方向估值。",
+      "/research/original_scenarios/F_pace/home_probability": "快慢节奏影响方向不同，缺少分方向估值。",
+      "/research/players/0/shot_locations": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/players/0/turnover_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/players/0/usage_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/players/1/shot_locations": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/players/1/turnover_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/players/1/usage_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/players/2/shot_locations": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/players/2/turnover_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/players/2/usage_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/away/drb_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/away/efg_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/away/opponent_strength": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/away/orb_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/away/rim_attempt_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/away/rim_fg_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/away/second_chance_points": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/away/strength_definition": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/away/three_attempt_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/away/ts_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/home/drb_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/home/efg_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/home/opponent_strength": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/home/orb_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/home/rim_attempt_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/home/rim_fg_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/home/second_chance_points": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/home/strength_definition": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/home/three_attempt_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/home/ts_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/last10/drb_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/last10/efg_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/last10/opponent_strength": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/last10/orb_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/last10/rim_attempt_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/last10/rim_fg_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/last10/second_chance_points": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/last10/strength_definition": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/last10/three_attempt_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/last10/ts_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/last5/drb_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/last5/efg_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/last5/opponent_strength": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/last5/orb_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/last5/rim_attempt_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/last5/rim_fg_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/last5/second_chance_points": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/last5/strength_definition": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/last5/three_attempt_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/last5/ts_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/season/opponent_strength": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/season/rim_attempt_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/season/rim_fg_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/season/second_chance_points": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/season/strength_definition": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/away/season/ts_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/away/drb_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/away/efg_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/away/opponent_strength": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/away/orb_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/away/rim_attempt_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/away/rim_fg_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/away/second_chance_points": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/away/strength_definition": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/away/three_attempt_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/away/ts_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/home/drb_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/home/efg_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/home/opponent_strength": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/home/orb_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/home/rim_attempt_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/home/rim_fg_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/home/second_chance_points": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/home/strength_definition": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/home/three_attempt_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/home/ts_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/last10/drb_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/last10/efg_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/last10/opponent_strength": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/last10/orb_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/last10/rim_attempt_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/last10/rim_fg_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/last10/second_chance_points": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/last10/strength_definition": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/last10/three_attempt_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/last10/ts_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/last5/drb_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/last5/efg_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/last5/opponent_strength": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/last5/orb_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/last5/rim_attempt_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/last5/rim_fg_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/last5/second_chance_points": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/last5/strength_definition": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/last5/three_attempt_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/last5/ts_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/season/opponent_strength": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/season/rim_attempt_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/season/rim_fg_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/season/second_chance_points": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/season/strength_definition": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/research/windows/home/season/ts_pct": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/source_references/0/published_at_utc": "来源没有可确认时区的精确发布时间，采用此次读到的时点。",
+      "/source_references/1/published_at_utc": "来源没有可确认时区的精确发布时间，采用此次读到的时点。",
+      "/source_references/4/published_at_utc": "来源没有可确认时区的精确发布时间，采用此次读到的时点。",
+      "/source_references/5/published_at_utc": "来源没有可确认时区的精确发布时间，采用此次读到的时点。",
+      "/source_references/6/published_at_utc": "页面未给出精确UTC发布时间。",
+      "/source_references/7/published_at_utc": "页面未给出精确UTC发布时间。",
+      "/team_form/away/last10": "未能核实该统计窗口的统一百回合/回合口径，常规得失分见报告。",
+      "/team_form/away/last5": "未能核实该统计窗口的统一百回合/回合口径，常规得失分见报告。",
+      "/team_form/away/season/pace": "来源仅给每场回合，未取得每48分钟回合。",
+      "/team_form/away/season/paint_points": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/team_form/away/season/rebound_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/team_form/away/season/turnover_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/team_form/home/last10": "未能核实该统计窗口的统一百回合/回合口径，常规得失分见报告。",
+      "/team_form/home/last5": "未能核实该统计窗口的统一百回合/回合口径，常规得失分见报告。",
+      "/team_form/home/season/pace": "来源仅给每场回合，未取得每48分钟回合。",
+      "/team_form/home/season/paint_points": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/team_form/home/season/rebound_rate": "本窗口来源没有核实此指标的数值或统一定义。",
+      "/team_form/home/season/turnover_rate": "本窗口来源没有核实此指标的数值或统一定义。"
+    }
+  },
+  {
+    "narrative_check": "canonical_lead_and_sections_match",
+    "prediction_id": "0022600054-v12-initial",
+    "research_quality": "incomplete",
+    "review": {
+      "checks": {
+        "game_identity": {
+          "classification": "official_fact",
+          "finding": "官方比赛页及赛程一致。",
+          "locator": "game_identity / 当日对阵或球队行",
+          "source_ids": [
+            "NBA"
+          ],
+          "status": "confirmed"
+        },
+        "injury_time": {
+          "classification": "official_fact",
+          "finding": "PDF印发16:30 ET，未宣称最终首发。",
+          "locator": "injury_time / 当日对阵或球队行",
+          "source_ids": [
+            "INJ"
+          ],
+          "status": "confirmed"
+        },
+        "metric_definitions": {
+          "classification": "third_party",
+          "finding": "场均得分和每百回合分别记录。",
+          "locator": "metric_definitions / 当日对阵或球队行",
+          "source_ids": [
+            "STATS",
+            "FORM"
+          ],
+          "status": "partial"
+        },
+        "narrative_consistency": {
+          "classification": "ai_estimate",
+          "finding": "主客比分、概率和正文从同一估计生成。",
+          "locator": "narrative_consistency / 当日对阵或球队行",
+          "source_ids": [
+            "FORM",
+            "STATS"
+          ],
+          "status": "confirmed"
+        },
+        "player_affiliation": {
+          "classification": "official_fact",
+          "finding": "伤员和重点人选核对，完整轮换未知。",
+          "locator": "player_affiliation / 当日对阵或球队行",
+          "source_ids": [
+            "INJ",
+            "STATS"
+          ],
+          "status": "partial"
+        },
+        "source_mapping": {
+          "classification": "third_party",
+          "finding": "来源按字段与日期登记；未独立复算全部统计。",
+          "locator": "source_mapping / 当日对阵或球队行",
+          "source_ids": [
+            "NBA",
+            "INJ",
+            "FORM",
+            "STATS"
+          ],
+          "status": "partial"
+        }
+      },
+      "reviewed_at_utc": "2026-11-24T22:21:09.759256Z",
+      "reviewer": "Codex self-check"
+    },
+    "review_scope": "URL/ID mapping and timing are machine-checked; semantic support is the named reviewer's assessment.",
+    "schema": "1.1",
+    "source_verification": "attributed_review",
+    "sources": {
+      "FORM": {
+        "covers": [
+          "research",
+          "schedule_context"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-24T22:21:09.759256Z",
+        "url": "https://buzzerbeaternews.com/news/nba-games-tonight-preview-2026-11-24/"
+      },
+      "INJ": {
+        "covers": [
+          "injury_status",
+          "research"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-24T22:21:09.759256Z",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-24_04_30PM.pdf"
+      },
+      "NBA": {
+        "covers": [
+          "scheduled_tipoff_utc",
+          "venue",
+          "game_id"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-24T22:21:09.759256Z",
+        "url": "https://www.nba.com/game/dal-vs-den-0022600054"
+      },
+      "STATS": {
+        "covers": [
+          "team_form",
+          "market_snapshot",
+          "research"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-24T22:21:09.759256Z",
+        "url": "https://dknetwork.draftkings.com/2026/11/24/nba-public-betting-trends-tuesday-november-24/"
+      }
+    },
+    "structural_validation": "passed",
+    "unavailable_fields": {
+      "/projected_lineups/away": "替补轮换未获官方确认。",
+      "/projected_lineups/home": "替补轮换未获官方确认。",
+      "/research/candidate_rule_id": "本次没有同口径样本或可靠的条件估计。",
+      "/research/context_flags/away_b2b": "本次没有同口径样本或可靠的条件估计。",
+      "/research/context_flags/home_b2b": "本次没有同口径样本或可靠的条件估计。",
+      "/research/context_flags/pace_band": "本次没有同口径样本或可靠的条件估计。",
+      "/research/original_scenarios/B_favorite_cold/home_margin": "本次没有同口径样本或可靠的条件估计。",
+      "/research/original_scenarios/B_favorite_cold/home_probability": "本次没有同口径样本或可靠的条件估计。",
+      "/research/original_scenarios/C_favorite_paint/home_margin": "本次没有同口径样本或可靠的条件估计。",
+      "/research/original_scenarios/C_favorite_paint/home_probability": "本次没有同口径样本或可靠的条件估计。",
+      "/research/original_scenarios/D_star_limited/home_margin": "本次没有同口径样本或可靠的条件估计。",
+      "/research/original_scenarios/D_star_limited/home_probability": "本次没有同口径样本或可靠的条件估计。",
+      "/research/original_scenarios/E_role_breakout/home_margin": "本次没有同口径样本或可靠的条件估计。",
+      "/research/original_scenarios/E_role_breakout/home_probability": "本次没有同口径样本或可靠的条件估计。",
+      "/research/original_scenarios/F_pace/home_margin": "本次没有同口径样本或可靠的条件估计。",
+      "/research/original_scenarios/F_pace/home_probability": "本次没有同口径样本或可靠的条件估计。",
+      "/research/players/0/shot_locations": "本次没有同口径样本或可靠的条件估计。",
+      "/research/players/0/turnover_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/players/0/usage_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/players/1/shot_locations": "本次没有同口径样本或可靠的条件估计。",
+      "/research/players/1/turnover_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/players/1/usage_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/away/drb_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/away/efg_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/away/opponent_strength": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/away/orb_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/away/rim_attempt_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/away/rim_fg_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/away/second_chance_points": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/away/strength_definition": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/away/three_attempt_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/away/ts_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/home": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/last10/drb_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/last10/efg_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/last10/opponent_strength": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/last10/orb_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/last10/rim_attempt_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/last10/rim_fg_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/last10/second_chance_points": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/last10/strength_definition": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/last10/three_attempt_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/last10/ts_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/last5": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/season/drb_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/season/efg_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/season/opponent_strength": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/season/orb_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/season/rim_attempt_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/season/rim_fg_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/season/second_chance_points": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/season/strength_definition": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/season/three_attempt_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/away/season/ts_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/away": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/home/drb_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/home/efg_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/home/opponent_strength": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/home/orb_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/home/rim_attempt_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/home/rim_fg_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/home/second_chance_points": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/home/strength_definition": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/home/three_attempt_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/home/ts_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/last10/drb_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/last10/efg_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/last10/opponent_strength": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/last10/orb_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/last10/rim_attempt_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/last10/rim_fg_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/last10/second_chance_points": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/last10/strength_definition": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/last10/three_attempt_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/last10/ts_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/last5": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/season/drb_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/season/efg_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/season/opponent_strength": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/season/orb_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/season/rim_attempt_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/season/rim_fg_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/season/second_chance_points": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/season/strength_definition": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/season/three_attempt_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/research/windows/home/season/ts_pct": "本次没有同口径样本或可靠的条件估计。",
+      "/source_references/0/published_at_utc": "该来源未给出明确发布时间，登记检索时间。",
+      "/source_references/2/published_at_utc": "该来源未给出明确发布时间，登记检索时间。",
+      "/source_references/3/published_at_utc": "该来源未给出明确发布时间，登记检索时间。",
+      "/team_form/away/last10": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/away/last5": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/away/season/free_throw_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/away/season/pace": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/away/season/paint_points": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/away/season/rebound_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/away/season/turnover_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/home/last10": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/home/last5": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/home/season/free_throw_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/home/season/pace": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/home/season/paint_points": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/home/season/rebound_rate": "本次没有同口径样本或可靠的条件估计。",
+      "/team_form/home/season/turnover_rate": "本次没有同口径样本或可靠的条件估计。"
+    }
+  }
+]

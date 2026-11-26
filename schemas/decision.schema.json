@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "synthetic": {
+      "type": "boolean"
+    },
+    "decision_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+    },
+    "study_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+    },
+    "action": {
+      "enum": [
+        "validate",
+        "reject",
+        "deprecate",
+        "rollback"
+      ]
+    },
+    "previous_decision": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "rationale": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "approval_url": {
+      "type": "string",
+      "pattern": "^https://github\\.com/[^/]+/[^/]+/pull/[0-9]+#pullrequestreview-[0-9]+$"
+    },
+    "approved_by": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "required": [
+    "synthetic",
+    "decision_id",
+    "study_id",
+    "action",
+    "previous_decision",
+    "rationale",
+    "approval_url",
+    "approved_by"
+  ],
+  "additionalProperties": false
+}

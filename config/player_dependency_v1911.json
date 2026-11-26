@@ -1,0 +1,121 @@
+{
+  "version": "1.9.1.1",
+  "production_active": false,
+  "scope": "same fixed admitted player/team data",
+  "cohort": {
+    "validation": 1037,
+    "test": 1040
+  },
+  "blocks": {
+    "base": [],
+    "full": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "shot": [
+      0
+    ],
+    "assist": [
+      1
+    ],
+    "replacement": [
+      3,
+      4
+    ],
+    "concentration": [
+      2
+    ],
+    "churn": [
+      5
+    ],
+    "no_shot": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "no_assist": [
+      0,
+      2,
+      3,
+      4,
+      5
+    ],
+    "no_replacement": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "no_concentration": [
+      0,
+      1,
+      3,
+      4,
+      5
+    ],
+    "no_churn": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "interaction": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "fit": {
+    "window_days": 180,
+    "minimum_games": 100,
+    "refresh": "first eligible game date of ISO week",
+    "lambda": 20,
+    "target": "frozen V1.8.9.3 total and margin residual /10"
+  },
+  "gate": {
+    "correction": "full historical dependency residual correction vs team baseline, or incremental dependency correction vs weekly player base; separate comparisons",
+    "signals": {
+      "churn": [
+        0.15,
+        0.25,
+        0.35
+      ],
+      "lost_shot": [
+        0.1,
+        0.2,
+        0.3
+      ],
+      "lost_assist": [
+        0.1,
+        0.2,
+        0.3
+      ]
+    },
+    "signal_definition": "churn=mean team L1 minute change/240; shot and assist=max across two teams predicted lost historical share",
+    "minimum_validation_activation": 100,
+    "minimum_validation_inactive": 100,
+    "selection": "equal relative total and margin MAE on 2024-25 validation only, include always and never; tie order frozen"
+  },
+  "primary": [
+    "historical and oracle full-minus-leave-one-block-out MAE",
+    "selected gate vs always and never"
+  ],
+  "notes": [
+    "No player identity model. Reuse exact V1.9.1 feature generator; consume only low-dimensional arrays. Both historical and actual minute Oracle fits, same chronology and cohort. Interaction=reference top-five minute share times shot or assist loss, appended after original six features.",
+    "Single block and leave-one-out comparisons quantify conditional predictive increment, not independent causal effects. Replacement block is net minutes-weighted lagged scoring/assist proxy, not realized role changes.",
+    "Gating uses only predicted rotation features, never target actual minutes or outcomes. Gate applies already fitted full historical model, no new residual refit; thresholds picked on validation only. Oracle is postgame diagnostic, not deployable.",
+    "Previously examined test season, exploratory paired date bootstrap intervals, no multiplicity adjustment or prospective claim. No raw rows or coefficients persisted, no market linkage or production change."
+  ]
+}
