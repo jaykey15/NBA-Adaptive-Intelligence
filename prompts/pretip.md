@@ -8,3 +8,6 @@ V1.4.2 Player Role Transition: 读 player_role_transition.md，核验双方教�
 Compare newly available coach/player statements, confirmed lineups and tactical intent with both teams' prior applicable possession/rotation observations and the frozen first forecast. Reopen only material changed evidence and affected assumptions, not the entire archive; explicitly record consistency/conflict, applicability and postgame check. Use existing T-25 window and freeze a revision only for substantive changes. No new polling or schedule.
 
 Media follow-up: apply stage 06 targeted team source registry and interview content admission to both teams. Reuse still-valid evidence, focus on newly published actual statements and roster changes. Do not turn injury report/video shell into an interview found; no new polling.
+
+### 双平台临场公开网页核验
+现有 T-25 任务中按 evidence_lifecycle.md 的 web-first 规则分别核验两平台页面状态与可见价格；与本场此前有效记录作同口径描述性比较。不重复生成预测，仅价格变化不构成正式概率修订理由。实际时间超窗或开球后不得记为赛前；不新增轮询。

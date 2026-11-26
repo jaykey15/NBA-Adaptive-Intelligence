@@ -1,0 +1,160 @@
+{
+  "study_id": "dual-market-dynamic-intelligence-p0",
+  "checked_date": "2026-11-26",
+  "audit_kind": "public_documentation_indexed_metadata_and_failed_bounded_metadata_access",
+  "actual_api_calls": 0,
+  "actual_websocket_sessions": 0,
+  "retained_price_rows": 0,
+  "admitted_market_pairs": 0,
+  "fixture_candidates": [
+    {
+      "nba_game_id": "0022600057",
+      "away": "CLE",
+      "home": "NYK",
+      "scheduled_tipoff_utc": "2026-11-26T00:30:00Z",
+      "official_url": "https://www.nba.com/game/cle-vs-nyk-0022600057",
+      "status": "historical_discovery_only",
+      "sources": {
+        "predict_fun": {
+          "url": "https://predict.fun/market/nba-cle-nyk-2026-11-25",
+          "evidence": "indexed matching teams/date, 19:30 ET; indexed text mentions 50-50 cancellation/late start/abandonment deadline Nov 27 23:59 ET; original page direct fetch cache miss",
+          "full_rule_verified": false
+        },
+        "polymarket": {
+          "url": "https://polymarket.com/zh-hant/sports/nba/nba-cle-nyk-2026-11-25",
+          "evidence": "indexed matching teams/date, 19:30 ET; same no-result deadline in index; index references full score incl overtime in alternate event URL; original page direct fetch cache miss",
+          "full_rule_verified": false
+        }
+      },
+      "rules_equivalence": "unverified",
+      "settlement_verified": false,
+      "provider_market_ids_verified": false,
+      "eligible_price_capture": false
+    },
+    {
+      "nba_game_id": "0022600064",
+      "away": "MIA",
+      "home": "NYK",
+      "scheduled_tipoff_utc": "2026-11-28T00:00:00Z",
+      "official_url": "https://www.nba.com/game/0022600064",
+      "status": "future_discovery_only_existing_registered_fixture",
+      "sources": {
+        "predict_fun": {
+          "url": "https://predict.fun/id/markets/sports/nba",
+          "evidence": "NBA listing index mentions Heat and Knicks; exact candidate event URL direct fetch inaccessible; specific market and terms unverified",
+          "full_rule_verified": false
+        },
+        "polymarket": {
+          "url": "https://polymarket.com/sports/nba/nba-mia-nyk-2026-11-27?marketSlug=nba-mia-nyk-2026-11-27-assists-landry-shamet-1pt5",
+          "evidence": "event index includes full-game winner terms, scheduled Nov 27 19:00 ET, overtime included, no-result deadline Nov 29 23:59 ET; URL query selects a prop so exact winner contract identity not verified; direct fetch cache miss",
+          "full_rule_verified": false
+        }
+      },
+      "rules_equivalence": "unverified",
+      "settlement_verified": false,
+      "provider_market_ids_verified": false,
+      "eligible_price_capture": false
+    }
+  ],
+  "limitations": [
+    "No source authorization granted; public docs not proof of lawful ongoing collection/storage or jurisdiction eligibility.",
+    "Search indexing is not actual timestamped provider payload, nor proof that the current event contract is open, complete, or settled.",
+    "No authenticated Predict mainnet test, no verified Polymarket direct API payload, no websocket continuity session, no current quote or game-time alignment.",
+    "Do not score a 50-50 contract settlement as a win/loss or assume a cash refund; require actual payout rule and settlement receipt."
+  ],
+  "next_gate": "Actual authorized provider access in a normal network environment without circumventing restrictions; obtain complete non-price event/market identity and rules evidence. Predict requires user-controlled developer-console authorization and confirmation of private retention/analysis scope. Never paste keys into chat or repo.",
+  "api_access_attempts": [
+    {
+      "provider": "polymarket",
+      "target": "https://gamma-api.polymarket.com/events/slug/nba-mia-nyk-2026-11-27",
+      "method": "GET",
+      "environment": "web_retrieval",
+      "result": "tool_reported_URL_not_accessible",
+      "http_status": null,
+      "payload_received": false
+    },
+    {
+      "provider": "polymarket",
+      "target": "https://gamma-api.polymarket.com/events/slug/nba-mia-nyk-2026-11-27",
+      "method": "GET",
+      "environment": "local_runtime",
+      "result": "URLError DNS temporary failure in name resolution",
+      "http_status": null,
+      "payload_received": false
+    },
+    {
+      "provider": "polymarket",
+      "target": "https://gamma-api.polymarket.com/events/slug/nba-mia-nyk-2026-11-27",
+      "method": "GET",
+      "environment": "web_retrieval",
+      "date": "2026-11-26",
+      "result": "URL not accessible via tool",
+      "http_status": null,
+      "payload_received": false
+    },
+    {
+      "provider": "polymarket",
+      "target": "https://gamma-api.polymarket.com/events/slug/nba-mia-nyk-2026-11-27",
+      "method": "GET",
+      "environment": "container_runtime",
+      "request_started_at_utc": "2026-11-26T15:27:10.890932Z",
+      "result": "URLError [Errno -3] Temporary failure in name resolution",
+      "http_status": null,
+      "payload_received": false
+    }
+  ],
+  "actual_api_calls_definition": "successful provider responses; four attempted fetches produced no HTTP payload",
+  "access_evidence_revision": {
+    "date": "2026-11-26",
+    "polymarket": {
+      "research_guide": "https://institute.polymarket.com/data",
+      "published": "2026-07-24",
+      "finding": "Institute explicitly describes open API access for learners and researchers. Distinguish decentralized polymarket.com from US-only exchange. Data access restrictions for certain professional capital-market entities and distributors are indexed in https://polymarket.com/tos; full terms retrieval incomplete. No complete recurring archive authorization conclusion.",
+      "direct_event_page": "https://polymarket.com/sports/nba/nba-mia-nyk-2026-11-27",
+      "direct_page_status": "cache_miss; indexed event teams/date only",
+      "identifier_status": "no real event/market/condition/token IDs returned",
+      "time_status": "official examples contain nullable book/price timestamp fields; actual timestamp/clock not measured",
+      "docs": [
+        "https://docs.polymarket.com/api-reference/events/get-event-by-slug",
+        "https://docs.polymarket.com/api-reference/market-data/get-order-book",
+        "https://docs.polymarket.com/api-reference/data/get-server-time",
+        "https://docs.polymarket.com/market-data/realtime-data"
+      ]
+    },
+    "predict_fun": {
+      "docs": [
+        "https://dev.predict.fun/trading/authentication",
+        "https://dev.predict.fun/concepts/markets",
+        "https://dev.predict.fun/concepts/order-book",
+        "https://dev.predict.fun/websocket/topics/top-of-book",
+        "https://dev.predict.fun/resources/errors"
+      ],
+      "finding": "Mainnet key required; wallet JWT separate, not required for documented market reads. Testnet REST without key does not establish actual NBA mainnet access. Docs describe market-data reads not region-restricted; local law and terms remain separate. No key available, no mainnet test.",
+      "identifier_status": "documented market id, conditionId and explicit outcomes indexSet/onChainId; no actual NBA IDs",
+      "time_status": "updateTimestampMs last change, top-of-book no source timestamp; no actual timestamps measured",
+      "terms": "https://docs.predict.fun/terms-of-service",
+      "terms_fetch": "indexed, direct retrieval unsupported content-type; retention scope unresolved"
+    }
+  },
+  "followup_access_audit": {
+    "date": "2026-11-26",
+    "predict_fun": {
+      "docs": [
+        "https://dev.predict.fun/",
+        "https://dev.predict.fun/trading/authentication",
+        "https://dev.predict.fun/faqs",
+        "https://dev.predict.fun/api"
+      ],
+      "console": "https://developers.predict.fun",
+      "console_direct_read": "cache_miss",
+      "finding": "Current indexed official docs direct developers to self-service console to create app key. Older cached FAQ directs to support ticket; prefer current documented console. No key obtained, no registration performed, no wallet authorization. No inference that access permits continuous private archiving.",
+      "retention": "unverified; terms direct retrieval unsupported text/markdown"
+    },
+    "polymarket": {
+      "research_guide": "https://institute.polymarket.com/data",
+      "terms": "https://polymarket.com/tos",
+      "geographic_restrictions": "https://docs.polymarket.com/api-reference/geoblock",
+      "finding": "Research guide explicitly introduces public APIs. Indexed terms restrict certain professional capital-market entities and market-data distributors absent written agreement. Trading geography documentation differs by interface; no conclusion on user's jurisdiction or rights to persist data. No actual metadata response, identities, full terms or clock samples."
+    }
+  }
+}

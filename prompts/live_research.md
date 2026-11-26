@@ -9,3 +9,6 @@
 V1.4.2 Player Role Transition: 读 player_role_transition.md，用实际追踪或标记录像核验原角色，缺直接证据则未知，不以助攻或输赢证明角色。
 
 V1.8.5: inspect live/dynamic_v185 and reports/market/live_dynamic_v185.json as separate uncalibrated shadow research. Do not equate replay with actual live freeze. Player status flags do not numerically adjust probabilities. No verified total line, no inferred live market probabilities or real-money actions. Overtime tail not modeled.
+
+### 双平台赛中公开网页研究
+仅在现有赛中研究实际触发时，按 evidence_lifecycle.md 的 web-first 规则对照当时真实 NBA 观察和两平台公开市场状态/可见价格，分别记录来源时点。未发生赛中 GPT 研究不补造记录；不增加定时触发，不输出买卖/退出/配置建议，不推定即时可成交价格，不把未验证市场概率加入实时模型。
