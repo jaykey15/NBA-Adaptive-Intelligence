@@ -1,0 +1,61 @@
+{
+  "version": "1.9.2.4",
+  "production_active": false,
+  "recurring_refresh": false,
+  "market_linkage": false,
+  "scope": "same fixed five-season retrospective assets; no new data",
+  "parent": "reports/quantitative/player_minutes_v1923.json",
+  "rotation": "frozen V1.9.2.3 ratio weights at T120/T30, history direct, learned, actual-minute oracle",
+  "fit": {
+    "window_days": 180,
+    "minimum_games": 100,
+    "refresh": "first eligible game day of ISO week",
+    "lambda": 20,
+    "features": "existing 10 player-rate/rotation and six dependency features; no identity parameters",
+    "scales": {
+      "total": 10,
+      "margin": 10,
+      "pace": 5,
+      "mean_ppp": 0.1,
+      "gap_ppp": 0.1
+    },
+    "selection": "second half 2024-25 only, common eligible rows, equal relative total/margin MAE, team baseline eligible; no test choice",
+    "refit": "report-assisted residual training only from 2024 onward, after probability development period. Matched history and oracle refits use identical earlier rows."
+  },
+  "variants": [
+    "team_baseline",
+    "legacy_hist",
+    "legacy_oracle",
+    "hist_direct_fixed",
+    "T120_direct_fixed",
+    "T30_direct_fixed",
+    "oracle_direct_fixed",
+    "hist_direct_refit",
+    "T120_direct_refit",
+    "T30_direct_refit",
+    "oracle_direct_refit",
+    "hist_struct_fixed",
+    "T120_struct_fixed",
+    "T30_struct_fixed",
+    "oracle_struct_fixed",
+    "hist_struct_refit",
+    "T120_struct_refit",
+    "T30_struct_refit",
+    "oracle_struct_refit",
+    "T120_pace_only",
+    "T120_ppp_only",
+    "T30_pace_only",
+    "T30_ppp_only"
+  ],
+  "primary": [
+    "regulation-equivalent total and margin MAE",
+    "pace and both side PPP MAE",
+    "paired date-bootstrap changes vs baseline and matched historical mapping",
+    "fixed vs refit, T30 vs T120",
+    "delay 15/30/60 for selected report candidates"
+  ],
+  "notes": [
+    "Direct score correction holds pace fixed and derives implied PPP from corrected score. Structural correction estimates pace and mean/contrast PPP residuals, then reconstructs score. Pace-only and PPP-only are component controls of report refit. All feature blocks use earlier-day history, actual minutes only in explicitly named oracle.",
+    "Historical 2025-26 test already examined. Actual scores are regulation-equivalent, not final scores including OT; report non-OT subset separately. Report printed/scheduled clocks not verified release/actual tip. No promotion, raw rows, persistent coefficients, or market linkage."
+  ]
+}
