@@ -1,0 +1,68 @@
+name: V2.0.2-B1 bounded real source capture pilot
+on:
+  push:
+    paths:
+      - '.github/workflows/v202b1-capture-pilot.yml'
+permissions:
+  contents: write
+concurrency:
+  group: v202b1-capture-pilot
+  cancel-in-progress: false
+jobs:
+  isolated:
+    if: github.event.repository.private && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt -r requirements-warehouse.txt pypdf==5.9.0 pymupdf==1.26.5 numpy==2.2.6 pdfplumber==0.11.7
+      - run: python -m py_compile scripts/v202b1_capture_pilot.py
+      - run: python -m unittest discover -s tests -q
+      - name: Run isolated once
+        run: |
+          if [ -f reports/quantitative/v202b1_capture_pilot.json ]; then
+            echo 'Existing immutable audit receipt; no repeat access.'
+          else
+            python scripts/v202b1_capture_pilot.py
+          fi
+      - name: Publish only diagnostics receipt
+        run: |
+          git add reports/quantitative/v202b1_capture_pilot.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='NBA quality research' -c user.email='github-actions[bot]@users.noreply.github.com' commit -qm 'Publish V2.0.2-B1 capture pilot receipt'
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then exit 0; fi
+            git fetch origin "$GITHUB_REF_NAME"
+            git -c user.name='NBA quality research' -c user.email='github-actions[bot]@users.noreply.github.com' rebase FETCH_HEAD
+          done
+          exit 1
+
+      - name: Independently read back immutable pilot from remote branch
+        run: |
+          git fetch origin "$GITHUB_REF_NAME"
+          python - <<'PY'
+          import json, subprocess, hashlib, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          path="reports/quantitative/v202b1_capture_pilot.json"
+          ref="FETCH_HEAD"
+          raw=subprocess.check_output(["git","show",ref+":"+path])
+          assert raw==Path(path).read_bytes()
+          p=Path("reports/quantitative/v202b1_capture_readback.json")
+          if not p.exists():
+              p.write_text(json.dumps({"source_path":path,"sha256":hashlib.sha256(raw).hexdigest(),"remote_commit_sha":subprocess.check_output(["git","rev-parse",ref],text=True).strip(),"remote_readback_at_utc":datetime.now(timezone.utc).isoformat(),"registered_cutoff":False,"eligible_for_scoring":False},indent=2)+"\n")
+          PY
+          git add reports/quantitative/v202b1_capture_readback.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='NBA quality research' -c user.email='github-actions[bot]@users.noreply.github.com' commit -qm 'Publish V2.0.2-B1 actual remote readback receipt'
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then exit 0; fi
+            git fetch origin "$GITHUB_REF_NAME"
+            git -c user.name='NBA quality research' -c user.email='github-actions[bot]@users.noreply.github.com' rebase FETCH_HEAD
+          done
+          exit 1
