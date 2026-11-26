@@ -1,0 +1,47 @@
+{
+  "version": "2.0.2-P0-current-input-repair",
+  "scope": "Exactly two independently adjudicated current snapshot exceptions. In-memory correction only, no old records changed, no new fitting or source permissions. Current snapshot remains nonadmitted for full inference.",
+  "parent_report": "reports/quantitative/v202p0_minutes_diagnostic.json",
+  "parent_blob": "a01517c61fc0a1166fda9c58a68c1b8e128cdd66",
+  "repairs": [
+    {
+      "id": "0022600189",
+      "day": "2026-11-07",
+      "away": "DEN",
+      "home": "IND",
+      "neutral": true,
+      "original_minutes": {
+        "DEN": 240,
+        "IND": 240
+      },
+      "points": {
+        "DEN": 114,
+        "IND": 102
+      },
+      "source": "https://www.nba.com/game/DEN-vs-IND-0022600189",
+      "second_source": "https://www.basketball-reference.com/boxscores/202611070IND.html",
+      "decision": "Normalize designated side only; venue remains neutral, never give home advantage."
+    },
+    {
+      "id": "0022600231",
+      "day": "2026-11-14",
+      "away": "DEN",
+      "home": "NOP",
+      "neutral": false,
+      "original_minutes": {
+        "DEN": 168,
+        "NOP": 240
+      },
+      "points": {
+        "DEN": 116,
+        "NOP": 108
+      },
+      "replacement_minutes": 240,
+      "source": "https://www.nba.com/game/0022600231",
+      "second_source": "https://basketball.realgm.com/nba/boxscore/2026-11-14/Denver-at-New-Orleans/530742",
+      "decision": "Official four periods and both player totals 14400 seconds. Correct DEN team minutes only."
+    }
+  ],
+  "training": false,
+  "production": false
+}
