@@ -1,0 +1,66 @@
+{
+  "study_id": "dual-market-dynamic-intelligence-p0",
+  "checked_date": "2026-11-26",
+  "audit_kind": "public_documentation_and_indexed_metadata_only",
+  "actual_api_calls": 0,
+  "actual_websocket_sessions": 0,
+  "retained_price_rows": 0,
+  "admitted_market_pairs": 0,
+  "fixture_candidates": [
+    {
+      "nba_game_id": "0022600057",
+      "away": "CLE",
+      "home": "NYK",
+      "scheduled_tipoff_utc": "2026-11-26T00:30:00Z",
+      "official_url": "https://www.nba.com/game/cle-vs-nyk-0022600057",
+      "status": "historical_discovery_only",
+      "sources": {
+        "predict_fun": {
+          "url": "https://predict.fun/market/nba-cle-nyk-2026-11-25",
+          "evidence": "indexed matching teams/date, 19:30 ET; indexed text mentions 50-50 cancellation/late start/abandonment deadline Nov 27 23:59 ET; original page direct fetch cache miss",
+          "full_rule_verified": false
+        },
+        "polymarket": {
+          "url": "https://polymarket.com/zh-hant/sports/nba/nba-cle-nyk-2026-11-25",
+          "evidence": "indexed matching teams/date, 19:30 ET; same no-result deadline in index; index references full score incl overtime in alternate event URL; original page direct fetch cache miss",
+          "full_rule_verified": false
+        }
+      },
+      "rules_equivalence": "unverified",
+      "settlement_verified": false,
+      "provider_market_ids_verified": false,
+      "eligible_price_capture": false
+    },
+    {
+      "nba_game_id": "0022600064",
+      "away": "MIA",
+      "home": "NYK",
+      "scheduled_tipoff_utc": "2026-11-28T00:00:00Z",
+      "official_url": "https://www.nba.com/game/0022600064",
+      "status": "future_discovery_only_existing_registered_fixture",
+      "sources": {
+        "predict_fun": {
+          "url": "https://predict.fun/id/markets/sports/nba",
+          "evidence": "NBA listing index mentions Heat and Knicks; exact candidate event URL direct fetch inaccessible; specific market and terms unverified",
+          "full_rule_verified": false
+        },
+        "polymarket": {
+          "url": "https://polymarket.com/sports/nba/nba-mia-nyk-2026-11-27?marketSlug=nba-mia-nyk-2026-11-27-assists-landry-shamet-1pt5",
+          "evidence": "event index includes full-game winner terms, scheduled Nov 27 19:00 ET, overtime included, no-result deadline Nov 29 23:59 ET; URL query selects a prop so exact winner contract identity not verified; direct fetch cache miss",
+          "full_rule_verified": false
+        }
+      },
+      "rules_equivalence": "unverified",
+      "settlement_verified": false,
+      "provider_market_ids_verified": false,
+      "eligible_price_capture": false
+    }
+  ],
+  "limitations": [
+    "No source authorization granted; public docs not proof of lawful ongoing collection/storage or jurisdiction eligibility.",
+    "Search indexing is not actual timestamped provider payload, nor proof that the current event contract is open, complete, or settled.",
+    "No authenticated Predict mainnet test, no verified Polymarket direct API payload, no websocket continuity session, no current quote or game-time alignment.",
+    "Do not score a 50-50 contract settlement as a win/loss or assume a cash refund; require actual payout rule and settlement receipt."
+  ],
+  "next_gate": "Obtain documented scope and perform bounded authorized read-only metadata/access/clock checks; only then evaluate completeness. No new polling."
+}

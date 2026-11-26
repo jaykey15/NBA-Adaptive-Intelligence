@@ -1,0 +1,74 @@
+{
+  "study_id": "dual-market-dynamic-intelligence-p0",
+  "status": "source_discovery_only_not_admitted",
+  "mode": "private_offline_data_quality_research_only",
+  "related_study": "risk-adjusted-paper-v1",
+  "initial_virtual_units": 100,
+  "no_orders": true,
+  "no_wallet": true,
+  "no_credentials_in_repo": true,
+  "no_new_schedule": true,
+  "no_price_capture_until_scope_admission": true,
+  "no_backfill": true,
+  "scope": "Full-game NBA winner contracts first; totals/line/period/player contracts excluded from this pilot. No live betting or actionable allocation.",
+  "sources": {
+    "predict_fun": {
+      "status": "candidate_not_admitted",
+      "api_docs": "https://dev.predict.fun/api",
+      "mainnet_key_required": true,
+      "market_docs": "https://dev.predict.fun/api/markets/get-markets",
+      "book_docs": "https://dev.predict.fun/concepts/order-book",
+      "stream_docs": "https://dev.predict.fun/websocket/topics/order-book",
+      "top_of_book_docs": "https://dev.predict.fun/websocket/topics/top-of-book",
+      "resolution_docs": "https://dev.predict.fun/concepts/resolution",
+      "terms": "https://docs.predict.fun/terms-of-service",
+      "access_test": "not_performed",
+      "permission_status": "unresolved",
+      "time_semantics": "updateTimestampMs = last book change, not collection time; top-of-book event lacks source timestamp"
+    },
+    "polymarket": {
+      "status": "candidate_not_admitted",
+      "api_docs": "https://docs.polymarket.com/api-reference/predictions/overview",
+      "stream_docs": "https://docs.polymarket.com/market-data/realtime-data",
+      "terms": "https://polymarket.com/tos",
+      "access_test": "not_performed",
+      "permission_status": "unresolved",
+      "time_semantics": "book and price events may carry nullable source timestamps; distinguish source time, receive time and verified sporting event time"
+    }
+  },
+  "checkpoints": [
+    "T120",
+    "T60",
+    "T25",
+    "pretip",
+    "Q1_end",
+    "halftime",
+    "Q3_end",
+    "Q4_observation",
+    "final",
+    "resolved"
+  ],
+  "checkpoints_note": "Research labels only; no schedule or continuous feed deployed. Actual timestamps and phase needed; cannot retrospectively label snapshots as captured live.",
+  "admission": {
+    "required": [
+      "documented_private_research_scope_and_jurisdiction_compliance",
+      "actual_authorized_access_receipt",
+      "exact_fixture_mapping_with_two_team_outcome_identifiers",
+      "full_contract_rules_and_version_digest",
+      "same_eligible_game_event_and_settlement_basis",
+      "source_timestamp_semantics_verified",
+      "observed_clock_quality_and_continuity",
+      "independent_result_and_settlement_receipt"
+    ],
+    "record_format": "source event and actual acquisition times in UTC separately; missing source time is unknown; no carried-forward stale observations or cached search price",
+    "status": "blocked"
+  },
+  "pilot": {
+    "proposed_completed_games": 30,
+    "denominator": "all registered scheduled games, including no market, canceled, inaccessible and missing checkpoints; canceled events reported separately",
+    "targets": "no hard-coded numeric continuity pass until explicit source scope, clocks and cadence verified; preregister timing tolerance and completeness before pilot",
+    "activation_receipt": null
+  },
+  "production_active": false,
+  "market_benchmark_approved_sources_unchanged": true
+}
