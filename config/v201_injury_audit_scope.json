@@ -1,0 +1,38 @@
+{
+  "version": "2.0.1-injury-sample-extension",
+  "decision": "owner-requested_one_time_60_game_quality_audit_only",
+  "reference": "config/v201_data_admission.json",
+  "prior_asset_scope": "config/player_availability_scope_v1921.json",
+  "prior_asset_scope_blob": "20c95234d81427b58ae4133825d5bf5ab2553d53",
+  "allowed": {
+    "existing_five_pinned_injury_assets": true,
+    "existing_five_pinned_schedule_assets": true,
+    "official_injury_pdf_sample": true,
+    "public_release_metadata_only": true
+  },
+  "limits": {
+    "games": 60,
+    "cutoffs": [
+      120,
+      30
+    ],
+    "max_unique_pdfs": 120,
+    "max_pdf_bytes": 5000000,
+    "max_workers": 2,
+    "max_injury_bytes": 4000000,
+    "max_rows_per_season": 600000,
+    "raw_rows_persisted": 0,
+    "production_active": false,
+    "recurring_refresh": false,
+    "market_linkage": false,
+    "wagering_use": false,
+    "training": false
+  },
+  "source_basis": [
+    "Prior V1.9.2.1 exact asset digests and publisher data grant; NBA.com attribution; private non-commercial fixed audit only; no medical reason retention except explicit missing submission sentinel.",
+    "https://www.nba.com/termsofuse",
+    "https://github.com/sportsdataverse/hoopR-nba-stats-data/blob/698fb851d42cf7f81bd27966c998d0e3dc33b1e4/LICENSE.md"
+  ],
+  "time_basis": "Official printed report time vs retrospective scheduled cutoff; not proof of public release time or acquisition at cutoff. No actual tip claim.",
+  "new_pbp_possession_lineup_payload_authorized": false
+}
