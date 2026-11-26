@@ -5,3 +5,4 @@
 逐条比较上一版：证据ID、此前判断、新来源及实际获取时间、新事实/表态、是否冲突、影响的原假说或球员分钟、保留或调整原因、赛后验证指标。若证据没有实质变化，记录核查结果而不重复冻结。若变化足以修改预测，重新执行完整 schema 与全部门禁：保留旧版、用新 prediction_id，重新对账 data_utilization 与 evidence_trace，更新两队 media_intelligence 的实际检索时点，重算有依据的分差账本并说明新版与旧版差异。证据ID是版本内标识，跨版本对应关系以旧 prediction_id + 旧证据ID 明示。临场更新不得凭采访或传闻随意调分。核验回执；已开球不得补录。源数据过期且无法合法刷新时如实报告阻塞。
 
 V1.4.2 Player Role Transition: 读 player_role_transition.md，核验双方教练最新角色表态及与旧预测的差异。
+Compare newly available coach/player statements, confirmed lineups and tactical intent with both teams' prior applicable possession/rotation observations and the frozen first forecast. Reopen only material changed evidence and affected assumptions, not the entire archive; explicitly record consistency/conflict, applicability and postgame check. Use existing T-25 window and freeze a revision only for substantive changes. No new polling or schedule.
