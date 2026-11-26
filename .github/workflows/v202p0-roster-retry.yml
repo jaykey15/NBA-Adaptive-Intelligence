@@ -1,0 +1,54 @@
+name: V2.0.2-P0 roster table targeted retry
+on:
+  push:
+    paths:
+      - '.github/workflows/v202p0-roster-retry.yml'
+permissions:
+  contents: write
+concurrency:
+  group: v202p0-roster-retry
+  cancel-in-progress: false
+jobs:
+  isolated:
+    if: github.event.repository.private && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt pypdf==5.9.0 pymupdf==1.26.5 pdfplumber==0.11.7
+      - name: Bounded roster-only verification
+        run: |
+          if [ -f reports/quantitative/v202p0_roster_retry.json ]; then exit 0; fi
+          PYTHONPATH=scripts python - <<'PY'
+          import json
+          from records import PROJECT,read,now
+          from v202p0_pretip_capture import roster,RosterTables,fetch
+          c=read(PROJECT/"config/v202p0_pretip_pilot.json")
+          o={"version":"2.0.2-P0","status":"targeted_roster_only_retry","checked_at_utc":now(),"sources":{},"rosters":{},"table_diagnostics":{},"errors":{},"game_active_roster_verified":False,"raw_rows_persisted":0}
+          for t,u in c["roster_pages"].items():
+              try:
+                  raw,rec=fetch(u,c["source_limits"]["max_page_bytes"],{"www.nba.com","nba.com"})
+                  o["sources"][t]=rec
+                  p=RosterTables();p.feed(raw.decode("utf-8",errors="replace"))
+                  o["table_diagnostics"][t]=[{"headers":h,"player_links":len(r)} for r,h in p.tables]
+                  o["rosters"][t]=roster(raw)
+              except Exception as e:o["errors"][t]=str(e)[:250]
+          o["both_team_rosters"]=len(o["rosters"])==2
+          (PROJECT/"reports/quantitative/v202p0_roster_retry.json").write_text(json.dumps(o,ensure_ascii=False,indent=2,sort_keys=True)+"\n")
+          PY
+      - name: Publish bounded diagnostic
+        run: |
+          git add reports/quantitative/v202p0_roster_retry.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='NBA quality research' -c user.email='github-actions[bot]@users.noreply.github.com' commit -qm 'Record targeted official roster parser result'
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then exit 0; fi
+            git fetch origin "$GITHUB_REF_NAME"
+            git -c user.name='NBA quality research' -c user.email='github-actions[bot]@users.noreply.github.com' rebase FETCH_HEAD
+          done
+          exit 1
