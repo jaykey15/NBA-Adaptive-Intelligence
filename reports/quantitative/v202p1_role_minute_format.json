@@ -1,0 +1,41 @@
+{
+  "version": "2.0.2-P1-minute-format-targeted",
+  "status": "identified_parser_exclusion_for_ORL",
+  "id": "0022501201",
+  "team": "ORL",
+  "source_commit": "02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a",
+  "source_blobs": {
+    "tracking": "2079a4b55f6f6c1a6034bf733e9ab2aeb8b7b2e9",
+    "traditional": "59c28ceb46cd6c11a0c526ecd26d73a1d5a5bd5f"
+  },
+  "evidence_rows": [
+    {
+      "person_id": 1631094,
+      "track_minutes": "31:60",
+      "box_minutes": "31:60",
+      "touches": 74,
+      "passes": 53,
+      "secondary_assists": 0
+    },
+    {
+      "person_id": 1626145,
+      "track_minutes": "16:60",
+      "box_minutes": "16:60",
+      "touches": 41,
+      "passes": 38,
+      "secondary_assists": 1
+    }
+  ],
+  "corrected_active_players": 9,
+  "traditional_active_players": 9,
+  "identity_exact": true,
+  "max_seconds_error": 0,
+  "corrected_team_sum_residual": {
+    "touches": 0,
+    "passes": 0,
+    "secondaryAssists": 0,
+    "freeThrowAssists": 0
+  },
+  "interpretation": "Original regex rejected seconds=60; these two rows are not missing tracking. Normalize explicit source representation as minute carry (31:60=32:00); no thresholds relaxed. Only this failing team rechecked; remaining original sample does not prove whole cohort coverage.",
+  "training": false
+}
