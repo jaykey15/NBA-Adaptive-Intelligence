@@ -1,0 +1,286 @@
+{
+  "version": "2.0.1-R2",
+  "purpose": "Fixed original 60 games, P0 rotation interval audit and rebound definition, P1 turnover and scoring diagnostics. No model training or production change.",
+  "pins": {
+    "config/v201_data_admission.json": "acec3c7cf04f2877bf5d65e54632438c68d528fe",
+    "config/v201_event_asset_scope.json": "894f773763bcbae0e87bd7bcb8f6478e0b4429d1",
+    "config/v201_r1_structure.json": "2bff63357c3341dd9fba147fa8ca6b65d51c9469",
+    "scripts/v201_event_quality_r1.py": "ab609146b0ed25c5947ec6600f946592325e6d1a",
+    "reports/quantitative/v201_event_quality_r1.json": "874fdb1b3a7f7d227c3f65aa37b838618d3eb41f",
+    "reports/quantitative/v201_r1_attachment.json": "d180cc797935b42f6b7c8cef034d7acf0fbc2a9b",
+    "reports/quantitative/v201_injury_and_metadata.json": "05853cc45111d48e01cceeff2fe36ab55a3cfea6",
+    "config/player_admission_v1901.json": "ddd1f5c1b01c4f46cff6bd4b1c8363176d3123cb"
+  },
+  "raw_rotation": {
+    "repo": "sportsdataverse/hoopR-nba-stats-raw",
+    "commit": "02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a",
+    "license": "https://github.com/sportsdataverse/hoopR-nba-stats-raw/blob/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/LICENSE.md",
+    "attribution": "NBA.com gamerotation archived by SportsDataverse; publisher CC BY 4.0; fixed private noncommercial audit only; shared upstream, not an independent second measurement.",
+    "assets": [
+      {
+        "id": "0022100556",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2022/0022100556.json"
+      },
+      {
+        "id": "0022101203",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2022/0022101203.json"
+      },
+      {
+        "id": "0022100926",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2022/0022100926.json"
+      },
+      {
+        "id": "0022101180",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2022/0022101180.json"
+      },
+      {
+        "id": "0022100633",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2022/0022100633.json"
+      },
+      {
+        "id": "0022100317",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2022/0022100317.json"
+      },
+      {
+        "id": "0022101136",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2022/0022101136.json"
+      },
+      {
+        "id": "0022100161",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2022/0022100161.json"
+      },
+      {
+        "id": "0022101219",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2022/0022101219.json"
+      },
+      {
+        "id": "0022100848",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2022/0022100848.json"
+      },
+      {
+        "id": "0022201100",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2023/0022201100.json"
+      },
+      {
+        "id": "0022200686",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2023/0022200686.json"
+      },
+      {
+        "id": "0022200323",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2023/0022200323.json"
+      },
+      {
+        "id": "0022200373",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2023/0022200373.json"
+      },
+      {
+        "id": "0022200559",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2023/0022200559.json"
+      },
+      {
+        "id": "0022200691",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2023/0022200691.json"
+      },
+      {
+        "id": "0022200372",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2023/0022200372.json"
+      },
+      {
+        "id": "0022200600",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2023/0022200600.json"
+      },
+      {
+        "id": "0022200232",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2023/0022200232.json"
+      },
+      {
+        "id": "0022201066",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2023/0022201066.json"
+      },
+      {
+        "id": "0022300308",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2024/0022300308.json"
+      },
+      {
+        "id": "0022300293",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2024/0022300293.json"
+      },
+      {
+        "id": "0022301116",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2024/0022301116.json"
+      },
+      {
+        "id": "0022300024",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2024/0022300024.json"
+      },
+      {
+        "id": "0022300103",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2024/0022300103.json"
+      },
+      {
+        "id": "0022300389",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2024/0022300389.json"
+      },
+      {
+        "id": "0022301162",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2024/0022301162.json"
+      },
+      {
+        "id": "0022300601",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2024/0022300601.json"
+      },
+      {
+        "id": "0022300482",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2024/0022300482.json"
+      },
+      {
+        "id": "0022300548",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2024/0022300548.json"
+      },
+      {
+        "id": "0022400655",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2025/0022400655.json"
+      },
+      {
+        "id": "0022400727",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2025/0022400727.json"
+      },
+      {
+        "id": "0022400330",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2025/0022400330.json"
+      },
+      {
+        "id": "0022400356",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2025/0022400356.json"
+      },
+      {
+        "id": "0022400369",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2025/0022400369.json"
+      },
+      {
+        "id": "0022400938",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2025/0022400938.json"
+      },
+      {
+        "id": "0022401198",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2025/0022401198.json"
+      },
+      {
+        "id": "0022400300",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2025/0022400300.json"
+      },
+      {
+        "id": "0022400448",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2025/0022400448.json"
+      },
+      {
+        "id": "0022400805",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2025/0022400805.json"
+      },
+      {
+        "id": "0022500408",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2026/0022500408.json"
+      },
+      {
+        "id": "0022501201",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2026/0022501201.json"
+      },
+      {
+        "id": "0022501230",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2026/0022501230.json"
+      },
+      {
+        "id": "0022500548",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2026/0022500548.json"
+      },
+      {
+        "id": "0022500473",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2026/0022500473.json"
+      },
+      {
+        "id": "0022500884",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2026/0022500884.json"
+      },
+      {
+        "id": "0022501140",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2026/0022501140.json"
+      },
+      {
+        "id": "0022501099",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2026/0022501099.json"
+      },
+      {
+        "id": "0022500344",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2026/0022500344.json"
+      },
+      {
+        "id": "0022500701",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2026/0022500701.json"
+      },
+      {
+        "id": "0022200009",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2023/0022200009.json"
+      },
+      {
+        "id": "0022200225",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2023/0022200225.json"
+      },
+      {
+        "id": "0022101130",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2022/0022101130.json"
+      },
+      {
+        "id": "0022100897",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2022/0022100897.json"
+      },
+      {
+        "id": "0022401192",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2025/0022401192.json"
+      },
+      {
+        "id": "0022300650",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2024/0022300650.json"
+      },
+      {
+        "id": "0022500525",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2026/0022500525.json"
+      },
+      {
+        "id": "0022401151",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2025/0022401151.json"
+      },
+      {
+        "id": "0022401004",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2025/0022401004.json"
+      },
+      {
+        "id": "0022200440",
+        "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/gamerotation/2023/0022200440.json"
+      }
+    ],
+    "max_bytes_each": 100000,
+    "max_total_bytes": 6000000
+  },
+  "sources": [
+    {
+      "url": "https://github.com/sportsdataverse/sportsdataverse-py/blob/main/sportsdataverse/nba/nba_lineups.py",
+      "blob": "28fa6edcd6f2425cb97a323a121440dc80fbb1cb",
+      "note": "gamerotation times in tenths; half-open intervals, exact boundary pre/post depends on period start and preceding same-team sub."
+    },
+    {
+      "url": "https://github.com/sportsdataverse/sportsdataverse-py/blob/main/sportsdataverse/nba/nba_possession_rules.py",
+      "blob": "0aa776bed079b52dfb083bc37cfd64f4656baad3",
+      "note": "real rebound excludes four placeholder cases; routine team rebounds can remain, unlike official individual rebounds."
+    }
+  ],
+  "rules": {
+    "time": "Integrate raw [in,out) tenths directly; require exactly five distinct players per side across all positive intervals, no gaps/overlap, correct identity and duration. Compare to named official seconds at unchanged <=1 second. Compare R1 event integration and raw interval totals separately. Test event snapshots against raw pre/post sets without selecting by official outcomes.",
+    "rebound": "Compare player cumulative Off/Def counts from event descriptions with independently extracted named official box player rows; explicit team-only rebounds and unknowns separate. Compare published possession counts against official team totals without overwriting. Do not assume team rebounds explain every mismatch.",
+    "turnovers": "Compare direct event counts and printed team cumulative turnover counter to official TOT TO; retain differences and subtype counts; no silent correction.",
+    "points": "Compare printed player cumulative points and official player points, independent of scoreboard deltas, flag corrections/unresolved. No alteration of source events.",
+    "gate": "Independent actual transitions, possession boundaries, injury true availability remain separate unpassed gates; no training or admission by numerical aggregate alone."
+  },
+  "production_active": false,
+  "training": false,
+  "raw_rows_persisted": 0
+}
