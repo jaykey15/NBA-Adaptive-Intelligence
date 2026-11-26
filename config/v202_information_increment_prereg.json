@@ -1,0 +1,99 @@
+{
+  "version": "2.0.2-pre-registration",
+  "status": "design_only_pending_final_receipt_and_scope",
+  "parent_scope_blob": "3c0accff9437a8c830e5af89fc0d0dd0104f3b2e",
+  "baseline_foundation_blob": "a16a3987a81cde74d189e1de2b2dc961a319bc9a",
+  "baseline": {
+    "selected": "T30_direct_refit",
+    "historical_n": 1040,
+    "total_mae": 14.569568887420095,
+    "margin_mae": 11.442705170180671,
+    "winner_sign_accuracy": 0.6855769230769231,
+    "git_blob_pins": {
+      "scripts/player_score_v1924.py": "1b2cc30896f721128411829811097950ec17b34c",
+      "config/player_score_v1924.json": "b8bd77f587e7c8286878a27cbc9527af86fb1865",
+      "scripts/player_minutes_v1923.py": "6089fffc4eb275a75d749233a6265d207c44a016",
+      "scripts/player_participation_v1922.py": "f7f4d8df025233f4e24687f6d3f5dd1bd4d67460",
+      "scripts/decoupled_score_v1893.py": "c05fd554792e0c3caedb7910778c8be399b582f2",
+      "reports/quantitative/player_score_v1924.json": "5e656a8ca513f2c9977adf03569654d3bdcbfed9",
+      "reports/quantitative/system_audit_v193.json": "487462e9a84b1b630afd1d05df68b301ff0fbb21"
+    },
+    "actual_inference_artifact_status": "not_built_for_current_season",
+    "independent_test": false
+  },
+  "cohort": "Use common chronological eligible V1924 cohort. Fixed 60 QA games are not a test cohort. Reproduce baseline on same coverage before model comparison. Full historical data provenance/scope and point-in-time feature availability gate required; no fit on sample-only or restricted fields.",
+  "controls": [
+    "A frozen V1924",
+    "A0 same training/recalibration recipe without new information",
+    "one feature block at a time, prespecified common cohort",
+    "combination only for blocks meeting validation gate"
+  ],
+  "candidate_blocks": [
+    {
+      "id": "B",
+      "name": "prior completed game rotation/role exposure",
+      "status": "restricted_pending_scope_and_eligibility",
+      "reason": "raw rotation agreement against PDF incomplete; independent transitions not certified"
+    },
+    {
+      "id": "C",
+      "name": "timestamped injury/availability",
+      "status": "blocked",
+      "reason": "historical publication/acquisition and actual tip evidence missing; use future capture only after separate authorization"
+    },
+    {
+      "id": "D",
+      "name": "possession/lineup PPP",
+      "status": "restricted",
+      "reason": "no independently adjudicated possession boundary and exact transition truth"
+    },
+    {
+      "id": "E",
+      "name": "prior completed game event aggregate shots/free throws/personal rebounds",
+      "status": "sample_only_pending_final_and_full_scope",
+      "reason": "potential new information must be nonredundant with baseline; aggregate personal rebounds already in boxscore, no novelty credit for duplicates"
+    }
+  ],
+  "primary": {
+    "cutoff": "T30",
+    "margin_mae": "paired regulation-equivalent",
+    "total_mae": "secondary",
+    "priority_relative_joint_mae_improvement": 0.02,
+    "min_coverage": 0.95,
+    "notes": "Use identical outcome definition and dates, date-clustered paired uncertainty, report all attempts and subgroup effects. 2% is priority target, not proof of significance. Preserve test split before looking."
+  },
+  "stop": "Reject blocks without material incremental validation value or unavailable rights/timing; no new routine algorithms on same information; no outcome-tuned threshold relaxation. If no new block eligible, prioritize point-in-time prospective operational readiness, not more retrospective model fits.",
+  "prospective": {
+    "status": "protocol_frozen_pending_operational_readiness",
+    "test_start_utc": null,
+    "activation_receipt": null,
+    "warmup_games": 30,
+    "main_target_pairs": 300,
+    "registration": "Before any eligible evaluation game, fix exact model and feature versions, current-season data permissions/inputs, cutoff and cohort. Warmup excluded from test. New independent start fixed after warmup and before new games; include all scheduled regular season games in enrollment denominator.",
+    "primary": "paired team game regulation-equivalent margin MAE; total MAE secondary, no conflation with final points or win labels",
+    "comparison": "V1924 vs same-cutoff approved new-info shadow; retain team and formal AI references separately. Both frozen pretip with remote readback. No outcome-dependent selection.",
+    "cutoffs": [
+      120,
+      30
+    ],
+    "main_cutoff": 30,
+    "thresholds": {
+      "priority_relative_joint_mae_improvement": 0.02,
+      "minimum_coverage": 0.95
+    },
+    "timing": "source acquisition<=cutoff<=creation<=remote readback<actual tip; prior result admission<=cutoff; actual tip verified separately; schedule version as known at cutoff",
+    "updates": "fixed predetermined training recipe with prior eligible days only; no test-based retuning; one terminal analysis, interim operations counts only",
+    "outcomes": "primary regulation-equivalent final score scaled by 48/(48+5*OT), separately regulation actual and full final score if comparable. Full-game winner Brier/log loss only with separately frozen development-calibrated probability mapping; no fabricated probabilities.",
+    "blockers": [
+      "2026-27 full prior histories and point-in-time injury feed not admitted",
+      "V1924 is historical replay, no current inference artifact",
+      "new information dataset scope and quality not verified",
+      "no challenger locked; no prospective model score yet"
+    ],
+    "no_backfill": true,
+    "no_production_update": true
+  },
+  "training_active": false,
+  "production_active": false,
+  "market_linkage": false
+}
