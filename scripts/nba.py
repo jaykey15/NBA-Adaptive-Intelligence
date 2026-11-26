@@ -20,6 +20,7 @@ def main():
     ctx.add_argument("--topics",nargs="*",default=[])
     ctx.add_argument("--limit",type=int,default=5)
     ctx.add_argument("--as-of")
+    ctx.add_argument("--include-archived-cases",action="store_true",help="Explicit historical review lookup; does not reactivate expired knowledge")
     sc = commands.add_parser("score")
     sc.add_argument("prediction_id")
     for name in ("audit","status","trial"):
@@ -71,7 +72,7 @@ def main():
         elif args.command == "show":
             value = ledger.rows[args.kind][args.id][0]
         elif args.command == "context":
-            value = context(ledger,args.teams,args.players,args.topics,args.limit,args.as_of)
+            value = context(ledger,args.teams,args.players,args.topics,args.limit,args.as_of,args.include_archived_cases)
         else:
             p = ledger.rows["prediction"][args.prediction_id][0]
             r = ledger.rows["result"][p["game_id"]][0]

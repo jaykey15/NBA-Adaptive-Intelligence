@@ -146,7 +146,10 @@ class ArchiveTests(unittest.TestCase):
         self.assertFalse(early["knowledge"] or early["similar_reviewed_games"])
         after = context(self.db,["BOS","WAS"],asof="2024-02-02T00:00:00Z")
         self.assertFalse(after["knowledge"])
-        self.assertEqual(len(after["similar_reviewed_games"]),1)
+        self.assertEqual(len(after["similar_reviewed_games"]),0)
+        archive = context(self.db,["BOS","WAS"],asof="2024-02-02T00:00:00Z",include_archived_cases=True)
+        self.assertFalse(archive["knowledge"])
+        self.assertEqual(len(archive["similar_reviewed_games"]),1)
 
     def test_tamper_report(self):
         folder = self.put("prediction")

@@ -158,7 +158,7 @@ def refresh(ledger, check=False):
                 os.replace(tmp.name,path)
 
 
-def context(ledger, teams, players=(), topics=(), limit=5, asof=None):
+def context(ledger, teams, players=(), topics=(), limit=5, asof=None, include_archived_cases=False):
     at = asof or now()
     require(0 < limit <= 30 and utc(at) <= utc(now()), "Invalid limit or future context")
     report = summarize(ledger,at)
@@ -166,7 +166,7 @@ def context(ledger, teams, players=(), topics=(), limit=5, asof=None):
     current = current_knowledge(ledger,teams,players,topics,at,limit)
     cases = []
     for d,t in ledger.rows["review"].values():
-        if utc(t) > utc(at) or not result_recent(ledger,d["game_id"],at,RECENT_CASE_DAYS):
+        if utc(t) > utc(at) or (not include_archived_cases and not result_recent(ledger,d["game_id"],at,RECENT_CASE_DAYS)):
             continue
         p,freeze = ledger.rows["prediction"][d["prediction_id"]]
         result,_ = ledger.rows["result"][d["game_id"]]
