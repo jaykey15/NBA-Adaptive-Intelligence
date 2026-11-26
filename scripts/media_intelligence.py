@@ -26,6 +26,37 @@ def validate_phases(d,phase,cutoff,final=None):
                     require(any(limit-utc(x["observed_at_utc"])<=timedelta(hours=24) for x in items),"Current pregame finding not current")
             else:
                 require(not ids,"No-finding phase must not claim finding sources")
+INTERVIEW_PHASES={"previous_game_postgame","practice_shootaround","current_pregame","postgame_coach","postgame_player"}
+INTERVIEW_TYPES={"direct_statement","attributed_reporting"}
+INTERVIEW_MARKER="content_status=statement_read;"
+
+def validate_interview_admission(d,phase,cutoff,final=None):
+    """New admission only. Check attributed-content metadata, not the truth of a quote.
+    Never require a successful interview; honest no-content states are allowed.
+    """
+    limit=utc(cutoff)
+    for team in d["media_intelligence"]["teams"]:
+        for row in team["phase_checks"]:
+            name=row["phase"]
+            if name not in INTERVIEW_PHASES or row["status"]!="found":
+                continue
+            require(row.get("detail","").startswith(INTERVIEW_MARKER),
+                    "Interview found needs actual statement-read attestation")
+            ids=set(row["source_ids"])
+            roles={name.split("_",1)[1]} if name in {"postgame_coach","postgame_player"} else {"coach","player"}
+            matching=set()
+            for item in team["items"]:
+                if item.get("role") not in roles or item.get("evidence_type") not in INTERVIEW_TYPES or item.get("event_time_status")!="confirmed":
+                    continue
+                observed=utc(item["observed_at_utc"])
+                if observed>limit or (name=="current_pregame" and limit-observed>timedelta(hours=24)):
+                    continue
+                if phase=="postgame" and final and observed<utc(final):
+                    continue
+                matching.update(ids & set(item["source_ids"]))
+            require(bool(ids) and matching==ids,
+                    "Interview found needs matching attributed coach/player content for every phase source")
+
 CHANNELS={"official_team","league_media","beat_reporting","player_media"}
 
 def validate(d,teams,cutoff,phase="pregame",final=None,prediction=None):
@@ -70,6 +101,7 @@ def gate(ledger,kind,d):
         require("media_intelligence" in d,"New prediction requires both-team media research")
         if (ledger.root/"config/research_pipeline.json").exists():
             validate_phases(d,"pregame",d["data_cutoff_utc"])
+            validate_interview_admission(d,"pregame",d["data_cutoff_utc"])
     if kind=="review":
         pair=ledger.rows["prediction"].get(d["prediction_id"])
         if pair and ("media_intelligence" in pair[0] or (ledger.root/"config/research_pipeline.json").exists()):
@@ -78,6 +110,7 @@ def gate(ledger,kind,d):
                 result=ledger.rows["result"].get(d["game_id"])
                 require(result is not None,"Postgame media needs verified final")
                 validate_phases(d,"postgame",d["reviewed_at_utc"],result[0]["final_at_utc"])
+                validate_interview_admission(d,"postgame",d["reviewed_at_utc"],result[0]["final_at_utc"])
 
 def render_lines(m):
     lines=["## 12. 赛前采访及球队动态"]

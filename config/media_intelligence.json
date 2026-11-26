@@ -38,7 +38,35 @@
       "channel": "player_media",
       "url": "https://www.nba.com/watch",
       "use": "player interviews; verify speaker and date"
+    },
+    {
+      "channel": "beat_reporting",
+      "url": "https://fcp.news/pressers",
+      "use": "discovery only; confirm original interview or clearly attributed accessible quotation; not automatic extraction"
+    },
+    {
+      "channel": "league_media",
+      "url": "https://www.youtube.com/",
+      "use": "discover team official media availability, verify channel through team site; read/hear accessible actual content only"
+    },
+    {
+      "channel": "beat_reporting",
+      "url": "https://www.espn.com/nba/",
+      "use": "attributed reporting; distinguish injury reports and articles from interview content"
     }
   ],
-  "policy": "No rumors as facts, no inferred psychological state, no automatic point or probability adjustment. Search both teams; preserve source URL, actual retrieval time and paraphrases, not copied articles or transcripts."
+  "policy": "No rumors as facts, no inferred psychological state, no automatic point or probability adjustment. Search both teams; preserve source URL, actual retrieval time and paraphrases, not copied articles or transcripts.",
+  "team_source_registry": "config/team_media_sources.json",
+  "interview_admission": {
+    "scope": "new prediction/review admission only; archived records unchanged",
+    "phase_status": "found means an actual attributed coach/player statement was read or heard; video shell or injury report not sufficient",
+    "detail_marker": "content_status=statement_read;",
+    "evidence_types": [
+      "direct_statement",
+      "attributed_reporting"
+    ],
+    "event_time_status": "confirmed",
+    "no_content_status": "existing unavailable/searched_no_relevant/not_yet_released, content_status=video_only or no_content in detail; no phase source_ids",
+    "semantic_limit": "attestation and metadata checks cannot prove actual source content; reviewer verifies exact original statement or attributed text, event and team"
+  }
 }
