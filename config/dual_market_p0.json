@@ -1,0 +1,130 @@
+{
+  "study_id": "dual-market-dynamic-intelligence-p0",
+  "status": "web_first_bounded_descriptive_research_pending_real_execution",
+  "mode": "public_web_research_only",
+  "related_study": "risk-adjusted-paper-v1",
+  "initial_virtual_units": 100,
+  "no_orders": true,
+  "no_wallet": true,
+  "no_credentials_in_repo": true,
+  "no_new_schedule": true,
+  "no_price_capture_until_scope_admission": true,
+  "no_backfill": true,
+  "scope": "Full-game NBA winner contracts first; totals/line/period/player contracts excluded from this pilot. No live betting or actionable allocation.",
+  "sources": {
+    "predict_fun": {
+      "status": "public_web_candidate_no_API_dependency",
+      "api_docs": "https://dev.predict.fun/api",
+      "mainnet_key_required": true,
+      "market_docs": "https://dev.predict.fun/api/markets/get-markets",
+      "book_docs": "https://dev.predict.fun/concepts/order-book",
+      "stream_docs": "https://dev.predict.fun/websocket/topics/order-book",
+      "top_of_book_docs": "https://dev.predict.fun/websocket/topics/top-of-book",
+      "resolution_docs": "https://dev.predict.fun/concepts/resolution",
+      "terms": "https://docs.predict.fun/terms-of-service",
+      "access_test": "not_attempted_mainnet_key_unavailable",
+      "permission_status": "documented_API_key_market_read; archive_scope_not_confirmed",
+      "time_semantics": "updateTimestampMs = last book change, not collection time; top-of-book event lacks source timestamp",
+      "auth_docs": "https://dev.predict.fun/trading/authentication",
+      "identity_docs": "https://dev.predict.fun/concepts/markets",
+      "identity_fields": [
+        "category.id",
+        "category.slug",
+        "market.id",
+        "market.conditionId",
+        "market.oracleQuestionId",
+        "market.resolverAddress",
+        "market.outcomes[].indexSet",
+        "market.outcomes[].onChainId",
+        "market.outcomes[].name",
+        "market.description"
+      ],
+      "developer_console": "https://developers.predict.fun",
+      "console_evidence": "https://dev.predict.fun/",
+      "authorization_status": "official_console_route_verified_in_docs; actual console inaccessible to current retrieval; no key created"
+    },
+    "polymarket": {
+      "status": "public_web_candidate_no_API_dependency",
+      "api_docs": "https://docs.polymarket.com/api-reference/predictions/overview",
+      "stream_docs": "https://docs.polymarket.com/market-data/realtime-data",
+      "terms": "https://polymarket.com/tos",
+      "access_test": "bounded_metadata_probe_repeated_2026-11-26T15:27:10.890932Z_no_payload_dns_failure",
+      "permission_status": "documented_public_research_access; recurring retention and applicable terms not fully reviewed",
+      "time_semantics": "book and price events may carry nullable source timestamps; distinguish source time, receive time and verified sporting event time",
+      "research_access_evidence": "https://institute.polymarket.com/data",
+      "metadata_docs": "https://docs.polymarket.com/api-reference/events/get-event-by-slug",
+      "book_docs": "https://docs.polymarket.com/api-reference/market-data/get-order-book",
+      "clock_docs": "https://docs.polymarket.com/api-reference/data/get-server-time",
+      "identity_fields": [
+        "event.id",
+        "event.slug",
+        "market.id",
+        "market.conditionId",
+        "market.clobTokenIds",
+        "market.outcomes",
+        "market.sportsMarketType",
+        "market.gameStartTime",
+        "market.description",
+        "market.resolutionSource"
+      ],
+      "geography_docs": "https://docs.polymarket.com/api-reference/geoblock",
+      "geography_note": "Trade restriction docs distinguish frontend/API; do not infer local legality or permission for research retention from trading availability. No location workaround or alternate region routing."
+    }
+  },
+  "checkpoints": [
+    "pregame_T60",
+    "pretip_T25",
+    "existing_live_research",
+    "postgame_review"
+  ],
+  "checkpoints_note": "Reuse existing actual research invocation; T60/T25 are dispatch targets, not guaranteed timestamps. No new polling or live research event. At postgame read archived snapshots; never backfill missed stages.",
+  "admission": {
+    "required": [
+      "documented_private_research_scope_and_jurisdiction_compliance",
+      "actual_authorized_access_receipt",
+      "exact_fixture_mapping_with_two_team_outcome_identifiers",
+      "full_contract_rules_and_version_digest",
+      "same_eligible_game_event_and_settlement_basis",
+      "source_timestamp_semantics_verified",
+      "observed_clock_quality_and_continuity",
+      "independent_result_and_settlement_receipt"
+    ],
+    "record_format": "source event and actual acquisition times in UTC separately; missing source time is unknown; no carried-forward stale observations or cached search price",
+    "status": "strict_numeric_admission_still_blocked",
+    "source_independence": "Each provider may pass bounded offline research admission separately; dual-provider comparisons require both. No shared blocking credential or pooled evidence.",
+    "timestamp_semantics_gate": "Distinguish metadata updatedAt, last-book-change time, feed event time, request start/receipt UTC, server clock and official game state. Preserve source units/raw time representation; no timestamp inferred from a slug, search crawl, or receipt. Server clock check cannot prove a quote is fresh."
+  },
+  "pilot": {
+    "proposed_completed_games": 30,
+    "denominator": "all registered scheduled games, including no market, canceled, inaccessible and missing checkpoints; canceled events reported separately",
+    "targets": "First inspect coverage and actual timing from existing research invocations; independent prospective registration remains required. No dedicated pilot schedule.",
+    "activation_receipt": null
+  },
+  "production_active": false,
+  "market_benchmark_approved_sources_unchanged": true,
+  "api_required_for_web_research": false,
+  "web_research": {
+    "enabled": true,
+    "source_hosts": [
+      "predict.fun",
+      "polymarket.com"
+    ],
+    "scope": "bounded public web lookup of same full-game winner event only; record minimal attributed observation if permitted, no bulk capture or account",
+    "formal_prediction_independent": true,
+    "strict_admission_unchanged": true,
+    "report_path": "reports/automation/<game_id>-market-web-<phase>-<actual_utc>-<unique_run>.md",
+    "statuses": [
+      "observed_current",
+      "time_unverified",
+      "stale",
+      "inaccessible",
+      "not_listed",
+      "ambiguous",
+      "retention_restricted"
+    ],
+    "missing_rule": "No current verified price => null. Retrieval timestamp is not quote effective time. Search snippet never current evidence.",
+    "timing": "actual lookup and remote readback; actual game period/clock/score only from separately verified source; no reconstruction",
+    "no_new_schedule": true
+  },
+  "supersedes": "Previous API-first workflow is deferred; historical source audit retained unchanged."
+}
