@@ -189,7 +189,7 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
             actions=pbp["payload"]["game"]["actions"] if pbp else None
             events=event_changes(gid,actions,prev_events,pbp)
             proposal=None
-            if current["game_status"]==3 and box and pbp and gid in predicted_ids and gid not in ledger.rows["result"]:
+            if current["game_status"]==3 and box and pbp and gid in predicted_ids:
                 try:
                     proposal=final_data(feed,g,box,pbp,local)
                 except (ValueError,TypeError,KeyError) as exc:
