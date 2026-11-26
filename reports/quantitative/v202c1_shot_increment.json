@@ -1,0 +1,306 @@
+{
+  "baseline_source_unchanged": true,
+  "checked_at_utc": "2026-11-26T04:34:59.183939Z",
+  "experiment": {
+    "coverage": {
+      "historical_test": 1.0,
+      "validation": 1.0
+    },
+    "historical_test_joint_relative_improvement_vs_frozen": -0.020282227394312735,
+    "historical_test_metrics": {
+      "T30_direct_refit": {
+        "away_ppp": {
+          "bias": -0.004429823375928955,
+          "mae": 0.0881361951532596,
+          "n": 1040,
+          "rmse": 0.11118145347154142
+        },
+        "home_ppp": {
+          "bias": -0.004102849443129135,
+          "mae": 0.08964883866020139,
+          "n": 1040,
+          "rmse": 0.11073581018817365
+        },
+        "margin": {
+          "bias": -0.020573425417481094,
+          "mae": 11.442705170180675,
+          "n": 1040,
+          "rmse": 14.573486190669106
+        },
+        "total": {
+          "bias": -0.5393706985024416,
+          "mae": 14.569568887420106,
+          "n": 1040,
+          "rmse": 18.335657059808614
+        },
+        "winner_sign_accuracy": 0.6855769230769231
+      },
+      "same_information_intercept": {
+        "away_ppp": {
+          "bias": -0.005825477400190548,
+          "mae": 0.08862656582562553,
+          "n": 1040,
+          "rmse": 0.11157252208298185
+        },
+        "home_ppp": {
+          "bias": -0.012202791082213227,
+          "mae": 0.09015918739166372,
+          "n": 1040,
+          "rmse": 0.11164109405796638
+        },
+        "margin": {
+          "bias": -0.7048233247701602,
+          "mae": 11.474503958055417,
+          "n": 1040,
+          "rmse": 14.612811683428276
+        },
+        "total": {
+          "bias": -1.5086840916524247,
+          "mae": 14.597363255689354,
+          "n": 1040,
+          "rmse": 18.407807435601814
+        },
+        "winner_sign_accuracy": 0.6807692307692308
+      },
+      "spatial_increment": {
+        "away_ppp": {
+          "bias": -0.006034858233324747,
+          "mae": 0.09200828625654717,
+          "n": 1040,
+          "rmse": 0.11560536340403427
+        },
+        "home_ppp": {
+          "bias": -0.012872953086306508,
+          "mae": 0.09192457519425624,
+          "n": 1040,
+          "rmse": 0.11431005503566667
+        },
+        "margin": {
+          "bias": -0.752575020839823,
+          "mae": 11.681818189986215,
+          "n": 1040,
+          "rmse": 14.878952106642883
+        },
+        "total": {
+          "bias": -1.586881232345564,
+          "mae": 14.856121833209071,
+          "n": 1040,
+          "rmse": 18.78971448765167
+        },
+        "winner_sign_accuracy": 0.6692307692307692
+      }
+    },
+    "historical_test_n": 1040,
+    "independent_test": false,
+    "notes": [
+      "No new role/lineup labels exist in admitted archive; nonlinear screen is only same-information capacity test, not tactical breakthrough. Further novel information requires separate source admission.",
+      "Repeated test set cannot establish independent validity; actual report public time/tip not verified. Scores regulation-equivalent. No persisted row-level features or models."
+    ],
+    "paired_test_vs_frozen": {
+      "margin": {
+        "ci95": [
+          0.06283331463444013,
+          0.4141066397654989
+        ],
+        "days": 138,
+        "n": 1040,
+        "value": 0.23911301980553804
+      },
+      "total": {
+        "ci95": [
+          0.044912842722962754,
+          0.5208079638606252
+        ],
+        "days": 138,
+        "n": 1040,
+        "value": 0.28655294578896456
+      }
+    },
+    "paired_test_vs_intercept": {
+      "margin": {
+        "ci95": [
+          0.042209634965283,
+          0.36556573048418123
+        ],
+        "days": 138,
+        "n": 1040,
+        "value": 0.2073142319307971
+      },
+      "total": {
+        "ci95": [
+          0.056110067566489306,
+          0.46863008598964023
+        ],
+        "days": 138,
+        "n": 1040,
+        "value": 0.2587585775197154
+      }
+    },
+    "parent_reproduced": true,
+    "parent_selected": "T30_direct_refit",
+    "parent_sha256": "ec8a054704239eb03c4894f1e1018f1c7464305c474b0af88afea1bf09508551",
+    "priority_gate": false,
+    "raw_rows_persisted": 0,
+    "shot_quality": {
+      "assets": [
+        {
+          "counts": {
+            "attempt_candidates": 216722,
+            "unknown_2pt": 21,
+            "unknown_zone": 21,
+            "zero_coordinate_explicit_at_rim": 5773
+          },
+          "name": "shots_2022.parquet",
+          "sha256": "60ef06f139bce6fac5e42bad5864f5096638ffe73654c0fe52f27652dc182eca",
+          "source_rows": 232320
+        },
+        {
+          "counts": {
+            "attempt_candidates": 217219,
+            "unknown_2pt": 15,
+            "unknown_zone": 15,
+            "zero_coordinate_explicit_at_rim": 6266
+          },
+          "name": "shots_2023.parquet",
+          "sha256": "bcf15af9804e3c357d8c680f9c008b2ea5f3ebf5f0cce6dee55b75954e3f1c3d",
+          "source_rows": 232916
+        },
+        {
+          "counts": {
+            "attempt_candidates": 218702,
+            "unknown_2pt": 19,
+            "unknown_zone": 19,
+            "zero_coordinate_explicit_at_rim": 6134
+          },
+          "name": "shots_2024.parquet",
+          "sha256": "699a34c2ce52133b20a8dbc50b3d9e3cc411449c050ff9d1ef1987a22da78c19",
+          "source_rows": 233789
+        },
+        {
+          "counts": {
+            "attempt_candidates": 219527,
+            "unknown_2pt": 20,
+            "unknown_zone": 20,
+            "zero_coordinate_explicit_at_rim": 5658
+          },
+          "name": "shots_2025.parquet",
+          "sha256": "231a6200ddea88ce997e967f99396830b1c41a6df0f0d7678b37852d6aa5759f",
+          "source_rows": 235140
+        },
+        {
+          "counts": {
+            "attempt_candidates": 219159,
+            "unknown_2pt": 19,
+            "unknown_zone": 19,
+            "zero_coordinate_explicit_at_rim": 6006
+          },
+          "name": "shots_2026.parquet",
+          "sha256": "d27617bb872c2c94aa8e96ce1edcfc51e11bda5d48155fbeea2c50d2aa764064",
+          "source_rows": 234876
+        }
+      ],
+      "eligible_games": 6150,
+      "event_errors": {},
+      "exclusions": {},
+      "fixtures": 6150,
+      "game_coverage": 1.0,
+      "team_field_mismatch": {}
+    },
+    "status": "historical_spatial_increment_diagnostic_complete",
+    "training": true,
+    "true_pregame_admission": false,
+    "validation_joint_relative_improvement_vs_frozen": -0.006218277855836174,
+    "validation_joint_relative_improvement_vs_intercept": -0.005143435919414019,
+    "validation_metrics": {
+      "T30_direct_refit": {
+        "away_ppp": {
+          "bias": -0.005118499972967182,
+          "mae": 0.0872399379545355,
+          "n": 596,
+          "rmse": 0.10898833188250416
+        },
+        "home_ppp": {
+          "bias": -0.005157131130451933,
+          "mae": 0.08719014598728791,
+          "n": 596,
+          "rmse": 0.10824121119585095
+        },
+        "margin": {
+          "bias": -0.00240072593849929,
+          "mae": 11.03405298824823,
+          "n": 596,
+          "rmse": 14.104447442055248
+        },
+        "total": {
+          "bias": -0.5318282782301181,
+          "mae": 13.844049382648086,
+          "n": 596,
+          "rmse": 17.194325424451694
+        },
+        "winner_sign_accuracy": 0.6828859060402684
+      },
+      "same_information_intercept": {
+        "away_ppp": {
+          "bias": -0.0006739994434449525,
+          "mae": 0.08727511047800184,
+          "n": 596,
+          "rmse": 0.10896819965339004
+        },
+        "home_ppp": {
+          "bias": -0.006058039652957745,
+          "mae": 0.0873349440401326,
+          "n": 596,
+          "rmse": 0.1084145584459023
+        },
+        "margin": {
+          "bias": -0.5441350301430671,
+          "mae": 11.05912409879004,
+          "n": 596,
+          "rmse": 14.137779350073457
+        },
+        "total": {
+          "bias": -0.17279476364308186,
+          "mae": 13.84216656722191,
+          "n": 596,
+          "rmse": 17.194536414467326
+        },
+        "winner_sign_accuracy": 0.6795302013422819
+      },
+      "spatial_increment": {
+        "away_ppp": {
+          "bias": -0.0009489095672583544,
+          "mae": 0.08734465343767613,
+          "n": 596,
+          "rmse": 0.10921986426259372
+        },
+        "home_ppp": {
+          "bias": -0.005715165287633161,
+          "mae": 0.08725170393293707,
+          "n": 596,
+          "rmse": 0.1082443391688769
+        },
+        "margin": {
+          "bias": -0.47943287293686876,
+          "mae": 11.127673272227373,
+          "n": 596,
+          "rmse": 14.174665959466216
+        },
+        "total": {
+          "bias": -0.1695357091157222,
+          "mae": 13.898759501648017,
+          "n": 596,
+          "rmse": 17.26236584187081
+        },
+        "winner_sign_accuracy": 0.6677852348993288
+      }
+    },
+    "validation_n": 596,
+    "weekly_fit_count": 40
+  },
+  "market_linkage": false,
+  "parent_replay_status": "historical_spatial_increment_diagnostic_complete",
+  "production_active": false,
+  "raw_rows_persisted": 0,
+  "status": "historical_spatial_increment_diagnostic_complete",
+  "version": "2.0.2-C1"
+}
