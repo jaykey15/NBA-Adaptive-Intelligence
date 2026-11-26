@@ -22,18 +22,48 @@
       "top_of_book_docs": "https://dev.predict.fun/websocket/topics/top-of-book",
       "resolution_docs": "https://dev.predict.fun/concepts/resolution",
       "terms": "https://docs.predict.fun/terms-of-service",
-      "access_test": "not_performed",
-      "permission_status": "unresolved",
-      "time_semantics": "updateTimestampMs = last book change, not collection time; top-of-book event lacks source timestamp"
+      "access_test": "not_attempted_mainnet_key_unavailable",
+      "permission_status": "read_only_api_documented; key and retention_scope_unverified",
+      "time_semantics": "updateTimestampMs = last book change, not collection time; top-of-book event lacks source timestamp",
+      "auth_docs": "https://dev.predict.fun/trading/authentication",
+      "identity_docs": "https://dev.predict.fun/concepts/markets",
+      "identity_fields": [
+        "category.id",
+        "category.slug",
+        "market.id",
+        "market.conditionId",
+        "market.oracleQuestionId",
+        "market.resolverAddress",
+        "market.outcomes[].indexSet",
+        "market.outcomes[].onChainId",
+        "market.outcomes[].name",
+        "market.description"
+      ]
     },
     "polymarket": {
       "status": "candidate_not_admitted",
       "api_docs": "https://docs.polymarket.com/api-reference/predictions/overview",
       "stream_docs": "https://docs.polymarket.com/market-data/realtime-data",
       "terms": "https://polymarket.com/tos",
-      "access_test": "not_performed",
-      "permission_status": "unresolved",
-      "time_semantics": "book and price events may carry nullable source timestamps; distinguish source time, receive time and verified sporting event time"
+      "access_test": "attempted_no_payload_tool_unavailable_and_runtime_dns_failure",
+      "permission_status": "documented_public_research_access; recurring retention and applicable terms not fully reviewed",
+      "time_semantics": "book and price events may carry nullable source timestamps; distinguish source time, receive time and verified sporting event time",
+      "research_access_evidence": "https://institute.polymarket.com/data",
+      "metadata_docs": "https://docs.polymarket.com/api-reference/events/get-event-by-slug",
+      "book_docs": "https://docs.polymarket.com/api-reference/market-data/get-order-book",
+      "clock_docs": "https://docs.polymarket.com/api-reference/data/get-server-time",
+      "identity_fields": [
+        "event.id",
+        "event.slug",
+        "market.id",
+        "market.conditionId",
+        "market.clobTokenIds",
+        "market.outcomes",
+        "market.sportsMarketType",
+        "market.gameStartTime",
+        "market.description",
+        "market.resolutionSource"
+      ]
     }
   },
   "checkpoints": [
@@ -61,7 +91,9 @@
       "independent_result_and_settlement_receipt"
     ],
     "record_format": "source event and actual acquisition times in UTC separately; missing source time is unknown; no carried-forward stale observations or cached search price",
-    "status": "blocked"
+    "status": "blocked",
+    "source_independence": "Each provider may pass bounded offline research admission separately; dual-provider comparisons require both. No shared blocking credential or pooled evidence.",
+    "timestamp_semantics_gate": "Distinguish metadata updatedAt, last-book-change time, feed event time, request start/receipt UTC, server clock and official game state. Preserve source units/raw time representation; no timestamp inferred from a slug, search crawl, or receipt. Server clock check cannot prove a quote is fresh."
   },
   "pilot": {
     "proposed_completed_games": 30,

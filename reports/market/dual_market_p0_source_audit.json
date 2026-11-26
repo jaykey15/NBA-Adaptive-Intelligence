@@ -1,7 +1,7 @@
 {
   "study_id": "dual-market-dynamic-intelligence-p0",
   "checked_date": "2026-11-26",
-  "audit_kind": "public_documentation_and_indexed_metadata_only",
+  "audit_kind": "public_documentation_indexed_metadata_and_failed_bounded_metadata_access",
   "actual_api_calls": 0,
   "actual_websocket_sessions": 0,
   "retained_price_rows": 0,
@@ -62,5 +62,58 @@
     "No authenticated Predict mainnet test, no verified Polymarket direct API payload, no websocket continuity session, no current quote or game-time alignment.",
     "Do not score a 50-50 contract settlement as a win/loss or assume a cash refund; require actual payout rule and settlement receipt."
   ],
-  "next_gate": "Obtain documented scope and perform bounded authorized read-only metadata/access/clock checks; only then evaluate completeness. No new polling."
+  "next_gate": "Polymarket independent authorized bounded metadata test in an environment with working network; Predict mainnet requires appropriate independently obtained API authorization. Verify actual IDs, full rules and observed clocks before admitting records. No secret in chat or repository. No capture scheduling.",
+  "api_access_attempts": [
+    {
+      "provider": "polymarket",
+      "target": "https://gamma-api.polymarket.com/events/slug/nba-mia-nyk-2026-11-27",
+      "method": "GET",
+      "environment": "web_retrieval",
+      "result": "tool_reported_URL_not_accessible",
+      "http_status": null,
+      "payload_received": false
+    },
+    {
+      "provider": "polymarket",
+      "target": "https://gamma-api.polymarket.com/events/slug/nba-mia-nyk-2026-11-27",
+      "method": "GET",
+      "environment": "local_runtime",
+      "result": "URLError DNS temporary failure in name resolution",
+      "http_status": null,
+      "payload_received": false
+    }
+  ],
+  "actual_api_calls_definition": "successful provider responses; two attempted fetches produced no HTTP payload",
+  "access_evidence_revision": {
+    "date": "2026-11-26",
+    "polymarket": {
+      "research_guide": "https://institute.polymarket.com/data",
+      "published": "2026-07-24",
+      "finding": "Institute explicitly describes open API access for learners and researchers. Distinguish decentralized polymarket.com from US-only exchange. Data access restrictions for certain professional capital-market entities and distributors are indexed in https://polymarket.com/tos; full terms retrieval incomplete. No complete recurring archive authorization conclusion.",
+      "direct_event_page": "https://polymarket.com/sports/nba/nba-mia-nyk-2026-11-27",
+      "direct_page_status": "cache_miss; indexed event teams/date only",
+      "identifier_status": "no real event/market/condition/token IDs returned",
+      "time_status": "official examples contain nullable book/price timestamp fields; actual timestamp/clock not measured",
+      "docs": [
+        "https://docs.polymarket.com/api-reference/events/get-event-by-slug",
+        "https://docs.polymarket.com/api-reference/market-data/get-order-book",
+        "https://docs.polymarket.com/api-reference/data/get-server-time",
+        "https://docs.polymarket.com/market-data/realtime-data"
+      ]
+    },
+    "predict_fun": {
+      "docs": [
+        "https://dev.predict.fun/trading/authentication",
+        "https://dev.predict.fun/concepts/markets",
+        "https://dev.predict.fun/concepts/order-book",
+        "https://dev.predict.fun/websocket/topics/top-of-book",
+        "https://dev.predict.fun/resources/errors"
+      ],
+      "finding": "Mainnet key required; wallet JWT separate, not required for documented market reads. Testnet REST without key does not establish actual NBA mainnet access. Docs describe market-data reads not region-restricted; local law and terms remain separate. No key available, no mainnet test.",
+      "identifier_status": "documented market id, conditionId and explicit outcomes indexSet/onChainId; no actual NBA IDs",
+      "time_status": "updateTimestampMs last change, top-of-book no source timestamp; no actual timestamps measured",
+      "terms": "https://docs.predict.fun/terms-of-service",
+      "terms_fetch": "indexed, direct retrieval unsupported content-type; retention scope unresolved"
+    }
+  }
 }
