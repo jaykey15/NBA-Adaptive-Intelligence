@@ -1,11 +1,8 @@
 name: V2.0.2-P0 one-fixture observation and cutoff freeze
+# Retired duplicate scheduler: canonical scheduled pilot is v202p0-pretip.yml.
+# Preserve original probe run and evidence; no second capture schedule.
 on:
-  push:
-    paths:
-      - '.github/workflows/v202p0-cutoff-pilot.yml'
-  schedule:
-    - cron: '50 21 27 11 *'
-    - cron: '20 23 27 11 *'
+  workflow_dispatch:
 permissions:
   contents: write
 concurrency:
