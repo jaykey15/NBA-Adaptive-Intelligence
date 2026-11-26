@@ -1,8 +1,10 @@
-import sys,unittest
+import sys,unittest,importlib.util
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-import numpy as np
-from system_screen_v193 import inputs,correlation,oracle_diagnostic,tail,fit_family,infer
+if importlib.util.find_spec('numpy'):
+    import numpy as np
+    from system_screen_v193 import inputs,correlation,oracle_diagnostic
+@unittest.skipUnless(importlib.util.find_spec('numpy'),'optional research dependency')
 class TestSystemScreen(unittest.TestCase):
     def test_feature_blocks(self):
         b={"pace":100,"home_ppp":1.1,"away_ppp":1.0,"total":210,"margin":10}
