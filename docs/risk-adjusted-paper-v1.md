@@ -1,0 +1,17 @@
+# Risk-adjusted paper study v1
+
+Owner requested 100 initial virtual units. This is a separate offline research ledger, not real money, a live betting system, or a change to formal probability predictions. No allocation engine, actionable game recommendations, orders, odds scraping, extra schedule or paid API.
+
+## P0: current evidence
+The existing V1.8.4 synthetic payoff experiment used 1,142 games over 151 days, starting 1,000 units, repeated historical cohort and opening labels with unknown actual decision times. Rescale *all* unit-valued aggregates by 0.1, preserving the original relative exposure and loss fractions. This is an arithmetic transformation, not new training or validation. Cost scenarios 0%, 3%, 5% are hypothetical payout discounts, not actual market fees. Add a zero-exposure benchmark. Do not infer daily CVaR or relative peak drawdown from old aggregate values. Run `python scripts/risk_adjusted_paper.py` for the pinned reference audit. No historical source redownload.
+
+Current starting balance 100, admitted prospective research observations zero, actual prospective profit/loss not measured. No prospective evaluation until independent price source scope and timestamps are admitted, calibration is independently evaluated, full eligible game calendar is available, and a separate activation record freezes model versions, comparison protocols, costs, coverage, risk limits and block-bootstrap settings. Thirty started games warmup, then 300 started games and at least 30 dates main evaluation; power and uncertainty may require more. Never call 300 sufficient by itself. The original five-prompt comparison remains pinned separately and is not changed by this protocol.
+
+## Evaluation order
+1. Preserve independent frozen prediction and source receipts; evaluate Brier, log loss, calibration, margin and total error.
+2. Record data availability and missed games for the whole calendar. Compare probability reliability by prespecified information completeness and structural-risk strata; no invented confidence weights.
+3. Compare completed offline hypothetical daily paths under identical evidence/cost conventions to zero-exposure and a fixed reference. Primary paired daily net; guardrails daily-close drawdown, worst-tail expected shortfall and loss streak. Keep actual return on initial units separate from return on hypothetical exposure. Evaluate by date block to preserve dependence, preregister length and thresholds before activation. Include all registered days, including explicit no-participation zeros. Missing settlement is not zero. Do not choose the best-looking strategy on the evaluation set.
+4. Report cost sensitivity and common-model errors, and test whether qualitative risk flags predict forecast residuals on independent data. No claim that raw game scores prove a particular causal risk.
+5. Only after external source admission and independent prospective evidence consider a new research protocol; no automatic promotion or execution.
+
+The daily_metrics helper is a descriptive evaluator for already-completed aggregate paths, not proof that those paths were frozen or independently sourced. It rejects duplicate/out-of-window/nonfinite data, incomplete days yield null metrics, and it reports finite-sample empirical expected shortfall using fractional worst 5% tail mass; small tail samples are unstable. Negative account paths invalid in the unlevered study. Daily-close drawdown misses intraday losses. No new research run or account balance claim beyond arithmetic rescaling.

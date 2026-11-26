@@ -1,0 +1,49 @@
+{
+  "study_id": "risk-adjusted-paper-v1",
+  "mode": "offline_hypothetical_research_only",
+  "initial_virtual_units": 100,
+  "unit": "dimensionless virtual research unit",
+  "status": "design_only_pending_activation",
+  "activation_receipt": null,
+  "production_active": false,
+  "real_money": false,
+  "new_schedule": false,
+  "policy": "Aggregate evaluation only; do not emit live selections, game-level allocations or transactions.",
+  "historical_reference": {
+    "path": "reports/market/residual_v184.json",
+    "git_blob": "4e03db604490eeeb1827d7617bd380add5d3eaee",
+    "kind": "exact proportional rescaling of existing synthetic aggregate results; not a fresh backtest"
+  },
+  "baseline": "zero_exposure_no_participation",
+  "prospective": {
+    "warmup_started_games": 30,
+    "main_started_games": 300,
+    "min_days": 30,
+    "min_prediction_and_quote_coverage": 0.95,
+    "cutoff": "common pretip T60, approved timestamped two-sided quote at or before frozen decision, actual pretip readback",
+    "registration": "Require fresh explicit activation, pinned strategy/model/cost and date window; no use of outcome labels before freeze.",
+    "primary": "paired mean daily net virtual units versus no-participation and fixed research reference, after prespecified modeled costs",
+    "risk_guardrails": [
+      "daily-close maximum drawdown",
+      "empirical expected shortfall of worst 5% of daily returns",
+      "maximum consecutive negative days"
+    ],
+    "secondary": [
+      "net/initial",
+      "Brier",
+      "log loss",
+      "calibration by probability bin",
+      "coverage",
+      "worst day",
+      "research time"
+    ],
+    "uncertainty": "Paired date-block bootstrap; block length and numeric guardrails to be fixed before activation, no outcome-driven threshold tuning.",
+    "missing": "Missing date or outcome is not zero; report coverage and block risk evaluation until the preregistered complete calendar is reconciled. Explicit zero-exposure day is zero."
+  },
+  "blockers": [
+    "No admitted prospective price source",
+    "Insufficient independent probability calibration",
+    "No registered independent prospective portfolio protocol or receipts"
+  ],
+  "no_backfill": true
+}
