@@ -1,0 +1,45 @@
+name: Fixed V1.9.2.1 availability verification retry1
+on:
+  push:
+    paths:
+      - '.github/workflows/sdv-player-availability-v1921-retry1.yml'
+permissions:
+  contents: write
+concurrency:
+  group: sdv-player-availability-v1921-retry1
+  cancel-in-progress: false
+jobs:
+  isolated:
+    if: github.event.repository.private && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt -r requirements-warehouse.txt pypdf==5.9.0 pymupdf==1.26.5 numpy==2.2.6
+      - run: python -m unittest discover -s tests -q
+      - name: Audit historical availability snapshots and official references
+        run: |
+          if [ -f reports/quantitative/player_availability_v1921_retry1.json ]; then
+            echo "Existing receipt; no automatic rerun."
+          else
+            python scripts/sdv_player_availability_v1921_retry1.py
+          fi
+      - name: Publish private aggregate evidence only
+        run: |
+          git add reports/quantitative/player_availability_v1921_retry1.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='NBA quality research' -c user.email='github-actions[bot]@users.noreply.github.com' commit -qm 'Publish V1.9.2.1 availability receipt'
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then exit 0; fi
+            git fetch origin "$GITHUB_REF_NAME"
+            git -c user.name='NBA quality research' -c user.email='github-actions[bot]@users.noreply.github.com' rebase FETCH_HEAD
+          done
+          exit 1
