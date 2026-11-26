@@ -1,0 +1,3 @@
+# Fixed-game exact inference interface
+
+The canonical two cutoffs now run source capture, remote readback, gated V1924 attempt and separate inference readback. There is no approved current full bundle or reviewed updated-data loader yet; the interface deliberately reports blocked in this state. It accepts in-memory source-bound input from an independently admitted loader only. No fake admission record, scores or probability are generated. Historical actual publication and acquisition remain mandatory; source capture is not actual tip or historical publication proof. Actual tip must be verified separately before scoring; no activation of independent trial or legacy prediction schema. No extra scheduled game. Original frozen model unchanged.

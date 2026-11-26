@@ -1,0 +1,83 @@
+{
+  "version": "2.0.2-P0-registered-execution",
+  "scope": "One named fixture, two preregistered future snapshots plus one roster source probe; private noncommercial bounded source observation, no recurring league-wide collection, no market or raw persistence. No express NBA consent inferred. No retries of refused CDN endpoint. Stop after named fixture; cutoff misses recorded, never backfilled. Specifically allow two explicitly linked injury PDFs per existing registered cutoff to observe the original latest/previous trajectory; no additional fixture or schedule; no historical cutoff backfill. Same two existing cutoffs; execution gate never promotes source-only capture. No new source grant.",
+  "pins": {
+    "config/v20_research_foundation.json": "a16a3987a81cde74d189e1de2b2dc961a319bc9a",
+    "config/v202b1_capture_scope.json": "8415a153121dde7d8b5e67a4fe08ff477ed5e1d1",
+    "reports/quantitative/v202b1_capture_pilot.json": "89b14ecaea041e5c2f7fe9fad9cb6c819fb21a81",
+    "reports/quantitative/v202b1_capture_readback.json": "567d0d328f80db3de000c733cf24b4839b320d93",
+    "scripts/v202b1_capture_pilot.py": "3441322b132d5458aa1dffc21e169347a73b78ff",
+    "scripts/dayfeed.py": "7a11f35e1a2f0e11bfacb74025d283f4e83748a3",
+    "scripts/player_availability_table_v1921.py": "86b7722200f266db213ee9e661d0a76fa76264e6",
+    "scripts/v202a_screening.py": "20e6f908d55230ca6ed7b6b4cf4e69d720b7246a",
+    "reports/quantitative/v202c1_shot_increment.json": "157600d6af0b03f64bb19994c2a0a7cdcbcf9b05",
+    "config/v202p0_pretip_pilot.json": "af48c9caa1806b4db3a574aa615044606bfa7956",
+    "reports/quantitative/v202p0_forward_parity_retry1.json": "53d93aa285645df7081a7a5de4de24e54173b6cf",
+    "scripts/v202p0_forward.py": "b23ac52e7d44bfdac7af83f6fa639913cbc4a237",
+    "scripts/v202p0_capture_cutoff.py": "226c36975ba0d74ec356411eb40182ba3421244c",
+    "config/v202p0_pretip_trajectory.json": "a2b0fe4a6d212f28357237b97150e735fe2d213d",
+    "reports/quantitative/v202p0_current_rolling_state.json": "5201c840dbe5e7d2ba1bd92ef2d4260d39c9a725"
+  },
+  "fixture": {
+    "away_team": "MIA",
+    "espn_event_id": "401909326",
+    "game_day_et": "2026-11-27",
+    "game_id": "0022600064",
+    "home_team": "NYK",
+    "scheduled_tipoff_utc": "2026-11-28T00:00Z",
+    "team_names": {
+      "Miami Heat": "MIA",
+      "New York Knicks": "NYK"
+    }
+  },
+  "roster_pages": {
+    "MIA": "https://www.nba.com/team/1610612748/heat/roster",
+    "NYK": "https://www.nba.com/team/1610612752/knicks/roster"
+  },
+  "cutoffs": [
+    {
+      "lead": 120,
+      "cutoff_utc": "2026-11-27T22:00:00Z",
+      "earliest_capture_utc": "2026-11-27T21:45:00Z"
+    },
+    {
+      "lead": 30,
+      "cutoff_utc": "2026-11-27T23:30:00Z",
+      "earliest_capture_utc": "2026-11-27T23:15:00Z"
+    }
+  ],
+  "source_limits": {
+    "max_page_bytes": 4000000,
+    "max_pdf_bytes": 2000000,
+    "max_pdfs_per_capture": 2,
+    "max_capture_attempts_per_cutoff": 1
+  },
+  "schedule": {
+    "NBA": "https://www.nba.com/games?date=2026-11-27",
+    "ESPN": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?limit=100&dates=20261127"
+  },
+  "injury_index": "https://www.nba.com/players/injury-report",
+  "injury_hosts": [
+    "ak-static.cms.nba.com",
+    "official.nba.com"
+  ],
+  "attribution": "NBA.com official team roster, schedule and injury report; ESPN dated schedule corroboration only",
+  "freeze": "retrieve each source no later than cutoff; creation >= cutoff; remote readback before scheduled tip, actual tip separately adjudicated. Official team roster not confirmed active lineup. Missing not healthy. Source bytes hashed and discarded; independent raw-source re-verification not claimed.",
+  "inference_gate": {
+    "status": "blocked_pending_admitted_complete_bundle_and_independent_historical_time_evidence",
+    "required": [
+      "current-season eligible team/player prior results including source and admission timestamps",
+      "actual current roster and T120/T30 statuses",
+      "original probability coefficients reconstructed from frozen development split",
+      "same original minute and 180-day score refit state, no target labels",
+      "current-season team baseline feature history and fit state",
+      "same-day chronology and exact replay parity"
+    ],
+    "no_proxy_as_v1924": true
+  },
+  "production_active": false,
+  "training_active": false,
+  "market_linkage": false,
+  "raw_rows_persisted": 0,
+  "admission_path": "config/v202p0_admitted_bundle.json"
+}
