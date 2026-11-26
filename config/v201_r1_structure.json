@@ -1,0 +1,40 @@
+{
+  "version": "2.0.1-R1",
+  "purpose": "Repair data structural interpretation only. Same fixed 60 games, same 15 exact payloads, same official reference files and thresholds; original code and receipt immutable. No training.",
+  "pins": {
+    "scripts/v201_event_quality.py": "e029ed08411602a88b6ce67edcb934b998f9035e",
+    "config/v201_event_asset_scope.json": "894f773763bcbae0e87bd7bcb8f6478e0b4429d1",
+    "reports/quantitative/v201_event_quality.json": "d7b894ed8fd1cc93b4c654b6db497873d0f5973c"
+  },
+  "source_evidence": [
+    {
+      "url": "https://github.com/sportsdataverse/sportsdataverse-py/blob/main/sportsdataverse/nba/nba_enhanced_pbp.py",
+      "blob": "285ceaee8c7048f49f58500fc6cd13dce5f1d9a5",
+      "finding": "period ascending, clock descending, action_number, original payload position; assigns zero-based order_index after sort"
+    },
+    {
+      "url": "https://github.com/sportsdataverse/sportsdataverse-py/blob/main/sportsdataverse/nba/nba_lineups.py",
+      "blob": "28fa6edcd6f2425cb97a323a121440dc80fbb1cb",
+      "finding": "rotation emits one row per input action in same order; PBP/quarter-box reconstruct in order_index order, first sub in same-tick batch may be pre-sub snapshot; no order_index in emitted lineup schema"
+    },
+    {
+      "url": "https://github.com/sportsdataverse/hoopR-nba-stats-data/blob/main/python/nba_data_build/process/from_raw.py",
+      "blob": "03dd5747469423bf69af8e97c62a98297f28a373",
+      "finding": "same per-game enhanced PBP and reconstructed lineups, PBP sorted by order_index for join"
+    },
+    {
+      "url": "https://github.com/sportsdataverse/hoopR-nba-stats-data/blob/main/python/nba_data_build/v3_backfill.py",
+      "blob": "c80fe32370576962c728b47d0fb2df28da6fd44c",
+      "finding": "concatenates per-game frames in common processing order; writes separate files"
+    }
+  ],
+  "rules": {
+    "event_key": "(game_id, order_index); require unique contiguous zero-based index and producer sort keys; preserve all rows; independently profile action_number/action_id collisions and repeated identical projected rows without dropping any",
+    "lineup": "Use within-game source row order only if row counts and complete (period,action_number) sequence exactly agree with ordered PBP; assign corresponding order_index, report repeated-key ambiguous lineup groups and whether same key contains differing snapshots. This is producer-contract alignment, not independent actual on-court validation. If sequences disagree, fail closed; no many-to-many join or silent dedup.",
+    "thresholds": "Original final and period score, possession-boundary, named-minute <=1s and five-player duration checks unchanged. Do not choose lineup timing convention using outcomes; last event same-clock convention retained as diagnostic; independently verify actual transitions later.",
+    "limitations": "Current producer source is evidence of intended structure, not proof exact historical build used identical code. Distinct event identity is not inferred from unique order alone; report action_id diagnostics. No admission until independent boundaries/complex substitutions and other existing gates."
+  },
+  "raw_rows_persisted": 0,
+  "training": false,
+  "production_active": false
+}
