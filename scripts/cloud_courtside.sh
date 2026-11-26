@@ -10,6 +10,8 @@ code=0
 python scripts/courtside.py "${args[@]}" || code=$?
 if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then exit "$code"; fi
 python scripts/archive_result_recovery.py --apply
+# Cheap read-only shadow comparison; no new polling or LLM calls.
+python scripts/v202p0_shadow_review.py || echo 'Shadow review blocked; formal archive unaffected' >&2
 python scripts/nba.py check
 python scripts/check_courtside.py
 git add -A -- .

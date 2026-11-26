@@ -40,3 +40,6 @@ V1.4.1 新预测须提供 evidence_trace，逐条连接数据锚点、媒体情�
 V1.4.2 球员战术角色变化：读 config/research_pipeline.json.player_role_transition 指定提示词，双方七类角色必查，正式预测 role_transition 与对应复盘 role_transition_review 逐条关联证据。意图与执行分开，未获直接证据不能确认角色。旧冻结不改。
 
 V1.5：按 config/research_pipeline.json.longitudinal_database 读取动态数据库提示词与覆盖索引。新赛程复用快照必须保留源日期；不把未核验赛果、部分事件或角色意图当作正式数据。不改变权限或预测规则。
+
+## 主线优先（研究影子模式）
+以真实预测、同场对照、赛后误差与可检验的认知增量为开发目标，参见 docs/predictive-mainline.md。历史名义时点档案可用于已限定的独立影子研究，不自动进入正式成绩；正式准入、来源范围、模型冻结和独立试验规则不变。每轮只处理实质阻塞；不把文件哈希、格式或边缘数据问题变成无限研究主线。不额外增加轮询和 ChatGPT 自动任务。先产出可复核的实际预测，再由误差决定创新优先级。

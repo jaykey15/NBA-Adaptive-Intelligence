@@ -1,0 +1,31 @@
+name: NBA mainline first early shadow forecast
+on:
+  push:
+    paths:
+      - '.github/workflows/v202p0-shadow-early.yml'
+permissions:
+  contents: write
+concurrency:
+  group: v202p0-shadow-early
+  cancel-in-progress: false
+jobs:
+  first:
+    if: github.event.repository.private && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt -r requirements-warehouse.txt pypdf==5.9.0 pymupdf==1.26.5 numpy==2.2.6 pdfplumber==0.11.7 scipy==1.15.3 scikit-learn==1.6.1
+      - run: python -m py_compile scripts/v202p0_shadow_mainline.py scripts/v202p0_shadow_review.py
+      - run: python -m unittest discover -s tests -q
+      - run: |
+          python scripts/v202p0_shadow_mainline.py --early
+          bash scripts/publish_v202p0_shadow.sh reports/quantitative/shadow/0022600064/early.json
