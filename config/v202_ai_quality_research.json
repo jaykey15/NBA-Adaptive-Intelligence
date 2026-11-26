@@ -1,0 +1,29 @@
+{
+  "version": "2.0.2-AI-quality-research",
+  "mode": "research_only",
+  "production_rule_change": false,
+  "paid_api": false,
+  "new_schedule": false,
+  "benchmark": {
+    "questions": "tests/fixtures/ai_reasoning_questions_v202.json",
+    "answer_key": "tests/fixtures/ai_reasoning_answers_v202.json",
+    "synthetic_count": 60,
+    "development_count": 36,
+    "candidate_holdout_count": 24,
+    "real_case_target": 60,
+    "real_case_status": "not_constructed_or_validated",
+    "status": "synthetic_fixture_ready_not_run",
+    "separate_context": true
+  },
+  "p0": {
+    "film": "docs/v202-film-access-audit.md",
+    "coherence": "scripts/forecast_coherence.py",
+    "reasoning": "docs/v202-ai-quality-research.md"
+  },
+  "p1": {
+    "conditional_distribution": "design_only_pending_eligible_joint_data",
+    "anonymous": "protocol_only",
+    "information_ablation": "inherit config/v202_information_increment_prereg.json; separate AI ablation lane"
+  },
+  "limits": "No source acquisition rights expansion, no automated video acquisition, no market linkage, no new formal schema fields, no changes to active weights or historical records."
+}
