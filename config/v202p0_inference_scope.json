@@ -1,0 +1,69 @@
+{
+  "version": "2.0.2-P0",
+  "pins": {
+    "config/v20_research_foundation.json": "a16a3987a81cde74d189e1de2b2dc961a319bc9a",
+    "config/v202a_screening.json": "8707467ba9f10182014104060f14ba38dc28c2bc",
+    "reports/quantitative/v202c1_shot_increment.json": "157600d6af0b03f64bb19994c2a0a7cdcbcf9b05",
+    "reports/quantitative/v202b1_capture_pilot.json": "89b14ecaea041e5c2f7fe9fad9cb6c819fb21a81",
+    "reports/quantitative/v202b1_capture_readback.json": "567d0d328f80db3de000c733cf24b4839b320d93",
+    "config/player_role_transition.json": "ae9964f962dbd74ab354d74127b50a3e95a77491",
+    "scripts/player_score_replay_v193.py": "d13bd6ca45dd559d0bb3cc7df77563b2e4fc421d",
+    "scripts/sdv_system_audit_v193.py": "714f1d19d88783c4164ae2e37ef59a30fda1ba0a",
+    "scripts/system_audit_admission_v193.py": "51a23be2310b72ab0c6467b5bcb1489b6b4df2ce",
+    "config/player_scope_v190.json": "4dada477a882e6b5eaa076ff71bb78b1f443b14f",
+    "config/sdv_advanced_scope_v1868.json": "aa649755b5100e9634a0c90ada016421961b94c9",
+    "config/player_admission_v1901.json": "ddd1f5c1b01c4f46cff6bd4b1c8363176d3123cb"
+  },
+  "decision": "User requested current-season inference readiness; bounded fixed-date snapshot-only private noncommercial research, no upstream general or recurring grant. Three current-season assets and one pinned schedule; no training, raw persistence, production, market or test enrollment.",
+  "source_attribution": "NBA.com via SportsDataverse/hoopR; CC BY 4.0 publisher data license, NBA upstream rights restricted",
+  "license": "https://github.com/sportsdataverse/hoopR-nba-stats-data/blob/698fb851d42cf7f81bd27966c998d0e3dc33b1e4/LICENSE.md",
+  "upstream": "https://www.nba.com/termsofuse",
+  "assets": [
+    {
+      "kind": "team",
+      "name": "team_game_logs_2027.parquet",
+      "id": 792532066,
+      "bytes": 27370,
+      "sha256": "d0597492e31d673585720c2bdc2882f916388794f48b53eaf4f57663405b37e7",
+      "updated_at_utc": "2026-11-25T17:50:06Z",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_team_game_logs/team_game_logs_2027.parquet"
+    },
+    {
+      "kind": "player_game_logs",
+      "name": "player_game_logs_2027.parquet",
+      "id": 792527399,
+      "bytes": 132338,
+      "sha256": "1a890357eae9b11d7503e5806323e5e7285a413d6ff7d0ace1a95f639192a7b0",
+      "updated_at_utc": "2026-11-25T17:48:34Z",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_player_game_logs/player_game_logs_2027.parquet"
+    },
+    {
+      "kind": "player_boxscores",
+      "name": "player_boxscores_2027.parquet",
+      "id": 792526640,
+      "bytes": 164189,
+      "sha256": "a50e85adc7c0f1753044d4fd863398257ae0867db478e6361950ceb3c986bd0e",
+      "updated_at_utc": "2026-11-25T17:48:21Z",
+      "url": "https://github.com/sportsdataverse/sportsdataverse-data/releases/download/nba_stats_player_boxscores/player_boxscores_2027.parquet"
+    }
+  ],
+  "schedule": {
+    "url": "https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-stats-raw/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/nba_stats/json/scheduleleaguev2/2027.json",
+    "blob": "b97a6927f7b6b15cc448d6b85e2d8ebec3a68867",
+    "bytes": 4433799
+  },
+  "snapshot_target": "0022600064",
+  "target_day_et": "2026-11-27",
+  "target_teams": [
+    "MIA",
+    "NYK"
+  ],
+  "snapshot_asof_utc": "2026-11-26T04:32:39Z",
+  "current_scope": "Current data acquired now and compared to matching final schedule through snapshot time; no claim as-of previous games; no target/current-day outcome or use in forecast until rights, complete history, identity and source receipt gates pass",
+  "inference": "Separate final scoring arithmetic of frozen T30 direct and T120 structural modes from retrospective labels; run parity on baseline replay, no fitting new model, no persisted coefficients. This is only component inference, not end-to-end current inference. Current histories and availability must independently pass before live scoring.",
+  "stop": "Keep spatial candidate closed; do not launch same-information model search.",
+  "production_active": false,
+  "training_active": false,
+  "raw_rows_persisted": 0,
+  "market_linkage": false
+}
