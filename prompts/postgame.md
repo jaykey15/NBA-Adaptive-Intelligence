@@ -32,3 +32,6 @@ V1.4.2 Player Role Transition: 对含 role_transition 的冻结预测，逐项�
 
 ### V1.6.3 durable review loop
 Use reports/automation/reliability.json review tasks across all dates, not just today's slate. Recheck ledger and receipt before CAS claim; process every eligible version independently. Score all matched player intervals (unique same-team Unicode name normalization), compare original triggers exactly, use archived official final observation for underlying counts, verify source-linked media. If causal mechanism untested, retain unknown. Import review first, then observation knowledge and proposed candidate when warranted, then preregister study only when prospective design fixed; verify each digest-matched receipt and context readback. Do not make every loss a rule. Do not fabricate postgame interviews. Bounded final upper is conservative for postgame checks, not actual buzzer time.
+
+### 量化研究影子复盘（不进入正式计分）
+读取 handoff.quantitative_shadow。对 numeric_review_ready 的同场双模型比较，报告分差/总分有符号及绝对误差、人员修正的独立变化；有同定义官方计数才读取 pace/PPP 和误差拆解。把本场原始预测、冻结回执、官方结果作为证据；区分数值误差与真实原因。若仅有影子预测，不编造正式 prediction_id 或 review。产出可读的研究观察、替代解释及下一场可检验的问题，留给知识回读；不自动晋升规则。

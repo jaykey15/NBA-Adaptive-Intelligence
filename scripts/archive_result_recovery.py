@@ -110,6 +110,9 @@ def main():
     p=argparse.ArgumentParser();p.add_argument("--apply",action="store_true");a=p.parse_args()
     ledger=Ledger().load();out=[]
     games={d["game_id"]:(d["home_team"],d["away_team"]) for d,_ in ledger.rows["prediction"].values()}
+    from shadow_feedback import shadow_targets
+    for gid,teams in shadow_targets(PROJECT,now()).items():
+        games.setdefault(gid,teams)
     for gid,(h,v) in sorted(games.items()):
         if gid in ledger.rows["result"]:continue
         try:

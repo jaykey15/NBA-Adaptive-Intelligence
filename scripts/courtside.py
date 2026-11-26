@@ -147,7 +147,9 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
     fcs=list(rows(root/"live/forecasts"))
     latest={o["game_id"]:o for o in known}
     from operational_handoff import capture_due
-    predicted_ids={d["game_id"] for d,_ in preds}
+    from shadow_feedback import shadow_targets
+    # A frozen shadow needs a verified result even without a formal AI prediction.
+    predicted_ids={d["game_id"] for d,_ in preds}|set(shadow_targets(root,at.isoformat()))
     # A reported final is not a verified result. Retain missing-result games for bounded retries.
     for file in sorted((root/"schedules").glob("????-??-??.json")):
         if not (today-timedelta(days=3)).isoformat() <= file.stem <= today.isoformat():
@@ -187,7 +189,7 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
             actions=pbp["payload"]["game"]["actions"] if pbp else None
             events=event_changes(gid,actions,prev_events,pbp)
             proposal=None
-            if current["game_status"]==3 and box and pbp and any(d["game_id"]==gid for d,_ in preds):
+            if current["game_status"]==3 and box and pbp and gid in predicted_ids and gid not in ledger.rows["result"]:
                 try:
                     proposal=final_data(feed,g,box,pbp,local)
                 except (ValueError,TypeError,KeyError) as exc:
