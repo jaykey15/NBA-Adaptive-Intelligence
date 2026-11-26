@@ -1,6 +1,6 @@
 {
   "report_type": "rolling_initial_execution_blocker",
-  "checked_at_utc": "2026-11-26T00:00:10Z",
+  "checked_at_utc": "2026-11-26T00:02:13Z",
   "official_schedule_source": "https://www.nba.com/schedule/2026",
   "official_injury_source": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-25_05_30PM.pdf",
   "repository_head_checked": "9e0fc00e753ebb4cd6210498935fe71ca1f3b942",
@@ -12,8 +12,8 @@
       "game_id": "0022600056",
       "matchup": "CHI@CHA",
       "scheduled_tip_utc": "2026-11-26T00:00:00Z",
-      "decision": "no_initial_created",
-      "reason": "scheduled tip reached; do not backfill"
+      "decision": "handoff_emergency_gap",
+      "reason": "official page still showed PREGAME at 00:02 UTC, but complete V1.4 cutoff-valid gates could not be compressed into the remaining pre-tip minutes"
     },
     {
       "game_id": "0022600057",
@@ -65,6 +65,13 @@
     "No prediction was fabricated or backdated.",
     "No original data gate was skipped.",
     "Pregame packets exist, but latest injury, lineup, media, role-transition and evidence-trace gates still require cutoff-valid research.",
-    "This is an execution/system coverage failure, not a scientific abstention."
-  ]
+    "This is an execution/system coverage failure, not a scientific abstention.",
+    "Scheduled tip time was not treated as proof of actual opening jump; official status remained PREGAME at the last check."
+  ],
+  "official_status_check": {
+    "url": "https://www.nba.com/games?date=2026-11-25",
+    "retrieved_at_utc": "2026-11-26T00:02:13Z",
+    "game_id": "0022600056",
+    "status": "PREGAME"
+  }
 }
