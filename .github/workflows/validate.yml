@@ -18,22 +18,6 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python scripts/nba.py check
       - run: python scripts/check_courtside.py
-      - name: One-time dependency scan for retired research products
-        run: |
-          python - <<'PY'
-          import json, pathlib, subprocess
-          def git(*args):
-              p=subprocess.run(["git",*args],capture_output=True,text=True)
-              if p.returncode not in (0,1): raise RuntimeError(p.stderr)
-              return p.stdout.splitlines()
-          names=["v202p0_gap_merge","v202p0_gap_merge_retry1","v202p0_gap_merge_retry2","v202p0_current_player_adjudication_retry1","v202p0_minutes_diagnostic","v202p0_identity_and_gap","v201_event_quality","v201_event_quality_r1","v201_event_quality_r2","v201_event_quality_r3","v201_r1_attachment","player_availability_v1921_retry1","player_availability_v1921_retry2","player_availability_v1921_table","player_identity_diagnostic_v1901","player_minute_diagnostic_v190","sdv_advanced_audit_v1868_diagnostics","sdv_advanced_audit_v1869_retry1","sdv_advanced_final_v187_archive","sdv_advanced_final_v187","sdv_advanced_final_v187_reconciled_retry1","pace_diagnostics_v1871","v202p0_current_player_adjudication","v202p0_current_player_adjudication_retry2","v202p0_gap_merge_retry3"]
-          for n in names:
-              p="reports/quantitative/"+n+".json"
-              sha=git("rev-parse","HEAD:"+p)[0]
-              refs=sorted(set(git("grep","-l","-I","-F","-e",pathlib.Path(p).name,"-e",sha,"--",".",":(exclude)"+p,":(exclude).github/workflows/validate.yml")))
-              d=json.loads(pathlib.Path(p).read_text())
-              print("PRUNE_SCAN "+json.dumps({"path":p,"bytes":pathlib.Path(p).stat().st_size,"status":d.get("status"),"references":refs},ensure_ascii=False))
-          PY
       - name: Check immutable history and first admission time
         if: github.event_name != 'workflow_dispatch'
         env:
