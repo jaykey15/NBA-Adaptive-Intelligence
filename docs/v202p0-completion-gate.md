@@ -1,0 +1,7 @@
+# P0 completion gate, 2026-11-26
+
+Technical forward parity passed, 4098 team baseline forecasts, 2954 team-game rotation vectors each cutoff, final T30 error 0 and T120 2.84e-14. Existing reference fixture only. This does not certify current-season inputs.
+
+The one registered MIA at NYK fixture 0022600064 remains unchanged; scheduled T120 2026-11-27 22:00 UTC, T30 23:30 UTC. The original capture consumed a single report, but V1924 trajectory requires latest and previous league report. The canonical workflow now captures at most two explicitly linked official versions before the same registered cutoff, recording actual observation times and printed times separately, and refuses incomplete evidence. No extra schedule or fixture. Source capture is not forecast freeze.
+
+The latest four 2027 release digests still match Nov 25 17:47–17:50 UTC; do not redownload unchanged snapshots or pretend they cover all target-prior dates. Current 31 disputed fixture adjudication gate is separate. Current-season historical nominal injury archive has not been admitted for rolling state; printed clocks alone do not certify historical availability. Need exact updated assets, evidence-resolved player overlays, scope and time eligibility for historical trajectories, and current cutoff manifest. No current inference or score receipt until complete. Actual tip after game remains required for scoring eligibility. No V2.1, P1 expansion, production or new model selection.
