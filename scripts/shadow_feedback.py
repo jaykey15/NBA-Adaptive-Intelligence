@@ -53,8 +53,6 @@ def observed_rates(result,observations,asof):
                 bb={k:s[v] for k,v in fields.items()}
                 # Do not infer team-total turnovers from an ambiguous player-only total.
                 tv=s.get("turnoversTotal")
-                if tv is None and type(s.get("turnovers")) is int and type(s.get("turnoversTeam")) is int:
-                    tv=s["turnovers"]+s["turnoversTeam"]
                 require(type(tv) is int and tv>=0,"team-total turnover field unavailable")
                 bb["tov"]=tv;g[side+"_box"]=bb
             x=target(g);return {"status":"same_estimator_verified","observation_id":o["observation_id"],"retrieved_at_utc":o["retrieved_at_utc"],"pace":x["pace"],"home_ppp":x["home_ppp"],"away_ppp":x["away_ppp"],"home_four_factors":x["home_four_factors"],"away_four_factors":x["away_four_factors"]}
