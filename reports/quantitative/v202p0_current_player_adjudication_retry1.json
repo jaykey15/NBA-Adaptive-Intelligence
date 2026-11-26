@@ -1,0 +1,69 @@
+{
+  "affected_games": 31,
+  "attempted_games": 1,
+  "checked_at_utc": "2026-11-26T05:10:47.055271Z",
+  "current_inference_ready": false,
+  "forecast_created": false,
+  "items": [
+    {
+      "day": "2026-10-20",
+      "disputes": {
+        "model_tov": 1
+      },
+      "game_id": "0022600003",
+      "pdf_diagnostics": [
+        {
+          "bytes": 51418,
+          "pages": [
+            {
+              "extractors": {
+                "pymupdf": {
+                  "final_box_present": true,
+                  "official_scorer_present": true,
+                  "plain_header_present": true,
+                  "team_and_named_parse_passed": true,
+                  "text_chars": 3156
+                },
+                "pypdf": {
+                  "final_box_present": true,
+                  "official_scorer_present": true,
+                  "parse_error": "Exact date missing",
+                  "plain_header_present": false,
+                  "text_chars": 12162
+                }
+              },
+              "page": 1
+            }
+          ],
+          "retrieved_at_utc": "2026-11-26T05:10:46.864745Z",
+          "sha256": "0927d7d6ecaee0a76ac8987431c1dd4150e95e5b24f7cdc0a4c6a04be69b0da4",
+          "url": "https://statsdmz.nba.com/pdfs/20261020/20261020_OKCSAS.pdf"
+        }
+      ],
+      "reason": "No page passed official header, team, named and period gates",
+      "source_url": "https://statsdmz.nba.com/pdfs/20261020/20261020_OKCSAS.pdf",
+      "status": "unresolved"
+    }
+  ],
+  "model_fields": [
+    "pts",
+    "fga",
+    "fta",
+    "ast",
+    "dreb",
+    "tov",
+    "stl",
+    "blk"
+  ],
+  "official_adjudicated_games": 0,
+  "pilot_passed": false,
+  "player_snapshot_disputes_adjudicated": false,
+  "plus_minus_used": false,
+  "production": false,
+  "raw_rows_persisted": 0,
+  "remaining_not_attempted": 30,
+  "status": "single_fixture_gate_and_conditional_adjudication",
+  "target_cutoff_history_complete": false,
+  "training": false,
+  "unresolved_games": 31
+}
