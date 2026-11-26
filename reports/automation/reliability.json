@@ -25,8 +25,8 @@
       "status": "schedule_indexed"
     }
   },
-  "generated_at_utc": "2026-11-26T02:05:58.484302Z",
-  "heartbeat_age_seconds": 935.778897,
+  "generated_at_utc": "2026-11-26T02:18:25.694055Z",
+  "heartbeat_age_seconds": 1682.98865,
   "heartbeat_status": "fresh",
   "heartbeat_utc": "2026-11-26T01:50:22.705405Z",
   "inbox": {
@@ -121,22 +121,22 @@
       "state": "failed"
     },
     "0022600062-initial.json": {
-      "attempt_count": 1,
-      "classification": "requires_correction",
-      "error": "Trace must account for every media finding",
+      "attempt_count": 0,
+      "classification": null,
+      "error": null,
       "game_id": "0022600062",
       "id": "0022600062-initial",
       "kind": "prediction",
-      "state": "failed"
+      "state": "pending"
     },
     "0022600063-initial.json": {
-      "attempt_count": 1,
-      "classification": "requires_correction",
-      "error": "Trace missing media source",
+      "attempt_count": 0,
+      "classification": null,
+      "error": null,
       "game_id": "0022600063",
       "id": "0022600063-initial",
       "kind": "prediction",
-      "state": "failed"
+      "state": "pending"
     },
     "bos-20261125-robinson-out-rebound-risk-observation.json": {
       "attempt_count": 2,
@@ -209,13 +209,12 @@
   ],
   "retryable_imports": [],
   "summary": {
-    "claimed": 2,
+    "claimed": 0,
     "due": 0,
     "failed_request_classes": {
-      "requires_correction": 2,
       "terminal": 1
     },
-    "pending_import": 0,
+    "pending_import": 2,
     "reviews_overdue": 0
   },
   "tasks": {
@@ -229,9 +228,11 @@
       },
       "deadline_utc": "2026-11-26T03:00:00Z",
       "game_id": "0022600062",
-      "pending_requests": [],
+      "pending_requests": [
+        "0022600062-initial.json"
+      ],
       "priority": 0,
-      "state": "claimed",
+      "state": "pending_import",
       "type": "initial"
     },
     "0022600063-initial": {
@@ -244,9 +245,11 @@
       },
       "deadline_utc": "2026-11-26T03:00:00Z",
       "game_id": "0022600063",
-      "pending_requests": [],
+      "pending_requests": [
+        "0022600063-initial.json"
+      ],
       "priority": 0,
-      "state": "claimed",
+      "state": "pending_import",
       "type": "initial"
     }
   },
