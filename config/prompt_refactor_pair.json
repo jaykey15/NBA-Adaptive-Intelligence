@@ -1,0 +1,54 @@
+{
+  "study_id": "prompt-refactor-v202-paired",
+  "status": "design_only_pending_activation",
+  "A_commit": "6a78cb4dc2882f0626768e02c02cdbe88d34a7e5",
+  "B_commit": "89ea5a30141fb282239599a09d1fd9b363f2ce84",
+  "prompt_blob_pins": {
+    "prompts/pregame.md": {
+      "A": "82f298e4787787ccbdffffb94dc931fcd958d5e4",
+      "B": "d6c38df30b811dc5ab6ee83695dc0063acbc5fbb"
+    },
+    "prompts/modules/04_tactical_matchup.md": {
+      "A": "00b923fd0b9fe8f491626cd3a5d44488c9838958",
+      "B": "5903ce03163c703305788033e4a6f47c88c0c0a4"
+    },
+    "prompts/modules/07_probability_model.md": {
+      "A": "43f8aa6d2b60c96fd22e60e4f4e554a730f40a54",
+      "B": "98b54ab53a0cf6e4430cdcb02d08d4e278d980f5"
+    },
+    "prompts/modules/08_blowout_analysis.md": {
+      "A": "6203a9c0b840d79b17aa90efa296e5c7f00b35c9",
+      "B": "ac34a207e6ccd7dd2c11c07382aefe5a9682e9a1"
+    },
+    "prompts/modules/09_adversarial_review.md": {
+      "A": "0297890058fd71d6b87f507ca4f275bb71e15b21",
+      "B": "d96acb2ef83dc4d68a262d6c5fa3b2c948adac2a"
+    }
+  },
+  "scope": "five prompts only; all other files pinned to A common runtime",
+  "phase": "warmup_then_prospective",
+  "activation_receipt": null,
+  "model_and_budget": null,
+  "test_start_utc": null,
+  "warmup_scheduled_games": 30,
+  "main_scheduled_games": 300,
+  "min_arm_coverage": 0.95,
+  "min_pair_coverage": 0.95,
+  "primary": [
+    "brier",
+    "margin_mae"
+  ],
+  "secondary": [
+    "log_loss",
+    "total_mae",
+    "unsupported_adjustments_per_game",
+    "tactical_omission_rate",
+    "wall_seconds",
+    "total_tokens"
+  ],
+  "endpoint": "official final score including overtime",
+  "cutoff": "one common actual pregame cutoff within existing T120 window, fixed acquisition receipt before either arm; same scheduled tip snapshot; both remotely read back before actual tip",
+  "no_backfill": true,
+  "no_new_schedule": true,
+  "no_production_update": true
+}
