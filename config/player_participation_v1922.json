@@ -1,0 +1,69 @@
+{
+  "version": "1.9.2.2",
+  "scope": "bounded private noncommercial retrospective participation probability study on same fixed five seasons; explicitly extends prior quality-only lane for this experiment only",
+  "parent_scope_sha256": "539f0ca62d216f926f8d3abc2a662870524852417d4df11c2113bbc516db4d78",
+  "production_active": false,
+  "market_linkage": false,
+  "recurring_refresh": false,
+  "estimand": "probability of positive recorded playing seconds conditional on historical candidate population and nominal report-clock information, not actual pretip medical availability",
+  "candidate": "same-season last 10 earlier team games, at least 5 earlier games, positive prior minutes and latest observed earlier-day team matches; at least 5 candidates; report cannot expand candidate pool",
+  "label": "positive seconds in admitted corrected boxscores; absent from complete positive-participant set is no recorded participation, not proof of absence from roster",
+  "cutoffs": [
+    120,
+    30
+  ],
+  "release_delays": [
+    0,
+    15,
+    30,
+    60
+  ],
+  "max_age_hours": 24,
+  "features": {
+    "history": "smoothed last-10 appearance frequency, previous appearance, mean normalized minutes, recency, history length, team candidate count",
+    "report": "one-hot current printed designation; unknown report, not submitted, unresolved identity, not listed distinguished; prior league version state and report age for trajectory model",
+    "identity": "unique same-team name seen on earlier game day in fixed logs; archived ID only audited, conflict quarantined; never use target box identities as features"
+  },
+  "fit": {
+    "development": [
+      2021,
+      2022,
+      2023
+    ],
+    "calibration": "Platt logistic on early validation; do not refit on test",
+    "calibration_split": "first half unique game dates; later half selects raw vs Platt and model by Brier then log loss, fixed before 2025",
+    "historical_test": 2025,
+    "logistic_lambda": 10,
+    "probability_clip": 0.001,
+    "models": [
+      "history_frequency",
+      "history_logistic",
+      "status_logistic",
+      "combined",
+      "trajectory"
+    ],
+    "delay": "nominal coefficients and selected calibration frozen, earlier snapshots for delays; no refit"
+  },
+  "primary": [
+    "selected vs history_frequency Brier and log loss on identical historical test candidates",
+    "combined vs history_logistic",
+    "T30 vs T120 selected on identical candidate cohort",
+    "release-delay sensitivity with same frozen model"
+  ],
+  "metrics": [
+    "Brier",
+    "log_loss",
+    "ECE10",
+    "reliability",
+    "observed_rate",
+    "predicted_rate",
+    "paired date cluster bootstrap",
+    "candidate recall of actual positive participants and minute share",
+    "status-specific outcome rates"
+  ],
+  "notes": [
+    "2025-26 already examined in earlier research; no independent prospective claim.",
+    "Report printed time and retrospective schedule are not authenticated public release or actual tip. Delay scenarios are assumptions only.",
+    "No current target game outcomes as features, no medical reasons or persistent player records/coefficients, no minutes model integration, no production changes."
+  ]
+}
