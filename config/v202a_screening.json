@@ -1,0 +1,125 @@
+{
+  "version": "2.0.2-A",
+  "purpose": "Availability, novelty and prospective readiness screening; no training, no scope expansion, no historical quality rerun",
+  "pins": {
+    "config/v202_information_increment_prereg.json": "13cecf590ab724c78369e8472b026b8ed0cf63d8",
+    "reports/quantitative/v201_final_admission.json": "20793df40937d0160abcfecd90a9c7b5f51fc449",
+    "config/v20_research_foundation.json": "a16a3987a81cde74d189e1de2b2dc961a319bc9a",
+    "config/player_score_v1924.json": "b8bd77f587e7c8286878a27cbc9527af86fb1865",
+    "scripts/player_score_v1924.py": "1b2cc30896f721128411829811097950ec17b34c",
+    "scripts/player_impact_v1901.py": "1b28a562bf8abda93c4f0d23b393166859486a53",
+    "scripts/player_value_v191.py": "4e0cedc789b238951457f95162fd25825b4d29a5",
+    "scripts/elo_ppp_v1892.py": "6b5151ee9432b38d409be324a76f478fff59e27f",
+    "scripts/decoupled_score_v1893.py": "c05fd554792e0c3caedb7910778c8be399b582f2",
+    "reports/quantitative/system_audit_v193.json": "487462e9a84b1b630afd1d05df68b301ff0fbb21",
+    "config/player_scope_v190.json": "4dada477a882e6b5eaa076ff71bb78b1f443b14f",
+    "config/sdv_advanced_scope_v1868.json": "aa649755b5100e9634a0c90ada016421961b94c9",
+    "config/source_candidates.json": "276edd66154b1e8364724e07516adc13fc62101b",
+    "config/warehouse.json": "13fb93ad31d70dc4119973b29c65446da5de066e",
+    "scripts/clock_source.py": "92a2d6ed4710cb23157d0941b4c36eaaeb3ca171",
+    "scripts/result_capture.py": "06cde27d2294fc881eb16dcea46096979eac807c"
+  },
+  "blocks": [
+    {
+      "id": "A0",
+      "priority": "exclude",
+      "name": "Elo, recent score, rest, team pace and PPP, player minute/participation probabilities, eight rate features, continuity, concentration and dependency",
+      "novelty": "already used or tested",
+      "grade": "existing",
+      "decision": "freeze; no refit",
+      "evidence": [
+        "scripts/elo_ppp_v1892.py",
+        "scripts/player_score_v1924.py",
+        "scripts/player_impact_v1901.py",
+        "scripts/player_value_v191.py",
+        "reports/quantitative/system_audit_v193.json"
+      ]
+    },
+    {
+      "id": "B",
+      "priority": "P0",
+      "name": "prospectively observed player availability transitions, confirmed lineup and minute-limit information",
+      "novelty": "historical printed status already used; real observed time, change from earlier report and independently confirmed restriction are distinct",
+      "grade": "blocked",
+      "decision": "capture capability and rights/eligibility first; no historical injury fit",
+      "evidence": [
+        "config/v202_information_increment_prereg.json",
+        "reports/quantitative/v201_final_admission.json"
+      ]
+    },
+    {
+      "id": "E1",
+      "priority": "P1",
+      "name": "prior-game shot spatial distribution and shot-quality proxies; opponent shot-location allowances",
+      "novelty": "spatial breakdown absent from selected 16 player features; must compare against team three-point and shooting summaries",
+      "grade": "sample_only_or_permission_pending",
+      "decision": "seek exact shot archive scope, game/date-level availability, coordinate/zone definitions and official FGA coverage; no payload or fit yet",
+      "evidence": [
+        "scripts/player_impact_v1901.py",
+        "config/warehouse.json"
+      ]
+    },
+    {
+      "id": "E2",
+      "priority": "P1",
+      "name": "prior-game play-type frequencies, efficiency and tracking-based role (touches, possession time, passing, drives)",
+      "novelty": "role behavior beyond FGA/AST shares; use prior-game or as-of snapshots only",
+      "grade": "permission_pending",
+      "decision": "metadata and timestamp feasibility first; no full-season endpoint backdated to historical games",
+      "evidence": [
+        "config/source_candidates.json",
+        "config/warehouse.json"
+      ]
+    },
+    {
+      "id": "D",
+      "priority": "P2",
+      "name": "five-man exposure and opponent-specific possession PPP",
+      "novelty": "conditional composition and tactical interactions beyond marginal player rates",
+      "grade": "restricted",
+      "decision": "defer until genuinely independent boundary and transition evidence or permission with prespecified validation; no repeated 60-game audit",
+      "evidence": [
+        "reports/quantitative/v201_final_admission.json"
+      ]
+    },
+    {
+      "id": "E0",
+      "priority": "exclude",
+      "name": "raw event totals duplicating official points, FGA, FTA, personal rebounds",
+      "novelty": "redundant aggregation",
+      "grade": "sample_verified",
+      "decision": "not a new information block",
+      "evidence": [
+        "reports/quantitative/v201_final_admission.json",
+        "scripts/player_impact_v1901.py"
+      ]
+    }
+  ],
+  "capture": {
+    "status": "validator_and_readonly_existing_archive_preflight_only",
+    "scope": "No recurring acquisition or new data rights; design bounded single-game manual/authorized capture, validate acquired time and digest, remote readback, independently verified actual tip. Do not self-certify publisher timestamps; capture before cutoff suffices to prove observed availability, not exact publication.",
+    "cutoffs": [
+      120,
+      30
+    ],
+    "source_fields": [
+      "source_url",
+      "retrieved_at_utc",
+      "sha256",
+      "scope_id",
+      "game_id",
+      "kind"
+    ],
+    "required_kinds": [
+      "schedule",
+      "injury",
+      "roster"
+    ],
+    "freeze": "source receipt and immutable manifest must exist before actual tip, evidence path and remote readback, separate publication claim; source acquired <= cutoff; no missing value interpreted as available; no posttip backfill",
+    "no_activation": true
+  },
+  "training_active": false,
+  "production_active": false,
+  "market_linkage": false,
+  "raw_rows_persisted": 0
+}
