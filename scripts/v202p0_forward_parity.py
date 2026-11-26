@@ -20,7 +20,7 @@ from player_score_v1924 import make_score_rotation,pair,residual,fit_map,apply,r
 from player_parent_replay_v1901 import replay_parent
 from pace_efficiency import target
 from v202p0_forward import team_baselines,rotations,final_forward
-REPORT=PROJECT/"reports/quantitative/v202p0_forward_parity.json"
+REPORT=PROJECT/"reports/quantitative/v202p0_forward_parity_retry1.json"
 FIXTURE_ID="0022500408"
 
 def rehydrate():
@@ -38,6 +38,10 @@ def rehydrate():
     require(g[side]=="IND" and g[side+"_box"]["tov"]==15,"known overlay precondition")
     g[side+"_box"]["tov"]=16
     # Restore exact accepted venue labels, no fresh PDF venue audit.
+    # The accepted receipt has six explicit neutral overlays, not present in the raw schedule.
+    overlays={z["id"]:z for z in prior["venue_label_reconciliation"]["label_overrides"]}
+    require(len(overlays)==6 and prior["venue_label_reconciliation"]["passed"],"accepted neutral overlays")
+    restored=set()
     for a in scope(PROJECT)["assets"]:
         raw=get(a["url"],a["bytes"],blob=a["git_blob_sha1"])
         season=[g for g in games if g["season"]==a["season"]]
@@ -45,10 +49,15 @@ def rehydrate():
         require(q["status"]=="matched","pinned venue reconstruction")
         for g in season:
             z=v[g["id"]]
+            if g["id"] in overlays:
+                o=overlays[g["id"]]
+                require(z["neutral"] is False and o["original_flag"] is False and o["research_flag"] is True and z["city"]==o["city"],"accepted neutral overlay precondition")
+                z["neutral"]=True;restored.add(g["id"])
             if g["home"]!=z["home"]:
                 g["home"],g["away"]=g["away"],g["home"]
                 g["home_box"],g["away_box"]=g["away_box"],g["home_box"]
             g["venue_type"]="neutral" if z["neutral"] else "home_court"
+    require(restored==set(overlays),"neutral overlays restored")
     require(canonical_digest(games)==prior["admission"]["canonical_corrected_games_sha256"],"accepted team digest")
     cfg=copy.deepcopy(read(PROJECT/"config/player_scope_v190.json"))
     policy=read(PROJECT/"config/player_admission_v1901.json")

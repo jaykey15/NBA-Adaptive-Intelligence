@@ -1,4 +1,4 @@
-name: V2.0.2-P0 target-free forward parity
+name: V2.0.2-P0 target-free forward parity retry 1
 on:
   push:
     paths:
@@ -28,16 +28,16 @@ jobs:
       - run: python -m unittest discover -s tests -q
       - name: Run isolated once
         run: |
-          if [ -f reports/quantitative/v202p0_forward_parity.json ]; then
+          if [ -f reports/quantitative/v202p0_forward_parity_retry1.json ]; then
             echo 'Existing immutable audit receipt; no repeat access.'
           else
             python scripts/v202p0_forward_parity.py
           fi
       - name: Publish only diagnostics receipt
         run: |
-          git add reports/quantitative/v202p0_forward_parity.json
+          git add reports/quantitative/v202p0_forward_parity_retry1.json
           if git diff --cached --quiet; then exit 0; fi
-          git -c user.name='NBA quality research' -c user.email='github-actions[bot]@users.noreply.github.com' commit -qm 'Publish P0 target-free forward parity receipt'
+          git -c user.name='NBA quality research' -c user.email='github-actions[bot]@users.noreply.github.com' commit -qm 'Publish P0 target-free forward parity retry receipt'
           for attempt in 1 2 3; do
             if git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then exit 0; fi
             git fetch origin "$GITHUB_REF_NAME"
