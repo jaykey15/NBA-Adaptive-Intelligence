@@ -25,8 +25,8 @@
       "status": "schedule_indexed"
     }
   },
-  "generated_at_utc": "2026-11-26T07:24:22.322402Z",
-  "heartbeat_age_seconds": 3.904068,
+  "generated_at_utc": "2026-11-26T07:30:08.578561Z",
+  "heartbeat_age_seconds": 350.160227,
   "heartbeat_status": "fresh",
   "heartbeat_utc": "2026-11-26T07:24:18.418334Z",
   "inbox": {
@@ -120,6 +120,15 @@
       "kind": "prediction",
       "state": "failed"
     },
+    "0022600062-initial-review-v163-20261126-07.json": {
+      "attempt_count": 1,
+      "classification": "requires_correction",
+      "error": "Missing reasons must match null paths: ['/source_references/0/published_at_utc', '/source_references/1/published_at_utc', '/source_references/2/published_at_utc', '/source_references/3/published_at_utc', '/source_references/4/published_at_utc']",
+      "game_id": "0022600062",
+      "id": "0022600062-initial",
+      "kind": "review",
+      "state": "failed"
+    },
     "0022600062-initial.json": {
       "attempt_count": 1,
       "classification": null,
@@ -128,6 +137,15 @@
       "id": "0022600062-initial",
       "kind": "prediction",
       "state": "success"
+    },
+    "0022600063-initial-review-v163-20261126-07.json": {
+      "attempt_count": 1,
+      "classification": "requires_correction",
+      "error": "Missing reasons must match null paths: ['/source_references/0/published_at_utc', '/source_references/1/published_at_utc', '/source_references/2/published_at_utc', '/source_references/3/published_at_utc', '/source_references/4/published_at_utc', '/source_references/5/published_at_utc']",
+      "game_id": "0022600063",
+      "id": "0022600063-initial",
+      "kind": "review",
+      "state": "failed"
     },
     "0022600063-initial.json": {
       "attempt_count": 1,
@@ -209,9 +227,10 @@
   ],
   "retryable_imports": [],
   "summary": {
-    "claimed": 0,
-    "due": 2,
+    "claimed": 2,
+    "due": 0,
     "failed_request_classes": {
+      "requires_correction": 2,
       "terminal": 1
     },
     "pending_import": 0,
@@ -219,27 +238,39 @@
   },
   "tasks": {
     "0022600062-initial-review": {
-      "age_hours": 0.001,
-      "claim": null,
+      "age_hours": 0.097,
+      "claim": {
+        "claimed_at_utc": "2026-11-26T07:25:52.647Z",
+        "expires_at_utc": "2026-11-26T08:20:52.647Z",
+        "notes": "Formal postgame evidence review; V1.6.3 CAS lease.",
+        "owner": "chatgpt-review-20261126072552647",
+        "task_id": "0022600062-initial-review"
+      },
       "game_id": "0022600062",
       "overdue": false,
       "pending_requests": [],
       "prediction_id": "0022600062-initial",
       "priority": 1,
       "result_receipt_utc": "2026-11-26T07:24:19.902850Z",
-      "state": "due",
+      "state": "claimed",
       "type": "review"
     },
     "0022600063-initial-review": {
-      "age_hours": 0.0,
-      "claim": null,
+      "age_hours": 0.097,
+      "claim": {
+        "claimed_at_utc": "2026-11-26T07:25:52.647Z",
+        "expires_at_utc": "2026-11-26T08:20:52.647Z",
+        "notes": "Formal postgame evidence review; V1.6.3 CAS lease.",
+        "owner": "chatgpt-review-20261126072552647",
+        "task_id": "0022600063-initial-review"
+      },
       "game_id": "0022600063",
       "overdue": false,
       "pending_requests": [],
       "prediction_id": "0022600063-initial",
       "priority": 1,
       "result_receipt_utc": "2026-11-26T07:24:20.674813Z",
-      "state": "due",
+      "state": "claimed",
       "type": "review"
     }
   },
