@@ -1,0 +1,132 @@
+{
+  "version": "2.0.2-P1",
+  "decision": "Single bounded private noncommercial feasibility study of game-level tracking, 10 fixed earlier reference fixtures, no training or recurring access, no raw payload persistence. Publisher CC BY scope subject to NBA terms; not an NBA permission for comprehensive recurring stats.",
+  "source": {
+    "repo": "sportsdataverse/hoopR-nba-stats-raw",
+    "commit": "02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a",
+    "license_blob": "f8bb53085de4b8f89276879c3931f292a5e32f37",
+    "license_url": "https://github.com/sportsdataverse/hoopR-nba-stats-raw/blob/02b6c1d0de1fa5b9fa353ecd9edb3c9ffcc02a8a/LICENSE.md",
+    "upstream_terms": "https://www.nba.com/termsofuse",
+    "attribution": "NBA.com via SportsDataverse / hoopR"
+  },
+  "pins": {
+    "config/v201_data_admission.json": "acec3c7cf04f2877bf5d65e54632438c68d528fe",
+    "config/player_role_transition.json": "ae9964f962dbd74ab354d74127b50a3e95a77491",
+    "config/v20_research_foundation.json": "a16a3987a81cde74d189e1de2b2dc961a319bc9a",
+    "reports/quantitative/v202c1_shot_increment.json": "157600d6af0b03f64bb19994c2a0a7cdcbcf9b05"
+  },
+  "games": [
+    {
+      "away": "DET",
+      "day": "2022-01-03",
+      "home": "MIL",
+      "id": "0022100556",
+      "orientation": "reciprocal",
+      "stratum": "2021",
+      "season_end": 2022
+    },
+    {
+      "away": "MIL",
+      "day": "2022-04-08",
+      "home": "DET",
+      "id": "0022101203",
+      "orientation": "reciprocal",
+      "stratum": "2021",
+      "season_end": 2022
+    },
+    {
+      "away": "HOU",
+      "day": "2023-03-24",
+      "home": "MEM",
+      "id": "0022201100",
+      "orientation": "reciprocal",
+      "stratum": "2022",
+      "season_end": 2023
+    },
+    {
+      "away": "MIA",
+      "day": "2023-01-20",
+      "home": "DAL",
+      "id": "0022200686",
+      "orientation": "reciprocal",
+      "stratum": "2022",
+      "season_end": 2023
+    },
+    {
+      "away": "GSW",
+      "day": "2023-12-12",
+      "home": "PHX",
+      "id": "0022300308",
+      "orientation": "reciprocal",
+      "stratum": "2023",
+      "season_end": 2024
+    },
+    {
+      "away": "IND",
+      "day": "2023-12-11",
+      "home": "DET",
+      "id": "0022300293",
+      "orientation": "reciprocal",
+      "stratum": "2023",
+      "season_end": 2024
+    },
+    {
+      "away": "DEN",
+      "day": "2025-01-27",
+      "home": "CHI",
+      "id": "0022400655",
+      "orientation": "reciprocal",
+      "stratum": "2024",
+      "season_end": 2025
+    },
+    {
+      "away": "ORL",
+      "day": "2025-02-05",
+      "home": "SAC",
+      "id": "0022400727",
+      "orientation": "reciprocal",
+      "stratum": "2024",
+      "season_end": 2025
+    },
+    {
+      "away": "DET",
+      "day": "2025-12-22",
+      "home": "POR",
+      "id": "0022500408",
+      "orientation": "reciprocal",
+      "stratum": "2025",
+      "season_end": 2026
+    },
+    {
+      "away": "MIA",
+      "day": "2025-12-09",
+      "home": "ORL",
+      "id": "0022501201",
+      "orientation": "reciprocal",
+      "stratum": "2025",
+      "season_end": 2026
+    }
+  ],
+  "limits": {
+    "games": 10,
+    "files": 20,
+    "bytes_each": 100000,
+    "total_bytes": 2000000
+  },
+  "endpoints": [
+    "boxscoreplayertrackv3",
+    "boxscoretraditionalv3"
+  ],
+  "fields": [
+    "touches",
+    "passes",
+    "secondaryAssists",
+    "freeThrowAssists",
+    "minutes"
+  ],
+  "goals": "Confirm per-game role information independent of conventional box; compare IDs, minutes and team sums. Missing remains unknown. Does not establish training admission or identify actual primary ballhandler, drives, time of possession or pick-roll.",
+  "training": false,
+  "production": false,
+  "recurring": false,
+  "raw_rows_persisted": 0
+}
