@@ -6,16 +6,6 @@
 
 [累计成绩](../reports/latest.md) · [赛中独立评价](../live/evaluation/latest.json) · [最新采集时间与异常](../reports/automation/latest.json)
 
-## 2026-11-25 · 北京时间
-
-覆盖 published，赛程 3 场，已冻结 3 场，已复盘 3 场。
-
-| 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 赛中主胜率（探索） | 复盘 |
-|---|---|---:|---|---|---|---:|---|
-| [DET @ ORL](../predictions/0022600052-v12-initial/report.md) | 08:00 | 38% | 108–112 | 86–104 | Final | 3% | complete |
-| [BOS @ WAS](../predictions/0022600053-pre02/report.md) | 09:00 | 30% | 106–113 | 116–131 | Final | 3% | complete |
-| [DAL @ DEN](../predictions/0022600054-v12-initial/report.md) | 11:00 | 65% | 118–113 | 101–120 | Final | 0% | complete |
-
 ## 2026-11-26 · 北京时间
 
 覆盖 published，赛程 9 场，已冻结 2 场，已复盘 2 场。
@@ -38,5 +28,23 @@
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 赛中主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
+
+## 2026-11-28 · 北京时间
+
+覆盖 published，赛程 11 场，已冻结 0 场，已复盘 0 场。
+
+| 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 赛中主胜率（探索） | 复盘 |
+|---|---|---:|---|---|---|---:|---|
+| MIA @ NYK | 08:00 | — | — | — | Scheduled | — | awaiting_final |
+| MIL @ DET | 08:30 | — | — | — | Scheduled | — | awaiting_final |
+| PHI @ IND | 08:30 | — | — | — | Scheduled | — | awaiting_final |
+| BKN @ TOR | 08:30 | — | — | — | Scheduled | — | awaiting_final |
+| ATL @ BOS | 09:00 | — | — | — | Scheduled | — | awaiting_final |
+| MEM @ MIN | 09:30 | — | — | — | Scheduled | — | awaiting_final |
+| DAL @ PHX | 10:00 | — | — | — | Scheduled | — | awaiting_final |
+| LAL @ SAS | 10:30 | — | — | — | Scheduled | — | awaiting_final |
+| DEN @ UTA | 10:30 | — | — | — | Scheduled | — | awaiting_final |
+| NOP @ LAC | 10:30 | — | — | — | Scheduled | — | awaiting_final |
+| GSW @ POR | 10:30 | — | — | — | Scheduled | — | awaiting_final |
 
 [自动研究交接：待办、逐版数值复盘和知识回读](../reports/automation/handoff.json)
