@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Emit only nonempty, newly due game batches to the already connected draft PR.
+# Emit only nonempty, newly due or bounded retry game batches to the already connected draft PR.
 # Never alter main, open a PR, force push or trigger an empty ChatGPT call.
 set -euo pipefail
 branch=automation/nba-game-window-events
@@ -19,7 +19,7 @@ git worktree add --quiet --detach "$tmp/main" "$main_sha"
 git worktree add --quiet --detach "$tmp/dispatch" "$dispatch_sha"
 (
   cd "$tmp/main"
-  python scripts/game_window_dispatch.py --previous "$tmp/dispatch/jobs/chatgpt-dispatch.json" --output "$tmp/batch.json"
+  python scripts/game_window_dispatch.py --previous "$tmp/dispatch/jobs/chatgpt-dispatch.json" --output "$tmp/batch.json" --report "$GITHUB_WORKSPACE/reports/automation/dispatch-reconciliation.json"
 )
 if [ ! -f "$tmp/batch.json" ]; then exit 0; fi
 cp "$tmp/batch.json" "$tmp/dispatch/jobs/chatgpt-dispatch.json"
