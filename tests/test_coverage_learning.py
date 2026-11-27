@@ -113,3 +113,16 @@ class CoverageTests(unittest.TestCase):
             self.assertFalse(select(root,led,[],"2026-11-27T23:40:00Z",v,{})["batch"])
             retry=select(root,led,[],"2026-11-28T00:05:00Z",v,{})
             self.assertEqual(retry["batch"][0]["attempt"],2)
+
+    def test_matching_import_failure_only_blocks_unrecoverable(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);b=book(game("A","2026-11-28T00:00:00Z"))
+            a=select(root,ledger(),[b],AT,{"dispatched":{}},{})
+            path=root/"inbox/x.json";path.parent.mkdir(parents=True)
+            path.write_text(json.dumps({"data":{"prediction_created_at_utc":"2026-11-27T23:08:00Z"}}))
+            req={"x.json":{"kind":"prediction","game_id":"A","state":"failed","id":"p","classification":"source_blocked","error":"Original source stale"}}
+            r=select(root,ledger(),[b],"2026-11-27T23:30:00Z",a,req)
+            self.assertFalse(r["batch"])
+            self.assertEqual(r["reconciliation"]["phases"]["A:pregame"]["status"],"blocked_source")
+            req["x.json"].update(classification="terminal",error="Inactive version")
+            self.assertEqual(select(root,ledger(),[b],"2026-11-27T23:30:00Z",a,req)["batch"][0]["attempt"],2)
