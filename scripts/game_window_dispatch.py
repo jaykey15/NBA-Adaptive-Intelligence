@@ -45,6 +45,26 @@ def select(root,ledger,books,at,previous,requests=None):
             bygame[p["game_id"]].append((p,stamp))
     def pending(gid,kind,pids=()):
         return any(x["kind"]==kind and x["game_id"]==gid and x["state"]=="pending" and (not pids or x["id"] in pids) for x in requests.values())
+    def recent_import_block(gid,phase,prior,extra):
+        # Only failures from this dispatch's time window and target, never a historical
+        # failure on an old version or another stage. Inactive version is correctable.
+        for name,r in requests.items():
+            if r.get("game_id")!=gid or r.get("state")!="failed":continue
+            kind="review" if phase=="postgame" else "prediction"
+            if r.get("kind")!=kind:continue
+            if phase=="postgame" and r.get("id") not in extra.get("review_prediction_ids",[]):continue
+            try:
+                if Path(name).name!=name:continue
+                data=read(root/"inbox"/name)["data"]
+                when=utc(data["reviewed_at_utc" if kind=="review" else "prediction_created_at_utc"])
+                if not utc(prior["dispatched_at_utc"])<=when<=t:continue
+            except (KeyError,ValueError,TypeError,OSError):continue
+            error=str(r.get("error") or "").lower()
+            if "inactive version" in error:continue
+            if r.get("classification")=="source_blocked" or "original inputs stale" in error or "original source stale" in error:
+                return ("blocked_source",name)
+            if r.get("classification")=="terminal":return ("blocked_terminal",name)
+        return None
     def state(gid,phase,status,**extra):
         states[gid+":"+phase]={"game_id":gid,"phase":phase,"status":status,**extra}
     def add(gid,phase,tip,**extra):
@@ -60,6 +80,9 @@ def select(root,ledger,books,at,previous,requests=None):
                 state(gid,phase,"checked_no_change",outcome_path=prior["outcome_path"]);return
             if receipt and receipt["status"] in ("blocked_source","blocked_terminal"):
                 state(gid,phase,receipt["status"],reason=receipt["reason"]);return
+            blocked=recent_import_block(gid,phase,prior,extra)
+            if blocked:
+                state(gid,phase,blocked[0],request=blocked[1]);return
             # A frozen review subset can finish while remaining versions still need work.
             attempt=prior.get("attempt",1)+1
             if attempt>MAX_ATTEMPTS:
