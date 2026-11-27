@@ -97,8 +97,19 @@ def select(root,ledger,books,at,previous,requests=None):
         if versions:state(gid,"pregame","frozen",prediction_ids=[p["prediction_id"] for p,_ in versions])
         elif started:state(gid,"pregame","missed")
         elif until>timedelta(minutes=initial_minutes):state(gid,"pregame","scheduled")
-        if started:continue
-        if until>timedelta(minutes=initial_minutes) and not versions:continue
+        if started:
+            if not versions:state(gid,"pretip","not_applicable_no_initial")
+            elif any(instant(tip)-timedelta(minutes=25)<=utc(p["data_cutoff_utc"])<instant(actual) for p,_ in versions):
+                state(gid,"pretip","frozen_recent")
+            else:
+                key=gid+":pretip:"+tip;prior=sent.get(key)
+                checked=outcome(root,key,prior,t,tip)
+                if checked and checked["status"]=="no_material_change" and sorted(checked["prediction_ids"])==sorted(p["prediction_id"] for p,_ in versions):
+                    state(gid,"pretip","checked_no_change",outcome_path=prior["outcome_path"])
+                else:state(gid,"pretip","missed")
+            continue
+        already_dispatched=gid+":pregame:"+tip in sent
+        if until>timedelta(minutes=initial_minutes) and not versions and not (already_dispatched and until<=timedelta(minutes=120)):continue
         if not versions:
             if pending(gid,"prediction"):state(gid,"pregame","pending_import")
             else:add(gid,"pregame",tip,home_team=g["home_team"],away_team=g["away_team"])
@@ -146,13 +157,17 @@ def select(root,ledger,books,at,previous,requests=None):
             "reconciliation":{"fresh_schedule_books":fresh_books,"daily":coverage,"phases":states}}
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--previous",type=Path,required=True);p.add_argument("--output",type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--previous",type=Path,required=True);p.add_argument("--output",type=Path,required=True);p.add_argument("--report",type=Path);a=p.parse_args()
     prev=read(a.previous);require(prev["version"]==1 and isinstance(prev["dispatched"],dict),"unknown transport manifest")
     at=now();cfg=read(PROJECT/"config/operations.json");day=utc(at).astimezone(ZoneInfo(cfg["timezone"])).date()
     paths=[PROJECT/"schedules"/((day+timedelta(days=i)).isoformat()+".json") for i in (-1,0,1)]
     led=Ledger(PROJECT).load();require(not led.synthetic,"real ledger required")
     out=select(PROJECT,led,[read(x) for x in paths if x.exists()],at,prev)
-    print("Dispatch reconciliation: "+json.dumps({"capacity":out["capacity"],"reconciliation":out["reconciliation"]},ensure_ascii=False,sort_keys=True))
+    report={"generated_at_utc":at,"capacity":out["capacity"],"reconciliation":out["reconciliation"],
+            "delivery_candidates":len(out["batch"]),"note":"Candidate delivery is not completion; actual freeze and review ledger remains authoritative."}
+    if a.report:
+        a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_bytes(encode(report))
+    print("Dispatch reconciliation: "+json.dumps(report,ensure_ascii=False,sort_keys=True))
     if not out["batch"]:print("No newly due NBA work; no event.");return
     out["main_sha"]=subprocess.check_output(["git","rev-parse","HEAD"],cwd=PROJECT,text=True).strip()
     a.output.write_bytes(encode(out));print("New due-game batch: "+str(len(out["batch"])))
