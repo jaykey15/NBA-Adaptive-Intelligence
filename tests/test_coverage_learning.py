@@ -1,4 +1,4 @@
-import sys,tempfile,unittest
+import sys,tempfile,unittest,json
 from pathlib import Path
 from types import SimpleNamespace
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
@@ -45,3 +45,84 @@ class CoverageTests(unittest.TestCase):
             led=ledger({"p":(p,"2026-11-27T22:40:00Z")},{"G":(r,"2026-11-28T02:00:00Z")})
             a=select(Path(td),led,[],"2026-11-28T03:00:00Z",{"dispatched":{}},{})
             self.assertEqual(a["batch"][0]["review_prediction_ids"],["p"])
+
+    def test_dense_seven_games_and_partial_completion_retry(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);b=book(*(game(str(i),"2026-11-28T00:40:00Z") for i in range(7)))
+            a=select(root,ledger(),[b],AT,{"dispatched":{}},{})
+            self.assertEqual(len(a["batch"]),7)
+            self.assertTrue(a["capacity"]["dense_slate"])
+            self.assertEqual(a["capacity"]["initial_window_minutes"],120)
+            self.assertEqual([x["attempt"] for x in a["batch"]],[1]*7)
+            self.assertFalse(select(root,ledger(),[b],"2026-11-27T23:10:00Z",a,{})["batch"])
+            completed={str(i):(pred(str(i),str(i)),"2026-11-27T23:20:00Z") for i in range(5)}
+            retry=select(root,ledger(completed),[b],"2026-11-27T23:30:00Z",a,{})
+            self.assertEqual([(x["game_id"],x["attempt"]) for x in retry["batch"]],[("5",2),("6",2)])
+            self.assertFalse(select(root,ledger(completed),[b],"2026-11-27T23:45:00Z",retry,{})["batch"])
+            self.assertEqual(retry["reconciliation"]["daily"]["2026-11-28"]["frozen"],5)
+            final=select(root,ledger(completed),[b],"2026-11-28T00:40:00Z",retry,{})
+            # Fresh schedule required; renew the mock book for the actual start.
+            b["retrieved_at_utc"]="2026-11-28T00:35:00Z"
+            final=select(root,ledger(completed),[b],"2026-11-28T00:40:00Z",retry,{})
+            self.assertFalse(final["batch"])
+            self.assertEqual(final["reconciliation"]["daily"]["2026-11-28"]["missed"],2)
+
+    def test_active_lease_and_pending_import_suppress_retry(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);b=book(game("A","2026-11-28T00:00:00Z"),game("B","2026-11-28T00:00:00Z"))
+            a=select(root,ledger(),[b],AT,{"dispatched":{}},{})
+            path=root/"jobs/claims/A-initial.json";path.parent.mkdir(parents=True)
+            path.write_text(json.dumps({"task_id":"A-initial","owner":"worker","claimed_at_utc":"2026-11-27T23:05:00Z","expires_at_utc":"2026-11-27T23:55:00Z"}))
+            req={"x":{"kind":"prediction","game_id":"B","state":"pending","id":"p"}}
+            r=select(root,ledger(),[b],"2026-11-27T23:30:00Z",a,req)
+            self.assertFalse(r["batch"])
+            self.assertEqual(r["reconciliation"]["phases"]["A:pregame"]["status"],"claimed")
+            self.assertEqual(r["reconciliation"]["phases"]["B:pregame"]["status"],"pending_import")
+
+    def test_valid_no_change_receipt_and_blocked_outcome(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);b=book(game("A","2026-11-27T23:20:00Z"))
+            led=ledger({"p":(pred("A","p"),"2026-11-27T22:40:00Z")})
+            a=select(root,led,[b],AT,{"dispatched":{}},{})
+            row=a["batch"][0]
+            path=root/row["outcome_path"];path.parent.mkdir(parents=True)
+            payload={"dispatch_key":row["dispatch_key"],"attempt":1,"checked_at_utc":"2026-11-27T23:03:00Z","status":"no_material_change","reason":"Checked availability","prediction_ids":["p"],"source_urls":["https://example.org/official"]}
+            path.write_text(json.dumps(payload))
+            r=select(root,led,[b],"2026-11-27T23:11:00Z",a,{})
+            self.assertFalse(r["batch"])
+            self.assertEqual(r["reconciliation"]["phases"]["A:pretip"]["status"],"checked_no_change")
+            payload["prediction_ids"]=["wrong"];path.write_text(json.dumps(payload))
+            r=select(root,led,[b],"2026-11-27T23:11:00Z",a,{})
+            self.assertEqual(r["batch"][0]["attempt"],2)
+            payload.update(status="blocked_source",reason="No authorized refresh")
+            path.write_text(json.dumps(payload))
+            r=select(root,led,[b],"2026-11-27T23:11:00Z",a,{})
+            self.assertFalse(r["batch"])
+            self.assertEqual(r["reconciliation"]["phases"]["A:pretip"]["status"],"blocked_source")
+
+    def test_review_priority_and_retry(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);p=pred("G","p");r={"game_id":"G","home_team":"NYK","away_team":"MIA","actual_tipoff_utc":"2026-11-27T20:00:00Z"}
+            led=ledger({"p":(p,"2026-11-27T19:40:00Z")},{"G":(r,"2026-11-27T22:00:00Z")})
+            b=book(*(game(str(i),"2026-11-28T00:40:00Z") for i in range(4)))
+            a=select(root,led,[b],AT,{"dispatched":{}},{})
+            self.assertEqual(len(a["batch"]),4)
+            self.assertEqual(a["reconciliation"]["phases"]["G:postgame"]["status"],"deferred_for_pregame")
+            v=select(root,led,[],AT,{"dispatched":{}},{})
+            self.assertEqual(v["batch"][0]["phase"],"postgame")
+            self.assertFalse(select(root,led,[],"2026-11-27T23:40:00Z",v,{})["batch"])
+            retry=select(root,led,[],"2026-11-28T00:05:00Z",v,{})
+            self.assertEqual(retry["batch"][0]["attempt"],2)
+
+    def test_matching_import_failure_only_blocks_unrecoverable(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);b=book(game("A","2026-11-28T00:00:00Z"))
+            a=select(root,ledger(),[b],AT,{"dispatched":{}},{})
+            path=root/"inbox/x.json";path.parent.mkdir(parents=True)
+            path.write_text(json.dumps({"data":{"prediction_created_at_utc":"2026-11-27T23:08:00Z"}}))
+            req={"x.json":{"kind":"prediction","game_id":"A","state":"failed","id":"p","classification":"source_blocked","error":"Original source stale"}}
+            r=select(root,ledger(),[b],"2026-11-27T23:30:00Z",a,req)
+            self.assertFalse(r["batch"])
+            self.assertEqual(r["reconciliation"]["phases"]["A:pregame"]["status"],"blocked_source")
+            req["x.json"].update(classification="terminal",error="Inactive version")
+            self.assertEqual(select(root,ledger(),[b],"2026-11-27T23:30:00Z",a,req)["batch"][0]["attempt"],2)

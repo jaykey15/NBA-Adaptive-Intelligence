@@ -15,6 +15,7 @@ def protected(path):
     if path.startswith("reports/quantitative/shadow/") and path.endswith("/ai-feedback.md"):return True
     if path=="reports/historical/score_quality_sample_v1862.json" or path.startswith("reports/historical/score_quality_receipts_v1862/"):return True
     parts = path.split("/")
+    if parts[:2]==["jobs","dispatch-outcomes"]:return len(parts)>=3
     if parts[:2] in (["live","observations"],["live","events"],["live","forecasts"],["live","dynamic_v185"],["jobs","decisions"],["schedules","revisions"]):
         return len(parts)>=3
     if parts[0] in ("match_packets","research_briefs") or parts[:2] in (["warehouse","snapshots"],["warehouse","teams"],["warehouse","quant_forecasts"],["warehouse","quant_receipts"],["warehouse","historical"],["market","benchmark_observations"],["market","benchmark_receipts"]):

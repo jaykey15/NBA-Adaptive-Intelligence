@@ -59,3 +59,6 @@ V1.5：按 config/research_pipeline.json.longitudinal_database 读取动态数�
 
 ## 单场研究边界
 执行 prompts/pregame.md 的强制单场隔离与新预测 matchup_scope 校验。日常研究按 game_id 读取 reports/automation/matchups/<game_id>.json、该场 PACKET/BRIEF 及当前两队官方证据；不得将全局交接或其他比赛的事实当作本场信息。完整名单不可得时只使用真实已核实归属球员，保留未知。旧冻结不修改。
+
+## 逐场完成回执与容量控制（2026-11-28）
+执行 docs/operations-v162-v163.md 最新 Receipt-driven dispatch repair 章节，优先于旧 T-60-only/不重发措辞。普通 T-60，密集比赛由现有 GitHub 事件在 T-120 内提前派发。逐场实际冻结或复盘回执才算完成；临场无实质变化须按事件 outcome_path 保存真实核验回执（不造预测）；失败按实际原因记录，最多一次有界补派，租约/导入中不得重复；不恢复固定赛前兜底、不新增任务、不开赛后补预测、不降低证据门禁。先保证全部到期初版，逐场提交，非关键深挖与低优先复盘可延至既有后续事件。
