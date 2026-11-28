@@ -1727,5 +1727,350 @@
       "/team_form/home/season/paint_points": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
       "/team_form/home/season/three_pct": "Same-window metric, role-level tracking or shot-area denominator not verified for this record."
     }
+  },
+  {
+    "narrative_check": "canonical_lead_and_sections_match",
+    "prediction_id": "0022600298-v202-initial",
+    "research_quality": "complete_attestation",
+    "review": {
+      "checks": {
+        "game_identity": {
+          "classification": "official_fact",
+          "finding": "0022600298，篮网客场对黄蜂，Spectrum Center。NBA官方比赛页与球队赛程卡确认当地11月28日18:00（北京时间11月29日07:00）。篮网4胜14负，黄蜂4胜13负。",
+          "locator": "已读实际来源",
+          "source_ids": [
+            "NBA",
+            "CHAR",
+            "BKNR"
+          ],
+          "status": "confirmed"
+        },
+        "injury_time": {
+          "classification": "official_fact",
+          "finding": "5:15 PM EST的实际BKN@CHA报告逐行核查。",
+          "locator": "已读实际来源",
+          "source_ids": [
+            "INJ"
+          ],
+          "status": "confirmed"
+        },
+        "metric_definitions": {
+          "classification": "third_party",
+          "finding": "窗口和原始分母区别保留，日期与独立赛程复核。",
+          "locator": "已读实际来源",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ],
+          "status": "confirmed"
+        },
+        "narrative_consistency": {
+          "classification": "ai_estimate",
+          "finding": "全场比分与四节总和相同，分差+5、总分215，概率之和为1。",
+          "locator": "已读实际来源",
+          "source_ids": [
+            "PACKET",
+            "QUANT"
+          ],
+          "status": "confirmed"
+        },
+        "player_affiliation": {
+          "classification": "official_fact",
+          "finding": "两队官方完整球队名单均查阅；预测球员分别归属CHA或BKN。",
+          "locator": "已读实际来源",
+          "source_ids": [
+            "CHAR",
+            "BKNR"
+          ],
+          "status": "confirmed"
+        },
+        "source_mapping": {
+          "classification": "third_party",
+          "finding": "原始和假说证据逐项建立来源映射。",
+          "locator": "已读实际来源",
+          "source_ids": [
+            "NBA",
+            "PACKET",
+            "BRIEF",
+            "INJ",
+            "CHAR",
+            "BKNR",
+            "CHAP",
+            "BKNP",
+            "NETS",
+            "BKNBOX",
+            "QUANT",
+            "CTX",
+            "PREDICT",
+            "POLY"
+          ],
+          "status": "confirmed"
+        }
+      },
+      "reviewed_at_utc": "2026-11-28T22:39:23.328454Z",
+      "reviewer": "ChatGPT Research"
+    },
+    "review_scope": "URL/ID mapping and timing are machine-checked; semantic support is the named reviewer's assessment.",
+    "schema": "1.1",
+    "source_verification": "attributed_review",
+    "sources": {
+      "BKNBOX": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "media_intelligence",
+          "schedule_context"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-28T22:39:23.328454Z",
+        "url": "https://www.nba.com/nets/game/0022600067-nets-vs-raptors-toronto-on-11-27-2026/box-score"
+      },
+      "BKNP": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "media_intelligence",
+          "role_transition"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-28T22:39:23.328454Z",
+        "url": "https://www.netsdaily.com/nets-scores-results/116752/nets-raptors-third-quarter-collapse-124-100-loss"
+      },
+      "BKNR": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "matchup_scope",
+          "projected_lineups",
+          "schedule_context"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-28T22:39:23.328454Z",
+        "url": "https://www.nba.com/team/1610612751/nets/roster"
+      },
+      "BRIEF": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "data_utilization"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-28T22:39:23.328454Z",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/research_briefs/0022600298/8e386ae75aa670fa599f72fddfd8885677a98f9e4382f31442931e626bf68b10.json"
+      },
+      "CHAP": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "media_intelligence",
+          "role_transition"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-28T22:39:23.328454Z",
+        "url": "https://www.nba.com/hornets/news/bulls-squeeze-by-hornets-in-back-and-forth-pre-thanksgiving-battle"
+      },
+      "CHAR": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "matchup_scope",
+          "projected_lineups",
+          "schedule_context"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-28T22:39:23.328454Z",
+        "url": "https://www.nba.com/team/1610612766/roster"
+      },
+      "CTX": {
+        "covers": [
+          "research",
+          "evidence_trace"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-28T22:39:23.328454Z",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/automation/matchups/0022600298.json"
+      },
+      "INJ": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "injury_status",
+          "media_intelligence",
+          "role_transition"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-28T22:39:23.328454Z",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-28_05_15PM.pdf"
+      },
+      "NBA": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "game_id",
+          "venue",
+          "scheduled_tipoff_utc",
+          "schedule_context"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-28T22:39:23.328454Z",
+        "url": "https://www.nba.com/game/bkn-vs-cha-0022600298"
+      },
+      "NETS": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "media_intelligence",
+          "role_transition"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-28T22:39:23.328454Z",
+        "url": "https://www.netsdaily.com/nets-game-previews/116745/nets-vs-hornets-preview-brooklyn-charlotte"
+      },
+      "PACKET": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "team_form",
+          "schedule_context",
+          "role_transition"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-28T22:39:23.328454Z",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/match_packets/0022600298/8e386ae75aa670fa599f72fddfd8885677a98f9e4382f31442931e626bf68b10.json"
+      },
+      "POLY": {
+        "covers": [
+          "research",
+          "evidence_trace"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-28T22:39:23.328454Z",
+        "url": "https://polymarket.com/sports/nba/nba-bkn-cha-2026-11-28"
+      },
+      "PREDICT": {
+        "covers": [
+          "research",
+          "evidence_trace"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-28T22:39:23.328454Z",
+        "url": "https://predict.fun/market/nba-bkn-cha-2026-11-28"
+      },
+      "QUANT": {
+        "covers": [
+          "research",
+          "evidence_trace"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-28T22:39:23.328454Z",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/quantitative/latest.json"
+      }
+    },
+    "structural_validation": "passed",
+    "unavailable_fields": {
+      "/blowout_analysis/distribution/margin_probabilities/away_ge10": "无可核实同口径数据，保留未知。",
+      "/blowout_analysis/distribution/margin_probabilities/away_ge20": "无可核实同口径数据，保留未知。",
+      "/blowout_analysis/distribution/margin_probabilities/home_ge10": "无可核实同口径数据，保留未知。",
+      "/blowout_analysis/distribution/margin_probabilities/home_ge20": "无可核实同口径数据，保留未知。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q1/cumulative": "无可核实同口径数据，保留未知。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q1/single": "无可核实同口径数据，保留未知。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q2/cumulative": "无可核实同口径数据，保留未知。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q2/single": "无可核实同口径数据，保留未知。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q3/cumulative": "无可核实同口径数据，保留未知。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q3/single": "无可核实同口径数据，保留未知。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q4/cumulative": "无可核实同口径数据，保留未知。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q4/single": "无可核实同口径数据，保留未知。",
+      "/market_snapshot": "未核实可用于该时点的有效两边报价。",
+      "/research/candidate_rule_id": "无可核实同口径数据，保留未知。",
+      "/research/original_scenarios/B_favorite_cold/home_margin": "无可核实同口径数据，保留未知。",
+      "/research/original_scenarios/B_favorite_cold/home_probability": "无可核实同口径数据，保留未知。",
+      "/research/original_scenarios/C_favorite_paint/home_margin": "无可核实同口径数据，保留未知。",
+      "/research/original_scenarios/C_favorite_paint/home_probability": "无可核实同口径数据，保留未知。",
+      "/research/original_scenarios/D_star_limited/home_margin": "无可核实同口径数据，保留未知。",
+      "/research/original_scenarios/D_star_limited/home_probability": "无可核实同口径数据，保留未知。",
+      "/research/original_scenarios/E_role_breakout/home_margin": "无可核实同口径数据，保留未知。",
+      "/research/original_scenarios/E_role_breakout/home_probability": "无可核实同口径数据，保留未知。",
+      "/research/original_scenarios/F_pace/home_margin": "无可核实同口径数据，保留未知。",
+      "/research/original_scenarios/F_pace/home_probability": "无可核实同口径数据，保留未知。",
+      "/research/players/0/turnover_rate": "无可核实同口径数据，保留未知。",
+      "/research/players/0/usage_rate": "无可核实同口径数据，保留未知。",
+      "/research/players/1/turnover_rate": "无可核实同口径数据，保留未知。",
+      "/research/players/1/usage_rate": "无可核实同口径数据，保留未知。",
+      "/research/players/2/turnover_rate": "无可核实同口径数据，保留未知。",
+      "/research/players/2/usage_rate": "无可核实同口径数据，保留未知。",
+      "/research/players/3/turnover_rate": "无可核实同口径数据，保留未知。",
+      "/research/players/3/usage_rate": "无可核实同口径数据，保留未知。",
+      "/research/two_way_odds": "未核实可用于该时点的有效两边报价。",
+      "/research/windows/away/away/opponent_strength": "无可核实同口径数据，保留未知。",
+      "/research/windows/away/away/rim_attempt_rate": "无可核实同口径数据，保留未知。",
+      "/research/windows/away/away/rim_fg_pct": "无可核实同口径数据，保留未知。",
+      "/research/windows/away/away/second_chance_points": "无可核实同口径数据，保留未知。",
+      "/research/windows/away/away/strength_definition": "无可核实同口径数据，保留未知。",
+      "/research/windows/away/home/opponent_strength": "无可核实同口径数据，保留未知。",
+      "/research/windows/away/home/rim_attempt_rate": "无可核实同口径数据，保留未知。",
+      "/research/windows/away/home/rim_fg_pct": "无可核实同口径数据，保留未知。",
+      "/research/windows/away/home/second_chance_points": "无可核实同口径数据，保留未知。",
+      "/research/windows/away/home/strength_definition": "无可核实同口径数据，保留未知。",
+      "/research/windows/away/last10/opponent_strength": "无可核实同口径数据，保留未知。",
+      "/research/windows/away/last10/rim_attempt_rate": "无可核实同口径数据，保留未知。",
+      "/research/windows/away/last10/rim_fg_pct": "无可核实同口径数据，保留未知。",
+      "/research/windows/away/last10/second_chance_points": "无可核实同口径数据，保留未知。",
+      "/research/windows/away/last10/strength_definition": "无可核实同口径数据，保留未知。",
+      "/research/windows/away/last5/opponent_strength": "无可核实同口径数据，保留未知。",
+      "/research/windows/away/last5/rim_attempt_rate": "无可核实同口径数据，保留未知。",
+      "/research/windows/away/last5/rim_fg_pct": "无可核实同口径数据，保留未知。",
+      "/research/windows/away/last5/second_chance_points": "无可核实同口径数据，保留未知。",
+      "/research/windows/away/last5/strength_definition": "无可核实同口径数据，保留未知。",
+      "/research/windows/away/season/opponent_strength": "无可核实同口径数据，保留未知。",
+      "/research/windows/away/season/rim_attempt_rate": "无可核实同口径数据，保留未知。",
+      "/research/windows/away/season/rim_fg_pct": "无可核实同口径数据，保留未知。",
+      "/research/windows/away/season/second_chance_points": "无可核实同口径数据，保留未知。",
+      "/research/windows/away/season/strength_definition": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/away/opponent_strength": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/away/rim_attempt_rate": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/away/rim_fg_pct": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/away/second_chance_points": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/away/strength_definition": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/home/opponent_strength": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/home/rim_attempt_rate": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/home/rim_fg_pct": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/home/second_chance_points": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/home/strength_definition": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/last10/opponent_strength": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/last10/rim_attempt_rate": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/last10/rim_fg_pct": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/last10/second_chance_points": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/last10/strength_definition": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/last5/opponent_strength": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/last5/rim_attempt_rate": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/last5/rim_fg_pct": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/last5/second_chance_points": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/last5/strength_definition": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/season/opponent_strength": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/season/rim_attempt_rate": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/season/rim_fg_pct": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/season/second_chance_points": "无可核实同口径数据，保留未知。",
+      "/research/windows/home/season/strength_definition": "无可核实同口径数据，保留未知。",
+      "/source_references/0/published_at_utc": "无可核实同口径数据，保留未知。",
+      "/source_references/10/published_at_utc": "无可核实同口径数据，保留未知。",
+      "/source_references/11/published_at_utc": "无可核实同口径数据，保留未知。",
+      "/source_references/12/published_at_utc": "无可核实同口径数据，保留未知。",
+      "/source_references/13/published_at_utc": "无可核实同口径数据，保留未知。",
+      "/source_references/4/published_at_utc": "无可核实同口径数据，保留未知。",
+      "/source_references/5/published_at_utc": "无可核实同口径数据，保留未知。",
+      "/source_references/9/published_at_utc": "无可核实同口径数据，保留未知。",
+      "/team_form/away/last10/paint_points": "无可核实同口径数据，保留未知。",
+      "/team_form/away/last10/three_pct": "无可核实同口径数据，保留未知。",
+      "/team_form/away/last5/paint_points": "无可核实同口径数据，保留未知。",
+      "/team_form/away/last5/three_pct": "无可核实同口径数据，保留未知。",
+      "/team_form/away/season/paint_points": "无可核实同口径数据，保留未知。",
+      "/team_form/away/season/three_pct": "无可核实同口径数据，保留未知。",
+      "/team_form/home/last10/paint_points": "无可核实同口径数据，保留未知。",
+      "/team_form/home/last10/three_pct": "无可核实同口径数据，保留未知。",
+      "/team_form/home/last5/paint_points": "无可核实同口径数据，保留未知。",
+      "/team_form/home/last5/three_pct": "无可核实同口径数据，保留未知。",
+      "/team_form/home/season/paint_points": "无可核实同口径数据，保留未知。",
+      "/team_form/home/season/three_pct": "无可核实同口径数据，保留未知。"
+    }
   }
 ]
