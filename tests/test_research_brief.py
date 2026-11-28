@@ -61,3 +61,24 @@ class BriefTest(unittest.TestCase):
             self.assertEqual(result["games"]["g"]["sha256"],digest(encode(legacy)))
             b.write_bytes(encode(bad))
             with self.assertRaises(ValueError):build_index(root,AT)
+
+    def test_limited_shot_coverage_quarantine_and_hard_gates(self):
+        from research_brief import CORE_SOURCES,full_packet_status,audit_anchors
+        p=fixture();p['sources']={s:{'retrieved_at_utc':AT} for s in CORE_SOURCES}
+        p['dual_source_quality']={'team_issues':{'BOS':['offense shot coverage','defense shot coverage']},'blockers':[]}
+        p['home']['shot_zone_profile']={'data':{'offense':{'coverage_ratio':0.8,'zones':{}}}}
+        b=make_brief(p,'x');self.assertTrue(b['required_anchors']['shot_zones'])
+        self.assertEqual(full_packet_status(p,AT),'within_age_limit')
+        self.assertEqual(audit_anchors(p,b)['shot_zones'],{})
+        a={'packet_sha256':'x','modules':[{'module':k,'values':v.copy(),'status':'used' if v else 'unavailable','limitations':'limited_shot_coverage' if k=='shot_zones' else 'none'} for k,v in audit_anchors(p,b).items()],'source_freshness':'within_age_limit','current_injury_check':{'status':'unavailable','source_ids':[]}}
+        d={'data_utilization':a,'data_cutoff_utc':AT,'source_references':[],'media_intelligence':{}}
+        validate(d,p,b)
+        shot=next(x for x in a['modules'] if x['module']=='shot_zones');shot['values']=b['required_anchors']['shot_zones'];shot['status']='used'
+        with self.assertRaises(ValueError):validate(d,p,b)
+        shot['values']={};shot['status']='unavailable';shot['limitations']='not disclosed'
+        with self.assertRaises(ValueError):validate(d,p,b)
+        p['sources']['team_log']['retrieved_at_utc']='2026-11-23T01:00:00Z'
+        self.assertEqual(full_packet_status(p,AT),'blocked_stale_sources')
+        p['sources']['team_log']['retrieved_at_utc']=AT
+        p['dual_source_quality']['team_issues']['BOS'].append('missing lineup information')
+        self.assertEqual(full_packet_status(p,AT),'blocked_dual_source_team_quality')
