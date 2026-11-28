@@ -328,7 +328,7 @@ def build(root=PROJECT,download=False,bootstrap=False):
     else:matched=0
     snapshot={"version":"1.3.0","created_at_utc":at,"date_only_log_cutoff_exclusive":cutoff_day,"sources":manifest,
               "missing_sources":missing,"paired_game_count":len(pairs)//2,"unresolved_venue_game_count":sum(r["home"] is None for r in pairs)//2,"crosscheck_matched_team_games":matched,"profiles":profiles}
-    snapshot["scope"]="initial_attributed_research_summary" if bootstrap else "approved_sources"
+    snapshot["scope"]="initial_attributed_research_summary" if bootstrap else "public_third_party_factual_derived_research" if dual_receipt is not None and dual_config.get("usage_mode")=="private_factual_research" else "approved_sources"
     if dual_receipt is not None:snapshot["dual_source_quality"]=dual_receipt
     if bootstrap:snapshot["license_notice"]=reg["initial_snapshot"]
     snap_id=digest(encode(snapshot))
@@ -362,7 +362,7 @@ def build(root=PROJECT,download=False,bootstrap=False):
             packets[gid]=packet_file(root,pkt)
     index={"version":"1.3.0","generated_at_utc":at,"snapshot":"warehouse/snapshots/"+snap_id+".json","sources_available":list(manifest),
            "sources_unavailable":missing,"free_results_source":free_state,"paired_games":len(pairs)//2,"packets":packets,"gate":"required_for_new_production_forecasts",
-           "mode":"permission_gated_private_noncommercial_research","limitations":"No upstream permission assumed; empty fields are unavailable, not zeros."}
+           "mode":"public_third_party_factual_derived_research" if dual_receipt is not None and dual_config.get("usage_mode")=="private_factual_research" else "permission_gated_private_noncommercial_research","limitations":"No upstream permission assumed; empty fields are unavailable, not zeros."}
     index["team_paths"]=team_paths
     index["initial_snapshot_imported"]=bootstrap or previous.get("initial_snapshot_imported",False)
     if bootstrap:
