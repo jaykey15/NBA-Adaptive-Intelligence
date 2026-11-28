@@ -39,3 +39,9 @@ class SupplyTests(unittest.TestCase):
             self.assertFalse(production_authorized(altered,"2026-11-28T03:00:00Z"))
         altered=deepcopy(cfg);altered["providers"]["billmill"]["public_documentation"]="https://example.org/"
         self.assertFalse(production_authorized(altered,"2026-11-28T03:00:00Z"))
+
+    def test_publication_time_preserves_actual_instant(self):
+        from dual_source_supply import publication_timestamp
+        self.assertEqual(publication_timestamp(None,"Fri, 27 Nov 2026 16:45:24 GMT"),"2026-11-27T16:45:24Z")
+        self.assertEqual(publication_timestamp("2026-11-27T16:45:24+00:00",None),"2026-11-27T16:45:24Z")
+        self.assertIsNone(publication_timestamp(None,None))

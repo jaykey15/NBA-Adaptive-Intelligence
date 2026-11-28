@@ -52,6 +52,15 @@ def production_authorized(config,at):
         if utc(x["approved_at_utc"])>utc(at) or x.get("expires_at_utc") and utc(x["expires_at_utc"])<=utc(at):return False
     return True
 
+def publication_timestamp(metadata_value,header):
+    if metadata_value:
+        return instant(metadata_value).isoformat().replace("+00:00","Z")
+    if header:
+        stamp=parsedate_to_datetime(header)
+        require(stamp.tzinfo is not None,"Publication header timezone missing")
+        return instant(stamp.isoformat()).isoformat().replace("+00:00","Z")
+    return None
+
 def production_payload(scope,a,remaining,config):
     require(production_authorized(config,now()),"Recurring source use is not admitted")
     cfg=dict(scope,season_end_year=a["season"])
@@ -66,7 +75,7 @@ def production_payload(scope,a,remaining,config):
     require(0<len(raw)<=cap and (not meta.get("bytes") or len(raw)==int(meta["bytes"])),"Payload size mismatch")
     sha=hashlib.sha256(raw).hexdigest()
     require(not meta.get("publisher_digest") or meta["publisher_digest"]=="sha256:"+sha,"Publisher digest mismatch")
-    published=meta.get("published_metadata_updated_at") or (parsedate_to_datetime(stamp).isoformat() if stamp else None)
+    published=publication_timestamp(meta.get("published_metadata_updated_at"),stamp)
     require(published is not None,"Publication age unknown")
     require(utc(published)<=utc(now()),"Source publication timestamp in future")
     # Publication age is retained, not used as a proxy for game coverage on off-days.
