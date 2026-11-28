@@ -1,0 +1,30 @@
+name: Bounded public data audit
+on:
+  pull_request:
+    branches: [main]
+    types: [opened]
+    paths:
+      - 'config/public_data_audit_20261128.json'
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.event.repository.private && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'fix-public-audit-scope-20261128'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt -r requirements-warehouse.txt
+      - run: python -m unittest discover -s tests -p test_public_data_audit.py -v
+      - name: Read public audit files once, compare in memory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/public_data_audit.py --output /tmp/public-data-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-data-audit-receipt
+          path: /tmp/public-data-audit.json
+          retention-days: 2
