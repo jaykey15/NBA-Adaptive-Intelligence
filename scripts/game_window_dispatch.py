@@ -135,7 +135,17 @@ def select(root,ledger,books,at,previous,requests=None):
               and timedelta(0)<instant(g["scheduled_tipoff_utc"])-t<=timedelta(minutes=120)
               and not versions_before(gid,g["scheduled_tipoff_utc"])]
     dense=len(unfrozen)>=DENSE_THRESHOLD
-    initial_minutes=120 if dense else 60
+    # The owner-approved operational 30-slot trial uses the already legal T-120 window.
+    # Outside the trial keep the original sparse/dense behavior. A stale/missing audit
+    # cannot make a valid forecast ineligible.
+    trial_early=False
+    try:
+        cfg=read(root/"config/execution_quality.json")
+        from execution_quality import cohort_slots
+        slots,_=cohort_slots(root,{},at,cfg)
+        trial_early=(t>=utc(cfg["start_utc"]) and len(slots)<cfg["target_games"] and cfg.get("initial_dispatch_window_minutes")==120)
+    except (OSError,ValueError,KeyError,TypeError,AttributeError):pass
+    initial_minutes=120 if dense or trial_early else 60
     for gid,g in sorted(games.items(),key=lambda x:(x[1]["scheduled_tipoff_utc"],x[0])):
         tip=g["scheduled_tipoff_utc"];until=instant(tip)-t
         result=ledger.rows["result"].get(gid)
@@ -204,7 +214,7 @@ def select(root,ledger,books,at,previous,requests=None):
         status=states.get(gid+":pregame",{}).get("status")
         d["frozen" if status=="frozen" else "missed" if status=="missed" else "not_frozen_yet"]+=1
     return {"version":1,"kind":"due_games","generated_at_utc":at,"dispatched":sent,"batch":batch,
-            "capacity":{"dense_slate":dense,"initial_window_minutes":initial_minutes,"unfrozen_next_120":len(unfrozen)},
+            "capacity":{"dense_slate":dense,"trial_early_dispatch":trial_early,"initial_window_minutes":initial_minutes,"unfrozen_next_120":len(unfrozen)},
             "reconciliation":{"fresh_schedule_books":fresh_books,"daily":coverage,"phases":states}}
 
 def main():

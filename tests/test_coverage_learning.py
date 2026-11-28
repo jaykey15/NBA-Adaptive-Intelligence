@@ -21,6 +21,15 @@ class CoverageTests(unittest.TestCase):
             a=select(root,ledger(),[b],AT,{"dispatched":{}},{})
             self.assertEqual([(x["game_id"],x["phase"]) for x in a["batch"]],[("A","pregame"),("B","pregame")])
             self.assertEqual(select(root,ledger(),[b],AT,a,{})["batch"],[])
+    def test_trial_early_dispatch_sparse_slate(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);c=root/"config/execution_quality.json";c.parent.mkdir()
+            c.write_text(json.dumps({"start_utc":"2026-11-27T16:00:00Z","target_games":30,"initial_dispatch_window_minutes":120}))
+            b=book(game("A","2026-11-28T00:40:00Z"),game("B","2026-11-28T01:10:00Z"))
+            out=select(root,ledger(),[b],AT,{"dispatched":{}},{})
+            self.assertTrue(out["capacity"]["trial_early_dispatch"])
+            self.assertEqual(out["capacity"]["initial_window_minutes"],120)
+            self.assertEqual([x["game_id"] for x in out["batch"]],["A"])
     def test_pretip_and_pending(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td);b=book(game("A","2026-11-27T23:20:00Z"))

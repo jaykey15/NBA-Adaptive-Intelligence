@@ -211,10 +211,8 @@ def audit_record(root,phase,gid,rid,docs,teams,at,cutoff,cache):
     out["prior_unsupported_completion_claims"]=sum(receipt(root,x,phase,gid,rid,docs,teams,at,cutoff,cache)["unsupported_completion_claims"] for _,q,x in candidates if q!=p)
     return out
 
-def build(root,ledger,books,observations,at):
-    cp=root/"config/execution_quality.json"
-    if not cp.exists():return {"status":"not_enabled"}
-    cfg=read(cp);t=ts(at);start=ts(cfg["start_utc"]);cache={}
+def cohort_slots(root,books,at,cfg):
+    t=ts(at);start=ts(cfg['start_utc'])
     # Use archived books, not just today's rolling window; missing date coverage is explicit.
     allbooks={}
     for p in sorted((root/"schedules").glob("????-??-??.json")):
@@ -238,6 +236,68 @@ def build(root,ledger,books,observations,at):
     if len(slots)==cfg["target_games"]:
         last_day=ts(slots[-1][1]["scheduled_tipoff_utc"]).astimezone(zone).date().isoformat()
         gaps=[d for d in gaps if d<=last_day]
+    return slots,gaps
+
+def compare_existing_baselines(root,ledger,rows,at):
+    """Reuse actual independently archived predictions; no model or historical backfill.
+    Same immutable statistics packet, baseline cutoff no later than AI, both pretip.
+    Not an equal-information experiment or proof of causal AI increment.
+    """
+    import hashlib,math
+    from statistics import fmean
+    counts=Counter();pairs=[]
+    for row in rows:
+        gid=row["game_id"]
+        if not row.get("verified_result") or not row.get("pregame"):continue
+        r,known=ledger.rows["result"][gid];tip=ts(r["actual_tipoff_utc"])
+        if ts(known)>ts(at):continue
+        counts["result_and_ai_games"]+=1
+        ids=[x["prediction_id"] for x in row["pregame"]]
+        pid=min(ids,key=lambda k:ts(ledger.rows["prediction"][k][1]))
+        p,freeze=ledger.rows["prediction"][pid]
+        path_candidates=sorted((root/"warehouse/quant_forecasts"/gid).glob("*.json"))
+        if len(path_candidates)!=1:
+            counts["missing_or_ambiguous_baseline"]+=1;continue
+        path=path_candidates[0]
+        try:
+            q=read(path);rp=root/"warehouse/quant_receipts"/gid/path.name
+            receipt=read(rp);sha=hashlib.sha256(path.read_bytes()).hexdigest()
+            if sha!=path.stem or receipt["forecast_sha256"]!=sha or receipt["source_path"]!=str(path.relative_to(root)):
+                counts["invalid_baseline_receipt"]+=1;continue
+            v=q["models"].get("efficiency")
+            if not v:counts["efficiency_unavailable"]+=1;continue
+            if not (q["game_id"]==gid and (q["home_team"],q["away_team"])==(p["home_team"],p["away_team"])==(r["home_team"],r["away_team"]) and
+                ts(q["data_cutoff_utc"])<=ts(q["created_at_utc"])<=ts(receipt["remote_readback_at_utc"])<tip and
+                ts(q["data_cutoff_utc"])<=ts(p["data_cutoff_utc"])<=ts(freeze)<tip):
+                counts["identity_or_timing_mismatch"]+=1;continue
+            if not p.get("data_utilization",{}).get("packet_sha256") or v.get("packet_sha256")!=p["data_utilization"]["packet_sha256"]:
+                counts["different_packet"]+=1;continue
+            h,a=r["final_score"]["home"],r["final_score"]["away"];y=int(h>a)
+            ai=(p["projected_margin"],p["projected_total"],p["home_win_probability"])
+            base=(v["margin"],v["total"],v["home_probability"])
+            if not all(isinstance(x,(int,float)) and not isinstance(x,bool) and math.isfinite(x) for x in ai+base) or not 0<=ai[2]<=1 or not 0<=base[2]<=1:
+                counts["missing_numeric_fields"]+=1;continue
+            ae=(abs(ai[0]-(h-a)),abs(ai[1]-(h+a)),(ai[2]-y)**2)
+            be=(abs(base[0]-(h-a)),abs(base[1]-(h+a)),(base[2]-y)**2)
+            pairs.append({"game_id":gid,"prediction_id":pid,"baseline_path":str(path.relative_to(root)),
+                "ai_cutoff_utc":p["data_cutoff_utc"],"baseline_cutoff_utc":q["data_cutoff_utc"],"same_cutoff":ts(q["data_cutoff_utc"])==ts(p["data_cutoff_utc"]),
+                "ai_errors":dict(zip(("margin_mae","total_mae","brier"),ae)),"baseline_errors":dict(zip(("margin_mae","total_mae","brier"),be))})
+        except (OSError,ValueError,KeyError,TypeError,AttributeError):
+            counts["invalid_or_missing_baseline"]+=1
+    def summarize(ps):
+        return {"n":len(ps),"metrics":{k:{"ai":fmean(x["ai_errors"][k] for x in ps) if ps else None,
+            "baseline":fmean(x["baseline_errors"][k] for x in ps) if ps else None,
+            "paired_delta_ai_minus_baseline":fmean(x["ai_errors"][k]-x["baseline_errors"][k] for x in ps) if ps else None}
+            for k in ("margin_mae","total_mae","brier")}}
+    return {"status":"descriptive_only" if pairs else "no_eligible_pairs","eligibility_counts":dict(counts),
+        "same_packet_baseline_no_later_cutoff":summarize(pairs),"exact_same_cutoff_subset":summarize([x for x in pairs if x["same_cutoff"]]),
+        "pairs":pairs,"note":"First eligible AI versus independently frozen efficiency baseline. Different cutoff/extra information can explain differences; no causal claim, no market advantage, no independent 300-game test."}
+
+def build(root,ledger,books,observations,at):
+    cp=root/"config/execution_quality.json"
+    if not cp.exists():return {"status":"not_enabled"}
+    cfg=read(cp);t=ts(at);start=ts(cfg["start_utc"]);cache={}
+    slots,gaps=cohort_slots(root,books,at,cfg)
     preds=defaultdict(list)
     for pid,(p,when) in ledger.rows["prediction"].items():
         if not p.get("synthetic") and p.get("research",{}).get("variant","production")=="production" and ts(when)<=t:
@@ -318,6 +378,7 @@ def build(root,ledger,books,observations,at):
             "stage_attempt_coverage":(stages["completed"]+stages["evidence_insufficient"])/total if total else None,
             "eligible_review_admission_coverage":counts["review_admitted_games"]/due if due else None,
             "targets":cfg["targets"],"games":rows,"repair_queue":repairs,
+            "paired_operational_comparison":compare_existing_baselines(root,ledger,rows,at),
             "limitations":["Consecutive scheduled slots; unverified starts and missing books remain explicit; not an accuracy or causal validation cohort.",
                            "Receipts are attributed attestations with machine-checked locators, not proof of external search or semantic research quality.",
                            "No admission change, no automatic extra AI dispatch. Correct gaps during existing execution; preserve frozen records and append actual later research.",
