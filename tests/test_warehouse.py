@@ -70,3 +70,22 @@ class WarehouseTests(unittest.TestCase):
         self.assertEqual(w["season"]["unresolved_venue_games"],1)
         self.assertIsNone(w["home"])
         self.assertIsNone(w["away"])
+
+    def test_recent_windows_use_dates_not_game_ids_or_input_order(self):
+        from warehouse_features import schedule_features
+        rows=[]
+        # A newer cup game can have a lower game ID than older games.
+        for day,gid in ((23,90),(24,91),(25,92),(26,93),(27,94),(28,10)):
+            for r in self.rows:
+                rows.append(dict(r,game_date=f"2026-11-{day}",game_id=f"002000{gid:04d}"))
+        pairs=pair_games(rows,"2026-11-29")
+        shuffled=sorted(pairs,key=lambda r:r["game_id"])
+        for team in ("BOS","WAS"):
+            actual=windows(shuffled,team)
+            self.assertEqual(actual,windows(pairs,team))
+            self.assertEqual(actual["season"]["last_date"],"2026-11-28")
+            self.assertEqual(actual["last5"]["game_ids"],["0020000091","0020000092","0020000093","0020000094","0020000010"])
+            context=schedule_features(shuffled,team)
+            self.assertEqual(actual["last5"]["wins"],context["recent5"]["wins"])
+            self.assertEqual(actual["last10"]["wins"],context["recent10"]["wins"])
+            self.assertEqual(actual["season"]["last_date"],context["last_game_date"])

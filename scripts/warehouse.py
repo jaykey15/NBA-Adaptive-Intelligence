@@ -110,7 +110,8 @@ def aggregate(rows):
       "opp_fta_rate":divide(b["fta"],b["fga"]),"estimated_possessions":p,"unresolved_venue_games":sum(r["home"] is None for r in rows),
       "definition":"aggregated counts; possessions=(both sides FGA+0.44 FTA-OREB+TOV)/2; per48 incl OT; percentages 0-1; not official possession counts"}
 def windows(rows,t):
-    r=[x for x in rows if x["team"]==t]
+    # Cup and regular-season game IDs are not chronological. Sort the combined feed before slicing.
+    r=sorted((x for x in rows if x["team"]==t),key=lambda x:(x["day"],x["game_id"]))
     return {k:aggregate(v) for k,v in {"season":r,"last15":r[-15:],"last10":r[-10:],"last5":r[-5:],"home":[x for x in r if x["home"] is True],"away":[x for x in r if x["home"] is False]}.items()}
 def fields(r,names):
     return {k:(number(r[k]) if isinstance(r[k],(int,float)) else r[k]) for k in names if k in r and r[k] is not None}
