@@ -105,3 +105,5 @@ V1.8.3 market comparison: read reports/market/prospective.json and config/market
 
 ## 严格数据要求（2026-11-28 所有者纠正）
 不允许以空统计包、仅联网替代完整统计包或重新打包时间作为预测恢复手段。正式预测仍须真实新鲜、获准、包含原有七项核心统计来源的 PACKET/BRIEF，十阶段、赛前冻结与人员核验照常。无合格核心输入明确 blocked_source。唯一质量隔离例外：若本场任一球队 dual_source_quality.team_issues 仅含 offense shot coverage / defense shot coverage，且无其他阻断、原有七源及36小时门禁通过，允许正式有限证据研究。完整 PACKET/BRIEF 不改；shot_zones 模块标 unavailable、values={}、limitations 写入 limited_shot_coverage 及球队/覆盖问题。不得使用包内双方投篮区域样本或 key_differences.shot_zone_matchups 支持预测、量化调整或 evidence_trace 锚点；可用另行核验的独立当前证据并标明来源。其余8模块照常，公开缺口，单列该质量组表现；缺少球队实力、球员、阵容或存在未识别质量问题仍阻断。V2.0.2 保留。
+
+执行回执：遵循 evidence_lifecycle.md 的执行证据闭环及 docs/execution-quality.md。本阶段研究完成前核对真实取证、逐项分析与遗漏，及时提交既有合格正式记录，追加相应独立回执并读回；未执行不得写成证据不足。现有准入、模型、复盘时间窗不变。
