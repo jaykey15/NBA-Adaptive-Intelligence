@@ -1393,5 +1393,339 @@
       "/team_form/home/season/paint_points": "The immutable packet and brief did not provide this team-form metric/window at the cutoff.",
       "/team_form/home/season/three_pct": "The immutable packet and brief did not provide this team-form metric/window at the cutoff."
     }
+  },
+  {
+    "narrative_check": "canonical_lead_and_sections_match",
+    "prediction_id": "0022600297-v202-initial",
+    "research_quality": "complete_attestation",
+    "review": {
+      "checks": {
+        "game_identity": {
+          "classification": "official_fact",
+          "finding": "ORL at WAS, 0022600297, Capital One Arena, Sat 5:00 PM EST / Sun 06:00 Beijing. NBA fixture and both team schedules confirm. Orlando 7–10 (6–4 road), Washington 7–12 (3–6 home).",
+          "locator": "NBA game info and schedule cards",
+          "source_ids": [
+            "NBA",
+            "WASR",
+            "ORLR"
+          ],
+          "status": "confirmed"
+        },
+        "injury_time": {
+          "classification": "official_fact",
+          "finding": "The 2:30 PM EST official report gives Black questionable and Banchero out. No confirmed starters.",
+          "locator": "ORL@WAS rows",
+          "source_ids": [
+            "INJ"
+          ],
+          "status": "confirmed"
+        },
+        "metric_definitions": {
+          "classification": "third_party",
+          "finding": "Count-based venue metrics and possession denominators used; shot areas event-derived.",
+          "locator": "PACKET and BRIEF",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ],
+          "status": "confirmed"
+        },
+        "narrative_consistency": {
+          "classification": "ai_estimate",
+          "finding": "Quarter centers aggregate 112–110; signed +2 and total 222 agree.",
+          "locator": "Quarter and score projections",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ],
+          "status": "confirmed"
+        },
+        "player_affiliation": {
+          "classification": "official_fact",
+          "finding": "Both NBA roster tables checked and names transcribed; inactive and unconfirmed starts separated.",
+          "locator": "ORL/WAS roster tables",
+          "source_ids": [
+            "ORLR",
+            "WASR"
+          ],
+          "status": "confirmed"
+        },
+        "source_mapping": {
+          "classification": "third_party",
+          "finding": "All references mapped to specific sections, media or numeric input.",
+          "locator": "source_references",
+          "source_ids": [
+            "NBA",
+            "PACKET",
+            "BRIEF",
+            "INJ",
+            "ORLR",
+            "WASR",
+            "ORLM",
+            "ORLP",
+            "WASM",
+            "WASB",
+            "CTX",
+            "PREDICT",
+            "POLY"
+          ],
+          "status": "confirmed"
+        }
+      },
+      "reviewed_at_utc": "2026-11-28T20:15:04.282345Z",
+      "reviewer": "ChatGPT research self-check"
+    },
+    "review_scope": "URL/ID mapping and timing are machine-checked; semantic support is the named reviewer's assessment.",
+    "schema": "1.1",
+    "source_verification": "attributed_review",
+    "sources": {
+      "BRIEF": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "data_utilization"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-28T20:11:38.456Z",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/research_briefs/0022600297/4b85d63130f6b58b4ecbd63eadf057d2d8745468da2878365248ce09544d9732.json"
+      },
+      "CTX": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "role_transition"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-28T20:11:38.456Z",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/automation/matchups/0022600297.json"
+      },
+      "INJ": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "injury_status",
+          "media_intelligence",
+          "role_transition"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-28T20:13:45.197Z",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-28_02_30PM.pdf"
+      },
+      "NBA": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "game_id",
+          "scheduled_tipoff_utc",
+          "venue",
+          "schedule_context",
+          "media_intelligence"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-28T20:11:38.456Z",
+        "url": "https://www.nba.com/game/orl-vs-was-0022600297"
+      },
+      "ORLM": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "media_intelligence",
+          "role_transition"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-28T20:11:38.456Z",
+        "url": "https://www.nba.com/magic/news/orlando-magic-washington-wizards-game-preview-injury-report-20261128"
+      },
+      "ORLP": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "media_intelligence"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-28T20:11:38.456Z",
+        "url": "https://www.nba.com/magic/news/turnovers-poor-shooting-trouble-orlando-magic-in-nba-cup-loss-to-detroit-pistons-20261124"
+      },
+      "ORLR": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "matchup_scope",
+          "projected_lineups",
+          "schedule_context"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-28T20:11:38.456Z",
+        "url": "https://www.nba.com/team/1610612753/magic/roster"
+      },
+      "PACKET": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "team_form",
+          "schedule_context",
+          "role_transition"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-28T20:11:38.456Z",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/match_packets/0022600297/4b85d63130f6b58b4ecbd63eadf057d2d8745468da2878365248ce09544d9732.json"
+      },
+      "POLY": {
+        "covers": [
+          "research",
+          "evidence_trace"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-28T20:13:45.197Z",
+        "url": "https://polymarket.com/sports/nba/nba-orl-was-2026-11-28"
+      },
+      "PREDICT": {
+        "covers": [
+          "research",
+          "evidence_trace"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-28T20:13:45.197Z",
+        "url": "https://predict.fun/market/nba-orl-was-2026-11-28"
+      },
+      "WASB": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "media_intelligence",
+          "schedule_context"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-28T20:11:38.456Z",
+        "url": "https://www.bulletsforever.com/washington-wizards-preview/74394/washington-wizards-orlando-magic-nba-game-preview"
+      },
+      "WASM": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "media_intelligence",
+          "role_transition"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-28T20:11:38.456Z",
+        "url": "https://www.bulletsforever.com/washington-wizards-news/74378/wizards-practice-notes-kyshawn-george-brian-keefe-discuss-growth-amid-7-12-start"
+      },
+      "WASR": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "matchup_scope",
+          "projected_lineups",
+          "schedule_context"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-28T20:11:38.456Z",
+        "url": "https://www.nba.com/team/1610612764/wizards/roster"
+      }
+    },
+    "structural_validation": "passed",
+    "unavailable_fields": {
+      "/blowout_analysis/distribution/margin_probabilities/away_ge10": "Too few eligible historical games to give a calibrated distribution.",
+      "/blowout_analysis/distribution/margin_probabilities/away_ge20": "Too few eligible historical games to give a calibrated distribution.",
+      "/blowout_analysis/distribution/margin_probabilities/home_ge10": "Too few eligible historical games to give a calibrated distribution.",
+      "/blowout_analysis/distribution/margin_probabilities/home_ge20": "Too few eligible historical games to give a calibrated distribution.",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q1/cumulative": "Too few eligible historical games to give a calibrated distribution.",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q1/single": "Too few eligible historical games to give a calibrated distribution.",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q2/cumulative": "Too few eligible historical games to give a calibrated distribution.",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q2/single": "Too few eligible historical games to give a calibrated distribution.",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q3/cumulative": "Too few eligible historical games to give a calibrated distribution.",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q3/single": "Too few eligible historical games to give a calibrated distribution.",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q4/cumulative": "Too few eligible historical games to give a calibrated distribution.",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q4/single": "Too few eligible historical games to give a calibrated distribution.",
+      "/market_snapshot": "No source-verified current two-way quote or eligible market snapshot.",
+      "/research/candidate_rule_id": "This is the production initial forecast.",
+      "/research/original_scenarios/B_favorite_cold/home_margin": "Scenario is conditional and no joint probability/margin has been independently estimated.",
+      "/research/original_scenarios/B_favorite_cold/home_probability": "Scenario is conditional and no joint probability/margin has been independently estimated.",
+      "/research/original_scenarios/C_favorite_paint/home_margin": "Scenario is conditional and no joint probability/margin has been independently estimated.",
+      "/research/original_scenarios/C_favorite_paint/home_probability": "Scenario is conditional and no joint probability/margin has been independently estimated.",
+      "/research/original_scenarios/D_star_limited/home_margin": "Scenario is conditional and no joint probability/margin has been independently estimated.",
+      "/research/original_scenarios/D_star_limited/home_probability": "Scenario is conditional and no joint probability/margin has been independently estimated.",
+      "/research/original_scenarios/E_role_breakout/home_margin": "Scenario is conditional and no joint probability/margin has been independently estimated.",
+      "/research/original_scenarios/E_role_breakout/home_probability": "Scenario is conditional and no joint probability/margin has been independently estimated.",
+      "/research/original_scenarios/F_pace/home_margin": "Scenario is conditional and no joint probability/margin has been independently estimated.",
+      "/research/original_scenarios/F_pace/home_probability": "Scenario is conditional and no joint probability/margin has been independently estimated.",
+      "/research/players/0/turnover_rate": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/players/0/usage_rate": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/players/1/turnover_rate": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/players/1/usage_rate": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/players/2/turnover_rate": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/players/2/usage_rate": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/players/3/turnover_rate": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/players/3/usage_rate": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/two_way_odds": "No source-verified current two-way quote or eligible market snapshot.",
+      "/research/windows/away/away/opponent_strength": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/away/away/rim_attempt_rate": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/away/away/rim_fg_pct": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/away/away/second_chance_points": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/away/away/strength_definition": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/away/home/opponent_strength": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/away/home/rim_attempt_rate": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/away/home/rim_fg_pct": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/away/home/second_chance_points": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/away/home/strength_definition": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/away/last10/opponent_strength": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/away/last10/rim_attempt_rate": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/away/last10/rim_fg_pct": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/away/last10/second_chance_points": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/away/last10/strength_definition": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/away/last5/opponent_strength": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/away/last5/rim_attempt_rate": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/away/last5/rim_fg_pct": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/away/last5/second_chance_points": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/away/last5/strength_definition": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/away/season/opponent_strength": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/away/season/rim_attempt_rate": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/away/season/rim_fg_pct": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/away/season/second_chance_points": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/away/season/strength_definition": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/away/opponent_strength": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/away/rim_attempt_rate": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/away/rim_fg_pct": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/away/second_chance_points": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/away/strength_definition": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/home/opponent_strength": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/home/rim_attempt_rate": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/home/rim_fg_pct": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/home/second_chance_points": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/home/strength_definition": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/last10/opponent_strength": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/last10/rim_attempt_rate": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/last10/rim_fg_pct": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/last10/second_chance_points": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/last10/strength_definition": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/last5/opponent_strength": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/last5/rim_attempt_rate": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/last5/rim_fg_pct": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/last5/second_chance_points": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/last5/strength_definition": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/season/opponent_strength": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/season/rim_attempt_rate": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/season/rim_fg_pct": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/season/second_chance_points": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/research/windows/home/season/strength_definition": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/source_references/0/published_at_utc": "Exact original publication time not independently established.",
+      "/source_references/10/published_at_utc": "Exact original publication time not independently established.",
+      "/source_references/11/published_at_utc": "Exact original publication time not independently established.",
+      "/source_references/12/published_at_utc": "Exact original publication time not independently established.",
+      "/source_references/4/published_at_utc": "Exact original publication time not independently established.",
+      "/source_references/5/published_at_utc": "Exact original publication time not independently established.",
+      "/team_form/away/last10/paint_points": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/team_form/away/last10/three_pct": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/team_form/away/last5/paint_points": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/team_form/away/last5/three_pct": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/team_form/away/season/paint_points": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/team_form/away/season/three_pct": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/team_form/home/last10/paint_points": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/team_form/home/last10/three_pct": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/team_form/home/last5/paint_points": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/team_form/home/last5/three_pct": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/team_form/home/season/paint_points": "Same-window metric, role-level tracking or shot-area denominator not verified for this record.",
+      "/team_form/home/season/three_pct": "Same-window metric, role-level tracking or shot-area denominator not verified for this record."
+    }
   }
 ]
