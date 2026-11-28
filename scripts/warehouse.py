@@ -271,7 +271,7 @@ def build(root=PROJECT,download=False,bootstrap=False):
     elif previous.get("team_paths") and not all(k in data for k in ("team_log","player_log","team_advanced","team_fourfactors","player_advanced","lineups","shots")):
         # Do not replace a populated baseline with an incomplete or unauthorized refresh.
         source_attempt(root,reg,manifest,missing,now(),"retained_previous_incomplete_or_blocked_refresh")
-        print("Core fresh inputs incomplete; preserving original source dates and repacking missing fixtures")
+        print("::warning::Core fresh inputs incomplete; preserving original source dates and repacking missing fixtures. Data refresh NOT successful.")
         return refresh_packets(root,Ledger(root).load(),now()) or previous
     at=now();cutoff_day=instant(at).astimezone(ZoneInfo("America/New_York")).date().isoformat()
     # Aggregate tables have no row-level end time: only use as contemporaneous snapshots, never backdate.

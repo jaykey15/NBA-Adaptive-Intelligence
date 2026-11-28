@@ -4,14 +4,14 @@ from datetime import timedelta
 from records import read,encode,require
 from providers import instant
 from livegame import rows
-from warehouse import digest,prepare_packet,packet_file,profile
+from warehouse import digest,prepare_packet,packet_file
 def write(root,path,data):
     f=root/path;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(encode(data))
 def enabled(root):
     return (root/"config/longitudinal.json").exists()
 
 def refresh_packets(root,ledger,at):
-    """Keep immutable originals; use a truly empty, labeled fallback if stale statistics cannot be refreshed."""
+    """Generate missing fixture packets from an immutable snapshot, without refreshing source age."""
     if not enabled(root):return {}
     f=root/"warehouse/index.json"
     if not f.exists():return {}
@@ -22,10 +22,13 @@ def refresh_packets(root,ledger,at):
     snap=read(path)
     manifest=snap["sources"]
     require(all(instant(s["retrieved_at_utc"])<=instant(at) for s in manifest.values()),"Future snapshot source")
-    cfg=read(root/"config/warehouse.json");max_age=timedelta(hours=cfg["max_packet_age_hours"])
-    current=instant(at)
-    stale_snapshot=any(current-instant(s["retrieved_at_utc"])>max_age for s in manifest.values())
     packets=idx["packets"];changed=False
+    # Remove invalid active pointers, not immutable files or historical receipts.
+    for gid,item in list(packets.items()):
+        candidate=root/item["path"];old=read(candidate)
+        require(candidate.stem==digest(candidate.read_bytes()),"Packet integrity mismatch")
+        if old.get("degraded_web_fallback"):
+            del packets[gid];changed=True
     for file in sorted((root/"schedules").glob("????-??-??.json")):
         book=read(file)
         if book.get("coverage_stale"):continue
@@ -33,25 +36,10 @@ def refresh_packets(root,ledger,at):
             tip=instant(g["scheduled_tipoff_utc"]);current=instant(at)
             if g.get("disposition") or g.get("status_code") in (2,3) or not current<tip<=current+timedelta(days=3):continue
             if any(x in g["status_text"].lower() for x in ("cancel","postpon","suspend")):continue
-            # A fresh schedule with an imminent game allows an explicit empty-statistics fallback,
-            # never a refreshed copy of the stale numbers.
-            fresh_schedule=bool(book.get("source_url") and book.get("retrieved_at_utc") and timedelta(0)<=current-instant(book["retrieved_at_utc"])<=timedelta(minutes=90))
-            fallback=stale_snapshot and fresh_schedule and tip-current<=timedelta(minutes=120)
             if gid in packets:
                 oldpath=root/packets[gid]["path"];old=read(oldpath)
                 require(oldpath.stem==digest(oldpath.read_bytes()),"Old packet integrity mismatch")
-                same=(old["scheduled_tipoff_utc"],old["home_team"],old["away_team"])==(g["scheduled_tipoff_utc"],g["home_team"],g["away_team"])
-                old_fresh=current-instant(old["generated_at_utc"])<=max_age and all(current-instant(s["retrieved_at_utc"])<=max_age for s in old["sources"].values())
-                if same and old_fresh and not (old.get("degraded_web_fallback") and not stale_snapshot):continue
-                if same and not fallback and stale_snapshot:continue
-            if fallback:
-                from zoneinfo import ZoneInfo
-                day=current.astimezone(ZoneInfo("America/New_York")).date().isoformat()
-                empty_profiles={t:profile({},[],t,day) for t in (g["home_team"],g["away_team"])}
-                missing={k:"stale_snapshot_excluded_no_fresh_approved_data" for k in cfg["assets"]}
-                pkt=prepare_packet(g,empty_profiles,{},at,missing,ledger,day,[])
-                pkt["degraded_web_fallback"]={"excluded_snapshot_sha256":path.stem,"oldest_excluded_source_utc":min(s["retrieved_at_utc"] for s in manifest.values()),"schedule_source_url":book["source_url"],"schedule_retrieved_at_utc":book["retrieved_at_utc"],"note":"No stale statistics copied. Packet creation time is NOT statistical freshness. Current per-game official availability and both-team web strength evidence mandatory; missing advanced metrics stay unknown."}
-                packets[gid]=packet_file(root,pkt);changed=True;continue
+                if not old.get("degraded_web_fallback") and (old["scheduled_tipoff_utc"],old["home_team"],old["away_team"])==(g["scheduled_tipoff_utc"],g["home_team"],g["away_team"]):continue
             pkt=prepare_packet(g,snap["profiles"],manifest,at,snap["missing_sources"],ledger,snap["date_only_log_cutoff_exclusive"],[])
             pkt["warehouse_snapshot_sha256"]=path.stem
             pkt["coverage_status"]="repacked_existing_snapshot" if manifest else "degraded_no_approved_external_data"

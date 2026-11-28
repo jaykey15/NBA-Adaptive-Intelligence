@@ -126,3 +126,38 @@ class CoverageTests(unittest.TestCase):
             self.assertEqual(r["reconciliation"]["phases"]["A:pregame"]["status"],"blocked_source")
             req["x.json"].update(classification="terminal",error="Inactive version")
             self.assertEqual(select(root,ledger(),[b],"2026-11-27T23:30:00Z",a,req)["batch"][0]["attempt"],2)
+
+    def test_strict_packet_preflight_blocks_missing_stale_and_degraded(self):
+        from warehouse import profile,prepare_packet,packet_file,save_once,digest
+        from research_brief import make_brief,CORE_SOURCES,full_packet_status
+        from records import encode
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);g=game("A","2026-11-28T00:00:00Z");b=book(g)
+            def write(path,value):
+                x=root/path;x.parent.mkdir(parents=True,exist_ok=True);x.write_bytes(encode(value))
+            write("config/research_pipeline.json",{})
+            write("config/warehouse.json",{"max_packet_age_hours":36})
+            def run(prior=None,at=AT):
+                return select(root,ledger(),[b],at,prior or {"dispatched":{}},{})
+            self.assertEqual(run()["reconciliation"]["phases"]["A:pregame"]["reason"],"blocked_missing_packet_or_brief")
+            profiles={t:profile({},[],t,"2026-11-27") for t in ("MIA","NYK")}
+            def publish(sources,stamp,generated=AT,degraded=False):
+                p=prepare_packet(g,profiles,{s:{"retrieved_at_utc":stamp} for s in sources},generated,{})
+                if degraded:p["degraded_web_fallback"]={"excluded":True}
+                item=packet_file(root,p);brief=make_brief(p,item["sha256"]);path="research_briefs/A/"+item["sha256"]+".json"
+                save_once(root/path,brief)
+                write("warehouse/research_index.json",{"games":{"A":{"packet":item,"path":path,"sha256":digest(encode(brief))}}})
+                return p
+            publish(CORE_SOURCES,"2026-11-25T01:00:00Z")
+            self.assertEqual(run()["reconciliation"]["phases"]["A:pregame"]["reason"],"blocked_stale_sources")
+            publish([],AT,degraded=True)
+            self.assertEqual(run()["reconciliation"]["phases"]["A:pregame"]["reason"],"blocked_degraded_packet")
+            publish(CORE_SOURCES[:-1],AT)
+            self.assertEqual(run()["reconciliation"]["phases"]["A:pregame"]["reason"],"blocked_missing_core_sources")
+            publish(CORE_SOURCES,AT)
+            a=run();self.assertEqual(len(a["batch"]),1)
+            row=a["batch"][0]
+            write(row["outcome_path"],{"dispatch_key":row["dispatch_key"],"attempt":1,"checked_at_utc":"2026-11-27T23:05:00Z","status":"blocked_source","reason":"source temporarily unavailable"})
+            self.assertEqual(run(a,"2026-11-27T23:10:00Z")["batch"],[])
+            publish(CORE_SOURCES,"2026-11-27T23:08:00Z",generated="2026-11-27T23:09:00Z")
+            self.assertEqual(run(a,"2026-11-27T23:10:00Z")["batch"][0]["attempt"],2)

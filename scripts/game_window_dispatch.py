@@ -65,22 +65,25 @@ def select(root,ledger,books,at,previous,requests=None):
                 return ("blocked_source",name)
             if r.get("classification")=="terminal":return ("blocked_terminal",name)
         return None
-    def source_recovered(gid,prior):
-        # Only re-open a blocked source if a genuinely new, eligible per-game packet
-        # has appeared after this delivery, never because a timestamp was repacked.
+    def packet_readiness(gid,tip,extra):
+        # In the deployed research pipeline, do not spend an AI call on a
+        # known inadmissible packet. Independently verify the immutable input.
+        if not (root/"config/research_pipeline.json").exists():return ("within_age_limit",None)
         try:
-            item=read(root/"warehouse/research_index.json")["games"][gid]
-            p=item["packet"];generated=utc(p["generated_at_utc"])
-            if item["freshness"]["status"]!="within_age_limit" or not utc(prior["dispatched_at_utc"])<generated<=t:return False
             from warehouse import digest
-            path=root/p["path"]
-            if not p["path"].startswith("match_packets/"+gid+"/") or path.stem!=p["sha256"] or digest(path.read_bytes())!=path.stem:return False
-            packet=read(path)
-            if packet["game_id"]!=gid:return False
-            if packet.get("degraded_web_fallback"):
-                return packet["coverage_status"]=="degraded_no_approved_external_data" and not packet["sources"]
-            return bool(packet["sources"]) and all(timedelta(0)<=t-utc(s["retrieved_at_utc"])<=timedelta(hours=36) for s in packet["sources"].values())
-        except (KeyError,ValueError,TypeError,OSError):return False
+            from research_brief import full_packet_status,make_brief
+            item=read(root/"warehouse/research_index.json")["games"][gid]
+            meta=item["packet"];path=root/meta["path"]
+            if not meta["path"].startswith("match_packets/"+gid+"/") or path.stem!=meta["sha256"] or digest(path.read_bytes())!=path.stem:return ("blocked_packet_integrity",None)
+            pkt=read(path)
+            if (pkt["game_id"],pkt["scheduled_tipoff_utc"],pkt["home_team"],pkt["away_team"])!=(gid,tip,extra["home_team"],extra["away_team"]):return ("blocked_packet_identity",None)
+            cfg=read(root/"config/warehouse.json")
+            status=full_packet_status(pkt,at,cfg["max_packet_age_hours"])
+            if status!="within_age_limit":return (status,None)
+            briefpath=root/item["path"]
+            if not item["path"].startswith("research_briefs/"+gid+"/") or digest(briefpath.read_bytes())!=item["sha256"] or read(briefpath)!=make_brief(pkt,path.stem):return ("blocked_brief_integrity",None)
+            return (status,pkt["generated_at_utc"])
+        except (KeyError,ValueError,TypeError,OSError):return ("blocked_missing_packet_or_brief",None)
     def state(gid,phase,status,**extra):
         states[gid+":"+phase]={"game_id":gid,"phase":phase,"status":status,**extra}
     def add(gid,phase,tip,**extra):
@@ -90,15 +93,20 @@ def select(root,ledger,books,at,previous,requests=None):
         # Check actual completion in callers; live leases/pending imports are never redelivered.
         if lease(root,task_id,at):
             state(gid,phase,"claimed");return
+        packet_generated=None
+        if phase=="pregame":
+            readiness,packet_generated=packet_readiness(gid,tip,extra)
+            if readiness!="within_age_limit":
+                state(gid,phase,"blocked_source",reason=readiness);return
         if prior:
+            recovered=bool(phase=="pregame" and packet_generated and utc(packet_generated)>utc(prior["dispatched_at_utc"]))
             receipt=outcome(root,key,prior,t,tip)
             if receipt and receipt["status"]=="no_material_change" and sorted(extra.get("prediction_ids",[]))==sorted(receipt["prediction_ids"]):
                 state(gid,phase,"checked_no_change",outcome_path=prior["outcome_path"]);return
-            if receipt and receipt["status"] in ("blocked_source","blocked_terminal"):
-                if not (receipt["status"]=="blocked_source" and phase=="pregame" and source_recovered(gid,prior)):
-                    state(gid,phase,receipt["status"],reason=receipt["reason"]);return
+            if receipt and receipt["status"] in ("blocked_source","blocked_terminal") and not (receipt["status"]=="blocked_source" and recovered):
+                state(gid,phase,receipt["status"],reason=receipt["reason"]);return
             blocked=recent_import_block(gid,phase,prior,extra)
-            if blocked and not (blocked[0]=="blocked_source" and phase=="pregame" and source_recovered(gid,prior)):
+            if blocked and not (blocked[0]=="blocked_source" and recovered):
                 state(gid,phase,blocked[0],request=blocked[1]);return
             # A frozen review subset can finish while remaining versions still need work.
             attempt=prior.get("attempt",1)+1
