@@ -12,6 +12,7 @@ def git(*args):
 
 
 def protected(path):
+    if path.startswith(("reports/automation/supervision/","reports/automation/supervision-corrections/")) and path.endswith(".json"):return True
     if path.startswith("reports/automation/execution/") and path.endswith(".json"):return True
     if path.startswith("reports/quantitative/shadow/") and path.endswith("/ai-feedback.md"):return True
     if path=="reports/historical/score_quality_sample_v1862.json" or path.startswith("reports/historical/score_quality_receipts_v1862/"):return True
