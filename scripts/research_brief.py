@@ -6,6 +6,11 @@ from records import read,encode,require,utc,PROJECT,now
 from warehouse import digest,save_once,ROOT_URL
 
 VERSION="1.4.0"
+CORE_SOURCES=("team_log","player_log","team_advanced","team_fourfactors","player_advanced","lineups","shots")
+def full_packet_status(packet,at,max_age=36):
+    if packet.get("degraded_web_fallback") or packet.get("coverage_status")=="degraded_no_approved_external_data":return "blocked_degraded_packet"
+    if not set(CORE_SOURCES)<=packet["sources"].keys():return "blocked_missing_core_sources"
+    return freshness(packet,at,max_age)["status"]
 MODULES=("strength","recent_form","venue_rest","four_factors","players","lineups_pairs","playtypes","shot_zones","injury_history")
 def ptr(doc,path):
     for key in path.split("/")[1:]:
@@ -113,7 +118,8 @@ def build_index(root=PROJECT,at=None):
         path=root/"research_briefs"/gid/(p.stem+".json")
         save_once(path,brief)
         out[gid]={"path":path.relative_to(root).as_posix(),"sha256":digest(path.read_bytes()),"packet":item,"freshness":freshness(packet,at),
-                  "module_count":len(MODULES),"populated_modules":sum(bool(v) for v in brief["required_anchors"].values())}
+                  "module_count":len(MODULES),"populated_modules":sum(bool(v) for v in brief["required_anchors"].values()),
+                  "full_packet_status":full_packet_status(packet,at)}
     result={"version":VERSION,"generated_at_utc":at,"warehouse_index_generated_at_utc":idx["generated_at_utc"],"games":out,
             "refresh_policy":"If stale and rights remain pending, report source-refresh blocker; do not retry indefinitely or change timestamps."}
     (root/"warehouse/research_index.json").write_bytes(encode(result))
@@ -153,7 +159,7 @@ def gate(root,d):
     brief=read(expected);packet=read(p)
     require(brief==make_brief(packet,p.stem),"Brief differs from packet")
     require(utc(packet["generated_at_utc"])<=utc(refs["BRIEF"]["retrieved_at_utc"])<=utc(d["data_cutoff_utc"]),"Brief evidence time invalid")
-    require(not packet.get("degraded_web_fallback") and bool(packet["sources"]) and packet["coverage_status"]!="degraded_no_approved_external_data","Full statistical packet required; degraded research not authorized")
+    require(full_packet_status(packet,d["data_cutoff_utc"])=="within_age_limit","Full statistical packet required; stale, incomplete or degraded research not authorized")
     validate(d,packet,brief)
     require(d["data_utilization"]["source_freshness"]=="within_age_limit","Original inputs stale: obtain legitimate new source data")
 if __name__=="__main__":
