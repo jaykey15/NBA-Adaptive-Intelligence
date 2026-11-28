@@ -1,0 +1,547 @@
+{
+  "analysis_contract": [
+    "Compare season and recent windows with samples and definitions.",
+    "Use player and lineup roles to evaluate replacement minutes.",
+    "Use play-type player evidence for specific testable hypotheses; do not invent team PPP.",
+    "Distinguish observed, inferred and unknown. Recheck current injury and roster.",
+    "No market/trading integration."
+  ],
+  "away": {
+    "five_player_lineup_count": 0,
+    "limitations": [
+      "Player log participation does not prove current roster or injury availability.",
+      "Lineup samples are observational and may be truncated by provider.",
+      "Season aggregate snapshots cannot reconstruct past as-of values."
+    ],
+    "official_season_advanced": null,
+    "official_season_fourfactors": null,
+    "player_pair_evidence": {
+      "definition": "both - A only - B only + neither; possession-weighted lineup NetRtg; not causal or adjusted for teammates/opponents; minimum 100 possessions in each comparison cell.",
+      "group_count": 0,
+      "invalid_groups": 0,
+      "pairs": [],
+      "status": "unavailable"
+    },
+    "player_season_advanced": [],
+    "players_from_logs": [],
+    "playtype_player_evidence": {},
+    "schedule_features": {
+      "b2b_date_proxy": null,
+      "current_streak": null,
+      "date_gap_to_fixture": null,
+      "games_last_four_calendar_days": null,
+      "interpretation": "Date-based rest proxy, not elapsed hours. Calendar gaps need schedule completeness and injury check. Streak is not a reversal signal.",
+      "last_game_date": null,
+      "recent10": {
+        "games": 0,
+        "mean_margin": null,
+        "wins": 0
+      },
+      "recent5": {
+        "games": 0,
+        "mean_margin": null,
+        "wins": 0
+      },
+      "rest_splits": {},
+      "venue_splits": {
+        "away": {
+          "games": 0,
+          "mean_margin": null,
+          "wins": 0
+        },
+        "home": {
+          "games": 0,
+          "mean_margin": null,
+          "wins": 0
+        }
+      }
+    },
+    "shot_zone_profile": {
+      "ambiguous_duplicate_rows": 0,
+      "data": {
+        "defense": {
+          "attempts": 0,
+          "coverage_ratio": null,
+          "expected_box_fga": 0,
+          "zones": {}
+        },
+        "offense": {
+          "attempts": 0,
+          "coverage_ratio": null,
+          "expected_box_fga": 0,
+          "zones": {}
+        }
+      },
+      "definition": "Official labels when present; otherwise custom two-point distance buckets <4/4–<14/14+ ft and three-point corner proxy |x|>=220, -60<=y<=90 in tenths of feet. Not official restricted-area labels; observed valid attempts denominator. Compare box FGA before treating as complete.",
+      "derived_zone_rows": 0,
+      "invalid_rows": 0,
+      "status": "unavailable"
+    },
+    "tactics_coverage": {
+      "cut": {
+        "defensive": "not_published_for_defense",
+        "offensive": "missing"
+      },
+      "handoff": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "isolation": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "misc": {
+        "defensive": "not_published_for_defense",
+        "offensive": "missing"
+      },
+      "offrebound": {
+        "defensive": "not_published_for_defense",
+        "offensive": "missing"
+      },
+      "offscreen": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "postup": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "prballhandler": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "prrollman": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "spotup": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "transition": {
+        "defensive": "not_published_for_defense",
+        "offensive": "missing"
+      }
+    },
+    "team": "DAL",
+    "top_five_player_lineups_by_reported_poss": [],
+    "windows": {
+      "away": null,
+      "home": null,
+      "last10": null,
+      "last15": null,
+      "last5": null,
+      "season": null
+    }
+  },
+  "away_team": "DAL",
+  "coverage_status": "degraded_no_approved_external_data",
+  "date_only_log_cutoff_exclusive": "2026-11-27",
+  "degraded_web_fallback": {
+    "excluded_snapshot_sha256": "4cab3c4828081ca6efb90beb3a332765fc83e961fc307be2ddf31b6fc889bbf2",
+    "note": "No stale statistics copied. Packet creation time is NOT statistical freshness. Current per-game official availability and both-team web strength evidence mandatory; missing advanced metrics stay unknown.",
+    "oldest_excluded_source_utc": "2026-11-25T02:26:06.490695Z",
+    "schedule_retrieved_at_utc": "2026-11-28T01:29:50.964317Z",
+    "schedule_source_url": "https://www.nba.com/games?date=2026-11-27"
+  },
+  "four_factor_matchup": {
+    "DAL_offense": [
+      {
+        "attack_metric": "efg_pct",
+        "attack_value": null,
+        "defense_metric": "opp_efg_pct",
+        "defense_value": null,
+        "interpretation": "compare denominators and league context; not additive predicted points"
+      },
+      {
+        "attack_metric": "orb_pct",
+        "attack_value": null,
+        "defense_metric": "opp_orb_pct",
+        "defense_value": null,
+        "interpretation": "compare denominators and league context; not additive predicted points"
+      },
+      {
+        "attack_metric": "tov_per_est_possession",
+        "attack_value": null,
+        "defense_metric": "opp_tov_per_est_possession",
+        "defense_value": null,
+        "interpretation": "compare denominators and league context; not additive predicted points"
+      },
+      {
+        "attack_metric": "fta_rate",
+        "attack_value": null,
+        "defense_metric": "opp_fta_rate",
+        "defense_value": null,
+        "interpretation": "compare denominators and league context; not additive predicted points"
+      }
+    ],
+    "PHX_offense": [
+      {
+        "attack_metric": "efg_pct",
+        "attack_value": null,
+        "defense_metric": "opp_efg_pct",
+        "defense_value": null,
+        "interpretation": "compare denominators and league context; not additive predicted points"
+      },
+      {
+        "attack_metric": "orb_pct",
+        "attack_value": null,
+        "defense_metric": "opp_orb_pct",
+        "defense_value": null,
+        "interpretation": "compare denominators and league context; not additive predicted points"
+      },
+      {
+        "attack_metric": "tov_per_est_possession",
+        "attack_value": null,
+        "defense_metric": "opp_tov_per_est_possession",
+        "defense_value": null,
+        "interpretation": "compare denominators and league context; not additive predicted points"
+      },
+      {
+        "attack_metric": "fta_rate",
+        "attack_value": null,
+        "defense_metric": "opp_fta_rate",
+        "defense_value": null,
+        "interpretation": "compare denominators and league context; not additive predicted points"
+      }
+    ]
+  },
+  "game_id": "0022600070",
+  "generated_at_utc": "2026-11-28T01:33:25.238205Z",
+  "home": {
+    "five_player_lineup_count": 0,
+    "limitations": [
+      "Player log participation does not prove current roster or injury availability.",
+      "Lineup samples are observational and may be truncated by provider.",
+      "Season aggregate snapshots cannot reconstruct past as-of values."
+    ],
+    "official_season_advanced": null,
+    "official_season_fourfactors": null,
+    "player_pair_evidence": {
+      "definition": "both - A only - B only + neither; possession-weighted lineup NetRtg; not causal or adjusted for teammates/opponents; minimum 100 possessions in each comparison cell.",
+      "group_count": 0,
+      "invalid_groups": 0,
+      "pairs": [],
+      "status": "unavailable"
+    },
+    "player_season_advanced": [],
+    "players_from_logs": [],
+    "playtype_player_evidence": {},
+    "schedule_features": {
+      "b2b_date_proxy": null,
+      "current_streak": null,
+      "date_gap_to_fixture": null,
+      "games_last_four_calendar_days": null,
+      "interpretation": "Date-based rest proxy, not elapsed hours. Calendar gaps need schedule completeness and injury check. Streak is not a reversal signal.",
+      "last_game_date": null,
+      "recent10": {
+        "games": 0,
+        "mean_margin": null,
+        "wins": 0
+      },
+      "recent5": {
+        "games": 0,
+        "mean_margin": null,
+        "wins": 0
+      },
+      "rest_splits": {},
+      "venue_splits": {
+        "away": {
+          "games": 0,
+          "mean_margin": null,
+          "wins": 0
+        },
+        "home": {
+          "games": 0,
+          "mean_margin": null,
+          "wins": 0
+        }
+      }
+    },
+    "shot_zone_profile": {
+      "ambiguous_duplicate_rows": 0,
+      "data": {
+        "defense": {
+          "attempts": 0,
+          "coverage_ratio": null,
+          "expected_box_fga": 0,
+          "zones": {}
+        },
+        "offense": {
+          "attempts": 0,
+          "coverage_ratio": null,
+          "expected_box_fga": 0,
+          "zones": {}
+        }
+      },
+      "definition": "Official labels when present; otherwise custom two-point distance buckets <4/4–<14/14+ ft and three-point corner proxy |x|>=220, -60<=y<=90 in tenths of feet. Not official restricted-area labels; observed valid attempts denominator. Compare box FGA before treating as complete.",
+      "derived_zone_rows": 0,
+      "invalid_rows": 0,
+      "status": "unavailable"
+    },
+    "tactics_coverage": {
+      "cut": {
+        "defensive": "not_published_for_defense",
+        "offensive": "missing"
+      },
+      "handoff": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "isolation": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "misc": {
+        "defensive": "not_published_for_defense",
+        "offensive": "missing"
+      },
+      "offrebound": {
+        "defensive": "not_published_for_defense",
+        "offensive": "missing"
+      },
+      "offscreen": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "postup": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "prballhandler": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "prrollman": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "spotup": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "transition": {
+        "defensive": "not_published_for_defense",
+        "offensive": "missing"
+      }
+    },
+    "team": "PHX",
+    "top_five_player_lineups_by_reported_poss": [],
+    "windows": {
+      "away": null,
+      "home": null,
+      "last10": null,
+      "last15": null,
+      "last5": null,
+      "season": null
+    }
+  },
+  "home_team": "PHX",
+  "injury_requirement": "Read current official injury report, verify full roster and starters; historical snapshots are not clearance to play.",
+  "injury_timeline": {
+    "scope": "Historical source snapshot only; verify latest official report and complete roster separately.",
+    "teams": {},
+    "unmatched_or_invalid_rows": 0
+  },
+  "matchup_requirements": {
+    "pairs": "Use four-cell contrast only as observational evidence; no automatic point bonus.",
+    "rest": "Compare schedule dates and actual tip/end UTC; account for games not yet completed.",
+    "streak": "Assess opposition, margins, shooting and roster; no automatic reversal.",
+    "venue": "Use designated home/away splits; exclude ambiguous venues."
+  },
+  "missing_sources": {
+    "crosscheck": "stale_snapshot_excluded_no_fresh_approved_data",
+    "game_lineups": "stale_snapshot_excluded_no_fresh_approved_data",
+    "injury": "stale_snapshot_excluded_no_fresh_approved_data",
+    "lineups": "stale_snapshot_excluded_no_fresh_approved_data",
+    "metric_curves": "stale_snapshot_excluded_no_fresh_approved_data",
+    "player_advanced": "stale_snapshot_excluded_no_fresh_approved_data",
+    "player_log": "stale_snapshot_excluded_no_fresh_approved_data",
+    "possessions": "stale_snapshot_excluded_no_fresh_approved_data",
+    "shots": "stale_snapshot_excluded_no_fresh_approved_data",
+    "synergy_cut_offensive": "stale_snapshot_excluded_no_fresh_approved_data",
+    "synergy_handoff_defensive": "stale_snapshot_excluded_no_fresh_approved_data",
+    "synergy_handoff_offensive": "stale_snapshot_excluded_no_fresh_approved_data",
+    "synergy_isolation_defensive": "stale_snapshot_excluded_no_fresh_approved_data",
+    "synergy_isolation_offensive": "stale_snapshot_excluded_no_fresh_approved_data",
+    "synergy_misc_offensive": "stale_snapshot_excluded_no_fresh_approved_data",
+    "synergy_offrebound_offensive": "stale_snapshot_excluded_no_fresh_approved_data",
+    "synergy_offscreen_defensive": "stale_snapshot_excluded_no_fresh_approved_data",
+    "synergy_offscreen_offensive": "stale_snapshot_excluded_no_fresh_approved_data",
+    "synergy_postup_defensive": "stale_snapshot_excluded_no_fresh_approved_data",
+    "synergy_postup_offensive": "stale_snapshot_excluded_no_fresh_approved_data",
+    "synergy_prballhandler_defensive": "stale_snapshot_excluded_no_fresh_approved_data",
+    "synergy_prballhandler_offensive": "stale_snapshot_excluded_no_fresh_approved_data",
+    "synergy_prrollman_defensive": "stale_snapshot_excluded_no_fresh_approved_data",
+    "synergy_prrollman_offensive": "stale_snapshot_excluded_no_fresh_approved_data",
+    "synergy_spotup_defensive": "stale_snapshot_excluded_no_fresh_approved_data",
+    "synergy_spotup_offensive": "stale_snapshot_excluded_no_fresh_approved_data",
+    "synergy_transition_offensive": "stale_snapshot_excluded_no_fresh_approved_data",
+    "team_advanced": "stale_snapshot_excluded_no_fresh_approved_data",
+    "team_fourfactors": "stale_snapshot_excluded_no_fresh_approved_data",
+    "team_log": "stale_snapshot_excluded_no_fresh_approved_data"
+  },
+  "recent_verified_results": [
+    {
+      "away_team": "DAL",
+      "final_at_utc": "2026-11-25T06:25:14.642312Z",
+      "final_score": {
+        "away": 120,
+        "home": 101
+      },
+      "final_time_bounds": {
+        "lower_event_revision": "1ddd0ddde518b278289f741a",
+        "lower_utc": "2026-11-25T05:20:50.135Z",
+        "observation_id": "06790bc33afc854ddda56da5",
+        "terminal_event_revision": "a806c64e190799196280ded7",
+        "tipoff_event_revision": "a389343676d662a6e1b15832",
+        "upper_utc": "2026-11-25T06:25:14.642312Z"
+      },
+      "game_id": "0022600054",
+      "home_team": "DEN",
+      "period_scores": [
+        {
+          "away": 24,
+          "home": 17
+        },
+        {
+          "away": 34,
+          "home": 22
+        },
+        {
+          "away": 26,
+          "home": 38
+        },
+        {
+          "away": 36,
+          "home": 24
+        }
+      ],
+      "result_recorded_at_utc": "2026-11-25T06:25:18.098644Z",
+      "scope": "verified single-game observation; not a general team rule",
+      "source_references": [
+        {
+          "applies_to": "0022600054",
+          "covers": [
+            "final_score",
+            "regulation_score",
+            "period_scores",
+            "overtime_periods",
+            "player_actuals",
+            "team_stats",
+            "final_at_utc",
+            "final_time_bounds"
+          ],
+          "grade": "official",
+          "published_at_utc": null,
+          "retrieved_at_utc": "2026-11-25T06:25:14.642312Z",
+          "source_id": "archive_final_box",
+          "title": "NBA Final box archived observation 06790bc33afc854ddda56da5; final_at_utc is verified upper bound, not buzzer time",
+          "url": "https://www.nba.com/game/dal-vs-den-0022600054/box-score"
+        },
+        {
+          "applies_to": "0022600054",
+          "covers": [
+            "final_score",
+            "period_scores",
+            "final_time_bounds"
+          ],
+          "grade": "official",
+          "published_at_utc": null,
+          "retrieved_at_utc": "2026-11-25T06:25:16.605369Z",
+          "source_id": "archive_final_pbp",
+          "title": "NBA period-end cumulative score; terminal revision a806c64e190799196280ded7",
+          "url": "https://www.nba.com/game/dal-vs-den-0022600054/play-by-play"
+        },
+        {
+          "applies_to": "0022600054",
+          "covers": [
+            "actual_tipoff_utc",
+            "final_time_bounds"
+          ],
+          "grade": "official",
+          "published_at_utc": null,
+          "retrieved_at_utc": "2026-11-25T04:07:44.604308Z",
+          "source_id": "archive_opening",
+          "title": "NBA exact opening jump archived revision a389343676d662a6e1b15832",
+          "url": "https://www.nba.com/game/dal-vs-den-0022600054/play-by-play"
+        },
+        {
+          "applies_to": "0022600054",
+          "covers": [
+            "final_time_bounds"
+          ],
+          "grade": "official",
+          "published_at_utc": null,
+          "retrieved_at_utc": "2026-11-25T05:21:12.092466Z",
+          "source_id": "archive_lower",
+          "title": "Last timestamped archived in-game action revision 1ddd0ddde518b278289f741a",
+          "url": "https://www.nba.com/game/dal-vs-den-0022600054/play-by-play"
+        },
+        {
+          "applies_to": "0022600054",
+          "covers": [
+            "player_actuals"
+          ],
+          "grade": "official",
+          "published_at_utc": null,
+          "retrieved_at_utc": "2026-11-25T02:51:16.926170Z",
+          "source_id": "archive_player_identity_0",
+          "title": "NBA player identity by stable person ID in archived observation 7d341d0f8f7b83374fe01eaf",
+          "url": "https://www.nba.com/game/dal-vs-den-0022600054/box-score"
+        },
+        {
+          "applies_to": "0022600054",
+          "covers": [
+            "player_actuals"
+          ],
+          "grade": "official",
+          "published_at_utc": null,
+          "retrieved_at_utc": "2026-11-25T04:07:42.552194Z",
+          "source_id": "archive_player_identity_1",
+          "title": "NBA player identity by stable person ID in archived observation 569fa5976d62e41f8f9fdee1",
+          "url": "https://www.nba.com/game/dal-vs-den-0022600054/box-score"
+        },
+        {
+          "applies_to": "0022600054",
+          "covers": [
+            "player_actuals"
+          ],
+          "grade": "official",
+          "published_at_utc": null,
+          "retrieved_at_utc": "2026-11-25T05:21:09.383155Z",
+          "source_id": "archive_player_identity_2",
+          "title": "NBA player identity by stable person ID in archived observation 5088037fdf65159272352877",
+          "url": "https://www.nba.com/game/dal-vs-den-0022600054/box-score"
+        }
+      ],
+      "team_stats": {
+        "away": {
+          "def_rating": null,
+          "free_throw_rate": 0.20408163265306123,
+          "net_rating": null,
+          "off_rating": null,
+          "pace": null,
+          "paint_points": null,
+          "rebound_rate": 0.5393258426966292,
+          "three_pct": 0.2972972972972973,
+          "turnover_rate": null
+        },
+        "home": {
+          "def_rating": null,
+          "free_throw_rate": 0.2823529411764706,
+          "net_rating": null,
+          "off_rating": null,
+          "pace": null,
+          "paint_points": null,
+          "rebound_rate": 0.4606741573033708,
+          "three_pct": 0.3076923076923077,
+          "turnover_rate": null
+        }
+      }
+    }
+  ],
+  "scheduled_tipoff_utc": "2026-11-28T02:00:00Z",
+  "sources": {},
+  "version": "1.3.0"
+}
