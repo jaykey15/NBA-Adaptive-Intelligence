@@ -43,6 +43,47 @@ def exact_lineup(v,roster,names):
         pids.append(next(iter(candidates)))
     require(len(pids)==len(set(pids))==5,"Invalid five-player lineup")
     return tuple(sorted(pids))
+def lineup_key(v):
+    x=tuple(sorted(normalized_name(y) for y in tokens(v)))
+    require(len(x)==len(set(x))==5,"Invalid source lineup token set")
+    return x
+
+def stable_rotation_group(rows,tid,start,end):
+    # Positive-duration interval only. Do not assign a same-clock free throw by guessing.
+    require(end>start,"Zero-length stint has no clock identity")
+    eps=min(.1,(end-start)/4)
+    a,b=start+eps,end-eps
+    covering=set();overlapping=set()
+    for r in rows:
+        if key(r["team_id"])!=tid:continue
+        p=key(r["player_id"]);lo=r["in_time"];hi=r["out_time"]
+        if lo<=a and hi>=b:covering.add(p)
+        if lo<b and hi>a:overlapping.add(p)
+    require(len(covering)==5 and overlapping==covering,"Rotation changes inside source stint")
+    return tuple(sorted(covering))
+
+def clock_lineup_mapping(stints,rotations,inverse,rosters,names):
+    """Map complete five-player groups, not individual abbreviated names.
+    Same token group must have one stable clock-derived identity; reverse
+    uniqueness is mandatory. Zero-duration groups need a positive match.
+    """
+    forward={};reverse={}
+    for r in stints:
+        a,b=r["secs_game_start"],r["secs_game_end"]
+        if not valid(a) or not valid(b) or b<=a:continue
+        for side,field in (("team","lineup_team"),("opp","lineup_opp")):
+            tid=inverse[team(r[side])];tok=lineup_key(r[field])
+            pids=stable_rotation_group(rotations,tid,a,b)
+            require(set(pids)<=rosters[tid],"Clock-derived group outside played roster")
+            try:direct=exact_lineup(r[field],rosters[tid],names)
+            except ValueError:direct=None
+            require(direct is None or direct==pids,"Exact identity contradicts clock mapping")
+            fk=(tid,tok);rk=(tid,pids)
+            require(fk not in forward or forward[fk]==pids,"One source group maps to different player sets")
+            require(rk not in reverse or reverse[rk]==tok,"Two source groups map to one player set")
+            forward[fk]=pids;reverse[rk]=tok
+    return forward
+
 def aggregate_lineup(stints):
     out=[]
     for (tid,pids),rr in sorted(stints.items()):
@@ -127,7 +168,7 @@ def convert(raw,cutoff):
             require(ts is None or valid(r["ts_pct"]) and abs(r["ts_pct"]-ts)<=.0011,"Player TS mismatch")
             data["player_advanced"].append(dict(r,player_id=pid,team_id=tid,team_abbreviation=labels[tid],player_name=names[pid],ts_pct=ts if ts is None else r["ts_pct"]))
         except (ValueError,KeyError,TypeError) as e:excluded["player_advanced"][pid]=str(e)
-    lgroup=defaultdict(list);raw_lineup_valid=0;pos_bad=[];rot_bad=[];encoding=Counter()
+    lgroup=defaultdict(list);raw_lineup_valid=0;pos_bad=[];rot_bad=[];encoding=Counter();identity_methods=Counter()
     for g,rr in good.items():
         rgood,rbad=check_rotations(rot.get(g,[]))
         if g not in rgood or rbad:rot_bad.append(g)
@@ -142,6 +183,15 @@ def convert(raw,cutoff):
             ss=stints[g];require(ss,"Missing lineup stints")
             inverse={v:k for k,v in labels.items()};per=defaultdict(list)
             dur=60*paired_duration(rr[0]["min"])
+            mapping=None
+            try:
+                for x in ss:
+                    for side,field in (("team","lineup_team"),("opp","lineup_opp")):
+                        tid=inverse[team(x[side])]
+                        exact_lineup(x[field],rosters[g][tid],names)
+            except ValueError:
+                require(g in rgood and not rbad,"Unresolved identity and invalid rotation reference")
+                mapping=clock_lineup_mapping(ss,rot[g],inverse,rosters[g],names)
             for x in ss:
                 t=team(x["team"]);opp=team(x["opp"]);tid=inverse[t];oid=inverse[opp]
                 require(t in expected_pts and opp in expected_pts and t!=opp,"Wrong lineup sides")
@@ -149,8 +199,8 @@ def convert(raw,cutoff):
                 require(x["secs_game_start"]>=0 and x["secs_game_end"]>=x["secs_game_start"] and abs(x["secs_game_end"]-x["secs_game_start"]-x["secs_played"])<=.2,"Stint clock mismatch")
                 require(all(x[k]>=0 for k in ("poss_team","poss_opp","pts_team","pts_opp")),"Negative stint counts")
                 encoding[type(x["lineup_team"]).__name__]+=1
-                pids=exact_lineup(x["lineup_team"],rosters[g][tid],names)
-                oppids=exact_lineup(x["lineup_opp"],rosters[g][oid],names)
+                pids=exact_lineup(x["lineup_team"],rosters[g][tid],names) if mapping is None else mapping[(tid,lineup_key(x["lineup_team"]))]
+                oppids=exact_lineup(x["lineup_opp"],rosters[g][oid],names) if mapping is None else mapping[(oid,lineup_key(x["lineup_opp"]))]
                 per[tid].append((pids,oppids,x))
             for tid,rows in per.items():
                 ordered=sorted(rows,key=lambda y:(y[2]["secs_game_start"],y[2]["secs_game_end"]))
@@ -166,6 +216,7 @@ def convert(raw,cutoff):
                 return Counter((round(x["secs_game_start"],1),round(x["secs_game_end"],1),op if reverse else p,p if reverse else op,x["pts_opp"] if reverse else x["pts_team"],x["pts_team"] if reverse else x["pts_opp"],x["poss_opp"] if reverse else x["poss_team"],x["poss_team"] if reverse else x["poss_opp"]) for p,op,x in rows)
             require(reciprocal(a)==reciprocal(b,True),"Non-reciprocal lineup stints")
             raw_lineup_valid+=1
+            identity_methods['exact_names_or_ids' if mapping is None else 'stable_verified_rotation_group']+=1
             for tid,rows in per.items():
                 for p,_,x in rows:lgroup[(tid,p)].append(x)
         except (ValueError,KeyError,TypeError) as e:excluded["lineups"][g]=str(e)
@@ -177,7 +228,7 @@ def convert(raw,cutoff):
         for k in ("official_season_advanced","official_season_fourfactors"):
             p["derived_"+k.removeprefix("official_")]=p.pop(k)
         p["limitations"].extend(["Team aggregate is derived; not official season endpoint.","Lineups and shots exclude explicitly quarantined games; denominators must be checked."])
-    receipt={"expected_games":len(expected),"team_games":len(good),"neutral":neutral,"core_rows":{k:len(v) for k,v in data.items()},"excluded":dict(excluded),"rotation_quarantined":rot_bad,"ramiro_possession_points_quarantined":pos_bad,"lineup_valid_games":raw_lineup_valid,"lineup_encoding_types":dict(encoding),"latest_game_date":max((r["day"] for r in paired),default=None),"profile_count":len(profiles),"candidate_core_nonempty":all(data[k] for k in CORE)}
+    receipt={"expected_games":len(expected),"team_games":len(good),"neutral":neutral,"core_rows":{k:len(v) for k,v in data.items()},"excluded":dict(excluded),"rotation_quarantined":rot_bad,"ramiro_possession_points_quarantined":pos_bad,"lineup_valid_games":raw_lineup_valid,"lineup_encoding_types":dict(encoding),"lineup_identity_methods":dict(identity_methods),"latest_game_date":max((r["day"] for r in paired),default=None),"profile_count":len(profiles),"candidate_core_nonempty":all(data[k] for k in CORE)}
     return data,profiles,receipt
 def paired_duration(m):
     return m/5 if m>=240 else m
