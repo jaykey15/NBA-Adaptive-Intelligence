@@ -61,9 +61,11 @@ def health(run, books, active, latest, queues, cfg, api_configured=False):
         o=latest.get(gid)
         age=(at-instant(o["retrieved_at_utc"])).total_seconds() if o else None
         quality=o.get("data_quality",[]) if o else []
+        from live_readiness import readiness
+        gate=readiness(o,run["checked_at_utc"],cfg["stale_seconds"])
         freshness[gid]={"last_observation_utc":o["retrieved_at_utc"] if o else None,
                         "observation_age_seconds":age,
-                        "status":"missing" if o is None else ("stale" if age>cfg["stale_seconds"] else ("degraded" if quality else "fresh")),
+                        "status":gate["status"],"event_age_seconds":gate["event_age_seconds"],
                         "quality":quality}
     counts=Counter(t["state"] for q in queues for t in q.values())
     schedule_age={day:(at-instant(b["retrieved_at_utc"])).total_seconds() if b.get("retrieved_at_utc") else None for day,b in books.items()}
