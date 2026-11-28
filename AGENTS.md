@@ -76,3 +76,5 @@ V1.5：按 config/research_pipeline.json.longitudinal_database 读取动态数�
 仅本场 team_issues 为 offense shot coverage / defense shot coverage 时，且七项核心来源、原始36小时、身份、来源及其他质量门禁全部通过，允许正式有限证据研究。不可变 PACKET/BRIEF 不改，shot_zones 双方隔离为 unavailable/{}，limitations 含 limited_shot_coverage，不以有偏区域数据支持任何预测；其他8模块、实时人员及十阶段照常。独立质量分组，非算法晋级。其他质量问题继续硬阻断。调度与入库统一 brief_matches 校验。逐场完成逐场提交并读回冻结回执；已开球不补录。不新增调度或付费调用。
 
 赛中时效：每次赛中研究实际触发时按 prompts/live_research.md 先核验当前UTC、最新比分及比赛钟，读取时同时检查采集和源端事件年龄；scripts/live_readiness.py 为只读工具，静态快照不是实时状态。历史检查点概率仅绑定原 observation。阶段偏差不等于胜负预测错误，反超不抹除阶段偏差。不增自动任务、不改正式概率模型、不回填历史。
+
+赛中有界补采：现有 tick 内仅对已成功取得 box/PBP、仍在进行、质量问题限比分不同步或事件时效不足的比赛，复用已成功公开源做一次零缓存刷新；无法取得一致的新鲜证据保留降级，绝不无限轮询、不重试终场或缺失源、不增加计划任务或AI调用。运行健康报告同时检查读取时源端事件年龄。用户主动查比分优先独立核对，不等待 GitHub cron；GitHub 定时延迟没有实时保证。

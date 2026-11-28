@@ -36,6 +36,33 @@ class Operations(unittest.TestCase):
         self.assertEqual(jobs(*args,verified_finals=set())[GID+"-review"]["state"],"awaiting_verified_result")
         self.assertEqual(jobs(*args,verified_finals={GID})[GID+"-review"]["state"],"due")
 
+    def test_health_uses_source_age_not_just_retrieval(self):
+        g=dict(game(),status_code=2)
+        o={"game_status":2,"retrieved_at_utc":AT,"source_event_time_utc":"2026-11-25T01:20:00Z","data_quality":[]}
+        h=health({"checked_at_utc":AT,"api_outcomes":[]},{},[g],{GID:o},[],{"stale_seconds":300})
+        self.assertEqual(h["active_observation_health"][GID]["status"],"stale")
+        self.assertTrue(h["needs_attention"])
+
+    def test_bounded_refresh_and_no_repeat_for_final_or_missing(self):
+        from unittest.mock import Mock,patch
+        from courtside import retry_live_pair
+        g=game();feed=Mock();box={"source_url":"https://example.invalid/box","payload":{"game":{}}};pbp={"source_url":"https://example.invalid/pbp","payload":{"game":{}}}
+        stale={"game_status":2,"data_quality":["box_pbp_disagree"],"source_event_time_utc":AT}
+        fresh={"game_status":2,"data_quality":[],"source_event_time_utc":AT}
+        feed.get.side_effect=[box,pbp]
+        with patch("courtside.observe",return_value=fresh):
+            self.assertIs(retry_live_pair(feed,g,None,box,pbp,stale,[],300)[2],fresh)
+        self.assertEqual(feed.get.call_count,2)
+        self.assertEqual([c.args[1] for c in feed.get.call_args_list],[0,0])
+        feed.reset_mock();feed.get.side_effect=[box,pbp]
+        with patch("courtside.observe",return_value=stale):
+            self.assertIs(retry_live_pair(feed,g,None,box,pbp,stale,[],300)[2],stale)
+        self.assertEqual(feed.get.call_count,2)
+        feed.reset_mock()
+        retry_live_pair(feed,g,None,box,pbp,dict(stale,game_status=3),[],300)
+        retry_live_pair(feed,g,None,None,pbp,stale,[],300)
+        feed.get.assert_not_called()
+
     def test_health_distinguishes_missing_and_disabled_api(self):
         g=dict(game(),status_code=2)
         h=health({"checked_at_utc":AT,"api_outcomes":[]},{},[g],{},[],{"stale_seconds":300})

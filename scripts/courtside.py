@@ -35,15 +35,15 @@ def fetch_optional(feed,url,ttl,errors):
         return None
 
 
-def game_feed(feed,kind,g,errors):
+def game_feed(feed,kind,g,errors,ttl=15):
     url=endpoint(kind,g["game_id"])
-    first=fetch_optional(feed,url,15,errors)
+    first=fetch_optional(feed,url,ttl,errors)
     if first:
         return first
     from dayfeed import walk
     suffix="box-score" if kind=="box" else "play-by-play"
     slug=f"{g['away_team'].lower()}-vs-{g['home_team'].lower()}-{g['game_id']}"
-    page=fetch_optional(feed,"https://www.nba.com/game/"+slug+"/"+suffix,15,errors)
+    page=fetch_optional(feed,"https://www.nba.com/game/"+slug+"/"+suffix,ttl,errors)
     if page:
         for node in walk(page["payload"]):
             if str(node.get("gameId"))!=g["game_id"]:
@@ -53,6 +53,42 @@ def game_feed(feed,kind,g,errors):
                 return dict(page,payload={"game":node})
         errors.append(f"{slug}: official page lacks {kind} detail")
     return None
+
+
+def retry_live_pair(feed,g,board,box,pbp,current,issues,max_age):
+    """One bounded refresh of a real live box/PBP disagreement, never retry a final or missing feed."""
+    if (not box or not pbp or current.get("game_status")!=2 or
+        not set(current.get("data_quality",[])) <= {"box_pbp_disagree","unknown_or_stale_event_time"} or
+        not current.get("data_quality")):
+        return box,pbp,current
+    # Refresh only the already successful public endpoints; do not repeat denied CDN requests.
+    # The normal adapter retains exact retrieval timestamps; zero TTL bypasses local cache.
+    from dayfeed import walk
+    def refresh(kind,old):
+        fresh=fetch_optional(feed,old["source_url"],0,issues)
+        if not fresh:return None
+        payload=fresh["payload"]
+        if isinstance(payload.get("game"),dict):return fresh
+        for node in walk(payload):
+            if str(node.get("gameId"))!=g["game_id"]:continue
+            if (kind=="box" and all(k in node for k in ("homeTeam","awayTeam","gameStatus","period"))
+                and "players" in node["homeTeam"]) or (kind=="pbp" and isinstance(node.get("actions"),list)):
+                return dict(fresh,payload={"game":node})
+        return None
+    try:
+        b=refresh("box",box);p=refresh("pbp",pbp)
+        if b and p:
+            candidate=observe(g,board,b,p,STAMP(),max_age)
+            if (not candidate["data_quality"] and candidate["game_status"]==2 and
+                candidate["source_event_time_utc"] and
+                (not current.get("source_event_time_utc") or
+                 instant(candidate["source_event_time_utc"])>=instant(current["source_event_time_utc"]))):
+                issues.append(g["game_id"]+" live pair refreshed once; consistent")
+                return b,p,candidate
+    except (ValueError,TypeError,KeyError,AttributeError,IndexError,OSError) as exc:
+        issues.append(g["game_id"]+" bounded live refresh: "+str(exc))
+    issues.append(g["game_id"]+" live pair still degraded; no further refresh this tick")
+    return box,pbp,current
 
 
 def final_data(feed,g,box,pbp,issues):
@@ -187,6 +223,8 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
                         if current["lag_seconds"]<=cfg["stale_seconds"]:
                             current["data_quality"].remove("unknown_or_stale_event_time")
                         current["observation_id"]=ident([current["observation_id"],current["clock_evidence"],current["data_quality"]])
+            # Recover a transient mismatch without a new workflow, AI call, or wait loop.
+            box,pbp,current=retry_live_pair(feed,g,board.get(gid),box,pbp,current,local,cfg["stale_seconds"])
             actions=pbp["payload"]["game"]["actions"] if pbp else None
             events=event_changes(gid,actions,prev_events,pbp)
             proposal=None
