@@ -1,0 +1,251 @@
+{
+  "mode": "bounded_public_read_audit",
+  "season_end_year": 2027,
+  "freshness_warning_hours": 36,
+  "version": "dual-source-probe-20261128",
+  "providers": {
+    "billmill": {
+      "repo": "llimllib/nba_data",
+      "status": "permission_pending"
+    },
+    "ramiro": {
+      "repo": "ramirobentes/nba_data",
+      "status": "permission_pending"
+    }
+  },
+  "assets": [
+    {
+      "id": "billmill_team_game_logs",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/team_game_logs/season={season}/data.parquet",
+      "layer": "team_game_logs",
+      "upstream": "NBA",
+      "season": 2027
+    },
+    {
+      "id": "billmill_player_game_logs",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/player_game_logs/season={season}/data.parquet",
+      "layer": "player_game_logs",
+      "upstream": "NBA",
+      "season": 2027
+    },
+    {
+      "id": "billmill_player_season_stats",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/player_season_stats/season={season}/data.parquet",
+      "layer": "player_season_stats",
+      "upstream": "NBA",
+      "season": 2027
+    },
+    {
+      "id": "billmill_team_seasons",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/team_seasons/season={season}/data.parquet",
+      "layer": "team_seasons",
+      "upstream": "NBA",
+      "season": 2027
+    },
+    {
+      "id": "billmill_player_seasons",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/player_seasons/season={season}/data.parquet",
+      "layer": "player_seasons",
+      "upstream": "NBA",
+      "season": 2027
+    },
+    {
+      "id": "billmill_game_rotations",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/game_rotations/season={season}/data.parquet",
+      "layer": "game_rotations",
+      "upstream": "NBA",
+      "season": 2027
+    },
+    {
+      "id": "billmill_game_events",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/game_events/season={season}/data.parquet",
+      "layer": "game_events",
+      "upstream": "NBA",
+      "season": 2027
+    },
+    {
+      "id": "billmill_schedule",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/schedule/season={season}/data.parquet",
+      "layer": "schedule",
+      "upstream": "NBA",
+      "season": 2027
+    },
+    {
+      "id": "billmill_injury_report",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/injury_report/season={season}/data.parquet",
+      "layer": "injury_report",
+      "upstream": "NBA",
+      "season": 2027
+    },
+    {
+      "id": "ramiro_pbp",
+      "provider": "ramiro",
+      "kind": "github_release",
+      "tag": "pbp",
+      "name": "pbp_regular_{season}.parquet",
+      "layer": "pbp",
+      "upstream": "NBA",
+      "season": 2027
+    },
+    {
+      "id": "ramiro_possessions",
+      "provider": "ramiro",
+      "kind": "github_release",
+      "tag": "possessions",
+      "name": "possessions_regular_{season}.parquet",
+      "layer": "possessions",
+      "upstream": "NBA",
+      "season": 2027
+    },
+    {
+      "id": "ramiro_lineup_stats",
+      "provider": "ramiro",
+      "kind": "github_release",
+      "tag": "lineup_stats",
+      "name": "lineup_stats_regular_{season}.parquet",
+      "layer": "lineup_stats",
+      "upstream": "NBA",
+      "season": 2027
+    },
+    {
+      "id": "billmill_team_game_logs_2022",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/team_game_logs/season={season}/data.parquet",
+      "layer": "team_game_logs",
+      "upstream": "NBA",
+      "season": 2022
+    },
+    {
+      "id": "billmill_team_seasons_2022",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/team_seasons/season={season}/data.parquet",
+      "layer": "team_seasons",
+      "upstream": "NBA",
+      "season": 2022
+    },
+    {
+      "id": "billmill_team_game_logs_2023",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/team_game_logs/season={season}/data.parquet",
+      "layer": "team_game_logs",
+      "upstream": "NBA",
+      "season": 2023
+    },
+    {
+      "id": "billmill_team_seasons_2023",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/team_seasons/season={season}/data.parquet",
+      "layer": "team_seasons",
+      "upstream": "NBA",
+      "season": 2023
+    },
+    {
+      "id": "billmill_team_game_logs_2024",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/team_game_logs/season={season}/data.parquet",
+      "layer": "team_game_logs",
+      "upstream": "NBA",
+      "season": 2024
+    },
+    {
+      "id": "billmill_team_seasons_2024",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/team_seasons/season={season}/data.parquet",
+      "layer": "team_seasons",
+      "upstream": "NBA",
+      "season": 2024
+    },
+    {
+      "id": "billmill_team_game_logs_2025",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/team_game_logs/season={season}/data.parquet",
+      "layer": "team_game_logs",
+      "upstream": "NBA",
+      "season": 2025
+    },
+    {
+      "id": "billmill_team_seasons_2025",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/team_seasons/season={season}/data.parquet",
+      "layer": "team_seasons",
+      "upstream": "NBA",
+      "season": 2025
+    },
+    {
+      "id": "billmill_team_game_logs_2026",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/team_game_logs/season={season}/data.parquet",
+      "layer": "team_game_logs",
+      "upstream": "NBA",
+      "season": 2026
+    },
+    {
+      "id": "billmill_team_seasons_2026",
+      "provider": "billmill",
+      "kind": "http_head",
+      "url": "https://basketball-data.billmill.org/nba/stats/team_seasons/season={season}/data.parquet",
+      "layer": "team_seasons",
+      "upstream": "NBA",
+      "season": 2026
+    }
+  ],
+  "reference_pins": {
+    "config/v201_data_admission.json": "acec3c7cf04f2877bf5d65e54632438c68d528fe",
+    "reports/quantitative/v201_event_quality_r3.json": "fb105b91cc259cf72eeeee4c62cd9485a5b89deb",
+    "reports/quantitative/sdv_advanced_audit_v1869_retry1.json": "0bbd1d644021e3dde504f1281793a9539fa577e4"
+  },
+  "limits": {
+    "max_files": 22,
+    "max_total_bytes": 33554432,
+    "max_each_bytes": 8388608,
+    "max_rows_each": 1000000,
+    "raw_rows_persisted": 0,
+    "production_imports": 0,
+    "scheduled_runs": 0,
+    "training": false,
+    "market_linkage": false
+  },
+  "purpose": "one_time_private_noncommercial_data_quality_only",
+  "attribution": "NBA.com; Bill Mill (llimllib/nba_data); Ramiro Bentes (ramirobentes/nba_data). Shared NBA upstream; no independent observation claim.",
+  "public_read_evidence": {
+    "billmill": {
+      "url": "https://github.com/llimllib/nba_data/blob/main/README.md",
+      "blob": "a443b7c0ee4b71d978faf5369ce007b5adad97eb",
+      "basis": "Publisher documents public DuckDB query and direct per-season parquet reading."
+    },
+    "ramiro": {
+      "url": "https://github.com/ramirobentes/nba_data/blob/main/README.md",
+      "blob": "7f5090b6f93774b99330868fa7433f00e196c09a",
+      "basis": "Publisher explicitly offers free direct downloads with Python and multi-season examples."
+    }
+  },
+  "upstream_terms": "https://www.nba.com/termsofuse",
+  "scope_note": "Limited one-time private quality inspection, not a data license or consent for comprehensive regularly updated databases, betting, training, redistribution or archived PBP service."
+}
