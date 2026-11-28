@@ -1,0 +1,21 @@
+name: One-time cutover coverage census
+on:
+  pull_request:
+    branches: [main]
+    types: [opened]
+    paths: ['config/dual_source_cutover_census.json']
+permissions:
+  contents: read
+jobs:
+  census:
+    if: github.event.repository.private && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'verify-cutover-coverage-20261128'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt -r requirements-warehouse.txt
+      - run: python -m unittest discover -s tests -p test_dual_source_cutover_census.py -v
+      - run: python scripts/dual_source_cutover_census.py
