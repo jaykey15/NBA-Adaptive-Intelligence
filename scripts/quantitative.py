@@ -77,6 +77,8 @@ def efficiency(root,packet_ref,g,cutoff,cfg):
     require(digest(raw)==packet_ref["sha256"],"Packet hash mismatch")
     d=read(path);require(all(d[k]==g[k] for k in ("game_id","home_team","away_team","scheduled_tipoff_utc")),"Fixture mismatch")
     if utc(d["generated_at_utc"])>at:return None,"packet_after_cutoff"
+    if d.get("candidate_validation_only") or d.get("coverage_status")=="candidate_validation_only_not_production":return None,"candidate_packet_not_admitted"
+    if d.get("dual_source_quality",{}).get("blockers"):return None,"dual_source_quality_blocked"
     if not d["sources"]:return None,"no_statistics"
     maxage=timedelta(hours=cfg["efficiency"]["max_source_age_hours"])
     if any(not utc(s["retrieved_at_utc"])<=at or at-utc(s["retrieved_at_utc"])>maxage for s in d["sources"].values()):return None,"source_stale_or_future"

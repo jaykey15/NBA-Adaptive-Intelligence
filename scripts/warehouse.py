@@ -248,8 +248,23 @@ def build(root=PROJECT,download=False,bootstrap=False):
         print("Initial snapshot already published; leaving it intact")
         return previous
     reg["_initial_snapshot"]=bootstrap
+    dual_config=read(root/"config/dual_source_supply.json") if (root/"config/dual_source_supply.json").exists() else {"enabled":False}
+    dual_profiles=None;dual_receipt=None
+    if dual_config.get("enabled") and not bootstrap:
+        from dual_source_supply import assemble,production_authorized
+        from longitudinal import source_attempt,refresh_packets
+        # No silent fallback to the superseded source, and no repeated download of a rejected candidate.
+        require(production_authorized(dual_config,now()),"Dual production scope unconfirmed")
+        require(download,"Dual source refresh needs actual download")
+        data,dual_profiles,manifest,dual_receipt,dual_at,dual_cutoff=assemble(root,dual_config,"production")
+        for k in tuple(reg["assets"]):
+            if k not in manifest:missing[k]="not_available_from_dual_source"
+        # Record the effective providers in the existing operational receipt.
+        reg["sources"].update(dual_config["providers"])
+        for k,m in manifest.items():reg["assets"][k]={"source":m["source"],"url":m["url"]}
     selected={}
     for key,asset in reg["assets"].items():
+        if dual_profiles is not None:continue
         if bootstrap and key in ("game_lineups","possessions","metric_curves"):
             missing[key]="not_used_by_current_summary_processor";continue
         if not approved(reg,asset) and not snapshot_allowed(reg,asset):missing[key]="permission_pending";continue
@@ -281,7 +296,8 @@ def build(root=PROJECT,download=False,bootstrap=False):
         require(len({r["team"] for r in pairs})==30,"League coverage incomplete")
     ledger=Ledger(root).load()
     teams=read(root/"config/policy.json")["teams"]
-    profiles={t:profile(data,pairs,t,cutoff_day) for t in teams}
+    if dual_profiles is not None:require(cutoff_day==dual_cutoff,"Date cutoff changed during acquisition")
+    profiles=dual_profiles if dual_profiles is not None else {t:profile(data,pairs,t,cutoff_day) for t in teams}
     from free_game_feed import optional_results
     free_rows,free_state=optional_results(reg,at)
     at=now()
@@ -303,6 +319,7 @@ def build(root=PROJECT,download=False,bootstrap=False):
     snapshot={"version":"1.3.0","created_at_utc":at,"date_only_log_cutoff_exclusive":cutoff_day,"sources":manifest,
               "missing_sources":missing,"paired_game_count":len(pairs)//2,"unresolved_venue_game_count":sum(r["home"] is None for r in pairs)//2,"crosscheck_matched_team_games":matched,"profiles":profiles}
     snapshot["scope"]="initial_attributed_research_summary" if bootstrap else "approved_sources"
+    if dual_receipt is not None:snapshot["dual_source_quality"]=dual_receipt
     if bootstrap:snapshot["license_notice"]=reg["initial_snapshot"]
     snap_id=digest(encode(snapshot))
     save_once(root/"warehouse/snapshots"/(snap_id+".json"),snapshot)
@@ -328,6 +345,7 @@ def build(root=PROJECT,download=False,bootstrap=False):
             pkt["fixture_context"]={t:{"log_based":schedule_features(pairs,t,fixture_day),"free_result_based":schedule_features(free_rows,t,fixture_day) if free_rows else None} for t in (g["home_team"],g["away_team"])}
             pkt["free_results_source"]=free_state
             pkt["warehouse_snapshot_sha256"]=snap_id
+            if dual_receipt is not None:pkt["dual_source_quality"]=dual_receipt
             if bootstrap:
                 pkt["coverage_status"]="populated_bounded_research_snapshot"
                 pkt["license_notice"]=reg["initial_snapshot"]

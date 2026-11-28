@@ -1,0 +1,19 @@
+import sys,unittest
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+from dual_source_supply import production_authorized,manifest_for
+from research_brief import full_packet_status
+class SupplyTests(unittest.TestCase):
+    def test_disabled(self):
+        self.assertFalse(production_authorized({"enabled":False},"2026-11-28T02:00:00Z"))
+        self.assertFalse(production_authorized({"enabled":True,"providers":{"billmill":{"status":"approved"}}},"2026-11-28T02:00:00Z"))
+    def test_candidate_block(self):
+        self.assertEqual(full_packet_status({"candidate_validation_only":True},"2026-11-28T02:00:00Z"),"blocked_candidate_packet")
+        self.assertEqual(full_packet_status({"dual_source_quality":{"blockers":["x"]}},"2026-11-28T02:00:00Z"),"blocked_dual_source_quality")
+    def test_manifest_age_uses_oldest_dependency(self):
+        from dual_source_supply import DEPENDENCIES
+        rs={k:{"id":k,"source_url":"https://example.org/a","retrieved_at_utc":"2026-11-28T02:00:00Z","sha256":"a","rows":1,"attribution":"test"} for k in DEPENDENCIES["team_log"]}
+        rs["billmill_schedule"]["retrieved_at_utc"]="2026-11-27T01:00:00Z"
+        from dual_source_adapter import CORE
+        d={k:[] for k in CORE};d["team_log"]=[{}]
+        self.assertEqual(manifest_for(d,rs,{},"audit")["team_log"]["retrieved_at_utc"],"2026-11-27T01:00:00Z")

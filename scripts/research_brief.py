@@ -8,6 +8,8 @@ from warehouse import digest,save_once,ROOT_URL
 VERSION="1.4.0"
 CORE_SOURCES=("team_log","player_log","team_advanced","team_fourfactors","player_advanced","lineups","shots")
 def full_packet_status(packet,at,max_age=36):
+    if packet.get("candidate_validation_only") or packet.get("coverage_status")=="candidate_validation_only_not_production":return "blocked_candidate_packet"
+    if packet.get("dual_source_quality",{}).get("blockers"):return "blocked_dual_source_quality"
     if packet.get("degraded_web_fallback") or packet.get("coverage_status")=="degraded_no_approved_external_data":return "blocked_degraded_packet"
     if not set(CORE_SOURCES)<=packet["sources"].keys():return "blocked_missing_core_sources"
     return freshness(packet,at,max_age)["status"]
@@ -27,7 +29,8 @@ def anchors(packet):
         if scalar(v):out[module][path]=v
     for side,venue in (("home","home"),("away","away")):
         p=packet[side];b="/"+side
-        for k in ("off_rating","def_rating","net_rating","pace","gp"):add("strength",b+"/official_season_advanced/"+k)
+        season_key="derived_season_advanced" if p.get("derived_season_advanced") else "official_season_advanced"
+        for k in ("off_rating","def_rating","net_rating","pace","gp"):add("strength",b+"/"+season_key+"/"+k)
         for w in ("last15","last10","last5"):
             for k in ("games","net_rating_est"):add("recent_form",b+"/windows/"+w+"/"+k)
         for k in ("games","wins","net_rating_est"):add("venue_rest",b+"/windows/"+venue+"/"+k)
