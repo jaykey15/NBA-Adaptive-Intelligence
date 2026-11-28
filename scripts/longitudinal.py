@@ -23,6 +23,12 @@ def refresh_packets(root,ledger,at):
     manifest=snap["sources"]
     require(all(instant(s["retrieved_at_utc"])<=instant(at) for s in manifest.values()),"Future snapshot source")
     packets=idx["packets"];changed=False
+    # Remove invalid active pointers, not immutable files or historical receipts.
+    for gid,item in list(packets.items()):
+        candidate=root/item["path"];old=read(candidate)
+        require(candidate.stem==digest(candidate.read_bytes()),"Packet integrity mismatch")
+        if old.get("degraded_web_fallback"):
+            del packets[gid];changed=True
     for file in sorted((root/"schedules").glob("????-??-??.json")):
         book=read(file)
         if book.get("coverage_stale"):continue
