@@ -1,0 +1,29 @@
+name: Dual source R2 official comparison
+on:
+  pull_request:
+    branches: [main]
+    types: [opened]
+    paths: ['scripts/dual_source_r2.py']
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.event.repository.private && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'audit-dual-source-r2-20261128'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt -r requirements-warehouse.txt pypdf pymupdf
+      - run: python -m unittest discover -s tests -p test_dual_source_r2.py -v
+      - name: Compare bounded public files and fixed official PDFs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/dual_source_r2.py --output /tmp/dual-source-r2.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dual-source-r2-receipt
+          path: /tmp/dual-source-r2.json
+          retention-days: 2
