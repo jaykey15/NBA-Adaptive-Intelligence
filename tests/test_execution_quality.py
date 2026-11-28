@@ -62,3 +62,24 @@ class ExecutionQualityTests(unittest.TestCase):
             self.assertEqual(build(root,None,{}, {},AT)["status"],"not_enabled")
             bad=d({"02_team_strength":row()});bad["game_id"]="0022600001"
             self.assertEqual(receipt(root,bad,"pregame",G,P,{"prediction":p()},TEAMS,AT,utc(T),{})["status"],"invalid_receipt")
+
+
+class PairedOperationalComparisonTests(unittest.TestCase):
+    def test_independent_same_packet_and_no_late_receipt(self):
+        import hashlib
+        from execution_quality import compare_existing_baselines
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);gid="G";pid="P";packet="a"*64
+            pred={"home_team":"NYK","away_team":"MIA","data_cutoff_utc":"2026-11-28T22:30:00Z","data_utilization":{"packet_sha256":packet},"projected_margin":4,"projected_total":220,"home_win_probability":.65}
+            result={"home_team":"NYK","away_team":"MIA","actual_tipoff_utc":"2026-11-28T23:00:00Z","final_score":{"home":112,"away":108}}
+            led=SimpleNamespace(rows={"prediction":{pid:(pred,"2026-11-28T22:40:00Z")},"result":{gid:(result,"2026-11-29T02:00:00Z")}})
+            q={"game_id":gid,"home_team":"NYK","away_team":"MIA","created_at_utc":"2026-11-28T22:10:00Z","data_cutoff_utc":"2026-11-28T22:10:00Z","models":{"efficiency":{"packet_sha256":packet,"margin":8,"total":230,"home_probability":.55}}}
+            raw=json.dumps(q).encode();sha=hashlib.sha256(raw).hexdigest();p=root/"warehouse/quant_forecasts"/gid/(sha+".json");p.parent.mkdir(parents=True);p.write_bytes(raw)
+            rp=root/"warehouse/quant_receipts"/gid/p.name;rp.parent.mkdir(parents=True);receipt={"forecast_sha256":sha,"source_path":str(p.relative_to(root)),"remote_readback_at_utc":"2026-11-28T22:20:00Z"};rp.write_text(json.dumps(receipt))
+            rows=[{"game_id":gid,"verified_result":True,"pregame":[{"prediction_id":pid}]}]
+            x=compare_existing_baselines(root,led,rows,"2026-11-29T03:00:00Z")
+            self.assertEqual(x["same_packet_baseline_no_later_cutoff"]["n"],1)
+            self.assertEqual(x["same_packet_baseline_no_later_cutoff"]["metrics"]["margin_mae"]["paired_delta_ai_minus_baseline"],-4)
+            self.assertEqual(x["exact_same_cutoff_subset"]["n"],0)
+            receipt["remote_readback_at_utc"]="2026-11-28T23:01:00Z";rp.write_text(json.dumps(receipt))
+            self.assertEqual(compare_existing_baselines(root,led,rows,"2026-11-29T03:00:00Z")["status"],"no_eligible_pairs")

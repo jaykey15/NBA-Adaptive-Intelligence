@@ -9,5 +9,17 @@
     "unsubstantiated_completion": 0,
     "eligible_review_coverage": 0.95
   },
-  "nonblocking": true
+  "nonblocking": true,
+  "initial_dispatch_window_minutes": 120,
+  "comparison": {
+    "baseline": "existing_independent_efficiency",
+    "ai_version": "first_eligible",
+    "pair": "same_packet_pre_tip_remote_readback_baseline_cutoff_no_later_than_ai",
+    "primary": "absolute_full_game_margin_error",
+    "secondary": [
+      "absolute_full_game_total_error",
+      "winner_brier"
+    ],
+    "interpretation": "descriptive_paired_operational_comparison_not_causal_or_registered_300_game_trial"
+  }
 }
