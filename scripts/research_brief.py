@@ -9,7 +9,9 @@ VERSION="1.4.0"
 CORE_SOURCES=("team_log","player_log","team_advanced","team_fourfactors","player_advanced","lineups","shots")
 def full_packet_status(packet,at,max_age=36):
     if packet.get("candidate_validation_only") or packet.get("coverage_status")=="candidate_validation_only_not_production":return "blocked_candidate_packet"
-    if packet.get("dual_source_quality",{}).get("blockers"):return "blocked_dual_source_quality"
+    quality=packet.get("dual_source_quality",{})
+    if quality.get("blockers"):return "blocked_dual_source_quality"
+    if any(t in quality.get("team_issues",{}) for t in (packet.get("home_team"),packet.get("away_team"))):return "blocked_dual_source_team_quality"
     if packet.get("degraded_web_fallback") or packet.get("coverage_status")=="degraded_no_approved_external_data":return "blocked_degraded_packet"
     if not set(CORE_SOURCES)<=packet["sources"].keys():return "blocked_missing_core_sources"
     return freshness(packet,at,max_age)["status"]

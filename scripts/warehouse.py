@@ -254,13 +254,23 @@ def build(root=PROJECT,download=False,bootstrap=False):
         from dual_source_supply import assemble,production_authorized
         from longitudinal import source_attempt,refresh_packets
         # No silent fallback to the superseded source, and no repeated download of a rejected candidate.
-        require(production_authorized(dual_config,now()),"Dual production scope unconfirmed")
-        require(download,"Dual source refresh needs actual download")
-        data,dual_profiles,manifest,dual_receipt,dual_at,dual_cutoff=assemble(root,dual_config,"production")
+        # Record the effective provider IDs before any attempt, including failure.
+        reg["sources"].update(dual_config.get("providers",{}))
+        for k in ("team_log","player_log","team_advanced","team_fourfactors","player_advanced","lineups","shots"):
+            provider="ramiro" if k=="lineups" else "billmill"
+            reg["sources"].setdefault(provider,{"status":"permission_pending"})
+            reg["assets"][k]={"source":provider,"url":""}
+        try:
+            require(production_authorized(dual_config,now()),"Dual production scope unconfirmed")
+            require(download,"Dual source refresh needs actual download")
+            data,dual_profiles,manifest,dual_receipt,dual_at,dual_cutoff=assemble(root,dual_config,"production")
+        except Exception as exc:
+            missing={k:"dual_source_refresh_blocked: "+str(exc)[:160] for k in reg["assets"]}
+            source_attempt(root,reg,{},missing,now(),"retained_previous_incomplete_or_blocked_refresh")
+            if previous.get("team_paths"):return refresh_packets(root,Ledger(root).load(),now()) or previous
+            raise
         for k in tuple(reg["assets"]):
             if k not in manifest:missing[k]="not_available_from_dual_source"
-        # Record the effective providers in the existing operational receipt.
-        reg["sources"].update(dual_config["providers"])
         for k,m in manifest.items():reg["assets"][k]={"source":m["source"],"url":m["url"]}
     selected={}
     for key,asset in reg["assets"].items():

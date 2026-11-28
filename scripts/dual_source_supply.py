@@ -51,7 +51,9 @@ def production_payload(scope,a,remaining,config):
     require(not meta.get("publisher_digest") or meta["publisher_digest"]=="sha256:"+sha,"Publisher digest mismatch")
     published=meta.get("published_metadata_updated_at") or (parsedate_to_datetime(stamp).isoformat() if stamp else None)
     require(published is not None,"Publication age unknown")
-    require(timedelta(0)<=utc(now())-utc(published)<=timedelta(hours=36),"Source publication stale or future")
+    require(utc(published)<=utc(now()),"Source publication timestamp in future")
+    # Publication age is retained, not used as a proxy for game coverage on off-days.
+    # Full prior-date game coverage and actual retrieval age remain separate gates.
     import pyarrow.parquet as pq
     pf=pq.ParquetFile(io.BytesIO(raw));require(0<pf.metadata.num_rows<=1000000,"Asset rows outside bounds")
     return pf,{"id":a["id"],"source_url":url,"retrieved_at_utc":now(),"published_at_utc":published,"sha256":sha,"bytes":len(raw),"rows":pf.metadata.num_rows,"scope":"approved_recurring_use","permission_reference":config["providers"][a["provider"]]["permission_reference"],"attribution":scope["attribution"]}
@@ -135,7 +137,7 @@ def assemble(root,config,mode):
     if not production_authorized(config,at):blockers.append("recurring_source_scope_unconfirmed")
     if not recent["passed"]:blockers.append("official_recent_schedule_coverage_unverified")
     if not diag["candidate_core_nonempty"] or diag["expected_games"]!=diag["team_games"] or len(profiles)!=30:blockers.append("core_or_league_coverage")
-    if issues:blockers.append("team_quality_gaps")
+    # Quality failures are scoped to involved teams rather than disabling unrelated fixtures.
     if mode=="production":
         require(not blockers,"Dual supply blocked: "+", ".join(blockers))
     return data,profiles,manifest,{"conversion":diag,"recent_schedule":recent,"team_issues":issues,"blockers":blockers,"mode":mode},at,cutoff
