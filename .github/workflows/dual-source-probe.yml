@@ -1,0 +1,32 @@
+name: One-time dual-source qualification
+on:
+  pull_request:
+    branches: [main]
+    types: [opened]
+    paths:
+      - 'config/dual_source_probe_20261128.json'
+      - 'scripts/dual_source_probe.py'
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.event.repository.private && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'validate-dual-source-20261128'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Fixed reference and synthetic conversion checks
+        run: python -m unittest discover -s tests -p test_dual_source_probe.py -v
+      - name: Bounded public metadata probe (no statistical payload)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/dual_source_probe.py --output /tmp/dual-source-probe.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dual-source-probe
+          path: /tmp/dual-source-probe.json
+          retention-days: 2
