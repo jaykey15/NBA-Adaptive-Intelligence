@@ -141,9 +141,10 @@ class CoverageTests(unittest.TestCase):
                 return select(root,ledger(),[b],at,prior or {"dispatched":{}},{})
             self.assertEqual(run()["reconciliation"]["phases"]["A:pregame"]["reason"],"blocked_missing_packet_or_brief")
             profiles={t:profile({},[],t,"2026-11-27") for t in ("MIA","NYK")}
-            def publish(sources,stamp,generated=AT,degraded=False):
+            def publish(sources,stamp,generated=AT,degraded=False,shot_gap=False):
                 p=prepare_packet(g,profiles,{s:{"retrieved_at_utc":stamp} for s in sources},generated,{})
                 if degraded:p["degraded_web_fallback"]={"excluded":True}
+                if shot_gap:p["dual_source_quality"]={"team_issues":{"MIA":["offense shot coverage"]},"blockers":[]}
                 item=packet_file(root,p);brief=make_brief(p,item["sha256"]);path="research_briefs/A/"+item["sha256"]+".json"
                 save_once(root/path,brief)
                 write("warehouse/research_index.json",{"games":{"A":{"packet":item,"path":path,"sha256":digest(encode(brief))}}})
@@ -154,7 +155,7 @@ class CoverageTests(unittest.TestCase):
             self.assertEqual(run()["reconciliation"]["phases"]["A:pregame"]["reason"],"blocked_degraded_packet")
             publish(CORE_SOURCES[:-1],AT)
             self.assertEqual(run()["reconciliation"]["phases"]["A:pregame"]["reason"],"blocked_missing_core_sources")
-            publish(CORE_SOURCES,AT)
+            publish(CORE_SOURCES,AT,shot_gap=True)
             a=run();self.assertEqual(len(a["batch"]),1)
             row=a["batch"][0]
             write(row["outcome_path"],{"dispatch_key":row["dispatch_key"],"attempt":1,"checked_at_utc":"2026-11-27T23:05:00Z","status":"blocked_source","reason":"source temporarily unavailable"})

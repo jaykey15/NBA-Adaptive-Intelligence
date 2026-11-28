@@ -71,7 +71,7 @@ def select(root,ledger,books,at,previous,requests=None):
         if not (root/"config/research_pipeline.json").exists():return ("within_age_limit",None)
         try:
             from warehouse import digest
-            from research_brief import full_packet_status,make_brief
+            from research_brief import full_packet_status,make_brief,brief_matches
             item=read(root/"warehouse/research_index.json")["games"][gid]
             meta=item["packet"];path=root/meta["path"]
             if not meta["path"].startswith("match_packets/"+gid+"/") or path.stem!=meta["sha256"] or digest(path.read_bytes())!=path.stem:return ("blocked_packet_integrity",None)
@@ -81,7 +81,7 @@ def select(root,ledger,books,at,previous,requests=None):
             status=full_packet_status(pkt,at,cfg["max_packet_age_hours"])
             if status!="within_age_limit":return (status,None)
             briefpath=root/item["path"]
-            if not item["path"].startswith("research_briefs/"+gid+"/") or digest(briefpath.read_bytes())!=item["sha256"] or read(briefpath)!=make_brief(pkt,path.stem):return ("blocked_brief_integrity",None)
+            if not item["path"].startswith("research_briefs/"+gid+"/") or digest(briefpath.read_bytes())!=item["sha256"] or not brief_matches(read(briefpath),make_brief(pkt,path.stem)):return ("blocked_brief_integrity",None)
             return (status,pkt["generated_at_utc"])
         except (KeyError,ValueError,TypeError,OSError):return ("blocked_missing_packet_or_brief",None)
     def state(gid,phase,status,**extra):

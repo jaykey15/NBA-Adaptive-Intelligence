@@ -7,11 +7,22 @@ from warehouse import digest,save_once,ROOT_URL
 
 VERSION="1.4.0"
 CORE_SOURCES=("team_log","player_log","team_advanced","team_fourfactors","player_advanced","lineups","shots")
+SHOT_GAPS=frozenset(("offense shot coverage","defense shot coverage"))
+LIMITED_SHOT_LABEL="limited_shot_coverage"
+def matchup_quality_issues(packet):
+    issues=packet.get("dual_source_quality",{}).get("team_issues",{})
+    return {t:issues[t] for t in (packet.get("home_team"),packet.get("away_team")) if t in issues}
+def limited_shot_coverage(packet):
+    issues=matchup_quality_issues(packet)
+    return bool(issues) and all(isinstance(v,list) and bool(v) and all(x in SHOT_GAPS for x in v) for v in issues.values())
+def audit_anchors(packet,brief):
+    # Preserve immutable bytes and quarantine the two-team zone comparison.
+    return dict(brief["required_anchors"],shot_zones={}) if limited_shot_coverage(packet) else brief["required_anchors"]
 def full_packet_status(packet,at,max_age=36):
     if packet.get("candidate_validation_only") or packet.get("coverage_status")=="candidate_validation_only_not_production":return "blocked_candidate_packet"
     quality=packet.get("dual_source_quality",{})
     if quality.get("blockers"):return "blocked_dual_source_quality"
-    if any(t in quality.get("team_issues",{}) for t in (packet.get("home_team"),packet.get("away_team"))):return "blocked_dual_source_team_quality"
+    if matchup_quality_issues(packet) and not limited_shot_coverage(packet):return "blocked_dual_source_team_quality"
     if packet.get("degraded_web_fallback") or packet.get("coverage_status")=="degraded_no_approved_external_data":return "blocked_degraded_packet"
     if not set(CORE_SOURCES)<=packet["sources"].keys():return "blocked_missing_core_sources"
     return freshness(packet,at,max_age)["status"]
@@ -148,7 +159,9 @@ def build_index(root=PROJECT,at=None):
         else:
             save_once(path,brief)
         out[gid]={"path":path.relative_to(root).as_posix(),"sha256":digest(path.read_bytes()),"packet":item,"freshness":freshness(packet,at),
-                  "module_count":len(MODULES),"populated_modules":sum(bool(v) for v in brief["required_anchors"].values()),
+                  "module_count":len(MODULES),"populated_modules":sum(bool(v) for v in audit_anchors(packet,brief).values()),
+                   "research_quality":LIMITED_SHOT_LABEL if limited_shot_coverage(packet) else "standard",
+                   "matchup_quality_issues":matchup_quality_issues(packet),
                   "full_packet_status":full_packet_status(packet,at)}
     result={"version":VERSION,"generated_at_utc":at,"warehouse_index_generated_at_utc":idx["generated_at_utc"],"games":out,
             "refresh_policy":"If stale and rights remain pending, report source-refresh blocker; do not retry indefinitely or change timestamps."}
@@ -160,7 +173,9 @@ def validate(d,packet,brief):
     require(a["packet_sha256"]==brief["packet_sha256"],"Audit packet mismatch")
     require(len(a["modules"])==len(MODULES) and {x["module"] for x in a["modules"]}==set(MODULES),"Audit every data module exactly once")
     for row in a["modules"]:
-        expected=brief["required_anchors"][row["module"]]
+        expected=audit_anchors(packet,brief)[row["module"]]
+        if row["module"]=="shot_zones" and limited_shot_coverage(packet):
+            require(LIMITED_SHOT_LABEL in row.get("limitations",""),"Limited shot coverage must be disclosed and quarantined")
         require(set(row["values"])==set(expected),"Audit missing or extra anchors: "+row["module"])
         for path,v in row["values"].items():
             original=ptr(packet,path)

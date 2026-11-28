@@ -5,6 +5,7 @@ from analytics import scorecard
 from evaluation import metrics
 from providers import instant
 from warehouse import ROOT_URL,digest
+from research_brief import limited_shot_coverage,LIMITED_SHOT_LABEL
 
 def audit(root=PROJECT):
     l=Ledger(root).load(); cohorts={};coverage=Counter();errors=[]
@@ -20,7 +21,7 @@ def audit(root=PROJECT):
                 if f.stem!=digest(f.read_bytes()):raise ValueError("hash")
                 packet=read(f)
                 if instant(packet["generated_at_utc"])>instant(p["data_cutoff_utc"]):raise ValueError("future packet")
-                label=packet["coverage_status"]
+                label=LIMITED_SHOT_LABEL if limited_shot_coverage(packet) else packet["coverage_status"]
             except Exception as e:
                 label="invalid_packet";errors.append({"prediction_id":p["prediction_id"],"reason":type(e).__name__})
         coverage[label]+=1
