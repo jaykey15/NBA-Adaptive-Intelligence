@@ -19,17 +19,17 @@
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 赛中主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
-| MIA @ NYK | 08:00 | — | — | 65–72 | Q3 5:12 | — | awaiting_final |
-| MIL @ DET | 08:30 | — | — | 48–50 | Half | — | awaiting_final |
-| PHI @ IND | 08:30 | — | — | 44–55 | Half | — | awaiting_final |
-| BKN @ TOR | 08:30 | — | — | 63–55 | Half | — | awaiting_final |
-| ATL @ BOS | 09:00 | — | — | 39–25 | Q2 7:36 | — | awaiting_final |
-| MEM @ MIN | 09:30 | — | — | 4–7 | Q1 9:11 | — | awaiting_final |
-| DAL @ PHX | 10:00 | — | — | — | Scheduled | — | awaiting_final |
-| LAL @ SAS | 10:30 | — | — | — | Scheduled | — | awaiting_final |
-| DEN @ UTA | 10:30 | — | — | — | Scheduled | — | awaiting_final |
-| NOP @ LAC | 10:30 | — | — | — | Scheduled | — | awaiting_final |
-| GSW @ POR | 10:30 | — | — | — | Scheduled | — | awaiting_final |
+| MIA @ NYK | 08:00 | — | — | 105–108 | Final | — | no_pregame_record |
+| MIL @ DET | 08:30 | — | — | 113–98 | Final | — | no_pregame_record |
+| PHI @ IND | 08:30 | — | — | 87–111 | Final | — | no_pregame_record |
+| BKN @ TOR | 08:30 | — | — | 124–100 | Final | — | no_pregame_record |
+| ATL @ BOS | 09:00 | — | — | 86–87 | Final | — | no_pregame_record |
+| MEM @ MIN | 09:30 | — | — | 109–114 | Final | — | no_pregame_record |
+| DAL @ PHX | 10:00 | — | — | 95–78 | END Q3 | — | awaiting_final |
+| LAL @ SAS | 10:30 | — | — | 38–54 | Q3 12:00 | — | awaiting_final |
+| DEN @ UTA | 10:30 | — | — | 66–64 | Q3 8:18 | — | awaiting_final |
+| NOP @ LAC | 10:30 | — | — | 52–56 | Q3 10:52 | — | awaiting_final |
+| GSW @ POR | 10:30 | — | — | 67–44 | Half | — | awaiting_final |
 
 ## 2026-11-29 · 北京时间
 
