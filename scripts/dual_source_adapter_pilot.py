@@ -15,7 +15,7 @@ def run():
     # Need real player lookup, both advanced tables, and source stint values.
     raw={};receipts={};remaining=cfg["limits"]["max_total_bytes"]
     cols={"team_game_logs":["game_id","team_id","opp_team_id","game_date","home","win","min","pts","fgm","fga","fg3m","fg3a","ftm","fta","oreb","dreb","tov","poss"],
-    "team_seasons":["team_id","nba_abbrev","is_nba"],"player_seasons":["player_id","name"],"player_game_logs":["game_id","team_id","player_id","game_date","min","pts","fgm","fga","fg3m","fg3a","ftm","fta","oreb","dreb","tov","reb","ast"],
+    "team_seasons":["team_id","nba_abbrev","is_nba"],"player_seasons":["player_id","name"],"player_game_logs":["game_id","team_id","player_id","game_date","min","pts","fgm","fga","fg3m","fg3a","ftm","fta","oreb","dreb","tov","reb","ast","plus_minus"],
     "player_season_stats":["season_type","player_id","team_id","gp","min","pts","fgm","fga","fg3m","fg3a","ftm","fta","oreb","dreb","tov","poss","usg_pct","ts_pct","efg_pct","ast_pct","e_tov_pct","off_rating","def_rating","net_rating","oreb_pct","dreb_pct"],
     "game_rotations":["game_id","team_id","player_id","in_time","out_time","matches_box_score"],"game_events":["game_id","team_id","action_id","is_field_goal","shot_result","shot_value","shot_distance","x","y"],
     "schedule":["game_id","game_date","home_team_id","away_team_id","neutral_site","status"],"possessions":["game_id","team_poss","pts_poss"],

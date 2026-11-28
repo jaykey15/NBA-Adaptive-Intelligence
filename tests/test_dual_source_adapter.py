@@ -24,3 +24,7 @@ class AdapterTests(unittest.TestCase):
         m=clock_lineup_mapping([st],r,lookup,rosters,{})
         self.assertEqual(m[("1",tuple("abcde"))],tuple("12345"))
         with self.assertRaises(ValueError):clock_lineup_mapping([st,dict(st,lineup_team="a|b|c|d|x")],r,lookup,rosters,{})
+
+    def test_embedded_roster_ids(self):
+        self.assertEqual(exact_lineup("1 Alpha|2 Beta|3 Gamma|4 Delta|5 Epsilon",set("12345"),{}),tuple("12345"))
+        with self.assertRaises(ValueError):exact_lineup("1 Alpha|2 Beta|3 Gamma|4 Delta|9 Epsilon",set("12345"),{})

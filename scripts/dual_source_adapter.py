@@ -38,7 +38,13 @@ def exact_lineup(v,roster,names):
         if p in names:lookup[normalized_name(names[p])].add(p)
     pids=[]
     for x in tokens(v):
-        candidates=lookup[normalized_name(x)]
+        # Actual publisher token is "NBA_ID Player Name"; the numeric ID
+        # must be in the exact team/game played roster. No fuzzy name join.
+        m=re.fullmatch(r"(\d+)\s+\S.*",x)
+        if m:
+            require(m.group(1) in roster,"Embedded NBA ID not in team/game roster")
+            candidates={m.group(1)}
+        else:candidates=lookup[normalized_name(x)]
         require(len(candidates)==1,"Unresolved exact player identity")
         pids.append(next(iter(candidates)))
     require(len(pids)==len(set(pids))==5,"Invalid five-player lineup")
@@ -168,7 +174,7 @@ def convert(raw,cutoff):
             require(ts is None or valid(r["ts_pct"]) and abs(r["ts_pct"]-ts)<=.0011,"Player TS mismatch")
             data["player_advanced"].append(dict(r,player_id=pid,team_id=tid,team_abbreviation=labels[tid],player_name=names[pid],ts_pct=ts if ts is None else r["ts_pct"]))
         except (ValueError,KeyError,TypeError) as e:excluded["player_advanced"][pid]=str(e)
-    lgroup=defaultdict(list);raw_lineup_valid=0;pos_bad=[];rot_bad=[];encoding=Counter();identity_methods=Counter()
+    lgroup=defaultdict(list);raw_lineup_valid=0;pos_bad=[];rot_bad=[];encoding=Counter();identity_methods=Counter();named_checks=[]
     for g,rr in good.items():
         rgood,rbad=check_rotations(rot.get(g,[]))
         if g not in rgood or rbad:rot_bad.append(g)
@@ -211,6 +217,20 @@ def convert(raw,cutoff):
                 require(abs(end-dur)<=.2 and sum(x["pts_team"] for _,_,x in rows)==expected_pts[labels[tid]],"Stint duration/score mismatch")
                 # Independent check against the opposing reciprocal rows occurs below.
             require(len(per)==2,"Missing lineup side")
+            # Same published box observations, not an independent tracking oracle.
+            mins=defaultdict(float);pm=defaultdict(float)
+            for tid,rows in per.items():
+                for pids,_,x in rows:
+                    for pid in pids:
+                        mins[(tid,pid)]+=x["secs_played"]
+                        pm[(tid,pid)]+=x["pts_team"]-x["pts_opp"]
+            box={(key(x["team_id"]),key(x["player_id"])):x for x in players[g]}
+            require(set(mins)==set(box),"Player minute identity set mismatch")
+            max_secs=max(abs(mins[k]-60*numeric(v["min"])) for k,v in box.items())
+            pm_diff=sum(pm[k]!=numeric(v["plus_minus"]) for k,v in box.items())
+            named_checks.append({"id":g,"max_seconds_delta":max_secs,"plus_minus_mismatch_players":pm_diff})
+            require(max_secs<=1.00001,"Named player minutes mismatch above 1 second")
+            require(pm_diff==0,"Named player plus-minus mismatch")
             a,b=per.values()
             def reciprocal(rows,reverse=False):
                 return Counter((round(x["secs_game_start"],1),round(x["secs_game_end"],1),op if reverse else p,p if reverse else op,x["pts_opp"] if reverse else x["pts_team"],x["pts_team"] if reverse else x["pts_opp"],x["poss_opp"] if reverse else x["poss_team"],x["poss_team"] if reverse else x["poss_opp"]) for p,op,x in rows)
@@ -219,16 +239,18 @@ def convert(raw,cutoff):
             identity_methods['exact_names_or_ids' if mapping is None else 'stable_verified_rotation_group']+=1
             for tid,rows in per.items():
                 for p,_,x in rows:lgroup[(tid,p)].append(x)
-        except (ValueError,KeyError,TypeError) as e:excluded["lineups"][g]=str(e)
+        except (ValueError,KeyError,TypeError) as e:excluded["lineups"][g]="Unresolved lineup group key" if isinstance(e,KeyError) else str(e)
     data["lineups"]=aggregate_lineup(lgroup)
-    for r in data["lineups"]:r["team_abbreviation"]=labels[r["team_id"]]
+    for r in data["lineups"]:
+        r["team_abbreviation"]=labels[r["team_id"]]
+        r["group_name"]=" - ".join(names[p] for p in r["group_id"].split("-"))
     # All derived profiles use existing warehouse logic; label derived aggregates rather than official endpoints.
     profiles={t:profile(data,paired,t,cutoff) for t in sorted(labels.values())}
     for p in profiles.values():
         for k in ("official_season_advanced","official_season_fourfactors"):
             p["derived_"+k.removeprefix("official_")]=p.pop(k)
         p["limitations"].extend(["Team aggregate is derived; not official season endpoint.","Lineups and shots exclude explicitly quarantined games; denominators must be checked."])
-    receipt={"expected_games":len(expected),"team_games":len(good),"neutral":neutral,"core_rows":{k:len(v) for k,v in data.items()},"excluded":dict(excluded),"rotation_quarantined":rot_bad,"ramiro_possession_points_quarantined":pos_bad,"lineup_valid_games":raw_lineup_valid,"lineup_encoding_types":dict(encoding),"lineup_identity_methods":dict(identity_methods),"latest_game_date":max((r["day"] for r in paired),default=None),"profile_count":len(profiles),"candidate_core_nonempty":all(data[k] for k in CORE)}
+    receipt={"expected_games":len(expected),"team_games":len(good),"neutral":neutral,"core_rows":{k:len(v) for k,v in data.items()},"excluded":dict(excluded),"rotation_quarantined":rot_bad,"ramiro_possession_points_quarantined":pos_bad,"lineup_valid_games":raw_lineup_valid,"lineup_encoding_types":dict(encoding),"lineup_identity_methods":dict(identity_methods),"named_lineup_checks":{"games_checked":len(named_checks),"seconds_within_1":sum(x["max_seconds_delta"]<=1.00001 for x in named_checks),"plus_minus_exact":sum(x["plus_minus_mismatch_players"]==0 for x in named_checks),"exceptions":[x for x in named_checks if x["max_seconds_delta"]>1.00001 or x["plus_minus_mismatch_players"]>0]},"latest_game_date":max((r["day"] for r in paired),default=None),"profile_count":len(profiles),"candidate_core_nonempty":all(data[k] for k in CORE)}
     return data,profiles,receipt
 def paired_duration(m):
     return m/5 if m>=240 else m
