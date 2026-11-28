@@ -65,22 +65,6 @@ def select(root,ledger,books,at,previous,requests=None):
                 return ("blocked_source",name)
             if r.get("classification")=="terminal":return ("blocked_terminal",name)
         return None
-    def source_recovered(gid,prior):
-        # Only re-open a blocked source if a genuinely new, eligible per-game packet
-        # has appeared after this delivery, never because a timestamp was repacked.
-        try:
-            item=read(root/"warehouse/research_index.json")["games"][gid]
-            p=item["packet"];generated=utc(p["generated_at_utc"])
-            if item["freshness"]["status"]!="within_age_limit" or not utc(prior["dispatched_at_utc"])<generated<=t:return False
-            from warehouse import digest
-            path=root/p["path"]
-            if not p["path"].startswith("match_packets/"+gid+"/") or path.stem!=p["sha256"] or digest(path.read_bytes())!=path.stem:return False
-            packet=read(path)
-            if packet["game_id"]!=gid:return False
-            if packet.get("degraded_web_fallback"):
-                return packet["coverage_status"]=="degraded_no_approved_external_data" and not packet["sources"]
-            return bool(packet["sources"]) and all(timedelta(0)<=t-utc(s["retrieved_at_utc"])<=timedelta(hours=36) for s in packet["sources"].values())
-        except (KeyError,ValueError,TypeError,OSError):return False
     def state(gid,phase,status,**extra):
         states[gid+":"+phase]={"game_id":gid,"phase":phase,"status":status,**extra}
     def add(gid,phase,tip,**extra):
@@ -95,10 +79,9 @@ def select(root,ledger,books,at,previous,requests=None):
             if receipt and receipt["status"]=="no_material_change" and sorted(extra.get("prediction_ids",[]))==sorted(receipt["prediction_ids"]):
                 state(gid,phase,"checked_no_change",outcome_path=prior["outcome_path"]);return
             if receipt and receipt["status"] in ("blocked_source","blocked_terminal"):
-                if not (receipt["status"]=="blocked_source" and phase=="pregame" and source_recovered(gid,prior)):
-                    state(gid,phase,receipt["status"],reason=receipt["reason"]);return
+                state(gid,phase,receipt["status"],reason=receipt["reason"]);return
             blocked=recent_import_block(gid,phase,prior,extra)
-            if blocked and not (blocked[0]=="blocked_source" and phase=="pregame" and source_recovered(gid,prior)):
+            if blocked:
                 state(gid,phase,blocked[0],request=blocked[1]);return
             # A frozen review subset can finish while remaining versions still need work.
             attempt=prior.get("attempt",1)+1
