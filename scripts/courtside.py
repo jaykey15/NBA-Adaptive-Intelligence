@@ -149,7 +149,8 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
     from operational_handoff import capture_due
     from shadow_feedback import shadow_targets
     # A frozen shadow needs a verified result even without a formal AI prediction.
-    predicted_ids={d["game_id"] for d,_ in preds}|set(shadow_targets(root,at.isoformat()))
+    from unscored_live import targets as unscored_targets
+    predicted_ids={d["game_id"] for d,_ in preds}|set(shadow_targets(root,at.isoformat()))|set(unscored_targets(root,at.isoformat()))
     # A reported final is not a verified result. Retain missing-result games for bounded retries.
     for file in sorted((root/"schedules").glob("????-??-??.json")):
         if not (today-timedelta(days=3)).isoformat() <= file.stem <= today.isoformat():

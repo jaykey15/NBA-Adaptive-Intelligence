@@ -113,6 +113,9 @@ def main():
     from shadow_feedback import shadow_targets
     for gid,teams in shadow_targets(PROJECT,now()).items():
         games.setdefault(gid,teams)
+    from unscored_live import targets as unscored_targets
+    for gid,teams in unscored_targets(PROJECT,now()).items():
+        games.setdefault(gid,teams)
     for gid,(h,v) in sorted(games.items()):
         if gid in ledger.rows["result"]:continue
         try:

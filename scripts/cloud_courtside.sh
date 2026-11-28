@@ -21,6 +21,8 @@ finish_archive() {
 python scripts/archive_result_recovery.py --apply
 # Cheap read-only shadow comparison; no new polling or LLM calls.
 python scripts/v202p0_shadow_review.py || echo 'Shadow review blocked; formal archive unaffected' >&2
+# Separate descriptive comparisons; no additional network/model calls.
+python scripts/unscored_live.py || echo '::warning::Unscored comparison failed; formal archive unaffected' >&2
 python scripts/nba.py check
 python scripts/check_courtside.py
 git add -A -- .
