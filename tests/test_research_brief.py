@@ -1,7 +1,9 @@
-import unittest,sys
+import unittest,sys,subprocess,os,tempfile,copy
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from research_brief import anchors,freshness,make_brief,validate,MODULES
+from research_brief import anchors,freshness,make_brief,validate,MODULES,brief_matches,build_index
+from records import encode,read
+from warehouse import digest
 AT="2026-11-25T03:00:00Z"
 def fixture():
     side=lambda t:{"team":t,"windows":{"season":{"games":4,"net_rating_est":2,"last_date":"2026-11-23"}},"official_season_advanced":{"off_rating":110,"def_rating":108,"net_rating":2,"pace":99,"gp":4}}
@@ -24,3 +26,38 @@ class BriefTest(unittest.TestCase):
         p=fixture();b=make_brief(p,"x")
         self.assertEqual(b["key_differences"]["net_rating_windows"][0]["home_minus_away"],0)
         self.assertEqual(b["required_anchors"]["injury_history"],{})
+
+    def test_equal_fga_order_stable_and_legacy_bytes_preserved(self):
+        p=fixture()
+        p["scheduled_tipoff_utc"]="2026-11-26T03:00:00Z"
+        def zone(n):
+            return {"fga":n,"fg_pct":0.5,"frequency":0.3}
+        for side in ("home","away"):
+            p[side]["shot_zone_profile"]={"data":{d:{"zones":{"two_0_to_lt4ft":zone(416),"two_4_to_lt14ft":zone(416),"noncorner_three":zone(414)}} for d in ("offense","defense")}}
+        raw=encode(p);sha=digest(raw);expected=make_brief(p,sha)
+        self.assertEqual([r["zone"] for r in expected["key_differences"]["shot_zone_matchups"]["BOS"]],["two_4_to_lt14ft","two_0_to_lt4ft","noncorner_three"])
+        code="import sys,json; sys.path.insert(0, 'scripts'); from research_brief import make_brief; from records import encode; sys.stdout.buffer.write(encode(make_brief(json.load(sys.stdin),sys.argv[1])))"
+        for seed in ("1","2","3","42"):
+            result=subprocess.run([sys.executable,"-c",code,sha],input=raw,stdout=subprocess.PIPE,check=True,env=dict(os.environ,PYTHONHASHSEED=seed),cwd=Path(__file__).resolve().parents[1])
+            self.assertEqual(result.stdout,encode(expected))
+        legacy=copy.deepcopy(expected)
+        rows=legacy["key_differences"]["shot_zone_matchups"]["BOS"]
+        rows[0],rows[1]=rows[1],rows[0]
+        self.assertTrue(brief_matches(legacy,expected))
+        bad=copy.deepcopy(legacy);bad["key_differences"]["shot_zone_matchups"]["BOS"][0]["attack_fg_pct"]=0.9
+        self.assertFalse(brief_matches(bad,expected))
+        bad=copy.deepcopy(legacy);bad["key_differences"]["shot_zone_matchups"]["BOS"].reverse()
+        self.assertFalse(brief_matches(bad,expected))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            packet=root/"match_packets/g"/(sha+".json")
+            packet.parent.mkdir(parents=True);packet.write_bytes(raw)
+            b=root/"research_briefs/g"/(sha+".json")
+            b.parent.mkdir(parents=True);b.write_bytes(encode(legacy))
+            idx=root/"warehouse/index.json";idx.parent.mkdir()
+            idx.write_bytes(encode({"generated_at_utc":AT,"packets":{"g":{"path":packet.relative_to(root).as_posix(),"sha256":sha}}}))
+            result=build_index(root,AT)
+            self.assertEqual(b.read_bytes(),encode(legacy))
+            self.assertEqual(result["games"]["g"]["sha256"],digest(encode(legacy)))
+            b.write_bytes(encode(bad))
+            with self.assertRaises(ValueError):build_index(root,AT)

@@ -90,7 +90,7 @@ def differences(packet):
     for attacking,defending in ((h,a),(a,h)):
         x=attacking.get("shot_zone_profile",{}).get("data",{}).get("offense",{}).get("zones",{})
         y=defending.get("shot_zone_profile",{}).get("data",{}).get("defense",{}).get("zones",{})
-        shots[attacking["team"]]=[{"zone":k,"attack_fga":x[k]["fga"],"attack_frequency":x[k]["frequency"],"attack_fg_pct":x[k]["fg_pct"],"defense_allowed_fga":y[k]["fga"],"defense_allowed_fg_pct":y[k]["fg_pct"]} for k in sorted(x.keys()&y.keys(),key=lambda k:-x[k]["fga"])[:5]]
+        shots[attacking["team"]]=[{"zone":k,"attack_fga":x[k]["fga"],"attack_frequency":x[k]["frequency"],"attack_fg_pct":x[k]["fg_pct"],"defense_allowed_fga":y[k]["fga"],"defense_allowed_fg_pct":y[k]["fg_pct"]} for k in sorted(x.keys()&y.keys(),key=lambda k:(x[k]["fga"],k),reverse=True)[:5]]
     return {"net_rating_windows":windows,"four_factor_gaps":factors,"shot_zone_matchups":shots,
             "note":"Descriptive gaps, not effect sizes or prediction weights. Rank only within comparable metric family; no cross-family importance score. Player play types are not team PPP."}
 
@@ -102,6 +102,26 @@ def make_brief(packet,sha):
       "required_anchors":anchors(packet),"key_differences":differences(packet),
       "media_search_plan":["Both teams: latest pregame coach availability and team announcements","Previous game postgame coach/player interviews, practice and shootaround","Independent beat reporting; distinguish direct quote vs reporter account; use original date/time and speaker","Check again near tip; archive postgame evidence and test actual execution"],
       "note":"Read the full packet as well as these anchors. The anchors prove numerical correspondence, not complete semantic reasoning."}
+
+def brief_matches(actual,expected):
+    """Legacy briefs may differ solely in the ordering of equal-FGA shot zones.
+    Preserve their immutable bytes; reject changed values, missing rows, and
+    ordering that changes the primary (descending FGA) ranking.
+    """
+    if actual==expected:return True
+    from copy import deepcopy
+    try:
+        def canonical(brief):
+            b=deepcopy(brief)
+            for rows in b["key_differences"]["shot_zone_matchups"].values():
+                if any(a["attack_fga"]<z["attack_fga"] for a,z in zip(rows,rows[1:])):
+                    return None
+                rows.sort(key=lambda r:(r["attack_fga"],r["zone"]),reverse=True)
+            return b
+        a=canonical(actual)
+        return a is not None and a==canonical(expected)
+    except (KeyError,TypeError,AttributeError,ValueError):
+        return False
 
 def freshness(packet,at,max_age=36):
     times=[utc(packet["generated_at_utc"])]+[utc(s["retrieved_at_utc"]) for s in packet["sources"].values()]
@@ -121,7 +141,12 @@ def build_index(root=PROJECT,at=None):
         if utc(packet["scheduled_tipoff_utc"])<=utc(at):continue
         brief=make_brief(packet,p.stem)
         path=root/"research_briefs"/gid/(p.stem+".json")
-        save_once(path,brief)
+        if path.exists():
+            existing=read(path)
+            require(brief_matches(existing,brief),"Immutable warehouse conflict: "+str(path))
+            brief=existing
+        else:
+            save_once(path,brief)
         out[gid]={"path":path.relative_to(root).as_posix(),"sha256":digest(path.read_bytes()),"packet":item,"freshness":freshness(packet,at),
                   "module_count":len(MODULES),"populated_modules":sum(bool(v) for v in brief["required_anchors"].values()),
                   "full_packet_status":full_packet_status(packet,at)}
@@ -162,7 +187,7 @@ def gate(root,d):
     expected=root/"research_briefs"/d["game_id"]/(p.stem+".json")
     require(refs["BRIEF"]["url"]==ROOT_URL+expected.relative_to(root).as_posix() and "data_utilization" in refs["BRIEF"]["covers"],"Brief source mismatch")
     brief=read(expected);packet=read(p)
-    require(brief==make_brief(packet,p.stem),"Brief differs from packet")
+    require(brief_matches(brief,make_brief(packet,p.stem)),"Brief differs from packet")
     require(utc(packet["generated_at_utc"])<=utc(refs["BRIEF"]["retrieved_at_utc"])<=utc(d["data_cutoff_utc"]),"Brief evidence time invalid")
     require(full_packet_status(packet,d["data_cutoff_utc"])=="within_age_limit","Full statistical packet required; stale, incomplete or degraded research not authorized")
     validate(d,packet,brief)
