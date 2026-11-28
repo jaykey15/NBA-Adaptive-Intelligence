@@ -1,0 +1,261 @@
+{
+  "version": "1.0",
+  "phase": "pregame",
+  "game_id": "0022600297",
+  "record_id": "0022600297-v202-initial",
+  "teams": [
+    "WAS",
+    "ORL"
+  ],
+  "checked_at_utc": "2026-11-28T20:15:04.282345Z",
+  "stages": {
+    "01_data_audit": {
+      "status": "completed",
+      "finding": "Both official schedules agree on terms of the fixture and the packet's latest game date, Nov 24. The validated partial package has seven of nine populated modules.",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/data_utilization/source_freshness",
+          "source_ids": [
+            "PACKET",
+            "BRIEF",
+            "WASR",
+            "ORLR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "02_team_strength": {
+      "status": "completed",
+      "finding": "WAS home −4.27 per 100, ORL away −1.98. Last-10 and last-5 comparisons differ; windows overlap.",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/team_strength",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "03_player_lineup": {
+      "status": "completed",
+      "finding": "Black is questionable and Banchero out. Both 240-minute allocations and a concrete Black-out scenario are stated; roster affiliations verified both teams.",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/personnel",
+          "source_ids": [
+            "INJ",
+            "PACKET",
+            "WASR",
+            "ORLR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "04_tactical_matchup": {
+      "status": "completed",
+      "finding": "WAS roll/paint pressure and ORL weak-side spacing plus offensive glass are competing possession paths. Eleven playtype buckets missing; no invented possession efficiencies.",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/tactics",
+          "source_ids": [
+            "PACKET",
+            "ORLM",
+            "WASM"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "05_schedule_context": {
+      "status": "completed",
+      "finding": "No present B2B. Both Nov 24 results and latest games verified on official roster schedules; Orlando travels and plays at Detroit the next day.",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/schedule",
+          "source_ids": [
+            "NBA",
+            "WASR",
+            "ORLR",
+            "CTX"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "06_media_intelligence": {
+      "status": "evidence_insufficient",
+      "finding": "Both teams' four phases were checked. Direct Sweeney/Porter and Keefe/George attributed material read; Washington same-day coach/player statement not located.",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/media_intelligence/teams/1/phase_checks/2/status",
+          "source_ids": [
+            "NBA",
+            "ORLM",
+            "WASM"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "ORL",
+          "query_or_page": "https://www.nba.com/magic/news/turnovers-poor-shooting-trouble-orlando-magic-in-nba-cup-loss-to-detroit-pistons-20261124",
+          "checked_at_utc": "2026-11-28T20:13:45.197Z",
+          "outcome": "found",
+          "detail": "content_status=statement_read; Sweeney statement read within Detroit postgame article."
+        },
+        {
+          "team": "ORL",
+          "query_or_page": "https://www.nba.com/magic/news/orlando-magic-washington-wizards-game-preview-injury-report-20261128",
+          "checked_at_utc": "2026-11-28T20:13:45.197Z",
+          "outcome": "found",
+          "detail": "content_status=statement_read; Sweeney remarks and Friday transition practice reported together in official written preview."
+        },
+        {
+          "team": "ORL",
+          "query_or_page": "https://www.nba.com/magic/news/orlando-magic-washington-wizards-game-preview-injury-report-20261128",
+          "checked_at_utc": "2026-11-28T20:13:45.197Z",
+          "outcome": "found",
+          "detail": "content_status=statement_read; game-day preview preserves Sweeney's rematch and matchup remarks."
+        },
+        {
+          "team": "ORL",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-28_02_30PM.pdf",
+          "checked_at_utc": "2026-11-28T20:13:45.197Z",
+          "outcome": "found",
+          "detail": "2:30 PM official injury listing matches current fixture."
+        },
+        {
+          "team": "WAS",
+          "query_or_page": "https://www.nba.com/game/orl-vs-was-0022600297",
+          "checked_at_utc": "2026-11-28T20:13:45.197Z",
+          "outcome": "found",
+          "detail": "content_status=statement_read; attributed Keefe reaction to Boston game read in FLM preview."
+        },
+        {
+          "team": "WAS",
+          "query_or_page": "https://www.bulletsforever.com/washington-wizards-news/74378/wizards-practice-notes-kyshawn-george-brian-keefe-discuss-growth-amid-7-12-start",
+          "checked_at_utc": "2026-11-28T20:13:45.197Z",
+          "outcome": "found",
+          "detail": "content_status=statement_read; Friday practice statements from Keefe and George verified."
+        },
+        {
+          "team": "WAS",
+          "query_or_page": "Washington Wizards November 28 2026 same-day coach player Orlando pregame",
+          "checked_at_utc": "2026-11-28T20:13:45.197Z",
+          "outcome": "searched_no_relevant",
+          "detail": "No same-day Washington coach/player statement with directly accessible content, precise time and this matchup found."
+        },
+        {
+          "team": "WAS",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-28_02_30PM.pdf",
+          "checked_at_utc": "2026-11-28T20:13:45.197Z",
+          "outcome": "found",
+          "detail": "Current game injury status checked."
+        }
+      ]
+    },
+    "07_probability_model": {
+      "status": "completed",
+      "finding": "Venue midpoint favors ORL 113–111 before +4 signed WAS matchup heuristic. Final 112–110 and +2, total 222, home 56.2%. No same-input independently frozen comparator found.",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/margin_accounting/final_margin",
+          "source_ids": [
+            "PACKET",
+            "BRIEF",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "08_blowout_analysis": {
+      "status": "completed",
+      "finding": "Scenarios include Washington paint and live-ball turnover separation, normal close play, and Orlando clean stagger/glass reversal. Eligible sample too sparse for tails.",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/blowout_analysis/scenarios/expanded/conditions",
+          "source_ids": [
+            "PACKET",
+            "INJ",
+            "ORLP"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "09_adversarial_review": {
+      "status": "completed",
+      "finding": "Orlando's superior road/last-10 figures and WAS's opponent-glass exposure can undo the favorite. 22/39 WAS threes last meeting is a regression risk.",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/counterargument",
+          "source_ids": [
+            "PACKET",
+            "ORLM",
+            "CTX"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "10_final_synthesis": {
+      "status": "completed",
+      "finding": "Center 112–110 and four quarter centers sum consistently; known roster affiliations, absent independent baseline and quote issues are disclosed.",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/projected_home_score",
+          "source_ids": [
+            "PACKET",
+            "BRIEF",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "knowledge_reuse": {
+      "status": "completed",
+      "finding": "ORL Detroit turnover observation 0022600052 reused for Q2 risk; WAS 0022600053 Young/Dybantsa role hypothesis kept unsettled, both linked in same-game context.",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/items/18/finding",
+          "source_ids": [
+            "CTX"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "WAS",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/automation/matchups/0022600297.json",
+          "checked_at_utc": "2026-11-28T20:15:04.282345Z",
+          "outcome": "found",
+          "detail": "Checked was-20261125-initiation-role-observation and 0022600053 context."
+        },
+        {
+          "team": "ORL",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/automation/matchups/0022600297.json",
+          "checked_at_utc": "2026-11-28T20:15:04.282345Z",
+          "outcome": "found",
+          "detail": "Checked orl-20261125-turnover-second-quarter-observation and 0022600052 context."
+        }
+      ]
+    }
+  }
+}
