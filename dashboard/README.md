@@ -25,11 +25,11 @@
 | BKN @ TOR | 08:30 | — | — | 124–100 | Final | — | no_pregame_record |
 | ATL @ BOS | 09:00 | — | — | 86–87 | Final | — | no_pregame_record |
 | MEM @ MIN | 09:30 | — | — | 109–114 | Final | — | no_pregame_record |
-| DAL @ PHX | 10:00 | — | — | 95–78 | END Q3 | — | awaiting_final |
-| LAL @ SAS | 10:30 | — | — | 38–54 | Q3 12:00 | — | awaiting_final |
-| DEN @ UTA | 10:30 | — | — | 66–64 | Q3 8:18 | — | awaiting_final |
-| NOP @ LAC | 10:30 | — | — | 52–56 | Q3 10:52 | — | awaiting_final |
-| GSW @ POR | 10:30 | — | — | 67–44 | Half | — | awaiting_final |
+| DAL @ PHX | 10:00 | — | — | 100–89 | Q4 7:17 | — | awaiting_final |
+| LAL @ SAS | 10:30 | — | — | 50–61 | Q3 9:11 | — | awaiting_final |
+| DEN @ UTA | 10:30 | — | — | 78–72 | Q3 3:39 | — | awaiting_final |
+| NOP @ LAC | 10:30 | — | — | 65–68 | Q3 5:23 | — | awaiting_final |
+| GSW @ POR | 10:30 | — | — | 73–55 | Q3 8:17 | — | awaiting_final |
 
 ## 2026-11-29 · 北京时间
 
