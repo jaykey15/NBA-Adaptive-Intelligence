@@ -299,7 +299,7 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
     for day,b in books.items():
         if "source_url" not in b: continue
         path=root/"jobs"/(day+".json")
-        queue=jobs(b["games"],at,preds,ledger.rows["review"],finals,existing(path,{}),notices,verified_finals=set(ledger.rows["result"]))
+        queue=jobs(b["games"],at,preds,ledger.rows["review"],finals,existing(path,{}),notices,verified_finals=set(ledger.rows["result"]),verified_results=ledger.rows["result"])
         save(path,queue)
     from api_research import service
     outcomes=service(root,ledger,books,cfg,feed) if cfg.get("enable_paid_api",False) else []
@@ -309,7 +309,7 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
             if "source_url" not in b: continue
             path=root/"jobs"/(day+".json")
             save(path,jobs(b["games"],instant(STAMP()),list(ledger.rows["prediction"].values()),ledger.rows["review"],
-                           finals,existing(path,{}),decisions(root),verified_finals=set(ledger.rows["result"])))
+                           finals,existing(path,{}),decisions(root),verified_finals=set(ledger.rows["result"]),verified_results=ledger.rows["result"]))
     from court_report import publish
     publish(root,books,ledger,latest,fcs+newfc)
     run={"api_outcomes":outcomes,"checked_at_utc":STAMP(),"run_id":os.getenv("GITHUB_RUN_ID"),"games_by_date":{k:len(v["games"]) if "source_url" in v else None for k,v in books.items()},

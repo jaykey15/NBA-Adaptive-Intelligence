@@ -41,10 +41,32 @@ class CoverageTests(unittest.TestCase):
         c=for_teams(out,["NYK"]);self.assertEqual(len(c),1);self.assertEqual(len(c[0]["other_reviewed_versions"]),1)
     def test_postgame_does_not_require_current_schedule(self):
         with tempfile.TemporaryDirectory() as td:
-            p=pred("G","p");r={"game_id":"G","home_team":"NYK","away_team":"MIA","actual_tipoff_utc":"2026-11-27T23:20:00Z"}
+            p=pred("G","p");r={"game_id":"G","home_team":"NYK","away_team":"MIA","actual_tipoff_utc":"2026-11-27T23:20:00Z","final_at_utc":"2026-11-28T01:00:00Z"}
             led=ledger({"p":(p,"2026-11-27T22:40:00Z")},{"G":(r,"2026-11-28T02:00:00Z")})
             a=select(Path(td),led,[],"2026-11-28T03:00:00Z",{"dispatched":{}},{})
             self.assertEqual(a["batch"][0]["review_prediction_ids"],["p"])
+
+    def test_postgame_media_delay_and_late_receipt(self):
+        from reliability import build
+        from slate import jobs
+        from providers import instant
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);p=pred("G","p")
+            r={"game_id":"G","home_team":"NYK","away_team":"MIA","actual_tipoff_utc":"2026-11-27T23:20:00Z","final_at_utc":"2026-11-28T01:00:00Z","final_time_bounds":{"upper_utc":"2026-11-28T01:05:00Z"}}
+            result={"G":(r,"2026-11-28T01:10:00Z")}
+            led=ledger({"p":(p,"2026-11-27T22:40:00Z")},result)
+            early="2026-11-28T03:04:59Z";due="2026-11-28T03:05:00Z"
+            a=select(root,led,[],early,{"dispatched":{}},{})
+            self.assertFalse(a["batch"])
+            self.assertEqual(a["reconciliation"]["phases"]["G:postgame"]["status"],"waiting_media")
+            self.assertEqual(build(root,led,{},early)["tasks"]["p-review"]["state"],"waiting_media")
+            g=dict(game("G","2026-11-27T23:20:00Z"),status_code=3,status_text="Final")
+            self.assertEqual(jobs({"G":g},instant(early),list(led.rows["prediction"].values()),{},{"G"},{},{},verified_finals={"G"},verified_results=result)["G-review"]["state"],"waiting_media")
+            b=select(root,led,[],due,a,{})
+            self.assertEqual(b["batch"][0]["phase"],"postgame")
+            self.assertEqual(build(root,led,{},due)["tasks"]["p-review"]["state"],"due")
+            late=ledger({"p":(p,"2026-11-27T22:40:00Z")},{"G":(r,"2026-11-28T04:00:00Z")})
+            self.assertEqual(select(root,late,[],"2026-11-28T04:00:00Z",{"dispatched":{}},{})["batch"][0]["phase"],"postgame")
 
     def test_dense_seven_games_and_partial_completion_retry(self):
         with tempfile.TemporaryDirectory() as td:
@@ -102,7 +124,7 @@ class CoverageTests(unittest.TestCase):
 
     def test_review_priority_and_retry(self):
         with tempfile.TemporaryDirectory() as td:
-            root=Path(td);p=pred("G","p");r={"game_id":"G","home_team":"NYK","away_team":"MIA","actual_tipoff_utc":"2026-11-27T20:00:00Z"}
+            root=Path(td);p=pred("G","p");r={"game_id":"G","home_team":"NYK","away_team":"MIA","actual_tipoff_utc":"2026-11-27T20:00:00Z","final_at_utc":"2026-11-27T21:00:00Z"}
             led=ledger({"p":(p,"2026-11-27T19:40:00Z")},{"G":(r,"2026-11-27T22:00:00Z")})
             b=book(*(game(str(i),"2026-11-28T00:40:00Z") for i in range(4)))
             a=select(root,led,[b],AT,{"dispatched":{}},{})
