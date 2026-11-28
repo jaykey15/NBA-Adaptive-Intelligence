@@ -8,6 +8,14 @@ from pathlib import Path
 from records import read,encode,utc,now
 from providers import instant
 
+# Delay only deep AI review, never verified result admission or arithmetic.
+POSTGAME_MEDIA_WAIT_MINUTES=120
+
+def review_due_at(result,receipt):
+    """Verified final upper bound, or receipt as conservative legacy fallback."""
+    anchor=(result.get("final_time_bounds") or {}).get("upper_utc") or result.get("final_at_utc") or receipt
+    return utc(anchor)+timedelta(minutes=POSTGAME_MEDIA_WAIT_MINUTES)
+
 def classify(error):
     e=str(error or "").lower()
     if any(x in e for x in ("missed tipoff","already completed","observed actual start","frozen id conflict","inactive version")):return "terminal"
@@ -62,7 +70,8 @@ def build(root,ledger,books,at):
             if x["game_id"]!=gid or x.get("research",{}).get("variant","production")!="production" or utc(s)>=utc(r["actual_tipoff_utc"]):continue
             if pid in ledger.rows["review"]:continue
             key=pid+"-review";pending=[n for n,z in rec.items() if z["kind"]=="review" and z["id"]==pid and z["state"]=="pending"];claim=lease(root,key,at)
-            tasks[key]={"type":"review","game_id":gid,"prediction_id":pid,"priority":1,"state":"pending_import" if pending else "claimed" if claim else "due","claim":claim,"pending_requests":pending,"result_receipt_utc":stamp,"age_hours":round((t-utc(stamp)).total_seconds()/3600,3),"overdue":t-utc(stamp)>timedelta(hours=24)}
+            due=review_due_at(r,stamp)
+            tasks[key]={"type":"review","game_id":gid,"prediction_id":pid,"priority":1,"state":"pending_import" if pending else "claimed" if claim else "waiting_media" if t<due else "due","review_not_before_utc":due.isoformat().replace("+00:00","Z"),"claim":claim,"pending_requests":pending,"result_receipt_utc":stamp,"age_hours":round((t-utc(stamp)).total_seconds()/3600,3),"overdue":t-utc(stamp)>timedelta(hours=24)}
     health_path=root/"reports/automation/latest.json";health=read(health_path) if health_path.exists() else {}
     heartbeat=health.get("checked_at_utc");age=(t-utc(heartbeat)).total_seconds() if heartbeat else None
     return {"version":"1.6.2","generated_at_utc":at,"heartbeat_utc":heartbeat,"heartbeat_age_seconds":age,"heartbeat_status":"unknown" if age is None else "stale" if age>3600 else "fresh","daily_unique_game_coverage":daily,"tasks":dict(sorted(tasks.items(),key=lambda x:(x[1]["priority"],x[1].get("deadline_utc",x[1].get("result_receipt_utc","")),x[0]))),"inbox":rec,"retryable_imports":[n for n,z in rec.items() if z["state"]=="failed" and z["classification"]=="retryable" and z["attempt_count"]<3],"summary":{"due":sum(x["state"]=="due" for x in tasks.values()),"pending_import":sum(x["state"]=="pending_import" for x in tasks.values()),"claimed":sum(x["state"]=="claimed" for x in tasks.values()),"reviews_overdue":sum(x.get("overdue",False) for x in tasks.values()),"failed_request_classes":dict(Counter(x["classification"] for x in rec.values() if x["state"]=="failed"))},"limitations":["Rolling schedule only for daily coverage; all admitted results considered for review regardless of age.","Current real UTC and official schedule must be rechecked before any external executor claims or freezes.","A CAS lease is advisory coordination, not permission to backdate or bypass validation."]}

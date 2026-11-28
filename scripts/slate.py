@@ -75,7 +75,7 @@ def reconcile(previous, games, all_games):
     return output
 
 
-def jobs(games, at, predictions, reviews, finals, prior, statements, verified_finals=None):
+def jobs(games, at, predictions, reviews, finals, prior, statements, verified_finals=None, verified_results=None):
     # Explicit set in production; legacy callers may pass verified finals as finals.
     verified_finals = finals if verified_finals is None else verified_finals
     tasks = {}
@@ -101,6 +101,11 @@ def jobs(games, at, predictions, reviews, finals, prior, statements, verified_fi
                     state,reason="awaiting_verified_result","Final reported; official result not yet admitted"
                 elif ended:
                     state="complete" if all(d["prediction_id"] in reviews for d,_ in frozen) else "due"
+                    if verified_results and gid in verified_results:
+                        from reliability import review_due_at
+                        r,receipt=verified_results[gid];due=review_due_at(r,receipt)
+                        if state=="due" and at<due:
+                            state,reason="waiting_media","Deep review due 120 minutes after verified final"
                 else:
                     state="awaiting_final"
             elif any((phase=="initial" or due is None or t>=due) and (not end or t<tip-timedelta(minutes=end)) for _,t in frozen):

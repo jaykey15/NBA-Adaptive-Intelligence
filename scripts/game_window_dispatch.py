@@ -6,7 +6,7 @@ from datetime import timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from records import PROJECT,Ledger,read,now,encode,utc,require
-from reliability import lease,receipt_state
+from reliability import lease,receipt_state,review_due_at
 from providers import instant
 
 # Operational limits, not forecast parameters. A second delivery is the only retry.
@@ -183,10 +183,13 @@ def select(root,ledger,books,at,previous,requests=None):
             continue
         if missing and (pending(gid,"review",missing) or any(lease(root,pid+"-review",at) for pid in missing)):
             state(gid,"postgame","pending_or_claimed");continue
+        due=review_due_at(result,stamp)
+        if t<due:
+            state(gid,"postgame","waiting_media",review_not_before_utc=due.isoformat().replace("+00:00","Z"));continue
         if busy and t-utc(stamp)<timedelta(hours=18):
             state(gid,"postgame","deferred_for_pregame");continue
         tip=eligible[0][0]["scheduled_tipoff_utc"] if eligible else result["actual_tipoff_utc"]
-        add(gid,"postgame",tip,home_team=result["home_team"],away_team=result["away_team"],review_prediction_ids=missing,shadow_feedback_stages=ready if shadow_needed else [],result_receipt_utc=stamp)
+        add(gid,"postgame",tip,home_team=result["home_team"],away_team=result["away_team"],review_prediction_ids=missing,shadow_feedback_stages=ready if shadow_needed else [],result_receipt_utc=stamp,review_not_before_utc=due.isoformat().replace("+00:00","Z"))
     batch.sort(key=lambda a:({"pregame":0,"pretip":1,"postgame":2}[a["phase"]],a["scheduled_tipoff_utc"],a["game_id"]))
     for x in batch:
         key=x["dispatch_key"];prior=sent.get(key,{})
