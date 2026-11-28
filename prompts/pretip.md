@@ -11,3 +11,5 @@ Media follow-up: apply stage 06 targeted team source registry and interview cont
 
 ### 双平台临场公开网页核验
 现有 T-25 任务中按 evidence_lifecycle.md 的 web-first 规则分别核验两平台页面状态与可见价格；与本场此前有效记录作同口径描述性比较。不重复生成预测，仅价格变化不构成正式概率修订理由。实际时间超窗或开球后不得记为赛前；不新增轮询。
+
+执行回执：遵循 evidence_lifecycle.md 的执行证据闭环及 docs/execution-quality.md。本阶段研究完成前核对真实取证、逐项分析与遗漏，及时提交既有合格正式记录，追加相应独立回执并读回；未执行不得写成证据不足。现有准入、模型、复盘时间窗不变。

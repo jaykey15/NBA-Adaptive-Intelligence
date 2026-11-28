@@ -205,7 +205,13 @@ def build_handoff(root,books,ledger,observations,forecasts,at):
     for gid,c in contexts.items():
         c["review_learning_cases"]=for_teams(learning,c["teams"],gid,at=at)
         c["quantitative_shadow_prior_feedback"]=[x for x in c["quantitative_shadow_prior_feedback"] if recent(x["result_receipt_utc"],at,RECENT_CASE_DAYS)][:3]
-    return {"generated_at_utc":at,"mode":"external_ai_plus_free_deterministic_tools","quantitative_shadow":shadow,"learning_coverage":bounded_case_index(learning,at),
+    from execution_quality import build as build_execution_quality
+    try:
+        execution=build_execution_quality(root,ledger,books,observations,at)
+    except (ValueError,TypeError,KeyError,AttributeError,OSError,IndexError) as exc:
+        # A quality-report fault is visible, but must not block data capture or valid admission.
+        execution={"status":"audit_error","error":str(exc),"note":"Execution quality unknown; repair audit, not forecast gate."}
+    return {"generated_at_utc":at,"execution_quality":execution,"mode":"external_ai_plus_free_deterministic_tools","quantitative_shadow":shadow,"learning_coverage":bounded_case_index(learning,at),
             "predictive_progress":predictive_progress(learning,audits,shadow,books,at),
             "daily_coverage":days,"tasks":tasks,"pregame_contexts":contexts,"postgame_numeric_audits":audits,
             "limitations":["No paid API calls; external ChatGPT performs deep research.",
