@@ -1,0 +1,257 @@
+{
+  "version": "1.0",
+  "phase": "pregame",
+  "game_id": "0022600298",
+  "record_id": "0022600298-v202-initial",
+  "teams": [
+    "CHA",
+    "BKN"
+  ],
+  "checked_at_utc": "2026-11-28T22:39:23.328454Z",
+  "stages": {
+    "01_data_audit": {
+      "status": "completed",
+      "finding": "核对两队真实最近比赛，黄蜂11月25日、篮网11月27日；包内统计截至同日，七类有锚点。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/data_utilization/source_freshness",
+          "source_ids": [
+            "PACKET",
+            "BRIEF",
+            "CHAR",
+            "BKNR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "02_team_strength": {
+      "status": "completed",
+      "finding": "篮网近10场与黄蜂净效率几乎相同，但黄蜂近5更好；客场与主场口径另对账。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/team_strength",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "03_player_lineup": {
+      "status": "completed",
+      "finding": "逐一核对官方名册和5:15伤停；双方估计240分钟，列布朗减少分钟的明细。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/personnel",
+          "source_ids": [
+            "INJ",
+            "CHAR",
+            "BKNR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "04_tactical_matchup": {
+      "status": "completed",
+      "finding": "以里德外弹后的二次进攻对照兰德尔错位和波特接球三分；无球队战术PPP，保留竞争性解释。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/tactics",
+          "source_ids": [
+            "PACKET",
+            "CHAP",
+            "NETS"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "05_schedule_context": {
+      "status": "completed",
+      "finding": "追到多伦多至夏洛特的客场背靠背与兰德尔上场分钟；黄蜂连续主场。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/schedule",
+          "source_ids": [
+            "BKNR",
+            "CHAR",
+            "BKNBOX"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "06_media_intelligence": {
+      "status": "evidence_insufficient",
+      "finding": "两队均执行四类及四时段核查，黄蜂李赛后原话可查，若干当日采访及篮网直接发言缺失。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/media_intelligence/teams/0/phase_checks/0/detail",
+          "source_ids": [
+            "CHAP",
+            "NETS",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "CHA",
+          "query_or_page": "https://www.nba.com/hornets/news/bulls-squeeze-by-hornets-in-back-and-forth-pre-thanksgiving-battle",
+          "checked_at_utc": "2026-11-28T22:39:23.328454Z",
+          "outcome": "found",
+          "detail": "content_status=statement_read; 李赛后提及末节防守和卡位。"
+        },
+        {
+          "team": "CHA",
+          "query_or_page": "Charlotte Hornets practice November 27 2026 Charles Lee Brooklyn",
+          "checked_at_utc": "2026-11-28T22:39:23.328454Z",
+          "outcome": "searched_no_relevant",
+          "detail": "未定位实际训练讲话。"
+        },
+        {
+          "team": "CHA",
+          "query_or_page": "Charlotte Hornets November 28 2026 Nets pregame coach player interview",
+          "checked_at_utc": "2026-11-28T22:39:23.328454Z",
+          "outcome": "searched_no_relevant",
+          "detail": "未确认当日赛前教练球员原话。"
+        },
+        {
+          "team": "CHA",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-28_05_15PM.pdf",
+          "checked_at_utc": "2026-11-28T22:39:23.328454Z",
+          "outcome": "found",
+          "detail": "5:15 PM正式伤停已核实。"
+        },
+        {
+          "team": "BKN",
+          "query_or_page": "https://www.netsdaily.com/nets-scores-results/116752/nets-raptors-third-quarter-collapse-124-100-loss",
+          "checked_at_utc": "2026-11-28T22:39:23.328454Z",
+          "outcome": "searched_no_relevant",
+          "detail": "已读比赛赛报但未定位直接教练球员原话。"
+        },
+        {
+          "team": "BKN",
+          "query_or_page": "Brooklyn Nets November 28 2026 Charlotte shootaround Jordi Fernandez",
+          "checked_at_utc": "2026-11-28T22:39:23.328454Z",
+          "outcome": "searched_no_relevant",
+          "detail": "背靠背未检索到可核对的真实以赛前训练为题材的讲话。"
+        },
+        {
+          "team": "BKN",
+          "query_or_page": "https://www.netsdaily.com/nets-game-previews/116745/nets-vs-hornets-preview-brooklyn-charlotte",
+          "checked_at_utc": "2026-11-28T22:39:23.328454Z",
+          "outcome": "searched_no_relevant",
+          "detail": "已查随队记者报道，其内容未给到直接教练或球员发言。"
+        },
+        {
+          "team": "BKN",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-28_05_15PM.pdf",
+          "checked_at_utc": "2026-11-28T22:39:23.328454Z",
+          "outcome": "found",
+          "detail": "5:15 PM正式伤停已核实。"
+        }
+      ]
+    },
+    "07_probability_model": {
+      "status": "completed",
+      "finding": "已对账同包预览、+6场景调整、有符号主队分差+5和最终概率，预览未用于正式独立配对。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/margin_accounting/final_margin",
+          "source_ids": [
+            "QUANT",
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "08_blowout_analysis": {
+      "status": "completed",
+      "finding": "两队备选赢法与大胜路径，样本不足不填尾部概率。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/blowout_analysis/scenarios/expanded/conditions",
+          "source_ids": [
+            "PACKET",
+            "INJ",
+            "BKNP"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "09_adversarial_review": {
+      "status": "completed",
+      "finding": "篮网客场强于黄蜂主场，黄蜂非底角三分与持球深度薄弱，客队下半场恢复可推翻初判。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/counterargument",
+          "source_ids": [
+            "PACKET",
+            "NETS"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "10_final_synthesis": {
+      "status": "completed",
+      "finding": "110–105和215总分与四节加总对账，入库前执行结构与证据验证。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/projected_total",
+          "source_ids": [
+            "PACKET",
+            "QUANT"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "knowledge_reuse": {
+      "status": "evidence_insufficient",
+      "finding": "已在本场对阵上下文分别核查，无可回读的正式知识案例，近期表现由官方原始记录核验。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/items/16/finding",
+          "source_ids": [
+            "CTX"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "CHA",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/automation/matchups/0022600298.json",
+          "checked_at_utc": "2026-11-28T22:39:23.328454Z",
+          "outcome": "searched_no_relevant",
+          "detail": "CHA 本场资料组中无已入库相关知识与正式复盘。"
+        },
+        {
+          "team": "BKN",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/automation/matchups/0022600298.json",
+          "checked_at_utc": "2026-11-28T22:39:23.328454Z",
+          "outcome": "searched_no_relevant",
+          "detail": "BKN 本场资料组中无已入库相关知识与正式复盘。"
+        }
+      ]
+    }
+  }
+}
