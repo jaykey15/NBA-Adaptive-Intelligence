@@ -14,8 +14,9 @@ permissions:
   contents: write
   pull-requests: read
 concurrency:
-  group: research-archive-writer
+  group: nba-main-archive-writer-${{ github.ref_name }}
   cancel-in-progress: false
+  queue: max
 jobs:
   ingest:
     if: github.event.repository.private && github.ref_name == github.event.repository.default_branch
