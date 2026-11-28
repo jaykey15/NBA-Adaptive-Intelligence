@@ -102,3 +102,6 @@ V1.8.3 market comparison: read reports/market/prospective.json and config/market
 
 ### 双平台公开网页研究（独立描述性旁路）
 现有初版任务（事件调度目标 T-60）执行 evidence_lifecycle.md 的双平台公开网页研究；优先冻结正式客观预测，再在仍未开球且本次任务预算允许时读取两平台公开页，真实记录该时点，不强行标成精确 T-60。缺失不阻塞正式初版；禁止为取得价格延迟预测、修改正式概率或新增 API 前置条件。
+
+## 数据源阻塞时的单场网页降级研究（2026-11-28，优先于旧快照阻塞措辞）
+仅当当前主分支为该场生成并索引 `degraded_web_fallback` 且 coverage_status=`degraded_no_approved_external_data` 的真实不可变新包时，才使用此路径；不能重写旧快照时点或使用其过期统计。完整读取新 PACKET/BRIEF（空锚点按 unavailable，说明所有缺失）、核验真实当前比赛身份/开球/状态、双方当前官方伤病报告和名单、分别联网核查两队最新实力/战绩、近期表现、战术和媒体。source_references 对最新官方赛事页面使用 covers=game_identity、applies_to=game_id；对双方各自当时真实获取的官方或已交叉核实的实力来源分别使用 covers=team_strength_home 或 team_strength_away，applies_to=game_id 或对应球队；记录实际 UTC 检索时间、支持具体数据及统计窗口，来源必须在截止前且6小时内实际核验。伤病按原规则 verified 并引用双方当前官方报告，injury_status 不为 null；尚无确认首发明确 unknown，不将未列伤病等同健康。不下载或持久化未经授权的整库数据。高级数据缺失不能虚构，也不把降级当成完整研究数据。研究正文 team_strength 明示包哈希、degraded_no_approved_external_data、degraded_web_fallback，解释没有新鲜仓库统计，基于当前逐场公开证据的估计及限制。仍完整执行现有十阶段及其他所有门禁，输出真实数值、合理不确定性，单独按包状态评价。核心证据仍不足则明确阻塞，不造预测。新鲜数据正常可用时优先使用完整包。此降级路径只剔除过期数据，不放宽36小时统计时效、权限、身份、冻结、校准或计分规则。
