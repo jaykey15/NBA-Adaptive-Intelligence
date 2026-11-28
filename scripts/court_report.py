@@ -44,6 +44,9 @@ def publish(root,books,ledger,latest,forecasts):
     from livegame import rows
     from analytics import summarize
     from providers import STAMP
+    from live_readiness import readiness,current_checkpoint
+    report_at=STAMP()
+    cfg=existing(root/"config/operations.json",{"stale_seconds":300})
     obs={o["observation_id"]:o for o in rows(root/"live/observations")}
     alerts={}
     for e in rows(root/"live/events"):
@@ -54,7 +57,7 @@ def publish(root,books,ledger,latest,forecasts):
     pages=[]
     def display(value):
         return "—" if value is None else str(value).replace("|","／").replace("\n"," ")
-    md=["# NBA 比赛研究", "", "比分均按主队在前。时钟与比分对应最近一次采集。", "",
+    md=["# NBA 比赛研究", "", "比分均按主队在前。静态快照并非实时比分；读取时必须另行核验当前比赛钟与源端时间。", "",
         f"正式完赛样本 {performance['sample_games']} 场 · 胜负准确率 {display(performance['metrics']['accuracy']['value'])} · Brier {display(performance['metrics']['brier']['value'])}。",
         "", "[累计成绩](../reports/latest.md) · [赛中独立评价](../live/evaluation/latest.json) · [最新采集时间与异常](../reports/automation/latest.json)"]
 
@@ -68,6 +71,8 @@ def publish(root,books,ledger,latest,forecasts):
             d=max(ps,key=lambda item:instant(item[1]))[0] if ps else {}
             o=latest.get(gid,{})
             fc=next((f for f in reversed(forecasts) if f["game_id"]==gid),{})
+            gate=readiness(o,report_at,cfg["stale_seconds"])
+            same_checkpoint=current_checkpoint(o,fc,gate)
             forecasts_g=[f for f in forecasts if f["game_id"]==gid and f["deviations_from_pregame"]]
             first=next((f["data_cutoff_utc"] for f in forecasts_g if any(v.get("margin_delta",0)!=0 for v in f["deviations_from_pregame"])),None)
             players={}
@@ -86,15 +91,15 @@ def publish(root,books,ledger,latest,forecasts):
                             "status":o.get("status_text"),"score_home_away":[o.get("sides",{}).get(k,{}).get("score") for k in ("home","away")],
                             "period":o.get("period"),"clock":o.get("game_clock"),"retrieved":o.get("retrieved_at_utc"),
                             "event_lag_seconds_at_retrieval":o.get("lag_seconds"),"quality":o.get("data_quality"),
-                            "players":players,"alerts":alerts.get(gid,[])[-10:],"latest_live_forecast":fc or None,"first_observed_margin_difference":first})
-        info={"research_date":day,"coverage":"retained_stale" if b.get("coverage_stale") else ("published" if "source_url" in b else "unknown"),
+                            "players":players,"alerts":alerts.get(gid,[])[-10:],"latest_live_forecast":fc or None,"live_readiness_at_report":gate,"checkpoint_is_current_at_report":same_checkpoint,"first_observed_margin_difference":first})
+        info={"report_generated_at_utc":report_at,"research_date":day,"coverage":"retained_stale" if b.get("coverage_stale") else ("published" if "source_url" in b else "unknown"),
               "scheduled_count":len(summary) if "source_url" in b else None,
               "with_frozen_prediction":sum(bool(s["prediction_ids"]) for s in summary),
               "completed_reviews":sum(s["jobs"]["review"]=="complete" for s in summary),"games":summary}
         save(root/"daily"/(day+".json"),info)
         pages.append(f"<h2>{day} · 北京时间</h2><p>官方赛程 {cell(info['scheduled_count'])} 场，已冻结 {info['with_frozen_prediction']} 场，已复盘 {info['completed_reviews']} 场。</p>")
         md.extend(["",f"## {day} · 北京时间","",f"覆盖 {info['coverage']}，赛程 {display(info['scheduled_count'])} 场，已冻结 {info['with_frozen_prediction']} 场，已复盘 {info['completed_reviews']} 场。",
-                   "", "| 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 赛中主胜率（探索） | 复盘 |",
+                   "", "| 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |",
                    "|---|---|---:|---|---|---|---:|---|"])
         for s in summary:
             ids=s["prediction_ids"]
@@ -103,17 +108,17 @@ def publish(root,books,ledger,latest,forecasts):
             def pct(p): return f"{p:.0%}" if p is not None else "—"
             md.append("| "+" | ".join([match,s["tip"][11:16],pct(s["home_win_probability"]),pair(s["pregame_home_away"]),
                         pair(s["score_home_away"]),display(s["status"] or s["schedule_status"]),
-                        pct((s["latest_live_forecast"] or {}).get("current_home_probability")),display(s["jobs"]["review"])])+" |")
+                        pct((s["latest_live_forecast"] or {}).get("current_home_probability")) if s["checkpoint_is_current_at_report"] else "—",display(s["jobs"]["review"])])+" |")
             def score(pair):
                 return " / ".join(cell(n) for n in pair)
             pages.append(f"<details open><summary>{cell(s['teams'])} · {cell(s['tip'][11:16])} · {cell(s['status'] or s['schedule_status'])}</summary>"
                          f"<p>主 / 客赛前 {score(s['pregame_home_away'])}　观测 {score(s['score_home_away'])}　节次 {cell(s['period'])}　计时 {cell(s['clock'])}</p>")
             values={"数据取得 UTC":s["retrieved"],"抓取时事件延迟（秒）":s["event_lag_seconds_at_retrieval"],
-                    "质量提示":s["quality"],"研究任务":s["jobs"],"重点球员":s["players"],"最近异常及证据":s["alerts"],"赛中探索性预测及偏差":s["latest_live_forecast"]}
+                    "质量提示":s["quality"],"研究任务":s["jobs"],"重点球员":s["players"],"最近异常及证据":s["alerts"],"报告生成时的时效状态":s["live_readiness_at_report"],"历史赛中预测检查点（非当前概率）":s["latest_live_forecast"]}
             import json
             pages.append("<dl>"+"".join("<dt>"+cell(k)+"</dt><dd><pre>"+cell(json.dumps(v,ensure_ascii=False,indent=2) if isinstance(v,(list,dict)) else v)+"</pre></dd>" for k,v in values.items())+"</dl></details>")
     body="<!doctype html><html lang='zh'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>NBA 每日研究</title><style>body{max-width:60rem;margin:2rem auto;padding:0 1rem;font:16px/1.55 system-ui;color:#152536}summary,h1{font-weight:700}details{border-top:1px solid #bbc6d0;padding:.6rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}dt{color:#37637a}dd{margin-left:1rem}</style><h1>NBA 每日研究</h1>"
-    body+=f"<p>正式完赛样本 {performance['sample_games']} 场。赛中评价按比赛分组。</p>"+"".join(pages)+"</html>"
+    body+=f"<p>静态快照 UTC {cell(report_at)}，读取时请重新核验即时比分和时钟。</p><p>正式完赛样本 {performance['sample_games']} 场。赛中评价按比赛分组。</p>"+"".join(pages)+"</html>"
     path=root/"dashboard/index.html"
     path.parent.mkdir(exist_ok=True)
     path.write_text(body,encoding="utf-8")
