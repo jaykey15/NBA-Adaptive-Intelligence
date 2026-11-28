@@ -1,0 +1,23 @@
+name: Dual source adapter integration test
+on:
+  pull_request:
+    branches: [main]
+    types: [opened]
+    paths: ['scripts/dual_source_adapter.py']
+permissions:
+  contents: read
+jobs:
+  pilot:
+    if: github.event.repository.private && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'develop-dual-source-adapter-20261128'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt -r requirements-warehouse.txt
+      - run: python -m unittest discover -s tests -p test_dual_source_adapter.py -v
+      - run: python scripts/dual_source_adapter_pilot.py
+        env:
+          GH_TOKEN: ${{ github.token }}
