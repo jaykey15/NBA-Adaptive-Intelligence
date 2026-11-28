@@ -24,3 +24,18 @@ class SupplyTests(unittest.TestCase):
         packet["home_team"]="LAL"
         packet["sources"]={}
         self.assertEqual(full_packet_status(packet,"2026-11-28T02:00:00Z"),"blocked_missing_core_sources")
+
+    def test_public_research_is_not_an_approval_claim(self):
+        from copy import deepcopy
+        from records import read,PROJECT
+        cfg=read(PROJECT/"config/dual_source_supply.json")
+        self.assertTrue(production_authorized(cfg,"2026-11-28T03:00:00Z"))
+        for p in cfg["providers"].values():
+            self.assertEqual(p["status"],"public_factual_research")
+            self.assertIsNone(p["permission_reference"])
+            self.assertEqual(p["upstream_scope"],"unresolved_not_claimed")
+        for field in ("raw_rows_persisted","redistribution","market_linkage"):
+            altered=deepcopy(cfg);altered[field]=True
+            self.assertFalse(production_authorized(altered,"2026-11-28T03:00:00Z"))
+        altered=deepcopy(cfg);altered["providers"]["billmill"]["public_documentation"]="https://example.org/"
+        self.assertFalse(production_authorized(altered,"2026-11-28T03:00:00Z"))

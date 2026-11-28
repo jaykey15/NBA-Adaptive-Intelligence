@@ -1,5 +1,5 @@
-"""Production-facing dual-source connector. Disabled until source and quality admission.
-No audit permission is reused for production; candidate snapshots are never promotable.
+"""Production-facing dual-source connector. Operational access basis and quality admission are separate.
+Public third-party factual research is not a claim of NBA permission. Candidate snapshots are never promotable.
 """
 import io,json,urllib.request,hashlib
 from collections import defaultdict
@@ -27,10 +27,27 @@ DEPENDENCIES={
  "lineups":("ramiro_lineup_stats","billmill_game_rotations","billmill_player_game_logs","billmill_player_seasons","billmill_team_game_logs","billmill_team_seasons","billmill_schedule","ramiro_possessions"),
  "shots":("billmill_game_events","billmill_team_game_logs","billmill_team_seasons","billmill_schedule")}
 
+PUBLIC_RESEARCH_DOCS={
+    "billmill":"https://github.com/llimllib/nba_data/blob/main/README.md",
+    "ramiro":"https://github.com/ramirobentes/nba_data/blob/main/README.md"}
+
 def production_authorized(config,at):
+    """Internal operational decision, not a legal opinion or third-party license."""
     if not config.get("enabled"):return False
     for k in ("billmill","ramiro"):
         x=config.get("providers",{}).get(k,{})
+        if x.get("status")=="public_factual_research":
+            if not (x.get("public_documentation")==PUBLIC_RESEARCH_DOCS[k] and
+                    x.get("documentation_sha") and
+                    x.get("scope")=="private_noncommercial_derived_analysis" and
+                    x.get("upstream_scope")=="unresolved_not_claimed" and
+                    config.get("usage_mode")=="private_factual_research" and
+                    config.get("raw_rows_persisted") is False and
+                    config.get("redistribution") is False and
+                    config.get("market_linkage") is False and
+                    config.get("owner_requested_activation") is True):
+                return False
+            continue
         if not (x.get("status")=="approved" and x.get("permission_reference") and x.get("upstream_rights_review_reference") and x.get("scope")=="private_noncommercial_research_database" and x.get("approved_at_utc")):return False
         if utc(x["approved_at_utc"])>utc(at) or x.get("expires_at_utc") and utc(x["expires_at_utc"])<=utc(at):return False
     return True
@@ -42,7 +59,7 @@ def production_payload(scope,a,remaining,config):
     require(url.startswith("https://") and url.endswith(".parquet"),"Unexpected candidate URL")
     cap=min(remaining,8*1024*1024)
     require(cap>0 and (not meta.get("bytes") or int(meta["bytes"])<=cap),"Bounded asset size")
-    req=urllib.request.Request(url,headers={"User-Agent":"NBA-Approved-Private-Research/2.0.2"})
+    req=urllib.request.Request(url,headers={"User-Agent":"NBA-Private-Factual-Research/2.0.2"})
     with urllib.request.urlopen(req,timeout=20) as response:
         raw=response.read(cap+1)
         stamp=response.headers.get("Last-Modified")
@@ -56,7 +73,8 @@ def production_payload(scope,a,remaining,config):
     # Full prior-date game coverage and actual retrieval age remain separate gates.
     import pyarrow.parquet as pq
     pf=pq.ParquetFile(io.BytesIO(raw));require(0<pf.metadata.num_rows<=1000000,"Asset rows outside bounds")
-    return pf,{"id":a["id"],"source_url":url,"retrieved_at_utc":now(),"published_at_utc":published,"sha256":sha,"bytes":len(raw),"rows":pf.metadata.num_rows,"scope":"approved_recurring_use","permission_reference":config["providers"][a["provider"]]["permission_reference"],"attribution":scope["attribution"]}
+    access=config["providers"][a["provider"]]
+    return pf,{"id":a["id"],"source_url":url,"retrieved_at_utc":now(),"published_at_utc":published,"sha256":sha,"bytes":len(raw),"rows":pf.metadata.num_rows,"scope":access["scope"],"rights_status":access["status"],"permission_reference":access.get("permission_reference"),"access_reference":access.get("public_documentation"),"upstream_scope":access.get("upstream_scope"),"attribution":scope["attribution"]}
 
 def collect(root,config,mode):
     require(mode in ("audit","production"),"Invalid execution mode")
@@ -78,7 +96,7 @@ def manifest_for(data,receipts,config,mode):
     for k,ds in DEPENDENCIES.items():
         if not data[k]:continue
         rs=[receipts[x] for x in ds];primary=rs[0]
-        out[k]={"url":primary["source_url"],"source":"ramiro" if k=="lineups" else "billmill","retrieved_at_utc":min(x["retrieved_at_utc"] for x in rs),"sha256":primary["sha256"],"rows":len(data[k]),"attribution":primary["attribution"],"rights_status":"approved" if mode=="production" else "candidate_validation_only","permission_reference":primary.get("permission_reference"),"dependencies":{x["id"]:{f:x.get(f) for f in ("source_url","retrieved_at_utc","published_at_utc","sha256","rows")} for x in rs}}
+        out[k]={"url":primary["source_url"],"source":"ramiro" if k=="lineups" else "billmill","retrieved_at_utc":min(x["retrieved_at_utc"] for x in rs),"sha256":primary["sha256"],"rows":len(data[k]),"attribution":primary["attribution"],"rights_status":primary.get("rights_status") if mode=="production" else "candidate_validation_only","permission_reference":primary.get("permission_reference"),"access_reference":primary.get("access_reference"),"upstream_scope":primary.get("upstream_scope"),"dependencies":{x["id"]:{f:x.get(f) for f in ("source_url","retrieved_at_utc","published_at_utc","sha256","rows","rights_status","access_reference","upstream_scope")} for x in rs}}
     return out
 
 def recent_schedule_receipt(root,data,cutoff,at):
