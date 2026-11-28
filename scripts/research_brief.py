@@ -140,17 +140,6 @@ def validate(d,packet,brief):
     if injury["status"]=="verified":
         require(any(refs[i]["grade"]=="official" and "injury_status" in refs[i]["covers"] and utc(d["data_cutoff_utc"])-utc(refs[i]["retrieved_at_utc"])<=timedelta(hours=6) for i in injury["source_ids"]),"Verified injury needs current official evidence")
     require("media_intelligence" in d,"Media audit required")
-    if packet.get("degraded_web_fallback"):
-        require(not packet["sources"] and packet["coverage_status"]=="degraded_no_approved_external_data","Invalid fallback packet")
-        require(injury["status"]=="verified","Fallback requires current official injury report for both teams")
-        require(d.get("injury_status") is not None,"Fallback requires explicit current injury assessment")
-        cutoff=utc(d["data_cutoff_utc"])
-        fresh=[r for r in refs.values() if r["source_id"] not in ("PACKET","BRIEF") and r["grade"] in ("official","corroborated") and timedelta(0)<=cutoff-utc(r["retrieved_at_utc"])<=timedelta(hours=6)]
-        for side in ("home","away"):
-            require(any("team_strength_"+side in r["covers"] and r["applies_to"] in (d["game_id"],d[side+"_team"]) for r in fresh),"Fallback requires current "+side+" team strength evidence")
-        require(any(r["grade"]=="official" and "game_identity" in r["covers"] and r["applies_to"]==d["game_id"] for r in fresh),"Fallback requires current official game identity")
-        require(d.get("home_win_probability") is not None and d.get("projected_home_score") is not None and d.get("projected_away_score") is not None,"Fallback requires real numeric forecast; do not substitute empty output")
-        require("degraded_web_fallback" in d["research"]["sections"]["team_strength"],"Disclose current-web-only fallback; no fresh statistical packet")
 
 def gate(root,d):
     if not (root/"config/research_pipeline.json").exists():return
@@ -164,6 +153,7 @@ def gate(root,d):
     brief=read(expected);packet=read(p)
     require(brief==make_brief(packet,p.stem),"Brief differs from packet")
     require(utc(packet["generated_at_utc"])<=utc(refs["BRIEF"]["retrieved_at_utc"])<=utc(d["data_cutoff_utc"]),"Brief evidence time invalid")
+    require(not packet.get("degraded_web_fallback") and bool(packet["sources"]) and packet["coverage_status"]!="degraded_no_approved_external_data","Full statistical packet required; degraded research not authorized")
     validate(d,packet,brief)
     require(d["data_utilization"]["source_freshness"]=="within_age_limit","Original inputs stale: obtain legitimate new source data")
 if __name__=="__main__":
