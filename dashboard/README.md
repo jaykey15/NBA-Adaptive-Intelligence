@@ -19,12 +19,12 @@
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 赛中主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
-| MIA @ NYK | 08:00 | — | — | — | Scheduled | — | awaiting_final |
-| MIL @ DET | 08:30 | — | — | — | Scheduled | — | awaiting_final |
-| PHI @ IND | 08:30 | — | — | — | Scheduled | — | awaiting_final |
-| BKN @ TOR | 08:30 | — | — | — | Scheduled | — | awaiting_final |
-| ATL @ BOS | 09:00 | — | — | — | Scheduled | — | awaiting_final |
-| MEM @ MIN | 09:30 | — | — | — | Scheduled | — | awaiting_final |
+| MIA @ NYK | 08:00 | — | — | 49–61 | Q3 10:49 | — | awaiting_final |
+| MIL @ DET | 08:30 | — | — | 40–39 | Q2 2:53 | — | awaiting_final |
+| PHI @ IND | 08:30 | — | — | 38–39 | Q2 4:24 | — | awaiting_final |
+| BKN @ TOR | 08:30 | — | — | 46–40 | Q2 6:12 | — | awaiting_final |
+| ATL @ BOS | 09:00 | — | — | 21–12 | Q1 2:22 | — | awaiting_final |
+| MEM @ MIN | 09:30 | — | — | 0–0 | pregame | — | awaiting_final |
 | DAL @ PHX | 10:00 | — | — | — | Scheduled | — | awaiting_final |
 | LAL @ SAS | 10:30 | — | — | — | Scheduled | — | awaiting_final |
 | DEN @ UTA | 10:30 | — | — | — | Scheduled | — | awaiting_final |
