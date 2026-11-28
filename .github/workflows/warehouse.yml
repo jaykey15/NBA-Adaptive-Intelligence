@@ -46,3 +46,17 @@ jobs:
         run: bash scripts/cloud_warehouse.sh
       - name: Check formal packet quality
         run: python scripts/packet_quality.py
+      - name: Require actual fresh core statistics, not merely successful workflow
+        run: |
+          git fetch -q origin "$GITHUB_REF_NAME"
+          git show FETCH_HEAD:reports/warehouse/source_attempt.json > /tmp/nba-source-attempt.json
+          python - <<'PY'
+          import json,sys
+          d=json.load(open('/tmp/nba-source-attempt.json'))
+          core=('team_log','player_log','team_advanced','team_fourfactors','player_advanced','lineups','shots')
+          missing=[k for k in core if d['sources'].get(k,{}).get('outcome')!='downloaded']
+          if missing:
+              print('::error::CORE STATISTICS REFRESH BLOCKED: '+', '.join(missing))
+              sys.exit(1)
+          print('Seven core statistics sources actually retrieved; downstream packet gates still apply.')
+          PY
