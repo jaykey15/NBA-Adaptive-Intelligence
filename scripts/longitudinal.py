@@ -44,6 +44,7 @@ def refresh_packets(root,ledger,at):
             pkt["warehouse_snapshot_sha256"]=path.stem
             pkt["coverage_status"]="repacked_existing_snapshot" if manifest else "degraded_no_approved_external_data"
             pkt["snapshot_reuse"]={"snapshot_created_at_utc":snap["created_at_utc"],"scope":snap["scope"],"note":"No new stats or injury feed; original retrieval dates apply."}
+            if "dual_source_quality" in snap:pkt["dual_source_quality"]=snap["dual_source_quality"]
             if "license_notice" in snap:pkt["license_notice"]=snap["license_notice"]
             packets[gid]=packet_file(root,pkt);changed=True
     if changed:

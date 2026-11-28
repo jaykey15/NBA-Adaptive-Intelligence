@@ -1,0 +1,143 @@
+"""Production-facing dual-source connector. Disabled until source and quality admission.
+No audit permission is reused for production; candidate snapshots are never promotable.
+"""
+import io,json,urllib.request,hashlib
+from collections import defaultdict
+from datetime import datetime,timedelta
+from email.utils import parsedate_to_datetime
+from zoneinfo import ZoneInfo
+from records import read,require,now,utc
+from providers import instant
+from source_sample import bounded_public_payload,locate
+from dual_source_adapter import CORE,convert
+
+COLUMNS={"team_game_logs":["game_id","team_id","opp_team_id","game_date","home","win","min","pts","fgm","fga","fg3m","fg3a","ftm","fta","oreb","dreb","tov","poss"],
+    "team_seasons":["team_id","nba_abbrev","is_nba"],"player_seasons":["player_id","name"],"player_game_logs":["game_id","team_id","player_id","game_date","min","pts","fgm","fga","fg3m","fg3a","ftm","fta","oreb","dreb","tov","reb","ast","plus_minus"],
+    "player_season_stats":["season_type","player_id","team_id","gp","min","pts","fgm","fga","fg3m","fg3a","ftm","fta","oreb","dreb","tov","poss","usg_pct","ts_pct","efg_pct","ast_pct","e_tov_pct","off_rating","def_rating","net_rating","oreb_pct","dreb_pct"],
+    "game_rotations":["game_id","team_id","player_id","in_time","out_time","matches_box_score"],"game_events":["game_id","team_id","action_id","is_field_goal","shot_result","shot_value","shot_distance","x","y"],
+    "schedule":["game_id","game_date","home_team_id","away_team_id","neutral_site","status"],"possessions":["game_id","team_poss","pts_poss"],
+    "lineup_stats":["game_id","team","opp","lineup_team","lineup_opp","secs_game_start","secs_game_end","secs_played","poss_team","poss_opp","pts_team","pts_opp"]}
+
+DEPENDENCIES={
+ "team_log":("billmill_team_game_logs","billmill_team_seasons","billmill_schedule"),
+ "player_log":("billmill_player_game_logs","billmill_player_seasons","billmill_team_seasons","billmill_team_game_logs","billmill_schedule"),
+ "team_advanced":("billmill_team_game_logs","billmill_team_seasons","billmill_schedule"),
+ "team_fourfactors":("billmill_team_game_logs","billmill_team_seasons","billmill_schedule"),
+ "player_advanced":("billmill_player_season_stats","billmill_player_game_logs","billmill_player_seasons","billmill_team_seasons","billmill_team_game_logs","billmill_schedule"),
+ "lineups":("ramiro_lineup_stats","billmill_game_rotations","billmill_player_game_logs","billmill_player_seasons","billmill_team_game_logs","billmill_team_seasons","billmill_schedule","ramiro_possessions"),
+ "shots":("billmill_game_events","billmill_team_game_logs","billmill_team_seasons","billmill_schedule")}
+
+def production_authorized(config,at):
+    if not config.get("enabled"):return False
+    for k in ("billmill","ramiro"):
+        x=config.get("providers",{}).get(k,{})
+        if not (x.get("status")=="approved" and x.get("permission_reference") and x.get("upstream_rights_review_reference") and x.get("scope")=="private_noncommercial_research_database" and x.get("approved_at_utc")):return False
+        if utc(x["approved_at_utc"])>utc(at) or x.get("expires_at_utc") and utc(x["expires_at_utc"])<=utc(at):return False
+    return True
+
+def production_payload(scope,a,remaining,config):
+    require(production_authorized(config,now()),"Recurring source use is not admitted")
+    cfg=dict(scope,season_end_year=a["season"])
+    meta=locate(cfg,a);url=meta["url"]
+    require(url.startswith("https://") and url.endswith(".parquet"),"Unexpected candidate URL")
+    cap=min(remaining,8*1024*1024)
+    require(cap>0 and (not meta.get("bytes") or int(meta["bytes"])<=cap),"Bounded asset size")
+    req=urllib.request.Request(url,headers={"User-Agent":"NBA-Approved-Private-Research/2.0.2"})
+    with urllib.request.urlopen(req,timeout=20) as response:
+        raw=response.read(cap+1)
+        stamp=response.headers.get("Last-Modified")
+    require(0<len(raw)<=cap and (not meta.get("bytes") or len(raw)==int(meta["bytes"])),"Payload size mismatch")
+    sha=hashlib.sha256(raw).hexdigest()
+    require(not meta.get("publisher_digest") or meta["publisher_digest"]=="sha256:"+sha,"Publisher digest mismatch")
+    published=meta.get("published_metadata_updated_at") or (parsedate_to_datetime(stamp).isoformat() if stamp else None)
+    require(published is not None,"Publication age unknown")
+    require(utc(published)<=utc(now()),"Source publication timestamp in future")
+    # Publication age is retained, not used as a proxy for game coverage on off-days.
+    # Full prior-date game coverage and actual retrieval age remain separate gates.
+    import pyarrow.parquet as pq
+    pf=pq.ParquetFile(io.BytesIO(raw));require(0<pf.metadata.num_rows<=1000000,"Asset rows outside bounds")
+    return pf,{"id":a["id"],"source_url":url,"retrieved_at_utc":now(),"published_at_utc":published,"sha256":sha,"bytes":len(raw),"rows":pf.metadata.num_rows,"scope":"approved_recurring_use","permission_reference":config["providers"][a["provider"]]["permission_reference"],"attribution":scope["attribution"]}
+
+def collect(root,config,mode):
+    require(mode in ("audit","production"),"Invalid execution mode")
+    if mode=="production":require(production_authorized(config,now()),"Recurring source use is not admitted")
+    scope=read(root/"config/public_data_audit_20261128.json")
+    assets=[a for a in scope["assets"] if a["season"]==scope["season_end_year"] and a["layer"] in COLUMNS]
+    require(len(assets)==10,"Candidate asset contract changed")
+    raw={};receipts={};remaining=scope["limits"]["max_total_bytes"]
+    for a in assets:
+        pf,r=bounded_public_payload(scope,a["id"],remaining) if mode=="audit" else production_payload(scope,a,remaining,config)
+        remaining-=r["bytes"];receipts[a["id"]]=r
+        raw[a["id"]]=pf.read(columns=COLUMNS[a["layer"]]).to_pylist()
+    at=now();cutoff=utc(at).astimezone(ZoneInfo("America/New_York")).date().isoformat()
+    data,profiles,diag=convert(raw,cutoff)
+    return data,profiles,diag,receipts,at,cutoff
+
+def manifest_for(data,receipts,config,mode):
+    out={}
+    for k,ds in DEPENDENCIES.items():
+        if not data[k]:continue
+        rs=[receipts[x] for x in ds];primary=rs[0]
+        out[k]={"url":primary["source_url"],"source":"ramiro" if k=="lineups" else "billmill","retrieved_at_utc":min(x["retrieved_at_utc"] for x in rs),"sha256":primary["sha256"],"rows":len(data[k]),"attribution":primary["attribution"],"rights_status":"approved" if mode=="production" else "candidate_validation_only","permission_reference":primary.get("permission_reference"),"dependencies":{x["id"]:{f:x.get(f) for f in ("source_url","retrieved_at_utc","published_at_utc","sha256","rows")} for x in rs}}
+    return out
+
+def recent_schedule_receipt(root,data,cutoff,at):
+    """Check exact prior three US dates against existing official-sourced archived books.
+    This is bounded recent coverage, not proof of independent season-wide completeness.
+    Empty day only accepted if an explicit non-stale official book covers it.
+    """
+    end=datetime.fromisoformat(cutoff).date()
+    days=[(end-timedelta(days=n)).isoformat() for n in (3,2,1)]
+    official={};covered=set();conflicts=set()
+    for f in sorted((root/"schedules").glob("????-??-??.json")):
+        # The archives are Beijing calendar-day books; they may span adjacent US dates.
+        day=f.stem
+        if day<days[0] or day>cutoff:continue
+        b=read(f);ts=b.get("retrieved_at_utc")
+        if b.get("coverage_stale") or not ts or utc(ts)>utc(at):continue
+        refs=b.get("source_references",[])+[b.get("source_url","")]
+        for d in days:
+            if any(x=="https://www.nba.com/games?date="+d for x in refs):covered.add(d)
+        for g in b.get("games",{}).values():
+            if g.get("disposition") or not str(g.get("game_id","")).startswith("002"):continue
+            tip=instant(g["scheduled_tipoff_utc"])
+            date=tip.astimezone(ZoneInfo("America/New_York")).date().isoformat()
+            if date not in days:continue
+            id=g["game_id"];v=(date,g["home_team"],g["away_team"],g.get("status_code"))
+            if id in official and official[id]!=v:conflicts.add(id)
+            official[id]=v
+    log=defaultdict(set)
+    for r in data["team_log"]:
+        if r["game_date"] in days:log[r["game_id"]].add(r["team_abbreviation"])
+    finals={g:set(v[1:3]) for g,v in official.items() if v[3]==3}
+    missing=sorted(g for g,v in finals.items() if log.get(g)!=v)
+    unexpected=sorted(set(log)-set(finals))
+    unresolved=sorted(g for g,v in official.items() if v[3]!=3)
+    return {"days":days,"official_page_days":sorted(covered),"official_final_games":len(finals),"matched":len(finals)-len(missing),"missing":missing,"unexpected":unexpected,"nonfinal":unresolved,"conflicts":sorted(conflicts),"passed":set(days)==covered and bool(finals) and not any((missing,unexpected,unresolved,conflicts)),"scope":"existing official-page-sourced schedule archive, prior three US dates; date-only log cutoff"}
+
+def team_quality(profiles,config):
+    issues={}
+    for name,p in profiles.items():
+        gaps=[]
+        if not p.get("derived_season_advanced") or not p.get("derived_season_fourfactors"):gaps.append("missing team advanced")
+        if not p["players_from_logs"] or not p["player_season_advanced"]:gaps.append("missing player information")
+        if p["five_player_lineup_count"]<=0:gaps.append("missing lineup information")
+        for side in ("offense","defense"):
+            v=p["shot_zone_profile"]["data"][side]["coverage_ratio"]
+            if v is None or v<config["minimum_team_shot_coverage"]:gaps.append(side+" shot coverage")
+        if gaps:issues[name]=gaps
+    return issues
+
+def assemble(root,config,mode):
+    data,profiles,diag,receipts,at,cutoff=collect(root,config,mode)
+    manifest=manifest_for(data,receipts,config,mode)
+    recent=recent_schedule_receipt(root,data,cutoff,at)
+    issues=team_quality(profiles,config)
+    blockers=[]
+    if not production_authorized(config,at):blockers.append("recurring_source_scope_unconfirmed")
+    if not recent["passed"]:blockers.append("official_recent_schedule_coverage_unverified")
+    if not diag["candidate_core_nonempty"] or diag["expected_games"]!=diag["team_games"] or len(profiles)!=30:blockers.append("core_or_league_coverage")
+    # Quality failures are scoped to involved teams rather than disabling unrelated fixtures.
+    if mode=="production":
+        require(not blockers,"Dual supply blocked: "+", ".join(blockers))
+    return data,profiles,manifest,{"conversion":diag,"recent_schedule":recent,"team_issues":issues,"blockers":blockers,"mode":mode},at,cutoff
