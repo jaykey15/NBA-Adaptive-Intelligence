@@ -211,7 +211,11 @@ def build_handoff(root,books,ledger,observations,forecasts,at):
     except (ValueError,TypeError,KeyError,AttributeError,OSError,IndexError) as exc:
         # A quality-report fault is visible, but must not block data capture or valid admission.
         execution={"status":"audit_error","error":str(exc),"note":"Execution quality unknown; repair audit, not forecast gate."}
-    return {"generated_at_utc":at,"execution_quality":execution,"mode":"external_ai_plus_free_deterministic_tools","quantitative_shadow":shadow,"learning_coverage":bounded_case_index(learning,at),
+    from supervision import build as build_supervision
+    try:supervision=build_supervision(root,ledger,execution,at)
+    except (ValueError,TypeError,KeyError,AttributeError,OSError,IndexError) as exc:
+        supervision={"status":"audit_error","error":str(exc)}
+    return {"generated_at_utc":at,"supervision":supervision,"execution_quality":execution,"mode":"external_ai_plus_free_deterministic_tools","quantitative_shadow":shadow,"learning_coverage":bounded_case_index(learning,at),
             "predictive_progress":predictive_progress(learning,audits,shadow,books,at),
             "daily_coverage":days,"tasks":tasks,"pregame_contexts":contexts,"postgame_numeric_audits":audits,
             "limitations":["No paid API calls; external ChatGPT performs deep research.",
