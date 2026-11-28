@@ -6,13 +6,6 @@
 
 [累计成绩](../reports/latest.md) · [赛中独立评价](../live/evaluation/latest.json) · [最新采集时间与异常](../reports/automation/latest.json)
 
-## 2026-11-27 · 北京时间
-
-覆盖 published，赛程 0 场，已冻结 0 场，已复盘 0 场。
-
-| 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
-|---|---|---:|---|---|---|---:|---|
-
 ## 2026-11-28 · 北京时间
 
 覆盖 published，赛程 11 场，已冻结 0 场，已复盘 0 场。
@@ -42,5 +35,22 @@
 | IND @ CHI | 09:00 | — | — | — | Scheduled | — | awaiting_final |
 | OKC @ MIL | 09:00 | — | — | — | Scheduled | — | awaiting_final |
 | PHI @ HOU | 09:30 | — | — | — | Scheduled | — | awaiting_final |
+
+## 2026-11-30 · 北京时间
+
+覆盖 published，赛程 10 场，已冻结 0 场，已复盘 0 场。
+
+| 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
+|---|---|---:|---|---|---|---:|---|
+| MIA @ CLE | 04:30 | — | — | — | Scheduled | — | awaiting_final |
+| LAL @ MEM | 05:00 | — | — | — | Scheduled | — | awaiting_final |
+| BOS @ SAS | 05:00 | — | — | — | Scheduled | — | awaiting_final |
+| PHX @ UTA | 06:00 | — | — | — | Scheduled | — | awaiting_final |
+| ORL @ DET | 07:00 | — | — | — | Scheduled | — | awaiting_final |
+| ATL @ NYK | 07:00 | — | — | — | Scheduled | — | awaiting_final |
+| DEN @ TOR | 07:00 | — | — | — | Scheduled | — | awaiting_final |
+| NOP @ POR | 07:00 | — | — | — | Scheduled | — | awaiting_final |
+| LAC @ GSW | 09:30 | — | — | — | Scheduled | — | awaiting_final |
+| MIN @ SAC | 10:00 | — | — | — | Scheduled | — | awaiting_final |
 
 [自动研究交接：待办、逐版数值复盘和知识回读](../reports/automation/handoff.json)

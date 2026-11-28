@@ -1,0 +1,497 @@
+{
+  "as_of_utc": "2026-11-28T16:16:21.404398Z",
+  "game_lock": {
+    "away_team": "ORL",
+    "game_id": "0022600306",
+    "home_team": "DET",
+    "scheduled_tipoff_utc": "2026-11-29T23:00:00Z"
+  },
+  "match_packet": {
+    "generated_at_utc": "2026-11-28T16:16:15.498164Z",
+    "path": "match_packets/0022600306/47ee3db283d3edf427c61deef0f9e67fb0cb7cd5185e9f9c3d43c0205c331dd9.json",
+    "sha256": "47ee3db283d3edf427c61deef0f9e67fb0cb7cd5185e9f9c3d43c0205c331dd9",
+    "status": "repacked_existing_snapshot"
+  },
+  "note": "Only these two current teams. Historical opponents are labeled reference evidence, never current roster/strength. Verify official current roster and availability; cross-team research only by explicit question.",
+  "quantitative_shadow_current": [],
+  "research_brief": {
+    "freshness": {
+      "age_hours": 12.18,
+      "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
+      "oldest_input_utc": "2026-11-28T04:05:33.523685Z",
+      "status": "within_age_limit"
+    },
+    "full_packet_status": "within_age_limit",
+    "matchup_quality_issues": {},
+    "module_count": 9,
+    "packet": {
+      "generated_at_utc": "2026-11-28T16:16:15.498164Z",
+      "path": "match_packets/0022600306/47ee3db283d3edf427c61deef0f9e67fb0cb7cd5185e9f9c3d43c0205c331dd9.json",
+      "sha256": "47ee3db283d3edf427c61deef0f9e67fb0cb7cd5185e9f9c3d43c0205c331dd9",
+      "status": "repacked_existing_snapshot"
+    },
+    "path": "research_briefs/0022600306/47ee3db283d3edf427c61deef0f9e67fb0cb7cd5185e9f9c3d43c0205c331dd9.json",
+    "populated_modules": 7,
+    "research_quality": "standard",
+    "sha256": "b3f1ca78c09e2b34a3bc40bcd8727ae5903806fe7843628309f08ea4b4c1a8cd"
+  },
+  "team_contexts": {
+    "DET": {
+      "knowledge": [],
+      "prior_media": [
+        {
+          "game_id": "0022600052",
+          "note": "Historical media only; verify current affiliation and role.",
+          "prediction_id": "0022600052-v12-initial",
+          "recorded_at_utc": "2026-11-25T08:43:28.331789Z",
+          "source_references": [
+            {
+              "applies_to": "0022600052",
+              "covers": [
+                "assessment",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-25T04:10:18Z",
+              "source_id": "DET_AP",
+              "title": "AP recap via Washington Post",
+              "url": "https://www.washingtonpost.com/sports/nba/2026/11/24/pistons-magic-score/79023418-e87a-11f1-8db0-6f1e3c389e7c_story.html"
+            }
+          ],
+          "subject_team": "DET",
+          "teams": [
+            {
+              "checks": [
+                {
+                  "channel": "official_team",
+                  "checked_at_utc": "2026-11-25T04:10:18Z",
+                  "detail": "未确认本场赛后直接教练或球队材料。",
+                  "query_or_page": "site:nba.com/pistons J B Bickerstaff postgame Orlando November 24 2026",
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "channel": "league_media",
+                  "checked_at_utc": "2026-11-25T04:10:18Z",
+                  "detail": "未确认NBA联盟赛后材料。",
+                  "query_or_page": "site:nba.com Pistons recap Orlando November 24 2026",
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "channel": "beat_reporting",
+                  "checked_at_utc": "2026-11-25T04:10:18Z",
+                  "detail": "美联社赛报核实Cunningham因膝伤缺席及Isaiah Joe得21分。",
+                  "query_or_page": "https://www.washingtonpost.com/sports/nba/2026/11/24/pistons-magic-score/79023418-e87a-11f1-8db0-6f1e3c389e7c_story.html",
+                  "status": "found"
+                },
+                {
+                  "channel": "player_media",
+                  "checked_at_utc": "2026-11-25T04:10:18Z",
+                  "detail": "未确认本场球员直接赛后发言。",
+                  "query_or_page": "Pistons player postgame interview Orlando November 24 2026",
+                  "status": "searched_no_relevant"
+                }
+              ],
+              "items": [
+                {
+                  "application": "context_only",
+                  "event_time_status": "confirmed",
+                  "evidence_type": "attributed_reporting",
+                  "id": "DET_AP",
+                  "interpretation": "可用于核对实际缺阵和得分；无法确定该伤情在冻结截止时是否已正式发布。",
+                  "observed_at_utc": "2026-11-25T04:10:18Z",
+                  "role": "reporter",
+                  "source_ids": [
+                    "DET_AP"
+                  ],
+                  "speaker": "Associated Press",
+                  "statement_summary": "赛报核实Cade Cunningham因膝伤缺席，Isaiah Joe得到21分。",
+                  "test_indicator": "下一场赛前重新核验Cunningham状态及替代持球分钟。",
+                  "topic": "availability"
+                }
+              ],
+              "phase_checks": [
+                {
+                  "checked_at_utc": "2026-11-25T04:10:18Z",
+                  "detail": "未找到对应直接教练发言。",
+                  "phase": "postgame_coach",
+                  "query_or_page": "site:nba.com/pistons J B Bickerstaff postgame Orlando November 24 2026",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-25T04:10:18Z",
+                  "detail": "未找到对应直接球员发言。",
+                  "phase": "postgame_player",
+                  "query_or_page": "Pistons player postgame interview Orlando November 24 2026",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-25T04:10:18Z",
+                  "detail": "未找到对应球队材料。",
+                  "phase": "postgame_team_news",
+                  "query_or_page": "site:nba.com Pistons recap Orlando November 24 2026",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-25T04:10:18Z",
+                  "detail": "找到AP赛报；不把赛后描述当赛前已知事实。",
+                  "phase": "independent_reporting",
+                  "query_or_page": "https://www.washingtonpost.com/sports/nba/2026/11/24/pistons-magic-score/79023418-e87a-11f1-8db0-6f1e3c389e7c_story.html",
+                  "source_ids": [
+                    "DET_AP"
+                  ],
+                  "status": "found"
+                }
+              ],
+              "summary": "仅找到独立赛报，未找到本场DET直接赛后采访。",
+              "team": "DET"
+            }
+          ]
+        }
+      ],
+      "prior_role_index": [],
+      "quantitative_shadow_prior_index": [],
+      "recent_results": [
+        {
+          "final_at_utc": "2026-11-25T02:51:16.490104Z",
+          "game_id": "0022600052",
+          "historical_opponent": "ORL",
+          "historical_side": "away",
+          "result_path": "results/0022600052/data.json",
+          "score_against": 86,
+          "score_for": 104,
+          "subject_team": "DET",
+          "team_stats": {
+            "def_rating": null,
+            "free_throw_rate": 0.189873417721519,
+            "net_rating": null,
+            "off_rating": null,
+            "pace": null,
+            "paint_points": null,
+            "rebound_rate": 0.5060240963855421,
+            "three_pct": 0.4166666666666667,
+            "turnover_rate": null
+          }
+        }
+      ],
+      "recent_review_index": [
+        {
+          "correct": 1,
+          "final_at_utc": "2026-11-25T02:51:16.490104Z",
+          "freeze_utc": "2026-11-24T22:21:48.276445Z",
+          "game_id": "0022600052",
+          "historical_opponents": [
+            "ORL"
+          ],
+          "margin_error": 14,
+          "prediction_id": "0022600052-v12-initial",
+          "prediction_path": "predictions/0022600052-v12-initial/data.json",
+          "review_path": "reviews/0022600052-v12-initial/data.json",
+          "review_receipt_utc": "2026-11-25T08:43:28.331789Z",
+          "subject_team": "DET",
+          "total_error": 30
+        }
+      ],
+      "side": "home"
+    },
+    "ORL": {
+      "knowledge": [
+        {
+          "applicability": [
+            "核验当前阵容和对手施压方式",
+            "下一场仅作为失误风险提示，不自动调分"
+          ],
+          "claim": "本场ORL出现20次失误，第二节14:32，最终86:104；冻结预测未量化失误路径并高估ORL得分22。仅为一次观察，不能据此建立长期弱点或教练因果。",
+          "entry_id": "orl-20261125-turnover-second-quarter-observation",
+          "game_id": "0022600052",
+          "invalidation_triggers": [
+            "后续同口径样本不支持",
+            "核心持球轮换变化",
+            "逐回合显示失误并非结构性"
+          ],
+          "missing_data": {
+            "/source_references/0/published_at_utc": "来源未提供可核验的精确UTC发布时间；不推定。",
+            "/source_references/1/published_at_utc": "来源未提供可核验的精确UTC发布时间；不推定。",
+            "/source_references/2/published_at_utc": "来源未提供可核验的精确UTC发布时间；不推定。",
+            "/source_references/3/published_at_utc": "来源未提供可核验的精确UTC发布时间；不推定。"
+          },
+          "observed_metrics": [
+            "ORL turnovers=20",
+            "Q2 score=14-32",
+            "ORL final points=86",
+            "projected ORL points=108"
+          ],
+          "prediction_id": "0022600052-v12-initial",
+          "recorded_at_utc": "2026-11-25T08:40:54.275Z",
+          "source_references": [
+            {
+              "applies_to": "0022600052",
+              "covers": [
+                "claim"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-25T02:51:16.490104Z",
+              "source_id": "BOX",
+              "title": "Archived NBA Final box observation",
+              "url": "https://www.nba.com/game/det-vs-orl-0022600052/box-score"
+            },
+            {
+              "applies_to": "0022600052",
+              "covers": [
+                "claim"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-25T08:40:54.275Z",
+              "source_id": "RESULT",
+              "title": "Admitted official result",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/dd979479b928705ebaba45342a2f81a3075f0789/results/0022600052/data.json"
+            },
+            {
+              "applies_to": "0022600052",
+              "covers": [
+                "claim"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-25T08:40:54.275Z",
+              "source_id": "FROZEN",
+              "title": "Original immutable pregame prediction",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/dd979479b928705ebaba45342a2f81a3075f0789/predictions/0022600052-v12-initial/data.json"
+            },
+            {
+              "applies_to": "0022600052",
+              "covers": [
+                "claim"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-25T04:10:18Z",
+              "source_id": "ORL_OFFICIAL",
+              "title": "Orlando Magic official postgame report",
+              "url": "https://www.nba.com/magic/news/turnovers-poor-shooting-trouble-orlando-magic-in-nba-cup-loss-to-detroit-pistons-20261124"
+            }
+          ],
+          "status": "observation",
+          "subject": "ORL",
+          "subject_type": "teams",
+          "synthetic": false,
+          "team": "ORL",
+          "topic": "turnover_and_second_quarter_fragility",
+          "valid_until_utc": "2026-12-25T08:40:54.275Z"
+        }
+      ],
+      "prior_media": [
+        {
+          "game_id": "0022600052",
+          "note": "Historical media only; verify current affiliation and role.",
+          "prediction_id": "0022600052-v12-initial",
+          "recorded_at_utc": "2026-11-25T08:43:28.331789Z",
+          "source_references": [
+            {
+              "applies_to": "0022600052",
+              "covers": [
+                "assessment",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-25T04:10:18Z",
+              "source_id": "ORL_FLM",
+              "title": "Field Level Media recap via Reuters",
+              "url": "https://www.reuters.com/sports/basketball/big-second-quarter-boosts-pistons-past-magic--flm-2026-11-25/"
+            },
+            {
+              "applies_to": "0022600052",
+              "covers": [
+                "assessment",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-25T04:10:18Z",
+              "source_id": "ORL_OFFICIAL",
+              "title": "Orlando Magic official postgame report",
+              "url": "https://www.nba.com/magic/news/turnovers-poor-shooting-trouble-orlando-magic-in-nba-cup-loss-to-detroit-pistons-20261124"
+            }
+          ],
+          "subject_team": "ORL",
+          "teams": [
+            {
+              "checks": [
+                {
+                  "channel": "official_team",
+                  "checked_at_utc": "2026-11-25T04:10:18Z",
+                  "detail": "魔术官方赛后报道含教练表态、20次失误和8次罚球。",
+                  "query_or_page": "https://www.nba.com/magic/news/turnovers-poor-shooting-trouble-orlando-magic-in-nba-cup-loss-to-detroit-pistons-20261124",
+                  "status": "found"
+                },
+                {
+                  "channel": "league_media",
+                  "checked_at_utc": "2026-11-25T04:10:18Z",
+                  "detail": "未确认独立联盟赛后材料。",
+                  "query_or_page": "site:nba.com November 24 2026 Pistons 104 Magic 86",
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "channel": "beat_reporting",
+                  "checked_at_utc": "2026-11-25T04:10:18Z",
+                  "detail": "独立赛报记录魔术第二节11次失误、单节14比32。",
+                  "query_or_page": "https://www.reuters.com/sports/basketball/big-second-quarter-boosts-pistons-past-magic--flm-2026-11-25/",
+                  "status": "found"
+                },
+                {
+                  "channel": "player_media",
+                  "checked_at_utc": "2026-11-25T04:10:18Z",
+                  "detail": "未确认本场球员直接赛后发言。",
+                  "query_or_page": "Magic player postgame interview Detroit November 24 2026",
+                  "status": "searched_no_relevant"
+                }
+              ],
+              "items": [
+                {
+                  "application": "context_only",
+                  "event_time_status": "confirmed",
+                  "evidence_type": "direct_statement",
+                  "id": "ORL_COACH",
+                  "interpretation": "是赛后态度表述，不能量化失误成因或分差因果。",
+                  "observed_at_utc": "2026-11-25T04:10:18Z",
+                  "role": "coach",
+                  "source_ids": [
+                    "ORL_OFFICIAL"
+                  ],
+                  "speaker": "Sean Sweeney",
+                  "statement_summary": "教练表示球队需要改善主场表现。",
+                  "test_indicator": "后续主场比赛的失误率、进攻效率及轮换是否改变。",
+                  "topic": "effort"
+                },
+                {
+                  "application": "verified_fact",
+                  "event_time_status": "confirmed",
+                  "evidence_type": "official_action",
+                  "id": "ORL_NEWS",
+                  "interpretation": "与官方Box统计一致，可作为本场事实。",
+                  "observed_at_utc": "2026-11-25T04:10:18Z",
+                  "role": "team",
+                  "source_ids": [
+                    "ORL_OFFICIAL"
+                  ],
+                  "speaker": "Orlando Magic",
+                  "statement_summary": "球队官方赛报列出20次失误和8次罚球出手。",
+                  "test_indicator": "下一场在同类防守压力下的失误和罚球制造。",
+                  "topic": "tactics"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "confirmed",
+                  "evidence_type": "attributed_reporting",
+                  "id": "ORL_FLM",
+                  "interpretation": "支持第二节崩盘与失误同时出现，不单独证明因果。",
+                  "observed_at_utc": "2026-11-25T04:10:18Z",
+                  "role": "reporter",
+                  "source_ids": [
+                    "ORL_FLM"
+                  ],
+                  "speaker": "Field Level Media",
+                  "statement_summary": "报道指出魔术第二节出现11次失误并以14比32落后。",
+                  "test_indicator": "逐回合区分活球与死球失误以及对应转换得分。",
+                  "topic": "tactics"
+                }
+              ],
+              "phase_checks": [
+                {
+                  "checked_at_utc": "2026-11-25T04:10:18Z",
+                  "detail": "官方球队赛报收录教练赛后表态。",
+                  "phase": "postgame_coach",
+                  "query_or_page": "https://www.nba.com/magic/news/turnovers-poor-shooting-trouble-orlando-magic-in-nba-cup-loss-to-detroit-pistons-20261124",
+                  "source_ids": [
+                    "ORL_OFFICIAL"
+                  ],
+                  "status": "found"
+                },
+                {
+                  "checked_at_utc": "2026-11-25T04:10:18Z",
+                  "detail": "未找到对应直接球员发言。",
+                  "phase": "postgame_player",
+                  "query_or_page": "Magic player postgame interview Detroit November 24 2026",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-25T04:10:18Z",
+                  "detail": "官方球队赛报已核验。",
+                  "phase": "postgame_team_news",
+                  "query_or_page": "https://www.nba.com/magic/news/turnovers-poor-shooting-trouble-orlando-magic-in-nba-cup-loss-to-detroit-pistons-20261124",
+                  "source_ids": [
+                    "ORL_OFFICIAL"
+                  ],
+                  "status": "found"
+                },
+                {
+                  "checked_at_utc": "2026-11-25T04:10:18Z",
+                  "detail": "独立赛报已核验。",
+                  "phase": "independent_reporting",
+                  "query_or_page": "https://www.reuters.com/sports/basketball/big-second-quarter-boosts-pistons-past-magic--flm-2026-11-25/",
+                  "source_ids": [
+                    "ORL_FLM"
+                  ],
+                  "status": "found"
+                }
+              ],
+              "summary": "官方球队赛报和独立赛报均支持失误与低效是本场关键观测；因果仍需逐回合分类。",
+              "team": "ORL"
+            }
+          ]
+        }
+      ],
+      "prior_role_index": [],
+      "quantitative_shadow_prior_index": [],
+      "recent_results": [
+        {
+          "final_at_utc": "2026-11-25T02:51:16.490104Z",
+          "game_id": "0022600052",
+          "historical_opponent": "DET",
+          "historical_side": "home",
+          "result_path": "results/0022600052/data.json",
+          "score_against": 104,
+          "score_for": 86,
+          "subject_team": "ORL",
+          "team_stats": {
+            "def_rating": null,
+            "free_throw_rate": 0.0963855421686747,
+            "net_rating": null,
+            "off_rating": null,
+            "pace": null,
+            "paint_points": null,
+            "rebound_rate": 0.4939759036144578,
+            "three_pct": 0.3333333333333333,
+            "turnover_rate": null
+          }
+        }
+      ],
+      "recent_review_index": [
+        {
+          "correct": 1,
+          "final_at_utc": "2026-11-25T02:51:16.490104Z",
+          "freeze_utc": "2026-11-24T22:21:48.276445Z",
+          "game_id": "0022600052",
+          "historical_opponents": [
+            "DET"
+          ],
+          "margin_error": 14,
+          "prediction_id": "0022600052-v12-initial",
+          "prediction_path": "predictions/0022600052-v12-initial/data.json",
+          "review_path": "reviews/0022600052-v12-initial/data.json",
+          "review_receipt_utc": "2026-11-25T08:43:28.331789Z",
+          "subject_team": "ORL",
+          "total_error": 30
+        }
+      ],
+      "side": "away"
+    }
+  }
+}
