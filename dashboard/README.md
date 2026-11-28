@@ -27,9 +27,9 @@
 | MEM @ MIN | 09:30 | — | — | 109–114 | Final | — | no_pregame_record |
 | DAL @ PHX | 10:00 | — | — | 109–113 | Final | — | no_pregame_record |
 | LAL @ SAS | 10:30 | — | — | 81–78 | Q4 5:48 | — | awaiting_final |
-| DEN @ UTA | 10:30 | — | — | 104–105 | Q4 3:47 | — | awaiting_final |
-| NOP @ LAC | 10:30 | — | — | 90–94 | Q4 5:10 | — | awaiting_final |
-| GSW @ POR | 10:30 | — | — | 98–88 | Q4 8:11 | — | awaiting_final |
+| DEN @ UTA | 10:30 | — | — | 107–108 | Q4 2:26 | — | awaiting_final |
+| NOP @ LAC | 10:30 | — | — | 90–96 | Q4 3:39 | — | awaiting_final |
+| GSW @ POR | 10:30 | — | — | 100–88 | Q4 7:05 | — | awaiting_final |
 
 ## 2026-11-29 · 北京时间
 
