@@ -26,10 +26,14 @@ class ExecutionQualityTests(unittest.TestCase):
         item={"status":"evidence_insufficient","finding":"media unavailable","attempts":[{"team":"WAS","query_or_page":"WAS coach interview","checked_at_utc":"2026-11-28T21:30:00Z","outcome":"unavailable","detail":"page not accessible"}]}
         with tempfile.TemporaryDirectory() as tmp:
             r=receipt(Path(tmp),d({"06_media_intelligence":item}),"pregame",G,P,{"prediction":p()},TEAMS,AT,utc(T),{})
+            self.assertNotEqual(r["stages"]["06_media_intelligence"],"evidence_insufficient")
+            doc=p()
+            doc["media_intelligence"]={"teams":[{"team":team,"items":[],"phase_checks":[{"phase":phase,"status":"unavailable","query_or_page":team+" "+phase,"checked_at_utc":"2026-11-28T21:30:00Z","detail":"page unavailable"} for phase in ("previous_game_postgame","practice_shootaround","current_pregame","latest_team_news")]} for team in TEAMS]}
+            r=receipt(Path(tmp),d({"06_media_intelligence":item}),"pregame",G,P,{"prediction":doc},TEAMS,AT,utc(T),{})
             self.assertEqual(r["stages"]["06_media_intelligence"],"evidence_insufficient")
             item["attempts"][0]["team"]="BOS"
-            r=receipt(Path(tmp),d({"06_media_intelligence":item}),"pregame",G,P,{"prediction":p()},TEAMS,AT,utc(T),{})
-            self.assertEqual(r["stages"]["06_media_intelligence"],"not_executed")
+            r=receipt(Path(tmp),d({"06_media_intelligence":item}),"pregame",G,P,{"prediction":doc},TEAMS,AT,utc(T),{})
+            self.assertNotEqual(r["stages"]["06_media_intelligence"],"evidence_insufficient")
     def test_cohort_includes_missing_freeze_and_no_false_live_claim(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
@@ -46,6 +50,12 @@ class ExecutionQualityTests(unittest.TestCase):
             self.assertEqual(out["games"][0]["live"]["status"],"missing_ai_receipt")
             self.assertEqual(out["games"][0]["pregame"][0]["status"],"needs_correction")
             self.assertTrue(any(x["status"]=="missed_or_unverified_freeze" for x in out["repair_queue"]))
+    def test_late_pregame_attestation_not_accepted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            x=d({"02_team_strength":row()});x["checked_at_utc"]="2026-11-28T22:01:00Z"
+            q=receipt(Path(tmp),x,"pregame",G,P,{"prediction":p()},TEAMS,AT,utc(T),{})
+            self.assertEqual(q["status"],"invalid_receipt")
+            self.assertEqual(q["unsupported_completion_claims"],1)
     def test_no_new_gate_or_retroactive_event(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)

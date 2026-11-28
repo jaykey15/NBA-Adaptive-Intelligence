@@ -63,6 +63,32 @@ def valid_attempt(a,teams,stage,checked,cutoff):
                 ts(a["checked_at_utc"])<=min(checked,cutoff))
     except (ValueError,TypeError,KeyError,AttributeError):return False
 
+def media_attempt_coverage(phase,stage,docs,teams,cutoff):
+    """Reuse mandatory actual media phase checks, not a generic failed search assertion."""
+    if phase=="pregame" and stage=="06_media_intelligence":
+        doc=docs["prediction"];sides=teams
+        required={"previous_game_postgame","practice_shootaround","current_pregame","latest_team_news"}
+    elif phase=="postgame" and stage in ("home_media","away_media"):
+        doc=docs["review"];sides=(teams[0 if stage=="home_media" else 1],)
+        required={"postgame_coach","postgame_player","postgame_team_news","independent_reporting"}
+    else:return None
+    media={x["team"]:x for x in doc.get("media_intelligence",{}).get("teams",[])}
+    checks_complete=True;interviews_complete=True;gap=False
+    for side in sides:
+        m=media.get(side,{})
+        checks=m.get("phase_checks",[])
+        try:
+            valid=[c for c in checks if c.get("status") in OUTCOMES and nonblank(c.get("query_or_page")) and nonblank(c.get("detail")) and ts(c["checked_at_utc"])<=cutoff]
+            checks_complete &= {c["phase"] for c in valid}==required and len(valid)==len(required)
+            gap |= any(c["status"]!="found" for c in valid)
+            items=m.get("items",[])
+            roles={i.get("role") for i in items if i.get("evidence_type") in ("direct_statement","attributed_reporting") and i.get("event_time_status")=="confirmed" and i.get("source_ids")}
+            interviews_complete &= {"coach","player"}<=roles
+            gap |= not {"coach","player"}<=roles
+        except (ValueError,KeyError,TypeError,AttributeError):
+            checks_complete=False;interviews_complete=False
+    return checks_complete,interviews_complete,gap
+
 def get_event(root,e,cache):
     p=e.get("path","")
     if not isinstance(p,str) or not re.fullmatch(r"live/events/[A-Za-z0-9_.-]+\.jsonl",p):return None
@@ -88,6 +114,7 @@ def anchor(root,e,docs,stage,phase,gid,teams,cutoff,cache):
             if side and doc.get("action",{}).get("teamTricode")!=side:return False
         elif kind=="prediction":
             if phase=="pregame" and not prefix(path,PRED[stage]):return False
+            if phase=="live" and stage=="completed_period_comparison" and not prefix(path,("/quarter_projections","/live_contract")):return False
         elif kind=="review":
             if phase!="postgame" or not prefix(path,REVIEW[stage]):return False
             if stage in ("home_media","away_media"):
@@ -114,41 +141,44 @@ def receipt(root,d,phase,gid,rid,docs,teams,at,cutoff,cache):
         checked=ts(d["checked_at_utc"])
         if (d["version"]!="1.0" or d["phase"]!=phase or d["game_id"]!=gid or d["record_id"]!=rid or
             checked>ts(at) or d.get("teams")!=list(teams) or d.get("synthetic")):raise ValueError("identity/time mismatch")
+        if phase=="pregame" and checked>cutoff:raise ValueError("late pregame attestation")
         if phase=="live":
             o=docs["observation"]
             if checked<ts(o["retrieved_at_utc"]) or checked>=cutoff:raise ValueError("not contemporaneous")
         items=d["stages"]
         if not isinstance(items,dict):raise ValueError("stage object missing")
     except (ValueError,TypeError,KeyError,AttributeError):
-        return {"status":"invalid_receipt","stages":dict.fromkeys(STAGES[phase],"not_executed"),"issues":["invalid receipt identity, time or shape"],"unsupported_completion_claims":0}
+        items=d.get("stages",{}) if isinstance(d,dict) else {}
+        claims=sum(isinstance(v,dict) and v.get("status")=="completed" for v in items.values()) if isinstance(items,dict) else 0
+        return {"status":"invalid_receipt","stages":dict.fromkeys(STAGES[phase],"not_executed"),"issues":["invalid receipt identity, time or shape"],"unsupported_completion_claims":claims,"repair_stages":list(STAGES[phase]),"attempt_coverage":0.0}
     for stage in STAGES[phase]:
         r=items.get(stage,{})
         if not isinstance(r,dict):r={}
         status=r.get("status","not_executed")
-        if status not in STATUS:status="not_executed"
+        if not isinstance(status,str) or status not in STATUS:status="not_executed"
         evidence=r.get("evidence",[]);attempts=r.get("attempts",[])
         if not isinstance(evidence,list):evidence=[]
         if not isinstance(attempts,list):attempts=[]
         good=[e for e in evidence if isinstance(e,dict) and anchor(root,e,docs,stage,phase,gid,teams,min(checked,cutoff),cache)]
         searched=[a for a in attempts if valid_attempt(a,teams,stage,checked,cutoff)]
         valid=nonblank(r.get("finding")) and len(good)==len(evidence) and len(searched)==len(attempts)
+        media=media_attempt_coverage(phase,stage,docs,teams,min(checked,cutoff))
         if status=="completed":
             valid=valid and bool(good)
             # A current scoreboard conclusion must be bound to the actual contemporaneous observation.
             if phase=="live" and stage=="current_score_clock":
-                valid=valid and readiness(docs["observation"],d["checked_at_utc"])["usable_for_current_live_analysis"]
+                actual_pointers={e["pointer"] for e in good if e["artifact"]=="observation"}
+                valid=valid and {"/sides/home/score","/sides/away/score","/game_clock"}<=actual_pointers and readiness(docs["observation"],d["checked_at_utc"])["usable_for_current_live_analysis"]
+            if phase=="live" and stage=="completed_period_comparison":
+                valid=valid and any(e["artifact"]=="prediction" for e in good) and any(e["artifact"]=="observation" and "/periods/" in e["pointer"] for e in good)
             # Key-play completion requires an actual located PBP event; if unavailable, mark the gap.
             if phase=="postgame" and stage.endswith("_key_plays"):
                 valid=valid and len({e.get("event_id") for e in good if e["artifact"]=="event"})>=2
-            # Explicitly distinguish research attempt from a found interview.
-            if phase=="postgame" and stage.endswith("_media"):
-                side=teams[0 if stage.startswith("home_") else 1]
-                m=next((x for x in docs["review"].get("media_intelligence",{}).get("teams",[]) if x["team"]==side),{})
-                phases={x.get("phase") for x in m.get("phase_checks",[]) if x.get("query_or_page") and x.get("checked_at_utc")}
-                valid=valid and phases=={"postgame_coach","postgame_player","postgame_team_news","independent_reporting"}
+            if media is not None:valid=valid and media[0] and media[1]
             if not valid:claimed_invalid+=1
         elif status=="evidence_insufficient":
-            valid=valid and bool(searched) and any(a["outcome"]!="found" for a in searched)
+            valid=valid and (media[0] and media[2] if media is not None else bool(searched) and any(a["outcome"]!="found" for a in searched))
+            if phase=="pregame" and stage=="knowledge_reuse":valid=valid and set(teams)<={a["team"] for a in searched}
         elif status=="partial":valid=valid and bool(good or searched)
         else:valid=True
         if not valid:
@@ -205,6 +235,9 @@ def build(root,ledger,books,observations,at):
             tip=ts(g["scheduled_tipoff_utc"])
             if start<=tip<=t:games[gid]=g
     slots=sorted(games.items(),key=lambda x:(ts(x[1]["scheduled_tipoff_utc"]),x[0]))[:cfg["target_games"]]
+    if len(slots)==cfg["target_games"]:
+        last_day=ts(slots[-1][1]["scheduled_tipoff_utc"]).astimezone(zone).date().isoformat()
+        gaps=[d for d in gaps if d<=last_day]
     preds=defaultdict(list)
     for pid,(p,when) in ledger.rows["prediction"].items():
         if not p.get("synthetic") and p.get("research",{}).get("variant","production")=="production" and ts(when)<=t:
@@ -243,7 +276,10 @@ def build(root,ledger,books,observations,at):
         bound=ts((result.get("final_time_bounds") or {}).get("lower_utc",result["final_at_utc"])) if result else t+timedelta(seconds=1)
         for oid,o in obs[gid]:
             if not (root/BASE/gid/"live"/oid).is_dir():continue
-            q=audit_record(root,"live",gid,oid,{"observation":o},teams,at,bound,cache)
+            eligible_versions=[v for v in versions if ts(v[2])<=ts(o["retrieved_at_utc"])]
+            docs={"observation":o}
+            if eligible_versions:docs["prediction"]=max(eligible_versions,key=lambda v:ts(v[2]))[1]
+            q=audit_record(root,"live",gid,oid,docs,teams,at,bound,cache)
             live.append({"observation_id":oid,**q})
         if live:
             live.sort(key=lambda q:q.get("receipt_path",""))
