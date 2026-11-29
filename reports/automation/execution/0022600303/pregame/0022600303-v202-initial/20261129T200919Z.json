@@ -1,0 +1,262 @@
+{
+  "version": "1.0",
+  "phase": "pregame",
+  "game_id": "0022600303",
+  "record_id": "0022600303-v202-initial",
+  "teams": [
+    "SAS",
+    "BOS"
+  ],
+  "checked_at_utc": "2026-11-29T20:09:19Z",
+  "stages": {
+    "01_data_audit": {
+      "status": "completed",
+      "finding": "两队最近比赛的原始日期已核对。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/data_utilization/source_freshness",
+          "source_ids": [
+            "PACKET",
+            "BRIEF",
+            "NBA"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "02_team_strength": {
+      "status": "completed",
+      "finding": "PACKET SHA-256 6697cd0243571b560716b204e040dd079e0932c6e83c4438f88bb1f02f4bc706，coverage_status partial。数据内容最近日期主队2026-11-27、客队2026-11-27，实际球队赛程交叉核对。SAS 派生赛季20场进攻117.47 / 防守106.40 / 节奏98.59；last15 15场净效率+12.25, last10 10场净效率+11.50, last5 5场净效率+9.69, home 11场净效率+9.62. BOS 派生赛季19场进攻114.50 / 防守105.15 / 节奏96.44；last15 15场净效率+9.38, last10 10场净效率+8.42, last5 5场净效率+1.62, away 11场净效率+7.68。赛季派生与估算窗口回合口径区分。马刺近10场净效率+11.50，但BOS近10场也+8.42，其客场估算防守103.44，低回合与主场SAS 102.05折衷。双队投篮区域模块已隔离；不将缺损的区域样本解释为真实出手机会。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/team_strength",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "03_player_lineup": {
+      "status": "partial",
+      "finding": "SAS上场Fox、Harper健康回归，Castle 26分9助、Wembanyama 25分16板；Harris缺阵，Johnson待定，上场18:59若不出场主要由Bryant/Champagnie承担。BOS Robinson缺阵情景让Queta先处理封框争板，Garza填其下场时的体型，若Robinson回归需重核分钟。Queta上场11分22板（16防、6攻）约33分钟，仍不能据此假设能限制Wembanyama。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/personnel",
+          "source_ids": [
+            "INJ",
+            "SASR",
+            "BOSR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "04_tactical_matchup": {
+      "status": "partial",
+      "finding": "SAS 0022600071：Q3 11:01 Fox找到Wembanyama外线，5:30 Harper传Champagnie三分；Q4 7:52 Castle接Champagnie、7:19接Kornet连续命中远投，再加7次Wembanyama前板。这些回合展示三发起和备用前板，但不能把进球都称为挡拆。BOS可用White压Fox上球，Queta留框与弱侧后卫卡Wembanyama，后者遭收缩则用Castle与Vassell第二侧。SAS开局只得14、半场曾落后20，防守绞住转换与外线会掉下限。BOS 0022600068：White末段持球造分与Queta六前板是二次机会；官方战报最后3.8秒Tatum抢断后推进掉球，另有George救球出界。用Tatum高位对小锋线与White–Queta挡拆作为候选，SAS可Wembanyama沉退、外围换防后保护罚球线。若外线冷则Tatum背身、Queta卡前板与Pritchard替补突破为备用；单场Queta高篮板仍只得86分，失误与出手质量可竞争解释。两队的可比战术PPP和BOS精确全场轮换时序不足。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/tactics",
+          "source_ids": [
+            "PACKET",
+            "INJ",
+            "SASBOOK",
+            "BOSBOOK"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "05_schedule_context": {
+      "status": "completed",
+      "finding": "双方都在11月27日完成最新一场并间隔一天；马刺留在主场、凯尔特人从波士顿客场转移。未拿到旅程和睡眠资料，不量化额外体能差。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/schedule",
+          "source_ids": [
+            "NBA",
+            "SASR",
+            "BOSR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "06_media_intelligence": {
+      "status": "evidence_insufficient",
+      "finding": "两队各四时段实际核对，存在未取得的公开访谈。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/media_intelligence/teams/0/phase_checks/0/detail",
+          "source_ids": [
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "SAS",
+          "query_or_page": "https://www.nba.com/spurs/videos/mitch-johnson-post-game-vs-los-angeles-lakers-11-27-26",
+          "checked_at_utc": "2026-11-29T20:09:19Z",
+          "outcome": "found",
+          "detail": "content_status=statement_read; 上一场赛后认为下半场执行和纪律更好，未声称做过重大战术更换。"
+        },
+        {
+          "team": "SAS",
+          "query_or_page": "Nov 29 Celtics Spurs Tom Orsborn Mitch Johnson practice pregame",
+          "checked_at_utc": "2026-11-29T20:09:19Z",
+          "outcome": "searched_no_relevant",
+          "detail": "训练/投篮热身的教练或球员原话未找到。"
+        },
+        {
+          "team": "SAS",
+          "query_or_page": "https://www.nba.com/celtics/news/gamepreview-20261129-bossas",
+          "checked_at_utc": "2026-11-29T20:09:19Z",
+          "outcome": "searched_no_relevant",
+          "detail": "打开比赛聚合页和已找到的当日媒体；未确认适用于本场的教练/球员原话。"
+        },
+        {
+          "team": "SAS",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_02_30PM.pdf",
+          "checked_at_utc": "2026-11-29T20:09:19Z",
+          "outcome": "found",
+          "detail": "名单见当时可核验的当日联盟报告；预计首发与分钟待确认。"
+        },
+        {
+          "team": "BOS",
+          "query_or_page": "https://www.nba.com/celtics/news/gamerecap-keys-20261127-atlbos",
+          "checked_at_utc": "2026-11-29T20:09:19Z",
+          "outcome": "searched_no_relevant",
+          "detail": "官方上场逐段报道核实Queta及末节处理；随队日期预览给预计阵容，未取得球队教练球员直接原文。"
+        },
+        {
+          "team": "BOS",
+          "query_or_page": "Nov 29 Boston Adam Himmelsbach Celtics Spurs shootaround Mazzulla Mitchell Robinson return",
+          "checked_at_utc": "2026-11-29T20:09:19Z",
+          "outcome": "searched_no_relevant",
+          "detail": "训练/投篮热身的教练或球员原话未找到。"
+        },
+        {
+          "team": "BOS",
+          "query_or_page": "https://www.celticsblog.com/boston-celtics-game-previews/151206/boston-celtics-12-7-at-san-antonio-spurs-16-4-game-20-11-29-26",
+          "checked_at_utc": "2026-11-29T20:09:19Z",
+          "outcome": "searched_no_relevant",
+          "detail": "打开比赛聚合页和已找到的当日媒体；未确认适用于本场的教练/球员原话。"
+        },
+        {
+          "team": "BOS",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_02_30PM.pdf",
+          "checked_at_utc": "2026-11-29T20:09:19Z",
+          "outcome": "found",
+          "detail": "名单见当时可核验的当日联盟报告；预计首发与分钟待确认。"
+        }
+      ]
+    },
+    "07_probability_model": {
+      "status": "partial",
+      "finding": "中值SAS 107–106 BOS，总分213，主队差+1，主胜53.0%，研究主观胜率未经校准。原中心107–106，主队分差由+1到+1。主客场交叉估算回合 99.54、主客PPP 1.0735/1.0638、未取整得分 106.86/105.89。人工修正前后相同，增量0分。健康和近期数据可能已计入窗口，未知暴露量不当成固定加减分。Robinson若成功回归，增加BOS替补保护与争板选项；没有可用状态效应幅度，且此前缺阵已反映于窗口。SAS可能靠Fox/Harper反复冲击；不能把极端组合净效加入分差。 1.8.0独立同包快照（输入截止2026-11-29T20:00:13.974037Z，远端核验2026-11-29T20:00:34.952630Z）效率字段为空，Elo仅各一场、主胜55.7%，无回合、PPP或比分。 V1.9.2.4未见本场符合条件的独立研究输出及计算回执。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/margin_accounting/final_margin",
+          "source_ids": [
+            "QUANT",
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "both",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_receipts/0022600303/3774ee3a6c00aea85c045525648685ef313ea5d6ec4c536a0504987c520b1d94.json",
+          "checked_at_utc": "2026-11-29T20:09:19Z",
+          "outcome": "found",
+          "detail": "实际读回同包1.8.0；V1.9.2.4无可核当场输出。"
+        }
+      ]
+    },
+    "08_blowout_analysis": {
+      "status": "completed",
+      "finding": "SAS侧翼投射哑火且Wembanyama下场时，BOS可能靠Queta前板和White接连早攻改写优势；BOS若Robinson持续缺阵、Queta犯规或保护篮板失手，SAS的二次进攻抬高差距。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/blowout_analysis/scenarios/expanded/conditions",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "09_adversarial_review": {
+      "status": "completed",
+      "finding": "SAS近期趋势更好但BOS客场估算防守103.44、前板率31.4%。若BOS三分按质量提升且SAS在Fox和Harper衔接中过度失误，马刺一分优势不足以抵御。上场BOS低于90分不代表固定水平；SAS对LAL的第三节反转也可能包含投射方差。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/counterargument",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "10_final_synthesis": {
+      "status": "completed",
+      "finding": "明确胜负概率和可复验比分；正式对账后待远端入库。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/projected_total",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "knowledge_reuse": {
+      "status": "completed",
+      "finding": "正式条目 bos-20261125-robinson-out-rebound-risk-observation（0022600053、复盘pre02）记录Robinson缺席时WAS 14/(14+33)=29.79%过预设28%，BOS仍赢15。用于今天观察SAS前板率和Queta下场时的轮换，非因果加分。SAS对POR复盘0022600063-initial记录SAS投射27.78%伴随输球、即使总篮板率52.38%；用于独立检验外线下限，Fox情况和对手不同，不迁移比分幅度。逐队读正式上下文与原始记录。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/items/13/finding",
+          "source_ids": [
+            "CTX"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "SAS",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json",
+          "checked_at_utc": "2026-11-29T20:09:19Z",
+          "outcome": "found",
+          "detail": "正式条目 bos-20261125-robinson-out-rebound-risk-observation（0022600053、复盘pre02）记录Robinson缺席时WAS 14/(14+33)=29.79%过预设28%，BOS仍赢15。用于今天观察SAS前板率和Queta下场时的轮换，非因果加分。SAS对POR复盘0022600063-initial记录SAS投射27.78%伴随输球、即使总篮板率52.38%；用于独立检验外线下限，Fox情况和对手不同，不迁移比分幅度。逐队读正式上下文与原始记录。"
+        },
+        {
+          "team": "BOS",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json",
+          "checked_at_utc": "2026-11-29T20:09:19Z",
+          "outcome": "found",
+          "detail": "正式条目 bos-20261125-robinson-out-rebound-risk-observation（0022600053、复盘pre02）记录Robinson缺席时WAS 14/(14+33)=29.79%过预设28%，BOS仍赢15。用于今天观察SAS前板率和Queta下场时的轮换，非因果加分。SAS对POR复盘0022600063-initial记录SAS投射27.78%伴随输球、即使总篮板率52.38%；用于独立检验外线下限，Fox情况和对手不同，不迁移比分幅度。逐队读正式上下文与原始记录。"
+        }
+      ]
+    }
+  }
+}
