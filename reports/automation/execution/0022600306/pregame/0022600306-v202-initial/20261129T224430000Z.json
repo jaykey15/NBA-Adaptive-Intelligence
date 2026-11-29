@@ -1,0 +1,262 @@
+{
+  "version": "1.0",
+  "phase": "pregame",
+  "game_id": "0022600306",
+  "record_id": "0022600306-v202-initial",
+  "teams": [
+    "DET",
+    "ORL"
+  ],
+  "checked_at_utc": "2026-11-29T22:44:30.000Z",
+  "stages": {
+    "01_data_audit": {
+      "status": "completed",
+      "finding": "两队最近比赛的原始日期已核对。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/data_utilization/source_freshness",
+          "source_ids": [
+            "PACKET",
+            "BRIEF",
+            "NBA"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "02_team_strength": {
+      "status": "completed",
+      "finding": "PACKET SHA-256 af092b1f1cc9726fe68d9d5a350a7a7ab2517a77924a60019911ca7d3678e8da，coverage_status partial。数据内容最近日期主队2026-11-27、客队2026-11-28，实际球队赛程交叉核对。DET 派生赛季18场进攻113.46 / 防守107.68 / 节奏98.14；last15 15场净效率+4.79, last10 10场净效率+3.48, last5 5场净效率+6.81, home 7场净效率+4.04. ORL 派生赛季18场进攻111.03 / 防守113.50 / 节奏96.99；last15 15场净效率-2.64, last10 10场净效率+1.72, last5 5场净效率-3.37, away 11场净效率+0.45。赛季派生与估算窗口回合口径区分。DET home(7场)进/防 112.01/107.98，近10/5净效 3.48/6.81；ORL away(11场)进/防 111.07/110.62，近10/5净效 1.72/-3.37。DET场地端略占优；双方缺少明星发起，阵容上下限不能直接用队级净效外推。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/team_strength",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "03_player_lineup": {
+      "status": "partial",
+      "finding": "DET用Jenkins和Thompson替Cunningham的推进、Reed及Collins补Duren，Joe/Huerter接Robinson的射手职责；ORL双塔与Wagner/Suggs分担Banchero，Black可上但在背靠背分钟不明。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/personnel",
+          "source_ids": [
+            "INJ",
+            "DETR",
+            "ORLR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "04_tactical_matchup": {
+      "status": "partial",
+      "finding": "DET 0022600065 对雄鹿起步落后后Joe拿22分，Jenkins 13分3助，高位发起到Joe的无球威胁是备用路径；原阵容Cade/Duncan两人都缺，ORL可用Suggs和Black上抢组织，并倚靠双塔抢二次机会。弱点是内传受阻及Reed离场时护筐体型。ORL 0022600297 Q2 11:28 Carter Jr.助Wagner抛投，10:56 Wagner助Jevon Carter三分，Q3 11:48 Wagner助Suggs空接，表明相异传导；Q3 8:02 Wagner坏传，DET可用Ausar压迫外线逼横传加速，控制外线后用Bitadze顺下、Wagner切入作为ORL备用。ORL 11月24日对DET 20失误、次节14–32，失误与命中率为并行竞争解释。DET逐回合快照未取得完整同口径，勿推定具体防守覆盖。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/tactics",
+          "source_ids": [
+            "PACKET",
+            "INJ",
+            "DETBOOK",
+            "ORLBOOK"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "05_schedule_context": {
+      "status": "completed",
+      "finding": "DET主场留守，休息一个自然日。ORL昨夜在华盛顿完赛，快照已覆盖该场；证据不足以给背靠背固定罚分。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/schedule",
+          "source_ids": [
+            "NBA",
+            "DETR",
+            "ORLR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "06_media_intelligence": {
+      "status": "evidence_insufficient",
+      "finding": "两队各四时段实际核对，存在未取得的公开访谈。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/media_intelligence/teams/0/phase_checks/0/detail",
+          "source_ids": [
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "DET",
+          "query_or_page": "https://www.nba.com/game/mil-vs-det-0022600065",
+          "checked_at_utc": "2026-11-29T22:44:30.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "检索球队及原始比赛页、箱分，未取得可读赛前或者赛后教练球员原话。"
+        },
+        {
+          "team": "DET",
+          "query_or_page": "Nov 29 Pistons Magic Omari Sankofa Bickerstaff Jenkins shootaround",
+          "checked_at_utc": "2026-11-29T22:44:30.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "未取得可归属的训练/投篮热身原话。"
+        },
+        {
+          "team": "DET",
+          "query_or_page": "https://www.nba.com/game/orl-vs-det-0022600306",
+          "checked_at_utc": "2026-11-29T22:44:30.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "已检查赛程和当日来源，未取得当场可独立归属的发言。"
+        },
+        {
+          "team": "DET",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_05_00PM.pdf",
+          "checked_at_utc": "2026-11-29T22:44:30.000Z",
+          "outcome": "found",
+          "detail": "使用本次可验证的最新版联盟PDF，正式首发与实际轮换仍需临场。"
+        },
+        {
+          "team": "ORL",
+          "query_or_page": "https://www.nba.com/game/orl-vs-was-0022600297",
+          "checked_at_utc": "2026-11-29T22:44:30.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "读取上场官方回合并检索Mosley、Wagner、Carter，已收录回合，采访具名文字未核实。"
+        },
+        {
+          "team": "ORL",
+          "query_or_page": "Nov 29 Magic Pistons Jason Beede Mosley shootaround",
+          "checked_at_utc": "2026-11-29T22:44:30.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "未取得可归属的训练/投篮热身原话。"
+        },
+        {
+          "team": "ORL",
+          "query_or_page": "https://www.nba.com/game/orl-vs-det-0022600306",
+          "checked_at_utc": "2026-11-29T22:44:30.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "已检查赛程和当日来源，未取得当场可独立归属的发言。"
+        },
+        {
+          "team": "ORL",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_05_00PM.pdf",
+          "checked_at_utc": "2026-11-29T22:44:30.000Z",
+          "outcome": "found",
+          "detail": "使用本次可验证的最新版联盟PDF，正式首发与实际轮换仍需临场。"
+        }
+      ]
+    },
+    "07_probability_model": {
+      "status": "partial",
+      "finding": "中值DET 110–109 ORL，总分219，主队差+1，主胜54.0%，研究主观胜率未经校准。原中心110–109，主队分差由+1到+1。主客场交叉估算回合99.17，主/客PPP 1.1132/1.0953。人工分差修正前后相同（0分），伤病与近况可能已进入窗口，未重复计入。若魔术在首段严格减少失误，可以中和Detroit转换倾向，程度无法校准。 1.8.0独立同包效率快照（输入截止2026-11-29T22:39:14.319052Z，远端核验2026-11-29T22:39:37.095203Z）主111.03客106.39，回合99.32，主客PPP 1.1179/1.0711，主胜64.0%，未拟合误差尺度。 V1.9.2.4未见本场符合条件的独立研究输出及计算回执。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/margin_accounting/final_margin",
+          "source_ids": [
+            "QUANT",
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "both",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_receipts/0022600306/9690cdb110bc48c9c9c942f1a63811efcd753efb656581f4b2dd3d7d7d2ff65c.json",
+          "checked_at_utc": "2026-11-29T22:44:30.000Z",
+          "outcome": "found",
+          "detail": "实际读回同包1.8.0；V1.9.2.4无可核当场输出。"
+        }
+      ]
+    },
+    "08_blowout_analysis": {
+      "status": "completed",
+      "finding": "DET双核心缺阵时若Jenkins和Reed不同场导致高位无顺下，ORL可逼换防拉开；ORL若背靠背退防和短传落位失败，DET可从Joe射投和Ausar攻板持续得分。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/blowout_analysis/scenarios/expanded/conditions",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "09_adversarial_review": {
+      "status": "completed",
+      "finding": "背靠背不保证体力下滑，ORL可由Black补持球，近场Wagner和Carter连接真实存在。DET胜幅估计很小，不能把上一次交手中的出手方差误认作可复制受迫失误。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/counterargument",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "10_final_synthesis": {
+      "status": "completed",
+      "finding": "明确胜负概率和可复验比分；正式对账后待远端入库。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/projected_total",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "knowledge_reuse": {
+      "status": "completed",
+      "finding": "读取同队正式条目 orl-20261125-turnover-second-quarter-observation、同对手复盘0022600052-v12-initial（ORL 20失误及第二节14–32）和0022600297-v202-initial；用于设定失误和次节检验，近场不同对手、三分与控制变量不足，未加减分。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/items/12/finding",
+          "source_ids": [
+            "CTX"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "DET",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json",
+          "checked_at_utc": "2026-11-29T22:44:30.000Z",
+          "outcome": "found",
+          "detail": "读取同队正式条目 orl-20261125-turnover-second-quarter-observation、同对手复盘0022600052-v12-initial（ORL 20失误及第二节14–32）和0022600297-v202-initial；用于设定失误和次节检验，近场不同对手、三分与控制变量不足，未加减分。"
+        },
+        {
+          "team": "ORL",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json",
+          "checked_at_utc": "2026-11-29T22:44:30.000Z",
+          "outcome": "found",
+          "detail": "读取同队正式条目 orl-20261125-turnover-second-quarter-observation、同对手复盘0022600052-v12-initial（ORL 20失误及第二节14–32）和0022600297-v202-initial；用于设定失误和次节检验，近场不同对手、三分与控制变量不足，未加减分。"
+        }
+      ]
+    }
+  }
+}
