@@ -1,0 +1,262 @@
+{
+  "version": "1.0",
+  "phase": "pregame",
+  "game_id": "0022600302",
+  "record_id": "0022600302-v202-initial",
+  "teams": [
+    "MEM",
+    "LAL"
+  ],
+  "checked_at_utc": "2026-11-29T20:06:51Z",
+  "stages": {
+    "01_data_audit": {
+      "status": "completed",
+      "finding": "两队最近比赛的原始日期已核对。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/data_utilization/source_freshness",
+          "source_ids": [
+            "PACKET",
+            "BRIEF",
+            "NBA"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "02_team_strength": {
+      "status": "completed",
+      "finding": "PACKET SHA-256 8e22c1a66914be9b9c4b760275eb5fd414d2ec63c52bfe373bed4dd4c950e883，coverage_status partial。数据内容最近日期主队2026-11-27、客队2026-11-27，实际球队赛程交叉核对。MEM 派生赛季20场进攻119.93 / 防守110.82 / 节奏99.31；last15 15场净效率+8.09, last10 10场净效率+11.21, last5 5场净效率+9.79, home 9场净效率+8.11. LAL 派生赛季19场进攻118.10 / 防守111.88 / 节奏99.53；last15 15场净效率+5.56, last10 10场净效率+4.51, last5 5场净效率+1.19, away 9场净效率+5.69。赛季派生与估算窗口回合口径区分。灰熊近期净效率优于湖人，但主客场攻防交叉差距很小；Edey与Boozer双缺，赛季组合净效率不能无条件套到本场。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/team_strength",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "03_player_lineup": {
+      "status": "partial",
+      "finding": "灰熊Edey及Boozer确认缺阵，Pippen缺阵使Jerome下场后由Spencer与Small分担。Edey上一场12:26六篮板，Post 14:27、Lovering 20:15，试排Post进入先发，Stewart可打时可接替Lovering部分五号位。湖人保留Dončić/Reaves/Kessler核心；Grimes带手指夹板获准出场，滑档由Sexton及Ziaire分担。上场Luka31分8助、Reaves21分、Kessler13板含8前板。所有本场分钟和首发为情景估计。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/personnel",
+          "source_ids": [
+            "INJ",
+            "MEMR",
+            "LALR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "04_tactical_matchup": {
+      "status": "partial",
+      "finding": "MEM 0022600069比赛册Q4 11:27 Jerome助Spencer外线、8:44 Spencer助Edey空切扣篮、8:07 Spencer传Prosper外线、5:34 Spencer传Hendricks近框得分。失去Edey和Boozer后，Post外弹与Spencer再发起是备选，LAL可留Kessler近筐、Thybulle压Jerome；若Post外线失准或灰熊抢不到防守板，转为Coward与Small攻击closeout，防守须减少前板及转换失分。LAL 0022600071 Q3 11:18及6:18 Dončić传Reaves三分命中；但Q3全队仅14分，Dončić三分1/13、全队17次个人失误。用Kessler顺下和前板作为冷投备用；灰熊可让Post短时提高压迫、弱侧提前收窄并逼第三人启动。球队战术PPP不可用，失误与投射方差是对三节崩盘的竞争解释。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/tactics",
+          "source_ids": [
+            "PACKET",
+            "INJ",
+            "MEMBOOK",
+            "LALBOOK"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "05_schedule_context": {
+      "status": "completed",
+      "finding": "两队分别在明尼阿波利斯和圣安东尼奥打完11月27日，11月28日均无完赛，京11月30日05:00一场，均非背靠背。无实际旅途时间，不因此加分。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/schedule",
+          "source_ids": [
+            "NBA",
+            "MEMR",
+            "LALR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "06_media_intelligence": {
+      "status": "evidence_insufficient",
+      "finding": "两队各四时段实际核对，存在未取得的公开访谈。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/media_intelligence/teams/0/phase_checks/0/detail",
+          "source_ids": [
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "MEM",
+          "query_or_page": "https://www.nba.com/game/mem-vs-min-0022600069",
+          "checked_at_utc": "2026-11-29T20:06:51Z",
+          "outcome": "searched_no_relevant",
+          "detail": "读11月27日联盟原始战报与比赛册；可核实替补得分和不同回合，未取得本场教练或球员原话。"
+        },
+        {
+          "team": "MEM",
+          "query_or_page": "Memphis 2026-11-29 Lakers Ty Jerome Coward injury shootaround beat Tuomas Iisalo",
+          "checked_at_utc": "2026-11-29T20:06:51Z",
+          "outcome": "searched_no_relevant",
+          "detail": "训练/投篮热身的教练或球员原话未找到。"
+        },
+        {
+          "team": "MEM",
+          "query_or_page": "https://www.nba.com/game/lal-vs-mem-0022600302",
+          "checked_at_utc": "2026-11-29T20:06:51Z",
+          "outcome": "searched_no_relevant",
+          "detail": "打开比赛聚合页和已找到的当日媒体；未确认适用于本场的教练/球员原话。"
+        },
+        {
+          "team": "MEM",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_02_30PM.pdf",
+          "checked_at_utc": "2026-11-29T20:06:51Z",
+          "outcome": "found",
+          "detail": "名单见当时可核验的当日联盟报告；预计首发与分钟待确认。"
+        },
+        {
+          "team": "LAL",
+          "query_or_page": "https://www.nba.com/game/lal-vs-sas-0022600071",
+          "checked_at_utc": "2026-11-29T20:06:51Z",
+          "outcome": "searched_no_relevant",
+          "detail": "读11月27日联盟赛报及官方比赛册，核实三节掉速、外线与前板；没有获取本场直接原话。"
+        },
+        {
+          "team": "LAL",
+          "query_or_page": "2026-11-29 Lakers in Memphis Mike Trudell Jovan Buha Redick shootaround",
+          "checked_at_utc": "2026-11-29T20:06:51Z",
+          "outcome": "searched_no_relevant",
+          "detail": "训练/投篮热身的教练或球员原话未找到。"
+        },
+        {
+          "team": "LAL",
+          "query_or_page": "https://www.nba.com/game/lal-vs-mem-0022600302",
+          "checked_at_utc": "2026-11-29T20:06:51Z",
+          "outcome": "searched_no_relevant",
+          "detail": "打开比赛聚合页和已找到的当日媒体；未确认适用于本场的教练/球员原话。"
+        },
+        {
+          "team": "LAL",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_02_30PM.pdf",
+          "checked_at_utc": "2026-11-29T20:06:51Z",
+          "outcome": "found",
+          "detail": "名单见当时可核验的当日联盟报告；预计首发与分钟待确认。"
+        }
+      ]
+    },
+    "07_probability_model": {
+      "status": "partial",
+      "finding": "中值MEM 114–113 LAL，总分227，主队差+1，主胜52.0%，研究主观胜率未经校准。原中心114–113，主队分差由+1到+1。主客场交叉估算回合 101.59、主客PPP 1.1252/1.1131、未取整得分 114.31/113.08。人工修正前后相同，增量0分。健康和近期数据可能已计入窗口，未知暴露量不当成固定加减分。Stewart若可用，理论上回补对抗与卡位；若不可用，Kessler前板条件更容易出现。两种情形缺可靠幅度，不改变中值。 1.8.0独立同包效率快照（输入截止2026-11-29T20:00:13.974037Z，远端核验2026-11-29T20:00:34.950602Z）主115.27客113.76，回合101.46，主客PPP 1.1361/1.1212，主胜54.6%，未拟合误差尺度。 V1.9.2.4未见本场符合条件的独立研究输出及计算回执。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/margin_accounting/final_margin",
+          "source_ids": [
+            "QUANT",
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "both",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_receipts/0022600302/3f4344a4ccd5ce663b8d8ccbe305d3805d291626c05e489979e5f6c72d97bfa3.json",
+          "checked_at_utc": "2026-11-29T20:06:51Z",
+          "outcome": "found",
+          "detail": "实际读回同包1.8.0；V1.9.2.4无可核当场输出。"
+        }
+      ]
+    },
+    "08_blowout_analysis": {
+      "status": "completed",
+      "finding": "灰熊内线短缺时若抢板续攻净负并发生迫使侧翼收缩漏三分，主队最容易丢领先。湖人非Luka窗口若只能消耗持球时间，灰熊可以由Spencer/Coward续攻拉开。条件分别观察，而不以赛季净效率掩盖风险。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/blowout_analysis/scenarios/expanded/conditions",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "09_adversarial_review": {
+      "status": "completed",
+      "finding": "灰熊上场依靠替补得分且Edey虽上场短仍拿六篮板，不能期待同样组合；湖人季内151+回合主力五人弹性与Kessler前板构成客队胜球机制。反过来灰熊仍有近期净效支撑，近五五开的预测不宜因单场伤病和单场三分大幅翻转。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/counterargument",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "10_final_synthesis": {
+      "status": "completed",
+      "finding": "明确胜负概率和可复验比分；正式对账后待远端入库。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/projected_total",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "knowledge_reuse": {
+      "status": "evidence_insufficient",
+      "finding": "逐队检索主分支MEM、LAL球队档案、正式上下文索引和同队/中锋缺阵/衔接失效，双方无对应已登记的可复用正式案例。两场官方原始比赛册只作外部赛例。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/items/12/finding",
+          "source_ids": [
+            "CTX"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "MEM",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json",
+          "checked_at_utc": "2026-11-29T20:06:51Z",
+          "outcome": "searched_no_relevant",
+          "detail": "逐队检索主分支MEM、LAL球队档案、正式上下文索引和同队/中锋缺阵/衔接失效，双方无对应已登记的可复用正式案例。两场官方原始比赛册只作外部赛例。"
+        },
+        {
+          "team": "LAL",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json",
+          "checked_at_utc": "2026-11-29T20:06:51Z",
+          "outcome": "searched_no_relevant",
+          "detail": "逐队检索主分支MEM、LAL球队档案、正式上下文索引和同队/中锋缺阵/衔接失效，双方无对应已登记的可复用正式案例。两场官方原始比赛册只作外部赛例。"
+        }
+      ]
+    }
+  }
+}
