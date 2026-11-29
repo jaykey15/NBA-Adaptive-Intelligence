@@ -26,14 +26,14 @@
 
 ## 2026-11-29 · 北京时间
 
-覆盖 published，赛程 5 场，已冻结 5 场，已复盘 3 场。
+覆盖 published，赛程 5 场，已冻结 5 场，已复盘 4 场。
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
 | [ORL @ WAS](../predictions/0022600297-v202-initial/report.md) | 06:00 | 56% | 112–110 | 91–116 | Final | — | complete |
 | [BKN @ CHA](../predictions/0022600298-v202-initial/report.md) | 07:00 | 65% | 110–105 | 116–118 | Final | — | complete |
 | [IND @ CHI](../predictions/0022600299-v202-initial/report.md) | 09:00 | 41% | 109–112 | 108–107 | Final | — | complete |
-| [OKC @ MIL](../predictions/0022600300-v202-initial/report.md) | 09:00 | 18% | 102–114 | 119–111 | Final | — | due |
+| [OKC @ MIL](../predictions/0022600300-v202-initial/report.md) | 09:00 | 18% | 102–114 | 119–111 | Final | — | complete |
 | [PHI @ HOU](../predictions/0022600301-v202-initial/report.md) | 09:30 | 82% | 117–105 | 131–93 | Final | — | due |
 
 ## 2026-11-30 · 北京时间
