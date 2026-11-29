@@ -2,7 +2,7 @@
 
 比分均按主队在前。静态快照并非实时比分；读取时必须另行核验当前比赛钟与源端时间。
 
-正式完赛样本 5 场 · 胜负准确率 0.6 · Brier 0.2317082。
+正式完赛样本 7 场 · 胜负准确率 0.42857142857142855 · Brier 0.27116942857142856。
 
 [累计成绩](../reports/latest.md) · [赛中独立评价](../live/evaluation/latest.json) · [最新采集时间与异常](../reports/automation/latest.json)
 
@@ -30,11 +30,11 @@
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
-| [ORL @ WAS](../predictions/0022600297-v202-initial/report.md) | 06:00 | 56% | 112–110 | 77–106 | Q4 6:56 | — | awaiting_final |
-| [BKN @ CHA](../predictions/0022600298-v202-initial/report.md) | 07:00 | 65% | 110–105 | 50–73 | Half | — | awaiting_final |
-| [IND @ CHI](../predictions/0022600299-v202-initial/report.md) | 09:00 | 41% | 109–112 | — | Scheduled | — | awaiting_final |
-| [OKC @ MIL](../predictions/0022600300-v202-initial/report.md) | 09:00 | 18% | 102–114 | — | Scheduled | — | awaiting_final |
-| [PHI @ HOU](../predictions/0022600301-v202-initial/report.md) | 09:30 | 82% | 117–105 | — | Scheduled | — | awaiting_final |
+| [ORL @ WAS](../predictions/0022600297-v202-initial/report.md) | 06:00 | 56% | 112–110 | 91–116 | Final | — | waiting_media |
+| [BKN @ CHA](../predictions/0022600298-v202-initial/report.md) | 07:00 | 65% | 110–105 | 116–118 | Final | — | waiting_media |
+| [IND @ CHI](../predictions/0022600299-v202-initial/report.md) | 09:00 | 41% | 109–112 | 86–88 | Q4 8:32 | — | awaiting_final |
+| [OKC @ MIL](../predictions/0022600300-v202-initial/report.md) | 09:00 | 18% | 102–114 | 101–94 | Q4 6:44 | 81% | awaiting_final |
+| [PHI @ HOU](../predictions/0022600301-v202-initial/report.md) | 09:30 | 82% | 117–105 | 73–60 | Q3 6:17 | 95% | awaiting_final |
 
 ## 2026-11-30 · 北京时间
 

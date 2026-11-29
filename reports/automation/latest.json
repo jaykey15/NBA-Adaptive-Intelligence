@@ -1,7 +1,7 @@
 {
-  "active_games": 3,
+  "active_games": 6,
   "api_outcomes": [],
-  "checked_at_utc": "2026-11-29T00:09:12.344085Z",
+  "checked_at_utc": "2026-11-29T02:59:24.203084Z",
   "games_by_date": {
     "2026-11-28": 11,
     "2026-11-29": 5,
@@ -9,38 +9,47 @@
   },
   "health": {
     "active_observation_health": {
-      "0022600297": {
-        "event_age_seconds": 48.454085,
-        "last_observation_utc": "2026-11-29T00:09:09.489653Z",
-        "observation_age_seconds": 2.854432,
+      "0022600299": {
+        "event_age_seconds": 44.511084,
+        "last_observation_utc": "2026-11-29T02:59:20.725692Z",
+        "observation_age_seconds": 3.477392,
+        "quality": [
+          "box_pbp_disagree"
+        ],
+        "status": "degraded"
+      },
+      "0022600300": {
+        "event_age_seconds": 169.953084,
+        "last_observation_utc": "2026-11-29T02:59:22.429524Z",
+        "observation_age_seconds": 1.77356,
         "quality": [],
         "status": "fresh"
       },
-      "0022600298": {
-        "event_age_seconds": 206.181085,
-        "last_observation_utc": "2026-11-29T00:09:10.611982Z",
-        "observation_age_seconds": 1.732103,
+      "0022600301": {
+        "event_age_seconds": 195.790084,
+        "last_observation_utc": "2026-11-29T02:59:22.804506Z",
+        "observation_age_seconds": 1.398578,
         "quality": [],
         "status": "fresh"
       }
     },
     "api_configuration_verified_by_call": false,
-    "heartbeat_utc": "2026-11-29T00:09:12.344085Z",
+    "heartbeat_utc": "2026-11-29T02:59:24.203084Z",
     "needs_attention": true,
     "note": "Snapshot only; compare heartbeat with current UTC independently. Cron is best effort, not a realtime SLA.",
     "queue_counts": {
-      "awaiting_final": 15,
-      "due": 6,
-      "frozen": 4,
-      "missed": 37,
+      "awaiting_final": 13,
+      "awaiting_verified_result": 2,
+      "frozen": 10,
+      "missed": 38,
       "no_pregame_record": 11,
-      "scheduled": 31
+      "scheduled": 30
     },
     "research_executor": "external_ai_required",
     "schedule_age_seconds": {
-      "2026-11-28": 12.279167,
-      "2026-11-29": 11.465376,
-      "2026-11-30": 8.202494
+      "2026-11-28": 16.984672,
+      "2026-11-29": 16.227293,
+      "2026-11-30": 15.42822
     }
   },
   "issues": [
@@ -55,16 +64,25 @@
     "0022600064 pending final verification: Await verified jumpball and game end",
     "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022600297.json: HTTP Error 403: Forbidden",
     "https://cdn.nba.com/static/json/liveData/playbyplay/playbyplay_0022600297.json: HTTP Error 403: Forbidden",
+    "0022600297 pending final verification: Await verified jumpball and game end",
     "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022600298.json: HTTP Error 403: Forbidden",
-    "https://cdn.nba.com/static/json/liveData/playbyplay/playbyplay_0022600298.json: HTTP Error 403: Forbidden"
+    "https://cdn.nba.com/static/json/liveData/playbyplay/playbyplay_0022600298.json: HTTP Error 403: Forbidden",
+    "0022600298 pending final verification: Await verified jumpball and game end",
+    "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022600299.json: HTTP Error 403: Forbidden",
+    "https://cdn.nba.com/static/json/liveData/playbyplay/playbyplay_0022600299.json: HTTP Error 403: Forbidden",
+    "0022600299 live pair still degraded; no further refresh this tick",
+    "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022600300.json: HTTP Error 403: Forbidden",
+    "https://cdn.nba.com/static/json/liveData/playbyplay/playbyplay_0022600300.json: HTTP Error 403: Forbidden",
+    "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022600301.json: HTTP Error 403: Forbidden",
+    "https://cdn.nba.com/static/json/liveData/playbyplay/playbyplay_0022600301.json: HTTP Error 403: Forbidden"
   ],
-  "new_events": 657,
+  "new_events": 2154,
   "new_forecasts": 2,
-  "new_observations": 2,
-  "run_id": "46204955607",
+  "new_observations": 5,
+  "run_id": "46218232148",
   "schedule_urls_attempted": [
     "https://www.nba.com/schedule"
   ],
   "stale_dates": [],
-  "trigger": "push"
+  "trigger": "schedule"
 }
