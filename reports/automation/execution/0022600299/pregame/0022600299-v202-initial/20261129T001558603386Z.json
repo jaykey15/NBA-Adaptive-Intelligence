@@ -1,0 +1,252 @@
+{
+  "version": "1.0",
+  "phase": "pregame",
+  "game_id": "0022600299",
+  "record_id": "0022600299-v202-initial",
+  "teams": [
+    "CHI",
+    "IND"
+  ],
+  "checked_at_utc": "2026-11-29T00:15:58.603386Z",
+  "stages": {
+    "01_data_audit": {
+      "status": "completed",
+      "finding": "两队最近比赛的原始日期已核对。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/data_utilization/source_freshness",
+          "source_ids": [
+            "PACKET",
+            "BRIEF",
+            "NBA"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "02_team_strength": {
+      "status": "completed",
+      "finding": "PACKET SHA-256 6e5ddbf935c2aa3557a09cc55679bb8d0a740454a587f2c60efe115cb45b9af7，coverage_status partial。数据内容最近日期主队2026-11-25、客队2026-11-27，实际球队赛程交叉核对。CHI 派生赛季18场进攻112.69 / 防守118.67 / 节奏102.10；last15 15场净效率-4.52, last10 10场净效率+3.17, last5 5场净效率+7.09, home 8场净效率-1.06. IND 派生赛季19场进攻109.90 / 防守113.86 / 节奏101.24；last15 15场净效率-5.86, last10 10场净效率-5.56, last5 5场净效率-9.68, away 9场净效率-2.12。赛季派生与估算窗口回合口径区分。公牛近10场约+3.17、近5场+7.09，步行者近5场−9.68。对公牛近期正向数据打折，因为吉迪、鲍威尔和威尔逊本场缺阵。双方赛季进攻效率的对抗方向与近期相反；不把不同估算窗口混为一体。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/team_strength",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "03_player_lineup": {
+      "status": "completed",
+      "finding": "7:00 PM EST报告确认吉迪（右踝）由早前存疑降为缺阵，鲍威尔与威尔逊继续缺阵，贾伦·史密斯可打。步行者无哈利伯顿、昆顿·杰克逊和谢泼德，麦康奈尔已列可出场。芝加哥以特雷·琼斯替代主要持球，布泽利斯在侧翼吃更多终结，希尔德倚赖掩护和手递手；步行者以内姆布哈德/西亚卡姆组织，祖巴茨掩护与抢板。11月25日布泽利斯24分、吉迪12分11板7助；11月27日步行者杰伊·赫夫18分、内姆布哈德14分4板3助，早前比赛日志不充当本场角色证明。若麦康奈尔缺阵，其15分钟分给布雷登·史密斯+7、内姆布哈德+3、托平+3、沃克+2。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/personnel",
+          "source_ids": [
+            "INJ",
+            "CHIR",
+            "INDR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "04_tactical_matchup": {
+      "status": "completed",
+      "finding": "步行者进攻应优先内姆布哈德–祖巴茨挡拆与西亚卡姆错位；如果第一侧失效，西亚卡姆低位吸引协防后找内史密斯、或利用赫夫外弹。芝加哥防守篮板率约69.0%，需跟进祖巴茨冲抢。公牛的反制是琼斯–克拉克斯顿顺下和史密斯外弹，希尔德弱侧手递手出手；当三分不进，布泽利斯空切和前板是备用手段。步行者背靠背若退防滞后，公牛提早进攻有路径。公牛上场二次得分7–22，板凳得分42–22，两个指标方向相反。双方直接挡拆职责和同口径团队战术PPP缺失。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/tactics",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "05_schedule_context": {
+      "status": "completed",
+      "finding": "步行者北京时间今天打芝加哥、昨天打费城，确认客场背靠背；芝加哥最近一场11月25日打夏洛特，连续空两天。步行者87–111失利不外推其本场进攻底线，核对阵容缺口和真实分钟，小样本下不直接归因疲劳。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/schedule",
+          "source_ids": [
+            "NBA",
+            "CHIR",
+            "INDR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "06_media_intelligence": {
+      "status": "evidence_insufficient",
+      "finding": "两队各四时段实际核对，存在未取得的公开访谈。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/media_intelligence/teams/0/phase_checks/0/detail",
+          "source_ids": [
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "CHI",
+          "query_or_page": "https://www.nba.com/bulls/news/bulls-hold-off-hornets-on-thanksgiving-eve-107-105",
+          "checked_at_utc": "2026-11-29T00:15:58.603386Z",
+          "outcome": "found",
+          "detail": "content_status=statement_read; 吉迪赛后谈两人重新参与末段及团队执行。"
+        },
+        {
+          "team": "CHI",
+          "query_or_page": "Chicago Bulls November 27–28 2026 this fixture practice shootaround coach player",
+          "checked_at_utc": "2026-11-29T00:15:58.603386Z",
+          "outcome": "searched_no_relevant",
+          "detail": "查找本队赛前训练发言，未取得可归因到本场的原话。"
+        },
+        {
+          "team": "CHI",
+          "query_or_page": "Chicago Bulls November 28 2026 current pregame 2026 coach player this matchup",
+          "checked_at_utc": "2026-11-29T00:15:58.603386Z",
+          "outcome": "searched_no_relevant",
+          "detail": "查看当日赛前报道，未确认本场教练球员赛前原文及独立时间。"
+        },
+        {
+          "team": "CHI",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-28_07_00PM.pdf",
+          "checked_at_utc": "2026-11-29T00:15:58.603386Z",
+          "outcome": "found",
+          "detail": "确认吉迪、鲍威尔与威尔逊缺阵。"
+        },
+        {
+          "team": "IND",
+          "query_or_page": "https://www.nba.com/pacers/news/preview-pacers-bulls-261128",
+          "checked_at_utc": "2026-11-29T00:15:58.603386Z",
+          "outcome": "found",
+          "detail": "content_status=statement_read; 卡莱尔赛后对上一场竞争和执行不满意，并提到转向芝加哥。"
+        },
+        {
+          "team": "IND",
+          "query_or_page": "Indiana Pacers November 27–28 2026 this fixture practice shootaround coach player",
+          "checked_at_utc": "2026-11-29T00:15:58.603386Z",
+          "outcome": "searched_no_relevant",
+          "detail": "查找本队赛前训练发言，未取得可归因到本场的原话。"
+        },
+        {
+          "team": "IND",
+          "query_or_page": "Indiana Pacers November 28 2026 current pregame 2026 coach player this matchup",
+          "checked_at_utc": "2026-11-29T00:15:58.603386Z",
+          "outcome": "searched_no_relevant",
+          "detail": "查看当日赛前报道，未确认本场教练球员赛前原文及独立时间。"
+        },
+        {
+          "team": "IND",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-28_07_00PM.pdf",
+          "checked_at_utc": "2026-11-29T00:15:58.603386Z",
+          "outcome": "found",
+          "detail": "哈利伯顿缺阵；麦康奈尔已列可出场。"
+        }
+      ]
+    },
+    "07_probability_model": {
+      "status": "completed",
+      "finding": "中值CHI 109–112 IND，总分221，主队差-3，主胜40.7%，固定尺度8 logistic未校准。原中心115–116，主队分差由-1到-3。主队−6、客队−4。芝加哥新确认吉迪缺阵，叠加鲍威尔与威尔逊缺阵，预期主动推进和弱侧启动减少。步行者已有哈利伯顿和后场缺口，又为客场背靠背。两项是明确的场景假设，不是拟合的球员因果系数。 同包预览主115.27客116.07，回合103.80，主胜47.6%；只有描述性比较，未取得独立冻结配对。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/margin_accounting/final_margin",
+          "source_ids": [
+            "QUANT",
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "08_blowout_analysis": {
+      "status": "completed",
+      "finding": "一般路径是两队控卫组织受损、总分低于无伤病基线。步行者扩大需兑现前场力量并控制失误；若公牛板凳带来衔接段优势、史密斯外弹拆开护筐，或步行者背靠背进入低效半场，芝加哥有翻盘路径。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/blowout_analysis/scenarios/expanded/conditions",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "09_adversarial_review": {
+      "status": "completed",
+      "finding": "公牛近期效率优于步行者并有两天休息，若琼斯主控减少失误、史密斯投射把祖巴茨拖离篮下，客队贴身优势可以反转。步行者昨晚即使赫夫18分也仅得87分，哈利伯顿缺阵使上限收缩。吉迪不打是实质信息；芝加哥此前的官方预览仍列他为预计先发，按最新联盟报告修正。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/counterargument",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "10_final_synthesis": {
+      "status": "completed",
+      "finding": "明确胜负概率和可复验比分；正式对账后待远端入库。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/projected_total",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "knowledge_reuse": {
+      "status": "evidence_insufficient",
+      "finding": "分别核查同场上下文，未出现两队可使用的既有正式知识案例。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/items/14/finding",
+          "source_ids": [
+            "CTX"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "CHI",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/automation/matchups/0022600299.json",
+          "checked_at_utc": "2026-11-29T00:15:58.603386Z",
+          "outcome": "searched_no_relevant",
+          "detail": "CHI球队档案无合格知识和正式复盘条目。"
+        },
+        {
+          "team": "IND",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/automation/matchups/0022600299.json",
+          "checked_at_utc": "2026-11-29T00:15:58.603386Z",
+          "outcome": "searched_no_relevant",
+          "detail": "IND球队档案无合格知识和正式复盘条目。"
+        }
+      ]
+    }
+  }
+}
