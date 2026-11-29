@@ -1,0 +1,379 @@
+{
+  "version": "1.0",
+  "phase": "postgame",
+  "game_id": "0022600299",
+  "record_id": "0022600299-v202-initial",
+  "teams": [
+    "CHI",
+    "IND"
+  ],
+  "checked_at_utc": "2026-11-29T09:03:10.896Z",
+  "stages": {
+    "result_and_numeric": {
+      "status": "completed",
+      "finding": "主CHI109→108（+1），客IND112→107（+5），以预测减实际。 冻结主胜概率 40.70%，Brier 0.3516。冻结里面的同包描述性预览为主队 -1，人工净修正 -2 后主队 -3。本组未见冻结记录包含可独立计入的 V1.9.2.4 对照，不用赛后重算作配对。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/assessment/score/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "review",
+          "pointer": "/assessment/margin/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "players_and_quarters": {
+      "status": "completed",
+      "finding": "各节与原版逐项比对，球员区间按出场动静分别记录。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/assessment/players/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "review",
+          "pointer": "/assessment/quarters/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "home_tactics_coach_lineup": {
+      "status": "partial",
+      "finding": "步行者首节32–21，但第三节26–28、末节23–30。Nembhard在Q4 8:25助攻西亚卡姆三分，7:33送斯劳森反手上篮。公牛的备用得分从外线转向突破，1:31希尔德上篮反超，55.1秒布泽利斯突破上篮锁定108–107。两队总篮板率各50%，不足以归因卡位或祖巴茨顺下。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/assessment/tactics/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600299:657",
+          "revision": "a61d8a24760aee8c2b01b4ee",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600299:663",
+          "revision": "1d3cbfc3a3078ead9bc70b9d",
+          "pointer": "/action/description",
+          "source_ids": []
+        }
+      ],
+      "attempts": [
+        {
+          "team": "CHI",
+          "query_or_page": "https://www.nba.com/watch/video/game-recap-bulls-108-pacers-107-nov-28",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "searched_no_relevant",
+          "detail": "有限同场动作可定位，未取得全场教练和五人对位标签。"
+        }
+      ]
+    },
+    "home_key_plays": {
+      "status": "completed",
+      "finding": "0022600299:657 Hield 5' Driving Finger Roll Layup (19 PTS)；0022600299:663 Buzelis 1' Driving Finger Roll Layup (22 PTS)",
+      "evidence": [
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600299:657",
+          "revision": "a61d8a24760aee8c2b01b4ee",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600299:663",
+          "revision": "1d3cbfc3a3078ead9bc70b9d",
+          "pointer": "/action/description",
+          "source_ids": []
+        }
+      ],
+      "attempts": []
+    },
+    "home_role_and_fallback": {
+      "status": "partial",
+      "finding": "步行者首节32–21，但第三节26–28、末节23–30。Nembhard在Q4 8:25助攻西亚卡姆三分，7:33送斯劳森反手上篮。公牛的备用得分从外线转向突破，1:31希尔德上篮反超，55.1秒布泽利斯突破上篮锁定108–107。两队总篮板率各50%，不足以归因卡位或祖巴茨顺下。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/role_transition_review/summary",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600299:657",
+          "revision": "a61d8a24760aee8c2b01b4ee",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600299:663",
+          "revision": "1d3cbfc3a3078ead9bc70b9d",
+          "pointer": "/action/description",
+          "source_ids": []
+        }
+      ],
+      "attempts": []
+    },
+    "home_media": {
+      "status": "evidence_insufficient",
+      "finding": "赛后四类渠道已定向检索；采访文本不足。比分和回合解释以官方档案为基础。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/media_intelligence/teams/1/summary",
+          "source_ids": [
+            "RESULT"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "CHI",
+          "query_or_page": "site:nba.com \"Chicago Bulls\" Indiana Pacers vs Chicago Bulls November 28 2026 postgame media availability coach video",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "searched_no_relevant",
+          "detail": "没有可核验的本场教练发言原文。"
+        },
+        {
+          "team": "CHI",
+          "query_or_page": "\"Chicago Bulls\" Indiana Pacers vs Chicago Bulls November 28 2026 postgame player interview locker room player media November 28 2026",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "searched_no_relevant",
+          "detail": "本场球员媒体定向检索未读到可核验发言正文。"
+        },
+        {
+          "team": "CHI",
+          "query_or_page": "site:nba.com/bulls \"Chicago Bulls\" Indiana Pacers vs Chicago Bulls November 28 2026 postgame coach or team recap",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "searched_no_relevant",
+          "detail": "未使用可作为球队独立赛后声明的正文；官方联盟赛果另列。"
+        },
+        {
+          "team": "CHI",
+          "query_or_page": "Chicago Bulls K.C. Johnson Indiana Pacers vs Chicago Bulls November 28 2026 postgame quotes game recap",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "searched_no_relevant",
+          "detail": "查询本场随队报道；只有结果/标题或取文失败，未使用未核实的引用。"
+        }
+      ]
+    },
+    "away_tactics_coach_lineup": {
+      "status": "partial",
+      "finding": "步行者首节32–21，但第三节26–28、末节23–30。Nembhard在Q4 8:25助攻西亚卡姆三分，7:33送斯劳森反手上篮。公牛的备用得分从外线转向突破，1:31希尔德上篮反超，55.1秒布泽利斯突破上篮锁定108–107。两队总篮板率各50%，不足以归因卡位或祖巴茨顺下。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/assessment/tactics/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600299:564",
+          "revision": "498758452e8f0e06527f1ff6",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600299:571",
+          "revision": "f0a52adfe505b25d77ccbc89",
+          "pointer": "/action/description",
+          "source_ids": []
+        }
+      ],
+      "attempts": [
+        {
+          "team": "IND",
+          "query_or_page": "https://www.nba.com/watch/video/game-recap-bulls-108-pacers-107-nov-28",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "searched_no_relevant",
+          "detail": "有限同场动作可定位，未取得全场教练和五人对位标签。"
+        }
+      ]
+    },
+    "away_key_plays": {
+      "status": "completed",
+      "finding": "0022600299:564 Siakam 25' 3PT Jump Shot (12 PTS) (Nembhard 7 AST)；0022600299:571 Slawson 2' Running Reverse Layup (2 PTS) (Nembhard 8 AST)",
+      "evidence": [
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600299:564",
+          "revision": "498758452e8f0e06527f1ff6",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600299:571",
+          "revision": "f0a52adfe505b25d77ccbc89",
+          "pointer": "/action/description",
+          "source_ids": []
+        }
+      ],
+      "attempts": []
+    },
+    "away_role_and_fallback": {
+      "status": "partial",
+      "finding": "步行者首节32–21，但第三节26–28、末节23–30。Nembhard在Q4 8:25助攻西亚卡姆三分，7:33送斯劳森反手上篮。公牛的备用得分从外线转向突破，1:31希尔德上篮反超，55.1秒布泽利斯突破上篮锁定108–107。两队总篮板率各50%，不足以归因卡位或祖巴茨顺下。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/role_transition_review/summary",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600299:564",
+          "revision": "498758452e8f0e06527f1ff6",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600299:571",
+          "revision": "f0a52adfe505b25d77ccbc89",
+          "pointer": "/action/description",
+          "source_ids": []
+        }
+      ],
+      "attempts": []
+    },
+    "away_media": {
+      "status": "evidence_insufficient",
+      "finding": "赛后四类渠道已定向检索；采访文本不足。比分和回合解释以官方档案为基础。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/media_intelligence/teams/0/summary",
+          "source_ids": [
+            "RESULT"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "IND",
+          "query_or_page": "site:nba.com \"Indiana Pacers\" Indiana Pacers vs Chicago Bulls November 28 2026 postgame media availability coach video",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "unavailable",
+          "detail": "Carlisle team video landing page, no readable statement"
+        },
+        {
+          "team": "IND",
+          "query_or_page": "\"Indiana Pacers\" Indiana Pacers vs Chicago Bulls November 28 2026 postgame player interview locker room player media November 28 2026",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "searched_no_relevant",
+          "detail": "本场球员媒体定向检索未读到可核验发言正文。"
+        },
+        {
+          "team": "IND",
+          "query_or_page": "site:nba.com/pacers \"Indiana Pacers\" Indiana Pacers vs Chicago Bulls November 28 2026 postgame coach or team recap",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "searched_no_relevant",
+          "detail": "未使用可作为球队独立赛后声明的正文；官方联盟赛果另列。"
+        },
+        {
+          "team": "IND",
+          "query_or_page": "Indianapolis Star Dustin Dopirak Indiana Pacers vs Chicago Bulls November 28 2026 postgame quotes game recap",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "searched_no_relevant",
+          "detail": "查询本场随队报道；只有结果/标题或取文失败，未使用未核实的引用。"
+        }
+      ]
+    },
+    "pressure_and_evidence_review": {
+      "status": "completed",
+      "finding": "核对 A–F、六类压力及全部冻结证据。未触发或缺分母均标明。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/assessment/pressure/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "review",
+          "pointer": "/evidence_review/summary",
+          "source_ids": [
+            "RESULT"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "error_attribution": {
+      "status": "completed",
+      "finding": "同包描述性预览主队−1，缺阵与体能修正把主队劣势加到−3。公牛实际两人各8助攻，需检验是否低估替代组织，不能从一分结局估计缺阵因果。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/errors/0/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "knowledge_and_next_test": {
+      "status": "completed",
+      "finding": "吉迪缺阵时琼斯和希尔德各8助攻，末节希尔德突破和布泽利斯持球两次反超。下次检查对手是否同样允许第二侧直线切入。吉迪缺阵且琼斯、希尔德、布泽利斯可用",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/evidence_review/summary",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "review",
+          "pointer": "/hypothesis_checks/H1/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        }
+      ],
+      "attempts": []
+    }
+  }
+}
