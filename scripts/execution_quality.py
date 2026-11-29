@@ -134,6 +134,15 @@ def anchor(root,e,docs,stage,phase,gid,teams,cutoff,cache):
         return set(ids)<=refs and (not refs or bool(ids))
     except (OSError,ValueError,TypeError,KeyError,IndexError,AttributeError):return False
 
+def duplicated_team_findings(items):
+    """Exact duplicate substantive team findings are a review-quality warning, not proof of false facts."""
+    groups=defaultdict(list)
+    for stage in ("home_tactics_coach_lineup","away_tactics_coach_lineup","home_role_and_fallback","away_role_and_fallback"):
+        row=items.get(stage,{})
+        if isinstance(row,dict) and row.get("status") in ("completed","partial") and nonblank(row.get("finding")):
+            groups[" ".join(row["finding"].split())].append(stage)
+    return {stage for stages in groups.values() if len(stages)>1 for stage in stages}
+
 def receipt(root,d,phase,gid,rid,docs,teams,at,cutoff,cache):
     """Audit rather than accept a self-declared overall status; missing rows fail visibly."""
     issues=[];states={};claimed_invalid=0
@@ -151,6 +160,7 @@ def receipt(root,d,phase,gid,rid,docs,teams,at,cutoff,cache):
         items=d.get("stages",{}) if isinstance(d,dict) else {}
         claims=sum(isinstance(v,dict) and v.get("status")=="completed" for v in items.values()) if isinstance(items,dict) else 0
         return {"status":"invalid_receipt","stages":dict.fromkeys(STAGES[phase],"not_executed"),"issues":["invalid receipt identity, time or shape"],"unsupported_completion_claims":claims,"repair_stages":list(STAGES[phase]),"attempt_coverage":0.0}
+    duplicates=duplicated_team_findings(items) if phase=="postgame" else set()
     for stage in STAGES[phase]:
         r=items.get(stage,{})
         if not isinstance(r,dict):r={}
@@ -175,6 +185,7 @@ def receipt(root,d,phase,gid,rid,docs,teams,at,cutoff,cache):
             if phase=="postgame" and stage.endswith("_key_plays"):
                 valid=valid and len({e.get("event_id") for e in good if e["artifact"]=="event"})>=2
             if media is not None:valid=valid and media[0] and media[1]
+            if stage in duplicates:valid=False
             if not valid:claimed_invalid+=1
         elif status=="evidence_insufficient":
             valid=valid and (media[0] and media[2] if media is not None else bool(searched) and any(a["outcome"]!="found" for a in searched))
@@ -184,6 +195,7 @@ def receipt(root,d,phase,gid,rid,docs,teams,at,cutoff,cache):
         if not valid:
             issues.append(stage+": unsupported "+status)
             status="partial" if good or searched else "not_executed"
+        if stage in duplicates:issues.append(stage+": duplicated substantive team finding; distinct analysis required")
         states[stage]=status
     if set(items)-set(STAGES[phase]):issues.append("unexpected stage names")
     pending=[k for k,v in states.items() if v in ("partial","not_executed")]
