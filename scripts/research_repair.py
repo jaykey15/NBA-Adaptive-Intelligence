@@ -38,8 +38,8 @@ def build(root, execution, supervision, at):
                 fix=d["repairs"][item["stage"]]
                 if not all(isinstance(fix.get(k),str) and fix[k].strip() for k in ("finding","evidence_locator")):continue
                 if item.get("source") and d.get("source_receipt_path")!=item["source"]:continue
-                if fix.get("unresolved_reason"):continue
-                item.update(status="SUBMITTED",supplement=str(path.relative_to(root)))
+                item.update(status="SUBMITTED",supplement=str(path.relative_to(root)),
+                            unresolved_reason=fix.get("unresolved_reason"))
             except (OSError,ValueError,KeyError,TypeError,AttributeError):continue
     # A validated supervision projection is the only closure authority.
     for row in supervision.get("items",[]):
