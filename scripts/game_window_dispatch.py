@@ -200,9 +200,9 @@ def select(root,ledger,books,at,previous,requests=None):
             state(gid,"postgame","deferred_for_pregame");continue
         tip=eligible[0][0]["scheduled_tipoff_utc"] if eligible else result["actual_tipoff_utc"]
         add(gid,"postgame",tip,home_team=result["home_team"],away_team=result["away_team"],review_prediction_ids=missing,shadow_feedback_stages=ready if shadow_needed else [],result_receipt_utc=stamp,review_not_before_utc=due.isoformat().replace("+00:00","Z"))
-    # Attach at most one repair case to an existing normal research event.
-    # Never create a repair-only event until the receiver protocol is validated.
-    if batch and not any(x["phase"] in ("pregame","pretip") for x in batch):
+    # A bounded repair-only event uses the existing PR transport, never a new timer.
+    repair_batch=[]
+    if not batch and not any(x["phase"] in ("pregame","pretip") and x["status"] in ("claimed","awaiting_completion","pending_import","claimed_initial") for x in states.values()):
         try:
             handoff=read(root/"reports/automation/handoff.json")
             candidates=defaultdict(list)
@@ -210,11 +210,17 @@ def select(root,ledger,books,at,previous,requests=None):
                 if item.get("status")=="OPEN":
                     candidates[item["record_id"]].append(item)
             for pid,items in sorted(candidates.items()):
-                if pid in ledger.rows["review"] and not lease(root,pid+"-repair",at):
-                    batch[0]["repair_candidate"]={"record_id":pid,"game_id":items[0]["game_id"],
-                        "task_id":pid+"-repair","items":items,
-                        "mode":"optional_after_all_due_normal_work"}
-                    break
+                key=pid+":repair";prior=sent.get(key)
+                if pid not in ledger.rows["review"] or lease(root,pid+"-repair",at):continue
+                attempt=1 if not prior else prior.get("attempt",1)+1
+                if attempt>MAX_ATTEMPTS:continue
+                if prior and t-utc(prior["dispatched_at_utc"])<timedelta(hours=2):continue
+                row={"record_id":pid,"game_id":items[0]["game_id"],"task_id":pid+"-repair",
+                     "dispatch_key":key,"attempt":attempt,"items":items}
+                repair_batch.append(row)
+                sent[key]={"dispatched_at_utc":at,"game_id":row["game_id"],"phase":"repair",
+                           "task_id":row["task_id"],"attempt":attempt}
+                break
         except (OSError,ValueError,KeyError,TypeError):pass
     batch.sort(key=lambda a:({"pregame":0,"pretip":1,"postgame":2}[a["phase"]],a["scheduled_tipoff_utc"],a["game_id"]))
     for x in batch:
@@ -229,7 +235,7 @@ def select(root,ledger,books,at,previous,requests=None):
         d["scheduled"]+=1
         status=states.get(gid+":pregame",{}).get("status")
         d["frozen" if status=="frozen" else "missed" if status=="missed" else "not_frozen_yet"]+=1
-    return {"version":1,"kind":"due_games","generated_at_utc":at,"dispatched":sent,"batch":batch,
+    return {"version":1,"kind":"repair_only" if repair_batch else "due_games","repair_batch":repair_batch,"generated_at_utc":at,"dispatched":sent,"batch":batch,
             "capacity":{"dense_slate":dense,"trial_early_dispatch":trial_early,"initial_window_minutes":initial_minutes,"unfrozen_next_120":len(unfrozen)},
             "reconciliation":{"fresh_schedule_books":fresh_books,"daily":coverage,"phases":states}}
 
@@ -245,7 +251,7 @@ def main():
     if a.report:
         a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_bytes(encode(report))
     print("Dispatch reconciliation: "+json.dumps(report,ensure_ascii=False,sort_keys=True))
-    if not out["batch"]:print("No newly due NBA work; no event.");return
+    if not out["batch"] and not out.get("repair_batch"):print("No newly due NBA work; no event.");return
     out["main_sha"]=subprocess.check_output(["git","rev-parse","HEAD"],cwd=PROJECT,text=True).strip()
     a.output.write_bytes(encode(out));print("New due-game batch: "+str(len(out["batch"])))
 if __name__=="__main__":main()
