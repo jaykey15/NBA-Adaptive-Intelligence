@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-11-29T08:54:37.421596Z",
+  "as_of_utc": "2026-11-29T09:04:56.493704Z",
   "game_lock": {
     "away_team": "ORL",
     "game_id": "0022600306",
@@ -16,7 +16,7 @@
   "quantitative_shadow_current": [],
   "research_brief": {
     "freshness": {
-      "age_hours": 15.255,
+      "age_hours": 15.427,
       "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
       "oldest_input_utc": "2026-11-28T17:39:18.332320Z",
       "status": "within_age_limit"
@@ -287,6 +287,147 @@
       ],
       "prior_media": [
         {
+          "game_id": "0022600297",
+          "note": "Historical media only; verify current affiliation and role.",
+          "prediction_id": "0022600297-v202-initial",
+          "recorded_at_utc": "2026-11-29T09:04:45.627331Z",
+          "source_references": [
+            {
+              "applies_to": "0022600297",
+              "covers": [
+                "media_intelligence",
+                "evidence_review"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-29T08:59:09.561Z",
+              "source_id": "LEAGUE",
+              "title": "NBA 官方本场完赛报道或计分簿",
+              "url": "https://statsdmz.nba.com/pdfs/20261128/20261128_ORLWAS_book.pdf"
+            },
+            {
+              "applies_to": "0022600297",
+              "covers": [
+                "media_intelligence",
+                "evidence_review"
+              ],
+              "grade": "corroborated",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-29T08:59:09.561Z",
+              "source_id": "REPORT",
+              "title": "Reuters / Field Level Media 本场赛后报道",
+              "url": "https://www.reuters.com/sports/basketball/magic-roll-over-wizards-after-losing-previous-two-meetings--flm-2026-11-29/"
+            }
+          ],
+          "subject_team": "ORL",
+          "teams": [
+            {
+              "checks": [
+                {
+                  "channel": "official_team",
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "Sean Sweeney video page located; statement text unavailable",
+                  "query_or_page": "site:nba.com/magic \"Orlando Magic\" Orlando Magic vs Washington Wizards November 28 2026 postgame coach or team recap",
+                  "status": "unavailable"
+                },
+                {
+                  "channel": "league_media",
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "核对 NBA 终场来源。比赛报道、计分簿或标题不算原始访谈。",
+                  "query_or_page": "https://statsdmz.nba.com/pdfs/20261128/20261128_ORLWAS_book.pdf",
+                  "status": "found"
+                },
+                {
+                  "channel": "beat_reporting",
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "报道确认戴维斯因病缺阵、达席尔瓦6记三分、杰文·卡特半场17分，并报道奇才赛后宣布换帅。换帅时点不用于解释场内因果。",
+                  "query_or_page": "https://www.reuters.com/sports/basketball/magic-roll-over-wizards-after-losing-previous-two-meetings--flm-2026-11-29/",
+                  "status": "found"
+                },
+                {
+                  "channel": "player_media",
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "Jevon Carter / Jalen Suggs video pages found without readable transcript",
+                  "query_or_page": "\"Orlando Magic\" Orlando Magic vs Washington Wizards November 28 2026 postgame player interview locker room player media November 28 2026",
+                  "status": "unavailable"
+                }
+              ],
+              "items": [
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "official_action",
+                  "id": "ORL_FINAL",
+                  "interpretation": "用于确认事实和阶段线索，不能单独建立战术因果。",
+                  "observed_at_utc": "2026-11-29T08:59:09.561Z",
+                  "role": "team",
+                  "source_ids": [
+                    "LEAGUE"
+                  ],
+                  "speaker": "NBA",
+                  "statement_summary": "正式终场 ORL 116–91 WAS。",
+                  "test_indicator": "以已入库比分、球员数据或实际回合核对",
+                  "topic": "other"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "ORL_REPORT",
+                  "interpretation": "用于确认事实和阶段线索，不能单独建立战术因果。",
+                  "observed_at_utc": "2026-11-29T08:59:09.561Z",
+                  "role": "reporter",
+                  "source_ids": [
+                    "REPORT"
+                  ],
+                  "speaker": "Reuters / Field Level Media",
+                  "statement_summary": "报道确认戴维斯因病缺阵、达席尔瓦6记三分、杰文·卡特半场17分，并报道奇才赛后宣布换帅。换帅时点不用于解释场内因果。",
+                  "test_indicator": "以已入库比分、球员数据或实际回合核对",
+                  "topic": "other"
+                }
+              ],
+              "phase_checks": [
+                {
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "Sean Sweeney video page located; statement text unavailable",
+                  "phase": "postgame_coach",
+                  "query_or_page": "site:nba.com \"Orlando Magic\" Orlando Magic vs Washington Wizards November 28 2026 postgame media availability coach video",
+                  "source_ids": [],
+                  "status": "unavailable"
+                },
+                {
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "Jevon Carter / Jalen Suggs video pages found without readable transcript",
+                  "phase": "postgame_player",
+                  "query_or_page": "\"Orlando Magic\" Orlando Magic vs Washington Wizards November 28 2026 postgame player interview locker room player media November 28 2026",
+                  "source_ids": [],
+                  "status": "unavailable"
+                },
+                {
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "未使用可作为球队独立赛后声明的正文；官方联盟赛果另列。",
+                  "phase": "postgame_team_news",
+                  "query_or_page": "site:nba.com/magic \"Orlando Magic\" Orlando Magic vs Washington Wizards November 28 2026 postgame coach or team recap",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "报道确认戴维斯因病缺阵、达席尔瓦6记三分、杰文·卡特半场17分，并报道奇才赛后宣布换帅。换帅时点不用于解释场内因果。",
+                  "phase": "independent_reporting",
+                  "query_or_page": "https://www.reuters.com/sports/basketball/magic-roll-over-wizards-after-losing-previous-two-meetings--flm-2026-11-29/",
+                  "source_ids": [
+                    "REPORT"
+                  ],
+                  "status": "found"
+                }
+              ],
+              "summary": "赛后四类渠道已定向检索；采访文本不足。比分和回合解释以官方档案为基础。",
+              "team": "ORL"
+            }
+          ]
+        },
+        {
           "game_id": "0022600052",
           "note": "Historical media only; verify current affiliation and role.",
           "prediction_id": "0022600052-v12-initial",
@@ -448,7 +589,24 @@
           ]
         }
       ],
-      "prior_role_index": [],
+      "prior_role_index": [
+        {
+          "game_id": "0022600297",
+          "prediction_id": "0022600297-v202-initial",
+          "review_path": "reviews/0022600297-v202-initial/data.json",
+          "reviewed_at_utc": "2026-11-29T09:04:45.627331Z",
+          "role_ids": [
+            "ORL_ROLE_1",
+            "ORL_ROLE_2",
+            "ORL_ROLE_3",
+            "ORL_ROLE_4",
+            "ORL_ROLE_5",
+            "ORL_ROLE_6",
+            "ORL_ROLE_7"
+          ],
+          "subject_team": "ORL"
+        }
+      ],
       "quantitative_shadow_prior_index": [],
       "recent_results": [
         {
@@ -495,6 +653,22 @@
         }
       ],
       "recent_review_index": [
+        {
+          "correct": 0,
+          "final_at_utc": "2026-11-29T02:59:13.051737Z",
+          "freeze_utc": "2026-11-28T20:15:58.429218Z",
+          "game_id": "0022600297",
+          "historical_opponents": [
+            "WAS"
+          ],
+          "margin_error": 27,
+          "prediction_id": "0022600297-v202-initial",
+          "prediction_path": "predictions/0022600297-v202-initial/data.json",
+          "review_path": "reviews/0022600297-v202-initial/data.json",
+          "review_receipt_utc": "2026-11-29T09:04:45.627331Z",
+          "subject_team": "ORL",
+          "total_error": 15
+        },
         {
           "correct": 1,
           "final_at_utc": "2026-11-25T02:51:16.490104Z",

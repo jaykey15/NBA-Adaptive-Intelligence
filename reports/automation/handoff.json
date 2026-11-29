@@ -23,15 +23,16 @@
     }
   },
   "execution_quality": {
-    "as_of_utc": "2026-11-29T08:54:37.421596Z",
+    "as_of_utc": "2026-11-29T09:04:56.493704Z",
     "counts": {
       "confirmed_started": 5,
+      "review_admitted_games": 1,
       "review_due_games": 5,
-      "unsupported_completion_claims": 4,
+      "unsupported_completion_claims": 5,
       "verified_results": 5,
       "with_freeze": 5
     },
-    "eligible_review_admission_coverage": 0.0,
+    "eligible_review_admission_coverage": 0.2,
     "games": [
       {
         "formal_freeze": true,
@@ -42,9 +43,39 @@
         },
         "postgame": [
           {
-            "due_utc": "2026-11-29T04:59:13.051737Z",
+            "attempt_coverage": 0.6153846153846154,
+            "evidence_complete": false,
+            "issues": [
+              "pressure_and_evidence_review: unsupported completed"
+            ],
             "prediction_id": "0022600297-v202-initial",
-            "status": "due_missing_review"
+            "prior_unsupported_completion_claims": 0,
+            "receipt_attempts": 1,
+            "receipt_path": "reports/automation/execution/0022600297/postgame/0022600297-v202-initial/2026-11-29T09-03-10.894Z.json",
+            "repair_stages": [
+              "home_tactics_coach_lineup",
+              "away_tactics_coach_lineup",
+              "home_role_and_fallback",
+              "away_role_and_fallback",
+              "pressure_and_evidence_review"
+            ],
+            "stages": {
+              "away_key_plays": "completed",
+              "away_media": "evidence_insufficient",
+              "away_role_and_fallback": "partial",
+              "away_tactics_coach_lineup": "partial",
+              "error_attribution": "completed",
+              "home_key_plays": "completed",
+              "home_media": "evidence_insufficient",
+              "home_role_and_fallback": "partial",
+              "home_tactics_coach_lineup": "partial",
+              "knowledge_and_next_test": "completed",
+              "players_and_quarters": "completed",
+              "pressure_and_evidence_review": "partial",
+              "result_and_numeric": "completed"
+            },
+            "status": "needs_correction",
+            "unsupported_completion_claims": 1
           }
         ],
         "pregame": [
@@ -360,11 +391,18 @@
         "status": "missing_ai_receipt"
       },
       {
-        "action": "existing result-backed review queue; no additional schedule",
+        "action": "correct current work before delivery; later append evidence-linked supplemental observation, never backdate or overwrite frozen records",
         "game_id": "0022600297",
         "phase": "postgame",
         "record_id": "0022600297-v202-initial",
-        "status": "due_missing_review"
+        "stages": [
+          "home_tactics_coach_lineup",
+          "away_tactics_coach_lineup",
+          "home_role_and_fallback",
+          "away_role_and_fallback",
+          "pressure_and_evidence_review"
+        ],
+        "status": "needs_correction"
       },
       {
         "action": "correct current work before delivery; later append evidence-linked supplemental observation, never backdate or overwrite frozen records",
@@ -461,11 +499,12 @@
     ],
     "schedule_coverage_gaps": [],
     "scheduled_slots_past_tip": 5,
-    "stage_attempt_coverage": 0.36428571428571427,
+    "stage_attempt_coverage": 0.42142857142857143,
     "stage_status_counts": {
-      "completed": 42,
-      "evidence_insufficient": 9,
-      "not_executed": 89
+      "completed": 48,
+      "evidence_insufficient": 11,
+      "not_executed": 76,
+      "partial": 5
     },
     "start_utc": "2026-11-28T16:00:00Z",
     "status": "collecting",
@@ -478,12 +517,24 @@
     },
     "version": "1.0"
   },
-  "generated_at_utc": "2026-11-29T08:54:37.421596Z",
+  "generated_at_utc": "2026-11-29T09:04:56.493704Z",
   "learning_coverage": {
     "archive_case_count": 11,
     "eligible_finished_versions": 11,
     "note": "Full counts use all eligible games; recent index capped at ten unique games. Complete reviews/knowledge remain in the immutable ledger; use targeted context or explicit historical research.",
     "recent_case_index": [
+      {
+        "correct": 0,
+        "game_id": "0022600297",
+        "margin_error": 27,
+        "prediction_id": "0022600297-v202-initial",
+        "review_path": "reviews/0022600297-v202-initial/data.json",
+        "teams": [
+          "WAS",
+          "ORL"
+        ],
+        "total_error": 15
+      },
       {
         "correct": 0,
         "game_id": "0022600063",
@@ -545,11 +596,11 @@
         "total_error": 10
       }
     ],
-    "review_coverage": 0.5454545454545454,
-    "reviewed_versions": 6,
-    "reviewed_versions_with_explicit_knowledge": 5,
+    "review_coverage": 0.6363636363636364,
+    "reviewed_versions": 7,
+    "reviewed_versions_with_explicit_knowledge": 6,
     "reviewed_winner_correct": 4,
-    "reviewed_winner_incorrect": 2,
+    "reviewed_winner_incorrect": 3,
     "unique_finished_games": 10
   },
   "limitations": [
@@ -2498,9 +2549,51 @@
       "versions": [
         {
           "eligible": true,
-          "formal_review_present": false,
-          "knowledge_readback": [],
-          "knowledge_records_exist": false,
+          "formal_review_present": true,
+          "knowledge_readback": [
+            {
+              "entry_id": "K-0022600297-core-availability-guardrail",
+              "sources": [
+                {
+                  "applies_to": "0022600297",
+                  "covers": [
+                    "claim"
+                  ],
+                  "grade": "official",
+                  "published_at_utc": null,
+                  "retrieved_at_utc": "2026-11-29T09:03:10.894Z",
+                  "source_id": "RESULT",
+                  "title": "入库官方赛果：2026-11-29T02:59:29.451654Z",
+                  "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/4fbe76aac04ed204a5968d45a9916811507c8454/results/0022600297/data.json"
+                },
+                {
+                  "applies_to": "0022600297",
+                  "covers": [
+                    "claim"
+                  ],
+                  "grade": "official",
+                  "published_at_utc": null,
+                  "retrieved_at_utc": "2026-11-29T09:03:10.894Z",
+                  "source_id": "PBP",
+                  "title": "NBA 官方文字逐回合归档",
+                  "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/4fbe76aac04ed204a5968d45a9916811507c8454/live/events/2026-11-29T02-59-23.213387Z-7fea19312a1d76cd6c634fe3.jsonl"
+                },
+                {
+                  "applies_to": "0022600297",
+                  "covers": [
+                    "claim"
+                  ],
+                  "grade": "official",
+                  "published_at_utc": "2026-11-28T21:00:00Z",
+                  "retrieved_at_utc": "2026-11-29T08:59:09.561Z",
+                  "source_id": "INJ_UPDATE",
+                  "title": "NBA 官方赛前伤病报告 2026-11-28 16:00 ET",
+                  "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-28_04_00PM.pdf"
+                }
+              ]
+            }
+          ],
+          "knowledge_records_exist": true,
           "missing_regulation_checkpoints": [
             "Q1_end",
             "Q2_end",
@@ -4394,7 +4487,7 @@
       "reason": "Requires separately frozen same-cutoff same-estimand independent comparator; formal full-game AI and regulation-equivalent shadow are not interchangeable.",
       "status": "not_established"
     },
-    "as_of_utc": "2026-11-29T08:54:37.421596Z",
+    "as_of_utc": "2026-11-29T09:04:56.493704Z",
     "coverage": {
       "confirmed_coverage_lower_bound": 0.3125,
       "confirmed_eligible_finished_games": 5,
@@ -4417,7 +4510,7 @@
       },
       "error_games": {
         "E01": 1,
-        "E02": 5,
+        "E02": 6,
         "E03": 1,
         "E04": 1,
         "E05": 1,
@@ -4425,10 +4518,10 @@
         "E10": 1,
         "E13": 3,
         "E14": 4,
-        "E15": 4
+        "E15": 5
       },
       "games": 10,
-      "knowledge_linked_games": 5,
+      "knowledge_linked_games": 6,
       "margin_mae": {
         "n": 10,
         "value": 14.9
@@ -4438,7 +4531,7 @@
         "1000": false,
         "30": false
       },
-      "reviewed_latest_games": 5,
+      "reviewed_latest_games": 6,
       "total_mae": {
         "n": 10,
         "value": 15.3
@@ -4575,7 +4668,7 @@
   },
   "pregame_contexts": {
     "0022600302": {
-      "as_of_utc": "2026-11-29T08:54:37.421596Z",
+      "as_of_utc": "2026-11-29T09:04:56.493704Z",
       "game_lock": {
         "away_team": "LAL",
         "game_id": "0022600302",
@@ -4600,7 +4693,7 @@
       "recent_verified_games": [],
       "research_brief": {
         "freshness": {
-          "age_hours": 15.255,
+          "age_hours": 15.427,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-28T17:39:18.332320Z",
           "status": "within_age_limit"
@@ -4628,7 +4721,7 @@
       ]
     },
     "0022600303": {
-      "as_of_utc": "2026-11-29T08:54:37.421596Z",
+      "as_of_utc": "2026-11-29T09:04:56.493704Z",
       "game_lock": {
         "away_team": "BOS",
         "game_id": "0022600303",
@@ -5859,7 +5952,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 15.255,
+          "age_hours": 15.427,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-28T17:39:18.332320Z",
           "status": "within_age_limit"
@@ -6195,7 +6288,7 @@
       ]
     },
     "0022600304": {
-      "as_of_utc": "2026-11-29T08:54:37.421596Z",
+      "as_of_utc": "2026-11-29T09:04:56.493704Z",
       "game_lock": {
         "away_team": "PHX",
         "game_id": "0022600304",
@@ -6220,7 +6313,7 @@
       "recent_verified_games": [],
       "research_brief": {
         "freshness": {
-          "age_hours": 15.255,
+          "age_hours": 15.427,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-28T17:39:18.332320Z",
           "status": "within_age_limit"
@@ -6248,7 +6341,7 @@
       ]
     },
     "0022600305": {
-      "as_of_utc": "2026-11-29T08:54:37.421596Z",
+      "as_of_utc": "2026-11-29T09:04:56.493704Z",
       "game_lock": {
         "away_team": "MIA",
         "game_id": "0022600305",
@@ -6273,7 +6366,7 @@
       "recent_verified_games": [],
       "research_brief": {
         "freshness": {
-          "age_hours": 15.255,
+          "age_hours": 15.427,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-28T17:39:18.332320Z",
           "status": "within_age_limit"
@@ -6301,7 +6394,7 @@
       ]
     },
     "0022600306": {
-      "as_of_utc": "2026-11-29T08:54:37.421596Z",
+      "as_of_utc": "2026-11-29T09:04:56.493704Z",
       "game_lock": {
         "away_team": "ORL",
         "game_id": "0022600306",
@@ -6408,6 +6501,146 @@
       },
       "note": "Recheck current roster/injuries; past observations are not universal rules.",
       "prior_media_intelligence": [
+        {
+          "game_id": "0022600297",
+          "note": "Historical attributed observations only; verify current roles, availability and tactics. Do not infer stable chemistry.",
+          "prediction_id": "0022600297-v202-initial",
+          "recorded_at_utc": "2026-11-29T09:04:45.627331Z",
+          "source_references": [
+            {
+              "applies_to": "0022600297",
+              "covers": [
+                "media_intelligence",
+                "evidence_review"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-29T08:59:09.561Z",
+              "source_id": "LEAGUE",
+              "title": "NBA 官方本场完赛报道或计分簿",
+              "url": "https://statsdmz.nba.com/pdfs/20261128/20261128_ORLWAS_book.pdf"
+            },
+            {
+              "applies_to": "0022600297",
+              "covers": [
+                "media_intelligence",
+                "evidence_review"
+              ],
+              "grade": "corroborated",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-29T08:59:09.561Z",
+              "source_id": "REPORT",
+              "title": "Reuters / Field Level Media 本场赛后报道",
+              "url": "https://www.reuters.com/sports/basketball/magic-roll-over-wizards-after-losing-previous-two-meetings--flm-2026-11-29/"
+            }
+          ],
+          "teams": [
+            {
+              "checks": [
+                {
+                  "channel": "official_team",
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "Sean Sweeney video page located; statement text unavailable",
+                  "query_or_page": "site:nba.com/magic \"Orlando Magic\" Orlando Magic vs Washington Wizards November 28 2026 postgame coach or team recap",
+                  "status": "unavailable"
+                },
+                {
+                  "channel": "league_media",
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "核对 NBA 终场来源。比赛报道、计分簿或标题不算原始访谈。",
+                  "query_or_page": "https://statsdmz.nba.com/pdfs/20261128/20261128_ORLWAS_book.pdf",
+                  "status": "found"
+                },
+                {
+                  "channel": "beat_reporting",
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "报道确认戴维斯因病缺阵、达席尔瓦6记三分、杰文·卡特半场17分，并报道奇才赛后宣布换帅。换帅时点不用于解释场内因果。",
+                  "query_or_page": "https://www.reuters.com/sports/basketball/magic-roll-over-wizards-after-losing-previous-two-meetings--flm-2026-11-29/",
+                  "status": "found"
+                },
+                {
+                  "channel": "player_media",
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "Jevon Carter / Jalen Suggs video pages found without readable transcript",
+                  "query_or_page": "\"Orlando Magic\" Orlando Magic vs Washington Wizards November 28 2026 postgame player interview locker room player media November 28 2026",
+                  "status": "unavailable"
+                }
+              ],
+              "items": [
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "official_action",
+                  "id": "ORL_FINAL",
+                  "interpretation": "用于确认事实和阶段线索，不能单独建立战术因果。",
+                  "observed_at_utc": "2026-11-29T08:59:09.561Z",
+                  "role": "team",
+                  "source_ids": [
+                    "LEAGUE"
+                  ],
+                  "speaker": "NBA",
+                  "statement_summary": "正式终场 ORL 116–91 WAS。",
+                  "test_indicator": "以已入库比分、球员数据或实际回合核对",
+                  "topic": "other"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "ORL_REPORT",
+                  "interpretation": "用于确认事实和阶段线索，不能单独建立战术因果。",
+                  "observed_at_utc": "2026-11-29T08:59:09.561Z",
+                  "role": "reporter",
+                  "source_ids": [
+                    "REPORT"
+                  ],
+                  "speaker": "Reuters / Field Level Media",
+                  "statement_summary": "报道确认戴维斯因病缺阵、达席尔瓦6记三分、杰文·卡特半场17分，并报道奇才赛后宣布换帅。换帅时点不用于解释场内因果。",
+                  "test_indicator": "以已入库比分、球员数据或实际回合核对",
+                  "topic": "other"
+                }
+              ],
+              "phase_checks": [
+                {
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "Sean Sweeney video page located; statement text unavailable",
+                  "phase": "postgame_coach",
+                  "query_or_page": "site:nba.com \"Orlando Magic\" Orlando Magic vs Washington Wizards November 28 2026 postgame media availability coach video",
+                  "source_ids": [],
+                  "status": "unavailable"
+                },
+                {
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "Jevon Carter / Jalen Suggs video pages found without readable transcript",
+                  "phase": "postgame_player",
+                  "query_or_page": "\"Orlando Magic\" Orlando Magic vs Washington Wizards November 28 2026 postgame player interview locker room player media November 28 2026",
+                  "source_ids": [],
+                  "status": "unavailable"
+                },
+                {
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "未使用可作为球队独立赛后声明的正文；官方联盟赛果另列。",
+                  "phase": "postgame_team_news",
+                  "query_or_page": "site:nba.com/magic \"Orlando Magic\" Orlando Magic vs Washington Wizards November 28 2026 postgame coach or team recap",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "报道确认戴维斯因病缺阵、达席尔瓦6记三分、杰文·卡特半场17分，并报道奇才赛后宣布换帅。换帅时点不用于解释场内因果。",
+                  "phase": "independent_reporting",
+                  "query_or_page": "https://www.reuters.com/sports/basketball/magic-roll-over-wizards-after-losing-previous-two-meetings--flm-2026-11-29/",
+                  "source_ids": [
+                    "REPORT"
+                  ],
+                  "status": "found"
+                }
+              ],
+              "summary": "赛后四类渠道已定向检索；采访文本不足。比分和回合解释以官方档案为基础。",
+              "team": "ORL"
+            }
+          ]
+        },
         {
           "game_id": "0022600052",
           "note": "Historical attributed observations only; verify current roles, availability and tactics. Do not infer stable chemistry.",
@@ -6670,7 +6903,803 @@
           ]
         }
       ],
-      "prior_role_transitions": [],
+      "prior_role_transitions": [
+        {
+          "checks": [
+            {
+              "actual_players": [
+                "Franz Wagner"
+              ],
+              "alternative_explanation": "对手协防、领先状态或二次传导也可产生同一代理值；不能用单场箱分判定战术职责。",
+              "basis": "box_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_ORL_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "冻结角色 primary_initiator（Wagner is a plausible first creator given Banchero out and latest assists, not tracked.）。Franz Wagner 30.267分钟、6助攻、4板。定位对照本队回合 0022600297:166、0022600297:170，该次动作与全场角色需分别判断。",
+              "lesson": "Use actual minutes and first or second screen/drive/shot creation and defensive assignments from tagged possessions.",
+              "measurements": [
+                {
+                  "method": "box_proxy",
+                  "metric": "Franz Wagner assists",
+                  "sample_definition": "Individual full-game line; assist count is a proxy and does not identify the primary role.",
+                  "source_ids": [
+                    "RESULT"
+                  ],
+                  "unit": "assists",
+                  "value": 6,
+                  "window": "verified final box"
+                }
+              ],
+              "media_item_ids": [],
+              "role_id": "ORL_ROLE_1",
+              "source_ids": [
+                "RESULT",
+                "PBP"
+              ]
+            },
+            {
+              "actual_players": [
+                "Desmond Bane"
+              ],
+              "alternative_explanation": "对手协防、领先状态或二次传导也可产生同一代理值；不能用单场箱分判定战术职责。",
+              "basis": "box_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_ORL_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "冻结角色 secondary_initiator（Bane and conditional Black provide second-side handling; relief shifts if Black sits.）。Desmond Bane 28.767分钟、5助攻、3板。定位对照本队回合 0022600297:166、0022600297:170，该次动作与全场角色需分别判断。",
+              "lesson": "Use actual minutes and first or second screen/drive/shot creation and defensive assignments from tagged possessions.",
+              "measurements": [
+                {
+                  "method": "box_proxy",
+                  "metric": "Desmond Bane assists",
+                  "sample_definition": "Individual full-game line; assist count is a proxy and does not identify the primary role.",
+                  "source_ids": [
+                    "RESULT"
+                  ],
+                  "unit": "assists",
+                  "value": 5,
+                  "window": "verified final box"
+                }
+              ],
+              "media_item_ids": [],
+              "role_id": "ORL_ROLE_2",
+              "source_ids": [
+                "RESULT",
+                "PBP"
+              ]
+            },
+            {
+              "actual_players": [
+                "Jalen Suggs",
+                "Franz Wagner"
+              ],
+              "alternative_explanation": "对手协防、领先状态或二次传导也可产生同一代理值；不能用单场箱分判定战术职责。",
+              "basis": "box_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_ORL_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "冻结角色 pick_roll_handler（Suggs or Wagner could initiate screens; no direct PnR share.）。Jalen Suggs 28.267分钟、11助攻、8板；Franz Wagner 30.267分钟、6助攻、4板。定位对照本队回合 0022600297:166、0022600297:170，该次动作与全场角色需分别判断。",
+              "lesson": "Use actual minutes and first or second screen/drive/shot creation and defensive assignments from tagged possessions.",
+              "measurements": [
+                {
+                  "method": "box_proxy",
+                  "metric": "Jalen Suggs assists",
+                  "sample_definition": "Individual full-game line; assist count is a proxy and does not identify the primary role.",
+                  "source_ids": [
+                    "RESULT"
+                  ],
+                  "unit": "assists",
+                  "value": 11,
+                  "window": "verified final box"
+                },
+                {
+                  "method": "box_proxy",
+                  "metric": "Franz Wagner assists",
+                  "sample_definition": "Individual full-game line; assist count is a proxy and does not identify the primary role.",
+                  "source_ids": [
+                    "RESULT"
+                  ],
+                  "unit": "assists",
+                  "value": 6,
+                  "window": "verified final box"
+                }
+              ],
+              "media_item_ids": [],
+              "role_id": "ORL_ROLE_3",
+              "source_ids": [
+                "RESULT",
+                "PBP"
+              ]
+            },
+            {
+              "actual_players": [
+                "Franz Wagner",
+                "Wendell Carter Jr."
+              ],
+              "alternative_explanation": "对手协防、领先状态或二次传导也可产生同一代理值；不能用单场箱分判定战术职责。",
+              "basis": "box_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_ORL_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "冻结角色 primary_finisher（Wagner volume and Carter roll candidate; paint length may shift finishing to kickouts.）。Franz Wagner 30.267分钟、6助攻、4板；Wendell Carter Jr. 27.267分钟、4助攻、7板。定位对照本队回合 0022600297:166、0022600297:170，该次动作与全场角色需分别判断。",
+              "lesson": "Use actual minutes and first or second screen/drive/shot creation and defensive assignments from tagged possessions.",
+              "measurements": [
+                {
+                  "method": "box_proxy",
+                  "metric": "Franz Wagner assists",
+                  "sample_definition": "Individual full-game line; assist count is a proxy and does not identify the primary role.",
+                  "source_ids": [
+                    "RESULT"
+                  ],
+                  "unit": "assists",
+                  "value": 6,
+                  "window": "verified final box"
+                },
+                {
+                  "method": "box_proxy",
+                  "metric": "Wendell Carter Jr. assists",
+                  "sample_definition": "Individual full-game line; assist count is a proxy and does not identify the primary role.",
+                  "source_ids": [
+                    "RESULT"
+                  ],
+                  "unit": "assists",
+                  "value": 4,
+                  "window": "verified final box"
+                }
+              ],
+              "media_item_ids": [],
+              "role_id": "ORL_ROLE_4",
+              "source_ids": [
+                "RESULT",
+                "PBP"
+              ]
+            },
+            {
+              "actual_players": [
+                "Desmond Bane",
+                "Tristan da Silva"
+              ],
+              "alternative_explanation": "对手协防、领先状态或二次传导也可产生同一代理值；不能用单场箱分判定战术职责。",
+              "basis": "box_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_ORL_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "冻结角色 off_ball（Bane and da Silva likely stretch help; one shooting result does not define usage.）。Desmond Bane 28.767分钟、5助攻、3板；Tristan da Silva 26.967分钟、2助攻、4板。定位对照本队回合 0022600297:166、0022600297:170，该次动作与全场角色需分别判断。",
+              "lesson": "Use actual minutes and first or second screen/drive/shot creation and defensive assignments from tagged possessions.",
+              "measurements": [
+                {
+                  "method": "box_proxy",
+                  "metric": "Desmond Bane assists",
+                  "sample_definition": "Individual full-game line; assist count is a proxy and does not identify the primary role.",
+                  "source_ids": [
+                    "RESULT"
+                  ],
+                  "unit": "assists",
+                  "value": 5,
+                  "window": "verified final box"
+                },
+                {
+                  "method": "box_proxy",
+                  "metric": "Tristan da Silva assists",
+                  "sample_definition": "Individual full-game line; assist count is a proxy and does not identify the primary role.",
+                  "source_ids": [
+                    "RESULT"
+                  ],
+                  "unit": "assists",
+                  "value": 2,
+                  "window": "verified final box"
+                }
+              ],
+              "media_item_ids": [],
+              "role_id": "ORL_ROLE_5",
+              "source_ids": [
+                "RESULT",
+                "PBP"
+              ]
+            },
+            {
+              "actual_players": [
+                "Jalen Suggs",
+                "Wendell Carter Jr."
+              ],
+              "alternative_explanation": "对手协防、领先状态或二次传导也可产生同一代理值；不能用单场箱分判定战术职责。",
+              "basis": "box_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_ORL_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "冻结角色 defensive_assignment（Suggs pressure and Carter rim candidate; precise primary matchups need actual recording.）。Jalen Suggs 28.267分钟、11助攻、8板；Wendell Carter Jr. 27.267分钟、4助攻、7板。定位对照本队回合 0022600297:166、0022600297:170，该次动作与全场角色需分别判断。",
+              "lesson": "Use actual minutes and first or second screen/drive/shot creation and defensive assignments from tagged possessions.",
+              "measurements": [
+                {
+                  "method": "box_proxy",
+                  "metric": "Jalen Suggs assists",
+                  "sample_definition": "Individual full-game line; assist count is a proxy and does not identify the primary role.",
+                  "source_ids": [
+                    "RESULT"
+                  ],
+                  "unit": "assists",
+                  "value": 11,
+                  "window": "verified final box"
+                },
+                {
+                  "method": "box_proxy",
+                  "metric": "Wendell Carter Jr. assists",
+                  "sample_definition": "Individual full-game line; assist count is a proxy and does not identify the primary role.",
+                  "source_ids": [
+                    "RESULT"
+                  ],
+                  "unit": "assists",
+                  "value": 4,
+                  "window": "verified final box"
+                }
+              ],
+              "media_item_ids": [],
+              "role_id": "ORL_ROLE_6",
+              "source_ids": [
+                "RESULT",
+                "PBP"
+              ]
+            },
+            {
+              "actual_players": [
+                "Jase Richardson",
+                "Tristan da Silva"
+              ],
+              "alternative_explanation": "对手协防、领先状态或二次传导也可产生同一代理值；不能用单场箱分判定战术职责。",
+              "basis": "box_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_ORL_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "冻结角色 development_priority（Richardson and da Silva potential minutes beneficiaries; no development directive verified.）。Jase Richardson 3.533分钟、0助攻、0板；Tristan da Silva 26.967分钟、2助攻、4板。定位对照本队回合 0022600297:166、0022600297:170，该次动作与全场角色需分别判断。",
+              "lesson": "Use actual minutes and first or second screen/drive/shot creation and defensive assignments from tagged possessions.",
+              "measurements": [
+                {
+                  "method": "box_proxy",
+                  "metric": "Jase Richardson assists",
+                  "sample_definition": "Individual full-game line; assist count is a proxy and does not identify the primary role.",
+                  "source_ids": [
+                    "RESULT"
+                  ],
+                  "unit": "assists",
+                  "value": 0,
+                  "window": "verified final box"
+                },
+                {
+                  "method": "box_proxy",
+                  "metric": "Tristan da Silva assists",
+                  "sample_definition": "Individual full-game line; assist count is a proxy and does not identify the primary role.",
+                  "source_ids": [
+                    "RESULT"
+                  ],
+                  "unit": "assists",
+                  "value": 2,
+                  "window": "verified final box"
+                }
+              ],
+              "media_item_ids": [],
+              "role_id": "ORL_ROLE_7",
+              "source_ids": [
+                "RESULT",
+                "PBP"
+              ]
+            }
+          ],
+          "game_id": "0022600297",
+          "note": "Historical role observations; recheck current roster, coach and context. No automatic causal or forecast weight.",
+          "postgame_sources": [
+            {
+              "applies_to": "0022600297",
+              "covers": [
+                "evidence_review",
+                "role_transition_review"
+              ],
+              "grade": "corroborated",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-29T09:03:10.894Z",
+              "source_id": "FROZEN",
+              "title": "正式冻结数据及原始 Markdown：2026-11-28T20:15:58.429218Z",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/4fbe76aac04ed204a5968d45a9916811507c8454/predictions/0022600297-v202-initial/data.json"
+            },
+            {
+              "applies_to": "0022600297",
+              "covers": [
+                "evidence_review",
+                "role_transition_review",
+                "assessment"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-29T09:03:10.894Z",
+              "source_id": "RESULT",
+              "title": "入库官方赛果：2026-11-29T02:59:29.451654Z",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/4fbe76aac04ed204a5968d45a9916811507c8454/results/0022600297/data.json"
+            },
+            {
+              "applies_to": "0022600297",
+              "covers": [
+                "evidence_review",
+                "role_transition_review",
+                "assessment"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-29T09:03:10.894Z",
+              "source_id": "PBP",
+              "title": "NBA 官方文字逐回合归档",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/4fbe76aac04ed204a5968d45a9916811507c8454/live/events/2026-11-29T02-59-23.213387Z-7fea19312a1d76cd6c634fe3.jsonl"
+            },
+            {
+              "applies_to": "0022600297",
+              "covers": [
+                "media_intelligence",
+                "evidence_review"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-29T08:59:09.561Z",
+              "source_id": "LEAGUE",
+              "title": "NBA 官方本场完赛报道或计分簿",
+              "url": "https://statsdmz.nba.com/pdfs/20261128/20261128_ORLWAS_book.pdf"
+            },
+            {
+              "applies_to": "0022600297",
+              "covers": [
+                "media_intelligence",
+                "evidence_review"
+              ],
+              "grade": "corroborated",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-29T08:59:09.561Z",
+              "source_id": "REPORT",
+              "title": "Reuters / Field Level Media 本场赛后报道",
+              "url": "https://www.reuters.com/sports/basketball/magic-roll-over-wizards-after-losing-previous-two-meetings--flm-2026-11-29/"
+            },
+            {
+              "applies_to": "0022600297",
+              "covers": [
+                "evidence_review",
+                "role_transition_review"
+              ],
+              "grade": "official",
+              "published_at_utc": "2026-11-28T21:00:00Z",
+              "retrieved_at_utc": "2026-11-29T08:59:09.561Z",
+              "source_id": "INJ_UPDATE",
+              "title": "NBA 官方赛前伤病报告 2026-11-28 16:00 ET",
+              "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-28_04_00PM.pdf"
+            }
+          ],
+          "prediction_id": "0022600297-v202-initial",
+          "pregame_sources": [
+            {
+              "applies_to": "0022600297",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "game_id",
+                "scheduled_tipoff_utc",
+                "venue",
+                "schedule_context",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-28T20:11:38.456Z",
+              "source_id": "NBA",
+              "title": "Official fixture and FLM preview",
+              "url": "https://www.nba.com/game/orl-vs-was-0022600297"
+            },
+            {
+              "applies_to": "0022600297",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "team_form",
+                "schedule_context",
+                "role_transition"
+              ],
+              "grade": "single_source",
+              "published_at_utc": "2026-11-28T17:39:26.743548Z",
+              "retrieved_at_utc": "2026-11-28T20:11:38.456Z",
+              "source_id": "PACKET",
+              "title": "Immutable PACKET",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/match_packets/0022600297/4b85d63130f6b58b4ecbd63eadf057d2d8745468da2878365248ce09544d9732.json"
+            },
+            {
+              "applies_to": "0022600297",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "data_utilization"
+              ],
+              "grade": "single_source",
+              "published_at_utc": "2026-11-28T17:39:26.743548Z",
+              "retrieved_at_utc": "2026-11-28T20:11:38.456Z",
+              "source_id": "BRIEF",
+              "title": "Immutable BRIEF",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/research_briefs/0022600297/4b85d63130f6b58b4ecbd63eadf057d2d8745468da2878365248ce09544d9732.json"
+            },
+            {
+              "applies_to": "0022600297",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "injury_status",
+                "media_intelligence",
+                "role_transition"
+              ],
+              "grade": "official",
+              "published_at_utc": "2026-11-28T19:30:00Z",
+              "retrieved_at_utc": "2026-11-28T20:13:45.197Z",
+              "source_id": "INJ",
+              "title": "NBA 2:30 PM EST injury report",
+              "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-28_02_30PM.pdf"
+            },
+            {
+              "applies_to": "ORL",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "matchup_scope",
+                "projected_lineups",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-28T20:11:38.456Z",
+              "source_id": "ORLR",
+              "title": "NBA Magic official roster and schedule",
+              "url": "https://www.nba.com/team/1610612753/magic/roster"
+            },
+            {
+              "applies_to": "WAS",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "matchup_scope",
+                "projected_lineups",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-28T20:11:38.456Z",
+              "source_id": "WASR",
+              "title": "NBA Wizards official roster and schedule",
+              "url": "https://www.nba.com/team/1610612764/wizards/roster"
+            },
+            {
+              "applies_to": "ORL",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition"
+              ],
+              "grade": "official",
+              "published_at_utc": "2026-11-28T14:15:00Z",
+              "retrieved_at_utc": "2026-11-28T20:11:38.456Z",
+              "source_id": "ORLM",
+              "title": "Orlando official rematch preview",
+              "url": "https://www.nba.com/magic/news/orlando-magic-washington-wizards-game-preview-injury-report-20261128"
+            },
+            {
+              "applies_to": "ORL",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": "2026-11-25T02:51:00Z",
+              "retrieved_at_utc": "2026-11-28T20:11:38.456Z",
+              "source_id": "ORLP",
+              "title": "Orlando official Detroit postgame",
+              "url": "https://www.nba.com/magic/news/turnovers-poor-shooting-trouble-orlando-magic-in-nba-cup-loss-to-detroit-pistons-20261124"
+            },
+            {
+              "applies_to": "WAS",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition"
+              ],
+              "grade": "single_source",
+              "published_at_utc": "2026-11-27T18:51:00Z",
+              "retrieved_at_utc": "2026-11-28T20:11:38.456Z",
+              "source_id": "WASM",
+              "title": " Washington Friday practice",
+              "url": "https://www.bulletsforever.com/washington-wizards-news/74378/wizards-practice-notes-kyshawn-george-brian-keefe-discuss-growth-amid-7-12-start"
+            },
+            {
+              "applies_to": "WAS",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "schedule_context"
+              ],
+              "grade": "single_source",
+              "published_at_utc": "2026-11-28T00:46:32Z",
+              "retrieved_at_utc": "2026-11-28T20:11:38.456Z",
+              "source_id": "WASB",
+              "title": "Washington local preview",
+              "url": "https://www.bulletsforever.com/washington-wizards-preview/74394/washington-wizards-orlando-magic-nba-game-preview"
+            },
+            {
+              "applies_to": "0022600297",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "role_transition"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-28T20:11:38.456Z",
+              "source_id": "CTX",
+              "title": "Match context, earlier reviews and bounded knowledge",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/automation/matchups/0022600297.json"
+            },
+            {
+              "applies_to": "0022600297",
+              "covers": [
+                "research",
+                "evidence_trace"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-28T20:13:45.197Z",
+              "source_id": "PREDICT",
+              "title": "Predict public moneyline, matching fixture",
+              "url": "https://predict.fun/market/nba-orl-was-2026-11-28"
+            },
+            {
+              "applies_to": "0022600297",
+              "covers": [
+                "research",
+                "evidence_trace"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-28T20:13:45.197Z",
+              "source_id": "POLY",
+              "title": "Polymarket public moneyline, matching fixture",
+              "url": "https://polymarket.com/sports/nba/nba-orl-was-2026-11-28"
+            }
+          ],
+          "reviewed_at_utc": "2026-11-29T09:04:45.627331Z",
+          "roles": [
+            {
+              "roles": [
+                {
+                  "alternative_explanation": "Defense reaction, matchup state, lineup stagger or pace can create same proxy.",
+                  "baseline_basis": "Role candidates from box/minutes and present evidence, not direct tracking.",
+                  "baseline_players": [
+                    "Franz Wagner"
+                  ],
+                  "baseline_window": "2026–27 available packet ending November 24",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_ORL_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "ORL_ROLE_1",
+                  "matchup_effect": "Conditional observation for this matchup; role allocations are not separate points in the baseline.",
+                  "measurements": [],
+                  "mechanism": "Wagner is a plausible first creator given Banchero out and latest assists, not tracked.",
+                  "media_item_ids": [
+                    "ORL_INJ"
+                  ],
+                  "role": "primary_initiator",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "Use actual minutes and first or second screen/drive/shot creation and defensive assignments from tagged possessions."
+                },
+                {
+                  "alternative_explanation": "Defense reaction, matchup state, lineup stagger or pace can create same proxy.",
+                  "baseline_basis": "Role candidates from box/minutes and present evidence, not direct tracking.",
+                  "baseline_players": [
+                    "Desmond Bane",
+                    "Anthony Black"
+                  ],
+                  "baseline_window": "2026–27 available packet ending November 24",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_ORL_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "ORL_ROLE_2",
+                  "matchup_effect": "Conditional observation for this matchup; role allocations are not separate points in the baseline.",
+                  "measurements": [],
+                  "mechanism": "Bane and conditional Black provide second-side handling; relief shifts if Black sits.",
+                  "media_item_ids": [
+                    "ORL_INJ"
+                  ],
+                  "role": "secondary_initiator",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "Use actual minutes and first or second screen/drive/shot creation and defensive assignments from tagged possessions."
+                },
+                {
+                  "alternative_explanation": "Defense reaction, matchup state, lineup stagger or pace can create same proxy.",
+                  "baseline_basis": "Role candidates from box/minutes and present evidence, not direct tracking.",
+                  "baseline_players": [
+                    "Jalen Suggs",
+                    "Franz Wagner"
+                  ],
+                  "baseline_window": "2026–27 available packet ending November 24",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_ORL_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "ORL_ROLE_3",
+                  "matchup_effect": "Conditional observation for this matchup; role allocations are not separate points in the baseline.",
+                  "measurements": [],
+                  "mechanism": "Suggs or Wagner could initiate screens; no direct PnR share.",
+                  "media_item_ids": [
+                    "ORL_INJ"
+                  ],
+                  "role": "pick_roll_handler",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "Use actual minutes and first or second screen/drive/shot creation and defensive assignments from tagged possessions."
+                },
+                {
+                  "alternative_explanation": "Defense reaction, matchup state, lineup stagger or pace can create same proxy.",
+                  "baseline_basis": "Role candidates from box/minutes and present evidence, not direct tracking.",
+                  "baseline_players": [
+                    "Franz Wagner",
+                    "Wendell Carter Jr."
+                  ],
+                  "baseline_window": "2026–27 available packet ending November 24",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_ORL_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "ORL_ROLE_4",
+                  "matchup_effect": "Conditional observation for this matchup; role allocations are not separate points in the baseline.",
+                  "measurements": [],
+                  "mechanism": "Wagner volume and Carter roll candidate; paint length may shift finishing to kickouts.",
+                  "media_item_ids": [
+                    "ORL_INJ"
+                  ],
+                  "role": "primary_finisher",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "Use actual minutes and first or second screen/drive/shot creation and defensive assignments from tagged possessions."
+                },
+                {
+                  "alternative_explanation": "Defense reaction, matchup state, lineup stagger or pace can create same proxy.",
+                  "baseline_basis": "Role candidates from box/minutes and present evidence, not direct tracking.",
+                  "baseline_players": [
+                    "Desmond Bane",
+                    "Tristan da Silva"
+                  ],
+                  "baseline_window": "2026–27 available packet ending November 24",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_ORL_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "ORL_ROLE_5",
+                  "matchup_effect": "Conditional observation for this matchup; role allocations are not separate points in the baseline.",
+                  "measurements": [],
+                  "mechanism": "Bane and da Silva likely stretch help; one shooting result does not define usage.",
+                  "media_item_ids": [
+                    "ORL_INJ"
+                  ],
+                  "role": "off_ball",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "Use actual minutes and first or second screen/drive/shot creation and defensive assignments from tagged possessions."
+                },
+                {
+                  "alternative_explanation": "Defense reaction, matchup state, lineup stagger or pace can create same proxy.",
+                  "baseline_basis": "Role candidates from box/minutes and present evidence, not direct tracking.",
+                  "baseline_players": [
+                    "Jalen Suggs",
+                    "Wendell Carter Jr."
+                  ],
+                  "baseline_window": "2026–27 available packet ending November 24",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_ORL_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "ORL_ROLE_6",
+                  "matchup_effect": "Conditional observation for this matchup; role allocations are not separate points in the baseline.",
+                  "measurements": [],
+                  "mechanism": "Suggs pressure and Carter rim candidate; precise primary matchups need actual recording.",
+                  "media_item_ids": [
+                    "ORL_INJ"
+                  ],
+                  "role": "defensive_assignment",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "Use actual minutes and first or second screen/drive/shot creation and defensive assignments from tagged possessions."
+                },
+                {
+                  "alternative_explanation": "Defense reaction, matchup state, lineup stagger or pace can create same proxy.",
+                  "baseline_basis": "Role candidates from box/minutes and present evidence, not direct tracking.",
+                  "baseline_players": [
+                    "Jase Richardson",
+                    "Tristan da Silva"
+                  ],
+                  "baseline_window": "2026–27 available packet ending November 24",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_ORL_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "ORL_ROLE_7",
+                  "matchup_effect": "Conditional observation for this matchup; role allocations are not separate points in the baseline.",
+                  "measurements": [],
+                  "mechanism": "Richardson and da Silva potential minutes beneficiaries; no development directive verified.",
+                  "media_item_ids": [
+                    "ORL_INJ"
+                  ],
+                  "role": "development_priority",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "Use actual minutes and first or second screen/drive/shot creation and defensive assignments from tagged possessions."
+                }
+              ],
+              "summary": "Wagner/Bane project as replacement creators with Banchero out. Black status changes bench initiation.",
+              "team": "ORL"
+            }
+          ]
+        }
+      ],
       "quantitative_shadow_current": [],
       "quantitative_shadow_prior_feedback": [],
       "recent_verified_games": [
@@ -6969,7 +7998,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 15.255,
+          "age_hours": 15.427,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-28T17:39:18.332320Z",
           "status": "within_age_limit"
@@ -6989,6 +8018,72 @@
         "sha256": "ff861f7697238b10ea45dbd0b5836e08a8c6c6be50ec26e3596327a7f6d0251f"
       },
       "review_learning_cases": [
+        {
+          "game_id": "0022600297",
+          "latest_reviewed_version": {
+            "correct": 0,
+            "dimension_verdicts": {
+              "injuries": "missed",
+              "margin": "missed",
+              "players": "mixed",
+              "pressure": "mixed",
+              "quarters": "mixed",
+              "score": "mixed",
+              "tactics": "mixed",
+              "total": "mixed",
+              "winner": "missed"
+            },
+            "error_codes": [
+              "E02",
+              "E15"
+            ],
+            "evidence_verdict_counts": {
+              "missed": 4,
+              "mixed": 5,
+              "not_testable": 3,
+              "supported": 1,
+              "unknown": 8
+            },
+            "final_at_utc": "2026-11-29T02:59:13.051737Z",
+            "freeze_utc": "2026-11-28T20:15:58.429218Z",
+            "game_id": "0022600297",
+            "hypothesis_verdicts": {
+              "H1": "missed",
+              "H2": "mixed",
+              "H3": "missed"
+            },
+            "knowledge_entry_ids": [
+              "K-0022600297-core-availability-guardrail"
+            ],
+            "margin_error": 27,
+            "prediction_id": "0022600297-v202-initial",
+            "prediction_path": "predictions/0022600297-v202-initial/data.json",
+            "result_path": "results/0022600297/data.json",
+            "result_receipt_utc": "2026-11-29T02:59:29.451654Z",
+            "review_path": "reviews/0022600297-v202-initial/data.json",
+            "review_receipt_utc": "2026-11-29T09:04:45.627331Z",
+            "status": "reviewed",
+            "status_note": "Single-game review, not a validated causal rule.",
+            "supported_findings": {},
+            "teams": [
+              "WAS",
+              "ORL"
+            ],
+            "total_error": 15,
+            "unresolved_or_failed_findings": {
+              "injuries": "05:00 北京时间官方报告确认戴维斯因病缺阵、布莱克因背伤缺阵。原版预计戴维斯30–38分钟，临场任务账本标 missed，属于开球前可得但更新遗漏。杨31.4分钟19分7助攻，奇才没有实际执行预测依赖的杨—戴维斯组合。",
+              "margin": "预测主队分差 +2，实际 -25，有符号误差 +27。",
+              "players": "Anthony Davis 缺正式出场行，未以零计分。Trae Young 分钟 31.4 (预计 29–37，内)、分 19 (预计 10–23，内)、板 3 (预计 0–5，内)、助 7 (预计 7–13，内)。AJ Dybantsa 分钟 35.75 (预计 31–40，内)、分 16 (预计 15–25，内)、板 6 (预计 5–12，内)、助 3 (预计 3–8，内)。Kyshawn George 分钟 30.017 (预计 30–40，内)、分 13 (预计 13–24，内)、板 5 (预计 3–9，内)、助 4 (预计 2–7，内)。Franz Wagner 分钟 30.267 (预计 32–40，外)、分 23 (预计 19–30，内)、板 4 (预计 4–11，内)、助 6 (预计 4–10，内)。Desmond Bane 分钟 28.767 (预计 30–39，外)、分 7 (预计 15–26，外)、板 3 (预计 2–6，内)、助 5 (预计 3–7，内)。Jalen Suggs 分钟 28.267 (预计 25–38，内)、分 11 (预计 7–17，内)、板 8 (预计 2–8，内)、助 11 (预计 2–7，外)。Anthony Black 缺正式出场行，未以零计分",
+              "pressure": "实际缺阵不满足原正常条件，原奇才+2对实际−25。；奇才33.33%没有触及预设≤32%。；戴维斯未出场，无法检验魔术如何防其触球。；布莱克缺阵触发，但魔术第二节38分，风险未实现。；达席尔瓦22分、6三分，超过预设18分或4三分条件；不能从单场把外线手感全归因于牵制。；缺一致口径回合数。",
+              "quarters": "Q1实际ORL30–21WAS，原文 27–28: ORL early offense versus WAS initial rim cover. Monitor first eight seconds.；Q2实际ORL38–17WAS，原文 29–26: explore ORL without Wagner or Bane on ball and WAS bench length.；Q3实际ORL27–30WAS，原文 29–28: watch adjusted nail help, weak-side threes and Davis short rolls.；Q4实际ORL21–23WAS，原文 27–28: in a one-possession ending check turnovers, help calls, rebounds and late fouls.",
+              "score": "主WAS112→91（+21），客ORL110→116（-6），以预测减实际。",
+              "tactics": "奇才可在乔治接应和迪班萨切入之间互相创造（Q2 9:27及9:02），但缺少原模型依赖的杨—戴维斯组合。魔术在Q2开段用卡特二世给瓦格纳做内外接应，并由瓦格纳、萨格斯、贝恩连续给杰文·卡特创造远投。ORL 纵向接应和外线传导并存，半场68–38。达席尔瓦替补22分，五人配对限制和完整防守策略仍不可由文字回合确认。",
+              "total": "总分 222→207，有符号误差 +15。分开核对双方，避免抵消掩盖误差。",
+              "winner": "ORL 116–91 WAS。冻结主胜概率 56.20%，Brier 0.3158。冻结里面的场地效率基线为主队 -2，人工净修正 +4 后主队 +2。本组未见冻结记录包含可独立计入的 V1.9.2.4 对照，不用赛后重算作配对。"
+            }
+          },
+          "other_reviewed_versions": []
+        },
         {
           "game_id": "0022600052",
           "latest_reviewed_version": {
@@ -7112,6 +8207,38 @@
             "finding": "ORL 34/83投篮、20失误，DET 39/79且三分15/36；官方球队赛报与独立报道支持失误和低效同时出现，但冻结分析未量化该路径，因果仍未知。",
             "verdict": "mixed"
           }
+        },
+        {
+          "errors": [
+            {
+              "code": "E02",
+              "finding": "NBA 在预计开球前一小时已确认戴维斯缺阵，赛前初版使用旧报告，临场未追加。冻结的+4修正含内线压力和首侧护框假设，不能事后以固定扣分声称已预测正确。",
+              "kind": "available_but_missed",
+              "source_ids": [
+                "FROZEN",
+                "RESULT",
+                "PBP",
+                "INJ_UPDATE"
+              ]
+            },
+            {
+              "code": "E15",
+              "finding": "局部回合能确认球与得分如何转移；完整阵容时序、首发起点和防守策略仍不足以单独判定因果。",
+              "kind": "uncertain",
+              "source_ids": [
+                "PBP",
+                "RESULT"
+              ]
+            }
+          ],
+          "game_id": "0022600297",
+          "prediction": "predictions/0022600297-v202-initial",
+          "prediction_id": "0022600297-v202-initial",
+          "review": "reviews/0022600297-v202-initial",
+          "tactics": {
+            "finding": "奇才可在乔治接应和迪班萨切入之间互相创造（Q2 9:27及9:02），但缺少原模型依赖的杨—戴维斯组合。魔术在Q2开段用卡特二世给瓦格纳做内外接应，并由瓦格纳、萨格斯、贝恩连续给杰文·卡特创造远投。ORL 纵向接应和外线传导并存，半场68–38。达席尔瓦替补22分，五人配对限制和完整防守策略仍不可由文字回合确认。",
+            "verdict": "mixed"
+          }
         }
       ],
       "source_audits": [],
@@ -7121,7 +8248,7 @@
       ]
     },
     "0022600307": {
-      "as_of_utc": "2026-11-29T08:54:37.421596Z",
+      "as_of_utc": "2026-11-29T09:04:56.493704Z",
       "game_lock": {
         "away_team": "ATL",
         "game_id": "0022600307",
@@ -7146,7 +8273,7 @@
       "recent_verified_games": [],
       "research_brief": {
         "freshness": {
-          "age_hours": 15.255,
+          "age_hours": 15.427,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-28T17:39:18.332320Z",
           "status": "within_age_limit"
@@ -7174,7 +8301,7 @@
       ]
     },
     "0022600308": {
-      "as_of_utc": "2026-11-29T08:54:37.421596Z",
+      "as_of_utc": "2026-11-29T09:04:56.493704Z",
       "game_lock": {
         "away_team": "DEN",
         "game_id": "0022600308",
@@ -7585,7 +8712,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 15.255,
+          "age_hours": 15.427,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-28T17:39:18.332320Z",
           "status": "within_age_limit"
@@ -7759,7 +8886,7 @@
       ]
     },
     "0022600309": {
-      "as_of_utc": "2026-11-29T08:54:37.421596Z",
+      "as_of_utc": "2026-11-29T09:04:56.493704Z",
       "game_lock": {
         "away_team": "NOP",
         "game_id": "0022600309",
@@ -8829,7 +9956,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 15.255,
+          "age_hours": 15.427,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-28T17:39:18.332320Z",
           "status": "within_age_limit"
@@ -8966,7 +10093,7 @@
       ]
     },
     "0022600310": {
-      "as_of_utc": "2026-11-29T08:54:37.421596Z",
+      "as_of_utc": "2026-11-29T09:04:56.493704Z",
       "game_lock": {
         "away_team": "LAC",
         "game_id": "0022600310",
@@ -10034,7 +11161,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 15.255,
+          "age_hours": 15.427,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-28T17:39:18.332320Z",
           "status": "within_age_limit"
@@ -10170,7 +11297,7 @@
       ]
     },
     "0022600311": {
-      "as_of_utc": "2026-11-29T08:54:37.421596Z",
+      "as_of_utc": "2026-11-29T09:04:56.493704Z",
       "game_lock": {
         "away_team": "MIN",
         "game_id": "0022600311",
@@ -11084,7 +12211,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 15.255,
+          "age_hours": 15.427,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-28T17:39:18.332320Z",
           "status": "within_age_limit"
@@ -11221,7 +12348,7 @@
     }
   },
   "quantitative_shadow": {
-    "as_of_utc": "2026-11-29T08:54:37.421596Z",
+    "as_of_utc": "2026-11-29T09:04:56.493704Z",
     "fixture_scope": [
       "0022600064"
     ],
@@ -11278,11 +12405,17 @@
     "unique_games_with_shadow": 1
   },
   "supervision": {
-    "as_of_utc": "2026-11-29T08:54:37.421596Z",
+    "as_of_utc": "2026-11-29T09:04:56.493704Z",
     "items": [
       {
         "game_id": "0022600297",
         "phase": "pregame",
+        "record_id": "0022600297-v202-initial",
+        "status": "unreviewed"
+      },
+      {
+        "game_id": "0022600297",
+        "phase": "postgame",
         "record_id": "0022600297-v202-initial",
         "status": "unreviewed"
       },
@@ -11319,10 +12452,12 @@
     ],
     "phases": {
       "postgame": {
+        "eligible_versions": 1,
         "first_pass_defect_rate_per_examined_stage": null,
-        "independent_audit_coverage": null,
+        "independent_audit_coverage": 0.0,
         "independent_resolution_rate": null,
-        "timely_coverage": null
+        "timely_coverage": null,
+        "unreviewed_versions": 1
       },
       "pregame": {
         "eligible_versions": 5,
@@ -11864,14 +12999,14 @@
     "0022600297-review": {
       "due_utc": "2026-11-29T04:59:13.051737Z",
       "game_id": "0022600297",
-      "last_change_utc": "2026-11-29T08:54:08.229164Z",
+      "last_change_utc": "2026-11-29T09:04:55.963452Z",
       "phase": "review",
       "prediction_ids": [
         "0022600297-v202-initial"
       ],
       "reason": null,
       "result_available": true,
-      "state": "due",
+      "state": "complete",
       "tipoff_utc": "2026-11-28T22:00:00Z"
     },
     "0022600298-initial": {
