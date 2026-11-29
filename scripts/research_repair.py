@@ -1,6 +1,7 @@
 """Conservative repair projection. Never infer independent verification from a research receipt."""
 from collections import Counter
-from records import read
+from records import read,utc
+from datetime import timedelta
 
 def build(root, execution, supervision):
     items={}
@@ -24,6 +25,20 @@ def build(root, execution, supervision):
             item["audit_path"]=row["audit_path"]
             item["finding"]=defect.get("finding")
             item["repair"]=defect.get("repair")
+    # A validated supervision projection is the only closure authority.
+    for row in supervision.get("items",[]):
+        if row.get("phase")!="postgame" or not row.get("first_audit"):continue
+        try:
+            first=read(root/row["first_audit"])
+            latest=read(root/row["latest_audit"])
+            for stage, verdict in latest["assessment"].items():
+                key=f'{row["record_id"]}:{stage}'
+                if key not in items:continue
+                if latest.get("round")==2 and first["assessment"][stage]["verdict"] in ("omission","unsupported_claim") and verdict["verdict"]=="verified":
+                    items[key].update(status="VERIFIED",verification=row["latest_audit"])
+                elif verdict["verdict"] in ("omission","unsupported_claim"):
+                    items[key]["status"]="OPEN"
+        except (OSError,ValueError,KeyError,TypeError):continue
     counts=dict(Counter(x["status"] for x in items.values()))
-    return {"items":list(items.values()),"open_count":len(items),"counts":counts,
-            "status":"registration_only","note":"No automatic closure or dispatch; independent verification required."}
+    return {"items":list(items.values()),"open_count":sum(x["status"]!="VERIFIED" for x in items.values()),"counts":counts,
+            "status":"verification_projection","note":"No automatic closure or dispatch; independent verification required."}
