@@ -1,0 +1,365 @@
+{
+  "version": "1.0",
+  "phase": "postgame",
+  "game_id": "0022600300",
+  "record_id": "0022600300-v202-initial",
+  "teams": [
+    "MIL",
+    "OKC"
+  ],
+  "checked_at_utc": "2026-11-29T09:03:10.896Z",
+  "stages": {
+    "result_and_numeric": {
+      "status": "completed",
+      "finding": "主MIL102→119（-17），客OKC114→111（+3），以预测减实际。 冻结主胜概率 18.20%，Brier 0.6691。冻结里面的场地效率基线为主队 -5，人工净修正 -7 后主队 -12。本组未见冻结记录包含可独立计入的 V1.9.2.4 对照，不用赛后重算作配对。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/assessment/score/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "review",
+          "pointer": "/assessment/margin/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "players_and_quarters": {
+      "status": "completed",
+      "finding": "各节与原版逐项比对，球员区间按出场动静分别记录。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/assessment/players/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "review",
+          "pointer": "/assessment/quarters/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "home_tactics_coach_lineup": {
+      "status": "partial",
+      "finding": "雷霆半场64–58领先，雄鹿第三节34–18。SGA与哈滕在Q3相互送助攻，短区终结与回传三分均有实例。雄鹿用布里斯创造给迪昂外线，再以迪昂吊传给韦尔空接，阵地侧不仅依赖双塔篮板。雄鹿罚球出手率31.08%，雷霆9.18%，雷霆虽三分41.86%仍失利。何种协防和罚球差的可重复性未核定。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/assessment/tactics/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600300:459",
+          "revision": "62012bc2ecbec12fe2ee8c1e",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600300:492",
+          "revision": "78847a66e23f55380b491b2f",
+          "pointer": "/action/description",
+          "source_ids": []
+        }
+      ],
+      "attempts": [
+        {
+          "team": "MIL",
+          "query_or_page": "https://www.nba.com/watch/video/game-recap-bucks-119-thunder-111-nov-28",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "searched_no_relevant",
+          "detail": "有限同场动作可定位，未取得全场教练和五人对位标签。"
+        }
+      ]
+    },
+    "home_key_plays": {
+      "status": "completed",
+      "finding": "0022600300:459 Dieng 26' 3PT Jump Shot (5 PTS) (Burries 4 AST)；0022600300:492 Ware 2' Alley Oop Dunk (19 PTS) (Dieng 6 AST)",
+      "evidence": [
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600300:459",
+          "revision": "62012bc2ecbec12fe2ee8c1e",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600300:492",
+          "revision": "78847a66e23f55380b491b2f",
+          "pointer": "/action/description",
+          "source_ids": []
+        }
+      ],
+      "attempts": []
+    },
+    "home_role_and_fallback": {
+      "status": "partial",
+      "finding": "雷霆半场64–58领先，雄鹿第三节34–18。SGA与哈滕在Q3相互送助攻，短区终结与回传三分均有实例。雄鹿用布里斯创造给迪昂外线，再以迪昂吊传给韦尔空接，阵地侧不仅依赖双塔篮板。雄鹿罚球出手率31.08%，雷霆9.18%，雷霆虽三分41.86%仍失利。何种协防和罚球差的可重复性未核定。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/role_transition_review/summary",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600300:459",
+          "revision": "62012bc2ecbec12fe2ee8c1e",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600300:492",
+          "revision": "78847a66e23f55380b491b2f",
+          "pointer": "/action/description",
+          "source_ids": []
+        }
+      ],
+      "attempts": []
+    },
+    "home_media": {
+      "status": "evidence_insufficient",
+      "finding": "赛后四类渠道已定向检索；采访文本不足。比分和回合解释以官方档案为基础。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/media_intelligence/teams/1/summary",
+          "source_ids": [
+            "RESULT"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "MIL",
+          "query_or_page": "site:nba.com \"Milwaukee Bucks\" Oklahoma City Thunder vs Milwaukee Bucks November 28 2026 postgame media availability coach video",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "searched_no_relevant",
+          "detail": "没有可核验的本场教练发言原文。"
+        },
+        {
+          "team": "MIL",
+          "query_or_page": "\"Milwaukee Bucks\" Oklahoma City Thunder vs Milwaukee Bucks November 28 2026 postgame player interview locker room player media November 28 2026",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "searched_no_relevant",
+          "detail": "本场球员媒体定向检索未读到可核验发言正文。"
+        },
+        {
+          "team": "MIL",
+          "query_or_page": "site:nba.com/bucks \"Milwaukee Bucks\" Oklahoma City Thunder vs Milwaukee Bucks November 28 2026 postgame coach or team recap",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "searched_no_relevant",
+          "detail": "未使用可作为球队独立赛后声明的正文；官方联盟赛果另列。"
+        }
+      ]
+    },
+    "away_tactics_coach_lineup": {
+      "status": "partial",
+      "finding": "雷霆半场64–58领先，雄鹿第三节34–18。SGA与哈滕在Q3相互送助攻，短区终结与回传三分均有实例。雄鹿用布里斯创造给迪昂外线，再以迪昂吊传给韦尔空接，阵地侧不仅依赖双塔篮板。雄鹿罚球出手率31.08%，雷霆9.18%，雷霆虽三分41.86%仍失利。何种协防和罚球差的可重复性未核定。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/assessment/tactics/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600300:336",
+          "revision": "a7ca285fc6d90391b1723baf",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600300:453",
+          "revision": "06d4299861e2c4908a747a8e",
+          "pointer": "/action/description",
+          "source_ids": []
+        }
+      ],
+      "attempts": [
+        {
+          "team": "OKC",
+          "query_or_page": "https://www.nba.com/watch/video/game-recap-bucks-119-thunder-111-nov-28",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "searched_no_relevant",
+          "detail": "有限同场动作可定位，未取得全场教练和五人对位标签。"
+        }
+      ]
+    },
+    "away_key_plays": {
+      "status": "completed",
+      "finding": "0022600300:336 Hartenstein 6' Driving Floating Jump Shot (2 PTS) (Gilgeous-Alexander 6 AST)；0022600300:453 Gilgeous-Alexander 24' 3PT Jump Shot (28 PTS) (Hartenstein 2 AST)",
+      "evidence": [
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600300:336",
+          "revision": "a7ca285fc6d90391b1723baf",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600300:453",
+          "revision": "06d4299861e2c4908a747a8e",
+          "pointer": "/action/description",
+          "source_ids": []
+        }
+      ],
+      "attempts": []
+    },
+    "away_role_and_fallback": {
+      "status": "partial",
+      "finding": "雷霆半场64–58领先，雄鹿第三节34–18。SGA与哈滕在Q3相互送助攻，短区终结与回传三分均有实例。雄鹿用布里斯创造给迪昂外线，再以迪昂吊传给韦尔空接，阵地侧不仅依赖双塔篮板。雄鹿罚球出手率31.08%，雷霆9.18%，雷霆虽三分41.86%仍失利。何种协防和罚球差的可重复性未核定。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/role_transition_review/summary",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600300:336",
+          "revision": "a7ca285fc6d90391b1723baf",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600300:453",
+          "revision": "06d4299861e2c4908a747a8e",
+          "pointer": "/action/description",
+          "source_ids": []
+        }
+      ],
+      "attempts": []
+    },
+    "away_media": {
+      "status": "evidence_insufficient",
+      "finding": "赛后四类渠道已定向检索；采访文本不足。比分和回合解释以官方档案为基础。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/media_intelligence/teams/0/summary",
+          "source_ids": [
+            "RESULT"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "OKC",
+          "query_or_page": "site:nba.com \"Oklahoma City Thunder\" Oklahoma City Thunder vs Milwaukee Bucks November 28 2026 postgame media availability coach video",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "searched_no_relevant",
+          "detail": "没有可核验的本场教练发言原文。"
+        },
+        {
+          "team": "OKC",
+          "query_or_page": "\"Oklahoma City Thunder\" Oklahoma City Thunder vs Milwaukee Bucks November 28 2026 postgame player interview locker room player media November 28 2026",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "searched_no_relevant",
+          "detail": "本场球员媒体定向检索未读到可核验发言正文。"
+        },
+        {
+          "team": "OKC",
+          "query_or_page": "site:nba.com/thunder \"Oklahoma City Thunder\" Oklahoma City Thunder vs Milwaukee Bucks November 28 2026 postgame coach or team recap",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "searched_no_relevant",
+          "detail": "未使用可作为球队独立赛后声明的正文；官方联盟赛果另列。"
+        }
+      ]
+    },
+    "pressure_and_evidence_review": {
+      "status": "completed",
+      "finding": "核对 A–F、六类压力及全部冻结证据。未触发或缺分母均标明。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/assessment/pressure/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "review",
+          "pointer": "/evidence_review/summary",
+          "source_ids": [
+            "RESULT"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "error_attribution": {
+      "status": "completed",
+      "finding": "场地效率估计MIL−5，人工净下调7至−12，严重低估雄鹿第三节实际轮换与多点发起。需要下一场预先验证罚球错配和替补第一发起，不能给单场爆冷自动加权。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/errors/0/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "knowledge_and_next_test": {
+      "status": "completed",
+      "finding": "雄鹿在希罗缺阵背景下，罗林斯、布里斯、迪昂分别送出6、5、9助攻。Q3布里斯给迪昂外线、迪昂再给韦尔空接是两种可观察的接续路径。若轮换仍类似，下一场逐回合区分第一发起和二次接应。希罗缺阵且布里斯、迪昂、韦尔可共同担任轮换中枢",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/evidence_review/summary",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "review",
+          "pointer": "/hypothesis_checks/H1/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        }
+      ],
+      "attempts": []
+    }
+  }
+}
