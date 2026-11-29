@@ -83,3 +83,14 @@ class PairedOperationalComparisonTests(unittest.TestCase):
             self.assertEqual(x["exact_same_cutoff_subset"]["n"],0)
             receipt["remote_readback_at_utc"]="2026-11-28T23:01:00Z";rp.write_text(json.dumps(receipt))
             self.assertEqual(compare_existing_baselines(root,led,rows,"2026-11-29T03:00:00Z")["status"],"no_eligible_pairs")
+
+class DistinctResearchTests(unittest.TestCase):
+    def test_duplicate_team_findings(self):
+        from execution_quality import duplicated_team_findings
+        a="home_tactics_coach_lineup"; b="away_role_and_fallback"
+        items={a:{"status":"completed","finding":"same  analysis"},b:{"status":"partial","finding":"same analysis"}}
+        self.assertEqual(duplicated_team_findings(items),{a,b})
+        items[b]["finding"]="different team evidence"
+        self.assertEqual(duplicated_team_findings(items),set())
+        items[b]={"status":"evidence_insufficient","finding":"same analysis"}
+        self.assertEqual(duplicated_team_findings(items),set())
