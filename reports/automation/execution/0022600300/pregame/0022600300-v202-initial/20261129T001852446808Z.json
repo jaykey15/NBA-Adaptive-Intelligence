@@ -1,0 +1,252 @@
+{
+  "version": "1.0",
+  "phase": "pregame",
+  "game_id": "0022600300",
+  "record_id": "0022600300-v202-initial",
+  "teams": [
+    "MIL",
+    "OKC"
+  ],
+  "checked_at_utc": "2026-11-29T00:18:52.446808Z",
+  "stages": {
+    "01_data_audit": {
+      "status": "completed",
+      "finding": "两队最近比赛的原始日期已核对。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/data_utilization/source_freshness",
+          "source_ids": [
+            "PACKET",
+            "BRIEF",
+            "NBA"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "02_team_strength": {
+      "status": "completed",
+      "finding": "PACKET SHA-256 1d9ab25a8409287706349e3db06697d0a106989f1af7d6d6ffd1e2582e3f0ef5，coverage_status partial。数据内容最近日期主队2026-11-27、客队2026-11-25，实际球队赛程交叉核对。MIL 派生赛季20场进攻107.53 / 防守118.72 / 节奏100.92；last15 15场净效率-11.43, last10 10场净效率-9.34, last5 5场净效率-5.89, home 10场净效率-12.14. OKC 派生赛季19场进攻113.78 / 防守111.19 / 节奏99.29；last15 15场净效率+0.52, last10 10场净效率+0.88, last5 5场净效率-4.10, away 11场净效率-1.88。赛季派生与估算窗口回合口径区分。赛季派生净效率雷霆+2.59、雄鹿−11.19；雄鹿主场10场1胜、估算净效率−12.14。雷霆客场11场4胜、净效率约−1.88，近5场约−4.10，压低对客队大胜的把握。雄鹿投篮区域进攻/防守事件匹配率不足，隔离双方区域对比，不推定篮下命中差。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/team_strength",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "03_player_lineup": {
+      "status": "completed",
+      "finding": "7:00 PM EST伤病报告确认雄鹿希罗、哈克斯、库兹马与雅库乔尼斯缺阵。雷霆霍姆格伦、杰伦·威廉姆斯、杰林·威廉姆斯、华莱士等缺阵。两边基础轮换各240分钟，非官宣。雄鹿上场布里斯23分6板、希罗35:05得20分；如今布里斯与罗林斯承担发起，特伦特接应，特纳和韦尔提供掩护与滚筒。雷霆上场亚历山大32分5助、米切尔25分。SGA主创，哈滕施泰因掩护/高位分球，米切尔和麦凯恩填后场，杰伦缺席减少第二侧持球。雷霆现役同组142回合净+2.82，不自动把赛季健康时优势搬进本场。雄鹿最常用五人组292回合有三位缺阵，当前组不可沿用。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/personnel",
+          "source_ids": [
+            "INJ",
+            "MILR",
+            "OKCR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "04_tactical_matchup": {
+      "status": "completed",
+      "finding": "雷霆的主要路径是SGA突破与挡拆后吸引协防，哈滕施泰因靠短顺下传球，米切尔和麦凯恩攻击轮转。如果雄鹿特纳大防沉退，SGA可用中距离或罚球；如夹击则观察短顺下及外弹。雄鹿的备用得分是罗林斯和布里斯制造点名后，特纳远投、韦尔冲抢或勒韦尔组织二次进攻。篮下对位没有可靠两队区域覆盖，不能用分区命中率给雷霆加分。雄鹿近一战初段曾19–3领先，却在希罗休息后进攻组织失序，确认这是第二阵容要检验的假说，不能直接外推第三节暴跌。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/tactics",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "05_schedule_context": {
+      "status": "completed",
+      "finding": "雄鹿11月27日在底特律输15分并返回主场，希罗35:05和布里斯27:50是实际负荷；前者今场缺席。雷霆11月25日106–113负森林狼休息两天。对雄鹿的后段取证应区分B2B、主要持球缺阵和雷霆换防，不凭赛程直接归因。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/schedule",
+          "source_ids": [
+            "NBA",
+            "MILR",
+            "OKCR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "06_media_intelligence": {
+      "status": "evidence_insufficient",
+      "finding": "两队各四时段实际核对，存在未取得的公开访谈。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/media_intelligence/teams/0/phase_checks/0/detail",
+          "source_ids": [
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "MIL",
+          "query_or_page": "https://www.reuters.com/sports/basketball/tumbling-thunder-strive-get-back-on-track-vs-bucks--flm-2026-11-28/",
+          "checked_at_utc": "2026-11-29T00:18:52.446808Z",
+          "outcome": "found",
+          "detail": "content_status=statement_read; 詹金斯对布里斯下坡和得分/组织评价已读。"
+        },
+        {
+          "team": "MIL",
+          "query_or_page": "Milwaukee Bucks November 27–28 2026 this fixture practice shootaround coach player",
+          "checked_at_utc": "2026-11-29T00:18:52.446808Z",
+          "outcome": "searched_no_relevant",
+          "detail": "查找本队赛前训练发言，未取得可归因到本场的原话。"
+        },
+        {
+          "team": "MIL",
+          "query_or_page": "Milwaukee Bucks November 28 2026 current pregame 2026 coach player this matchup",
+          "checked_at_utc": "2026-11-29T00:18:52.446808Z",
+          "outcome": "searched_no_relevant",
+          "detail": "查看当日赛前报道，未确认本场教练球员赛前原文及独立时间。"
+        },
+        {
+          "team": "MIL",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-28_06_45PM.pdf",
+          "checked_at_utc": "2026-11-29T00:18:52.446808Z",
+          "outcome": "found",
+          "detail": "联盟最新名单确认希罗、哈克斯、库兹马缺阵。"
+        },
+        {
+          "team": "OKC",
+          "query_or_page": "https://www.reuters.com/sports/basketball/tumbling-thunder-strive-get-back-on-track-vs-bucks--flm-2026-11-28/",
+          "checked_at_utc": "2026-11-29T00:18:52.446808Z",
+          "outcome": "found",
+          "detail": "content_status=statement_read; 戴格诺特谈接近比赛里需要多执行几个可控回合。"
+        },
+        {
+          "team": "OKC",
+          "query_or_page": "Oklahoma City Thunder November 27–28 2026 this fixture practice shootaround coach player",
+          "checked_at_utc": "2026-11-29T00:18:52.446808Z",
+          "outcome": "searched_no_relevant",
+          "detail": "查找本队赛前训练发言，未取得可归因到本场的原话。"
+        },
+        {
+          "team": "OKC",
+          "query_or_page": "Oklahoma City Thunder November 28 2026 current pregame 2026 coach player this matchup",
+          "checked_at_utc": "2026-11-29T00:18:52.446808Z",
+          "outcome": "searched_no_relevant",
+          "detail": "查看当日赛前报道，未确认本场教练球员赛前原文及独立时间。"
+        },
+        {
+          "team": "OKC",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-28_06_45PM.pdf",
+          "checked_at_utc": "2026-11-29T00:18:52.446808Z",
+          "outcome": "found",
+          "detail": "霍姆格伦、杰伦、杰林、华莱士等继续缺阵。"
+        }
+      ]
+    },
+    "07_probability_model": {
+      "status": "completed",
+      "finding": "中值MIL 102–114 OKC，总分216，主队差-12，主胜18.2%，固定尺度8 logistic未校准。原中心111–116，主队分差由-5到-12。以两侧各自场景具体下调：雄鹿−9，因前三种半场/轮换发起路径同时受损与背靠背；雷霆−2，少霍姆格伦、杰伦和若干替补的空间/衔接损耗。调整幅度未校准、所以客胜中心仍需以摆出何种防守验证。 本场当前索引未给出可用同包量化预览，未取得独立冻结配对。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/margin_accounting/final_margin",
+          "source_ids": [
+            "QUANT",
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "08_blowout_analysis": {
+      "status": "completed",
+      "finding": "常态：SGA与哈滕施泰因形成持续创造，雄鹿需依赖防守和快速补分。雷霆大胜若雄鹿在第二阵容饥荒时连续交出活球失误；主队爆冷靠双塔压制短顺下并以额外回合抵消持球差。亚历山大受限和雷霆第三节投射低谷均保留。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/blowout_analysis/scenarios/expanded/conditions",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "09_adversarial_review": {
+      "status": "completed",
+      "finding": "雷霆近9场输7场且进攻依赖SGA，霍姆格伦和杰伦缺阵使中锋空间与翼侧持球减少。雄鹿可用特纳与韦尔在前板和护筐上追回，并借罗林斯与布里斯切入打转换。上场雷霆仅106分，母样本优势不可直接当作本场最大分差。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/counterargument",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "10_final_synthesis": {
+      "status": "completed",
+      "finding": "明确胜负概率和可复验比分；正式对账后待远端入库。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/projected_total",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "knowledge_reuse": {
+      "status": "evidence_insufficient",
+      "finding": "分别核查同场上下文，未出现两队可使用的既有正式知识案例。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/items/14/finding",
+          "source_ids": [
+            "CTX"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "MIL",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/automation/matchups/0022600300.json",
+          "checked_at_utc": "2026-11-29T00:18:52.446808Z",
+          "outcome": "searched_no_relevant",
+          "detail": "MIL球队档案无合格知识和正式复盘条目。"
+        },
+        {
+          "team": "OKC",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/automation/matchups/0022600300.json",
+          "checked_at_utc": "2026-11-29T00:18:52.446808Z",
+          "outcome": "searched_no_relevant",
+          "detail": "OKC球队档案无合格知识和正式复盘条目。"
+        }
+      ]
+    }
+  }
+}
