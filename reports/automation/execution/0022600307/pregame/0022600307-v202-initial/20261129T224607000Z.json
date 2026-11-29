@@ -1,0 +1,262 @@
+{
+  "version": "1.0",
+  "phase": "pregame",
+  "game_id": "0022600307",
+  "record_id": "0022600307-v202-initial",
+  "teams": [
+    "NYK",
+    "ATL"
+  ],
+  "checked_at_utc": "2026-11-29T22:46:07.000Z",
+  "stages": {
+    "01_data_audit": {
+      "status": "completed",
+      "finding": "两队最近比赛的原始日期已核对。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/data_utilization/source_freshness",
+          "source_ids": [
+            "PACKET",
+            "BRIEF",
+            "NBA"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "02_team_strength": {
+      "status": "completed",
+      "finding": "PACKET SHA-256 a771fdb93a609d13f18c283ed6cae400873e9da8676e38518c4bdff4bed78653，coverage_status partial。数据内容最近日期主队2026-11-27、客队2026-11-27，实际球队赛程交叉核对。NYK 派生赛季19场进攻114.05 / 防守108.26 / 节奏95.19；last15 15场净效率+8.05, last10 10场净效率+6.34, last5 5场净效率+5.45, home 11场净效率+8.27. ATL 派生赛季18场进攻111.64 / 防守108.73 / 节奏102.46；last15 15场净效率+0.45, last10 10场净效率+4.20, last5 5场净效率+7.31, away 10场净效率+4.34。赛季派生与估算窗口回合口径区分。NYK home(11场)进/防 111.29/103.02，近10/5净效 6.34/5.45；ATL away(10场)进/防 106.69/102.35，近10/5净效 4.20/7.31。NYK近期净效率和阵地防守略占优，ATL近期也为正，上一场低得分不可单独外推。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/team_strength",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "03_player_lineup": {
+      "status": "partial",
+      "finding": "Hart上场约32分钟9板8助，本场确认缺席，后场板推进和翼侧卡位由Bridges、Anunoby及McBride分担，Wiseman替Drummond体型。McCollum缺阵，Flemings及Alexander-Walker填次级发起，Okongwu下场时内线深度有限。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/personnel",
+          "source_ids": [
+            "INJ",
+            "NYKR",
+            "ATLR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "04_tactical_matchup": {
+      "status": "partial",
+      "finding": "NYK 0022600064 对热火上半场曾44–60，官方球队战报记载Towns罚球线处理热火联防，第三节Brunson传Shamet空切，Bridges两次翻身续攻。备选是Towns短接应、Bridges无球及Anunoby进底角；ATL若Daniels绕前并让Johnson协防限中路，NYK需找弱侧；Hart缺席后转换发动变脆。ATL 0022600068 末节54秒Alexander-Walker突破反超、随后两罚，Johnson全场24分12板。Johnson—Okongwu中路与Flemings续持球为当场候选；NYK可让Anunoby守第一侧、Towns退守后由Bridges回收，备选ATL让Dort或Kispert补外线。ATL上场87分，若Flemings/Johnson下场窗口掉球可滑到底线，竞争解释包括两队上一场比赛节奏和命中方差，不以箱分推定挡拆覆盖。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/tactics",
+          "source_ids": [
+            "PACKET",
+            "INJ",
+            "NYKBOOK",
+            "ATLBOOK"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "05_schedule_context": {
+      "status": "completed",
+      "finding": "实际最新比赛均11月27日，间隔一天。NYK留主场，ATL从波士顿转客场；无额外体能量化。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/schedule",
+          "source_ids": [
+            "NBA",
+            "NYKR",
+            "ATLR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "06_media_intelligence": {
+      "status": "evidence_insufficient",
+      "finding": "两队各四时段实际核对，存在未取得的公开访谈。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/media_intelligence/teams/0/phase_checks/0/detail",
+          "source_ids": [
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "NYK",
+          "query_or_page": "https://www.nba.com/heat/news/coups-takeaways-clutch-win-knicks-brunson-towns-antetokounmpo-adebayo-nba-cup",
+          "checked_at_utc": "2026-11-29T22:46:07.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "实际读对手官方详细战报及联盟比赛册，未核实教练/球员原句。"
+        },
+        {
+          "team": "NYK",
+          "query_or_page": "November 29 Knicks Hawks Stefan Bondy Mike Brown pregame shootaround",
+          "checked_at_utc": "2026-11-29T22:46:07.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "未取得可归属的训练/投篮热身原话。"
+        },
+        {
+          "team": "NYK",
+          "query_or_page": "https://www.nba.com/game/atl-vs-nyk-0022600307",
+          "checked_at_utc": "2026-11-29T22:46:07.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "已检查赛程和当日来源，未取得当场可独立归属的发言。"
+        },
+        {
+          "team": "NYK",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_05_00PM.pdf",
+          "checked_at_utc": "2026-11-29T22:46:07.000Z",
+          "outcome": "found",
+          "detail": "使用本次可验证的最新版联盟PDF，正式首发与实际轮换仍需临场。"
+        },
+        {
+          "team": "ATL",
+          "query_or_page": "https://www.nba.com/celtics/news/gamerecap-keys-20261127-atlbos",
+          "checked_at_utc": "2026-11-29T22:46:07.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "实际读官方末段时间线和比赛档案，未找到适用于本场的教练或球员可归属采访。"
+        },
+        {
+          "team": "ATL",
+          "query_or_page": "November 29 2026 Atlanta New York Quin Snyder Jalen Johnson practice shootaround",
+          "checked_at_utc": "2026-11-29T22:46:07.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "未取得可归属的训练/投篮热身原话。"
+        },
+        {
+          "team": "ATL",
+          "query_or_page": "https://www.nba.com/game/atl-vs-nyk-0022600307",
+          "checked_at_utc": "2026-11-29T22:46:07.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "已检查赛程和当日来源，未取得当场可独立归属的发言。"
+        },
+        {
+          "team": "ATL",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_05_00PM.pdf",
+          "checked_at_utc": "2026-11-29T22:46:07.000Z",
+          "outcome": "found",
+          "detail": "使用本次可验证的最新版联盟PDF，正式首发与实际轮换仍需临场。"
+        }
+      ]
+    },
+    "07_probability_model": {
+      "status": "partial",
+      "finding": "中值NYK 109–107 ATL，总分216，主队差+2，主胜57.0%，研究主观胜率未经校准。原中心109–107，主队分差由+2到+2。主客场交叉估算回合101.92，主/客PPP 1.0682/1.0486。人工分差修正前后相同（0分），伤病与近况可能已进入窗口，未重复计入。复出的Anunoby与缺阵Hart、McCollum影响路径，未取得净分可加性依据；保留中心不调整。 1.8.0独立同包效率快照（输入截止2026-11-29T22:39:14.319052Z，远端核验2026-11-29T22:39:37.097304Z）主110.16客108.55，回合101.19，主客PPP 1.0886/1.0727，主胜54.9%，未拟合误差尺度。 V1.9.2.4未见本场符合条件的独立研究输出及计算回执。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/margin_accounting/final_margin",
+          "source_ids": [
+            "QUANT",
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "both",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_receipts/0022600307/e968fd4c4e8fbf11bec9cfee71f983966fcbc2bb7d1389cbdbc01827d1df2ab9.json",
+          "checked_at_utc": "2026-11-29T22:46:07.000Z",
+          "outcome": "found",
+          "detail": "实际读回同包1.8.0；V1.9.2.4无可核当场输出。"
+        }
+      ]
+    },
+    "08_blowout_analysis": {
+      "status": "completed",
+      "finding": "NYK若失去Hart后不能控制防守板，ATL可把Johnson与Daniels抢跑转成反击。ATL若没有CJ的另一侧组织，沉退迫其低效中投。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/blowout_analysis/scenarios/expanded/conditions",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "09_adversarial_review": {
+      "status": "completed",
+      "finding": "Anunoby可打改善锋线，但回归分钟和Hart缺失的篮板不能互抵。ATL替补出手效率若好于波士顿一战有逆转路径，不从低比分推出攻防必然。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/counterargument",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "10_final_synthesis": {
+      "status": "completed",
+      "finding": "明确胜负概率和可复验比分；正式对账后待远端入库。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/projected_total",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "knowledge_reuse": {
+      "status": "evidence_insufficient",
+      "finding": "读NYK/ATL球队档案及正式上下文，二队暂无与此场匹配且有回执的旧知识。官方热火和凯尔特人比赛战报作为外部案例。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/items/12/finding",
+          "source_ids": [
+            "CTX"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "NYK",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json",
+          "checked_at_utc": "2026-11-29T22:46:07.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "读NYK/ATL球队档案及正式上下文，二队暂无与此场匹配且有回执的旧知识。官方热火和凯尔特人比赛战报作为外部案例。"
+        },
+        {
+          "team": "ATL",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json",
+          "checked_at_utc": "2026-11-29T22:46:07.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "读NYK/ATL球队档案及正式上下文，二队暂无与此场匹配且有回执的旧知识。官方热火和凯尔特人比赛战报作为外部案例。"
+        }
+      ]
+    }
+  }
+}
