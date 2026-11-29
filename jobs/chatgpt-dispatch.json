@@ -1,91 +1,5 @@
 {
-  "batch": [
-    {
-      "attempt": 1,
-      "away_team": "ORL",
-      "dispatch_key": "0022600297:postgame",
-      "game_id": "0022600297",
-      "home_team": "WAS",
-      "outcome_path": "jobs/dispatch-outcomes/6743f93da178483f1fe2ae8c.json",
-      "phase": "postgame",
-      "result_receipt_utc": "2026-11-29T02:59:29.451654Z",
-      "review_not_before_utc": "2026-11-29T04:59:13.051737Z",
-      "review_prediction_ids": [
-        "0022600297-v202-initial"
-      ],
-      "scheduled_tipoff_utc": "2026-11-28T22:00:00Z",
-      "shadow_feedback_stages": [],
-      "task_id": "0022600297-review"
-    },
-    {
-      "attempt": 1,
-      "away_team": "BKN",
-      "dispatch_key": "0022600298:postgame",
-      "game_id": "0022600298",
-      "home_team": "CHA",
-      "outcome_path": "jobs/dispatch-outcomes/f433bbc6ff02583cd60b8016.json",
-      "phase": "postgame",
-      "result_receipt_utc": "2026-11-29T02:59:32.195922Z",
-      "review_not_before_utc": "2026-11-29T04:59:14.389356Z",
-      "review_prediction_ids": [
-        "0022600298-v202-initial"
-      ],
-      "scheduled_tipoff_utc": "2026-11-28T23:00:00Z",
-      "shadow_feedback_stages": [],
-      "task_id": "0022600298-review"
-    },
-    {
-      "attempt": 1,
-      "away_team": "IND",
-      "dispatch_key": "0022600299:postgame",
-      "game_id": "0022600299",
-      "home_team": "CHI",
-      "outcome_path": "jobs/dispatch-outcomes/65aee1074b99c583f8ce12f9.json",
-      "phase": "postgame",
-      "result_receipt_utc": "2026-11-29T04:19:52.314323Z",
-      "review_not_before_utc": "2026-11-29T06:19:40.943040Z",
-      "review_prediction_ids": [
-        "0022600299-v202-initial"
-      ],
-      "scheduled_tipoff_utc": "2026-11-29T01:00:00Z",
-      "shadow_feedback_stages": [],
-      "task_id": "0022600299-review"
-    },
-    {
-      "attempt": 1,
-      "away_team": "OKC",
-      "dispatch_key": "0022600300:postgame",
-      "game_id": "0022600300",
-      "home_team": "MIL",
-      "outcome_path": "jobs/dispatch-outcomes/7dd9d5d534496c894b7df6ff.json",
-      "phase": "postgame",
-      "result_receipt_utc": "2026-11-29T04:19:54.226688Z",
-      "review_not_before_utc": "2026-11-29T06:19:41.719427Z",
-      "review_prediction_ids": [
-        "0022600300-v202-initial"
-      ],
-      "scheduled_tipoff_utc": "2026-11-29T01:00:00Z",
-      "shadow_feedback_stages": [],
-      "task_id": "0022600300-review"
-    },
-    {
-      "attempt": 1,
-      "away_team": "PHI",
-      "dispatch_key": "0022600301:postgame",
-      "game_id": "0022600301",
-      "home_team": "HOU",
-      "outcome_path": "jobs/dispatch-outcomes/487962b23bd4e07e9ba6d0ea.json",
-      "phase": "postgame",
-      "result_receipt_utc": "2026-11-29T04:19:56.271533Z",
-      "review_not_before_utc": "2026-11-29T06:19:46.280566Z",
-      "review_prediction_ids": [
-        "0022600301-v202-initial"
-      ],
-      "scheduled_tipoff_utc": "2026-11-29T01:30:00Z",
-      "shadow_feedback_stages": [],
-      "task_id": "0022600301-review"
-    }
-  ],
+  "batch": [],
   "capacity": {
     "dense_slate": false,
     "initial_window_minutes": 120,
@@ -142,6 +56,13 @@
       "phase": "pregame",
       "prediction_ids": [],
       "task_id": "0022600074-initial"
+    },
+    "0022600297-v202-initial:repair": {
+      "attempt": 1,
+      "dispatched_at_utc": "2026-11-29T14:26:27.254459Z",
+      "game_id": "0022600297",
+      "phase": "repair",
+      "task_id": "0022600297-v202-initial-repair"
     },
     "0022600297:postgame": {
       "attempt": 1,
@@ -244,9 +165,9 @@
       "task_id": "0022600301-initial"
     }
   },
-  "generated_at_utc": "2026-11-29T08:54:48.032503Z",
-  "kind": "due_games",
-  "main_sha": "4fbe76aac04ed204a5968d45a9916811507c8454",
+  "generated_at_utc": "2026-11-29T14:26:27.254459Z",
+  "kind": "repair_only",
+  "main_sha": "c22794ca585cfcfbd9e9b17537e31877551ba27b",
   "reconciliation": {
     "daily": {
       "2026-11-28": {
@@ -406,10 +327,9 @@
         "status": "not_applicable_no_initial"
       },
       "0022600297:postgame": {
-        "attempt": 1,
         "game_id": "0022600297",
         "phase": "postgame",
-        "status": "dispatch_due"
+        "status": "reviewed"
       },
       "0022600297:pregame": {
         "game_id": "0022600297",
@@ -425,10 +345,9 @@
         "status": "missed"
       },
       "0022600298:postgame": {
-        "attempt": 1,
         "game_id": "0022600298",
         "phase": "postgame",
-        "status": "dispatch_due"
+        "status": "reviewed"
       },
       "0022600298:pregame": {
         "game_id": "0022600298",
@@ -444,10 +363,9 @@
         "status": "frozen_recent"
       },
       "0022600299:postgame": {
-        "attempt": 1,
         "game_id": "0022600299",
         "phase": "postgame",
-        "status": "dispatch_due"
+        "status": "reviewed"
       },
       "0022600299:pregame": {
         "game_id": "0022600299",
@@ -463,10 +381,9 @@
         "status": "missed"
       },
       "0022600300:postgame": {
-        "attempt": 1,
         "game_id": "0022600300",
         "phase": "postgame",
-        "status": "dispatch_due"
+        "status": "reviewed"
       },
       "0022600300:pregame": {
         "game_id": "0022600300",
@@ -482,10 +399,9 @@
         "status": "missed"
       },
       "0022600301:postgame": {
-        "attempt": 1,
         "game_id": "0022600301",
         "phase": "postgame",
-        "status": "dispatch_due"
+        "status": "reviewed"
       },
       "0022600301:pregame": {
         "game_id": "0022600301",
@@ -552,5 +468,66 @@
       }
     }
   },
+  "repair_batch": [
+    {
+      "attempt": 1,
+      "dispatch_key": "0022600297-v202-initial:repair",
+      "game_id": "0022600297",
+      "items": [
+        {
+          "game_id": "0022600297",
+          "id": "0022600297-v202-initial:home_tactics_coach_lineup",
+          "origin": "execution_quality",
+          "record_id": "0022600297-v202-initial",
+          "requires_independent_verification": true,
+          "source": "reports/automation/execution/0022600297/postgame/0022600297-v202-initial/2026-11-29T09-03-10.894Z.json",
+          "stage": "home_tactics_coach_lineup",
+          "status": "OPEN"
+        },
+        {
+          "game_id": "0022600297",
+          "id": "0022600297-v202-initial:away_tactics_coach_lineup",
+          "origin": "execution_quality",
+          "record_id": "0022600297-v202-initial",
+          "requires_independent_verification": true,
+          "source": "reports/automation/execution/0022600297/postgame/0022600297-v202-initial/2026-11-29T09-03-10.894Z.json",
+          "stage": "away_tactics_coach_lineup",
+          "status": "OPEN"
+        },
+        {
+          "game_id": "0022600297",
+          "id": "0022600297-v202-initial:home_role_and_fallback",
+          "origin": "execution_quality",
+          "record_id": "0022600297-v202-initial",
+          "requires_independent_verification": true,
+          "source": "reports/automation/execution/0022600297/postgame/0022600297-v202-initial/2026-11-29T09-03-10.894Z.json",
+          "stage": "home_role_and_fallback",
+          "status": "OPEN"
+        },
+        {
+          "game_id": "0022600297",
+          "id": "0022600297-v202-initial:away_role_and_fallback",
+          "origin": "execution_quality",
+          "record_id": "0022600297-v202-initial",
+          "requires_independent_verification": true,
+          "source": "reports/automation/execution/0022600297/postgame/0022600297-v202-initial/2026-11-29T09-03-10.894Z.json",
+          "stage": "away_role_and_fallback",
+          "status": "OPEN"
+        },
+        {
+          "game_id": "0022600297",
+          "id": "0022600297-v202-initial:pressure_and_evidence_review",
+          "origin": "execution_quality",
+          "record_id": "0022600297-v202-initial",
+          "requires_independent_verification": true,
+          "source": "reports/automation/execution/0022600297/postgame/0022600297-v202-initial/2026-11-29T09-03-10.894Z.json",
+          "stage": "pressure_and_evidence_review",
+          "status": "OPEN"
+        }
+      ],
+      "record_id": "0022600297-v202-initial",
+      "task_id": "0022600297-v202-initial-repair"
+    }
+  ],
   "version": 1
 }
