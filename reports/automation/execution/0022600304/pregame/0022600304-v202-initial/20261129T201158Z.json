@@ -1,0 +1,262 @@
+{
+  "version": "1.0",
+  "phase": "pregame",
+  "game_id": "0022600304",
+  "record_id": "0022600304-v202-initial",
+  "teams": [
+    "UTA",
+    "PHX"
+  ],
+  "checked_at_utc": "2026-11-29T20:11:58Z",
+  "stages": {
+    "01_data_audit": {
+      "status": "completed",
+      "finding": "两队最近比赛的原始日期已核对。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/data_utilization/source_freshness",
+          "source_ids": [
+            "PACKET",
+            "BRIEF",
+            "NBA"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "02_team_strength": {
+      "status": "completed",
+      "finding": "PACKET SHA-256 4bc65d0600e98e11d627aace0574ca5d0f8e1a83dca00db078372cfa14dde20c，coverage_status partial。数据内容最近日期主队2026-11-27、客队2026-11-27，实际球队赛程交叉核对。UTA 派生赛季20场进攻106.89 / 防守114.91 / 节奏99.69；last15 15场净效率-7.67, last10 10场净效率-3.89, last5 5场净效率-5.55, home 11场净效率-8.46. PHX 派生赛季18场进攻114.96 / 防守116.04 / 节奏98.35；last15 15场净效率+1.18, last10 10场净效率+2.46, last5 5场净效率+3.74, away 8场净效率-2.46。赛季派生与估算窗口回合口径区分。太阳近10场估算净效+2.46较爵士−3.89有利。两队主客场的进攻端对冲小幅利于PHX；爵士近况包含较多Nurkić缺阵时段，不能直接推广成当前版本的低进攻上限。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/team_strength",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "03_player_lineup": {
+      "status": "partial",
+      "finding": "UTA缺Markkanen与Jackson，阵容由George、Peterson两持球和Nurkić肘区重构。Nurkić上场17:50便11助，直接比赛册验证不同切入，不能假设接近30分钟。Hayes为五号位第一个实际替补；Bailey、Filipowski填前场，Bamba与Mykhailiuk尚存疑。PHX缺Mark Williams，上一场Ighodaro 32:39七助、Maluach 15:01三前板，为不同功能的真实替代结构。媒体称Green上场约19分钟、末节Gillespie留场，既可能是对手因素也可能反映轮换不稳。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/personnel",
+          "source_ids": [
+            "INJ",
+            "UTAR",
+            "PHXR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "04_tactical_matchup": {
+      "status": "partial",
+      "finding": "UTA 0022600072 Q1 9:51 Nurkić传George空接；Q2 5:00其传George三分、11.4秒传Peterson反切扣篮；Q3 8:18 Hayes换下Nurkić，7:58接Peterson空接，这是不同组织路径。PHX可由Brooks绕掩护、Ighodaro压肘区让UTA靠接应人自行得分；UTA备用是Hayes顺下与George替补空间里急停。若肘区被截断、首节如上场9次失误，太阳可用早攻放大。PHX 0022600070上场高举Booker发起、Ighodaro七助，但第四节14分。5:53 Christie传Flagg空接、56秒前后Bridges投丢后Dallas转换反超，17秒Booker遇夹击分Bridges后仓促投丢（具名采访战报记者定位）。UTA可利用Nurkic挡区和Green分摊Booker，若追防发起则试用Ighodaro短顺下与Gillespie/Goodwin第二侧，Maluach保续攻。太阳上场前四分落后18–5时轮换并成功回到比赛，晚段被追分亦可能是投射随机、犯规或换人构成，待拆解。同口径战术PPP不足。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/tactics",
+          "source_ids": [
+            "PACKET",
+            "INJ",
+            "UTABOOK",
+            "PHXBOOK"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "05_schedule_context": {
+      "status": "completed",
+      "finding": "两队真实内容截止均11月27日，实际最新比赛已分别核对，间隔一天；太阳客场转移。地理因素不量化为固定加分。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/schedule",
+          "source_ids": [
+            "NBA",
+            "UTAR",
+            "PHXR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "06_media_intelligence": {
+      "status": "evidence_insufficient",
+      "finding": "两队各四时段实际核对，存在未取得的公开访谈。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/media_intelligence/teams/0/phase_checks/0/detail",
+          "source_ids": [
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "UTA",
+          "query_or_page": "https://www.nba.com/jazz/news/jusuf-nurkic-makes-season-debut-in-utah-jazz-loss-to-nuggets-key-takeaways",
+          "checked_at_utc": "2026-11-29T20:11:58Z",
+          "outcome": "found",
+          "detail": "content_status=statement_read; 称Nurkić帮助同伴手递手、给切入者作判断，接下来仍需磨合。"
+        },
+        {
+          "team": "UTA",
+          "query_or_page": "Utah Jazz November 29 2026 Andy Larsen Sarah Todd Nurkic Hardy shootaround",
+          "checked_at_utc": "2026-11-29T20:11:58Z",
+          "outcome": "searched_no_relevant",
+          "detail": "训练/投篮热身的教练或球员原话未找到。"
+        },
+        {
+          "team": "UTA",
+          "query_or_page": "https://www.nba.com/jazz/news/preview-utah-jazz-host-phoenix-suns",
+          "checked_at_utc": "2026-11-29T20:11:58Z",
+          "outcome": "searched_no_relevant",
+          "detail": "打开比赛聚合页和已找到的当日媒体；未确认适用于本场的教练/球员原话。"
+        },
+        {
+          "team": "UTA",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_02_30PM.pdf",
+          "checked_at_utc": "2026-11-29T20:11:58Z",
+          "outcome": "found",
+          "detail": "名单见当时可核验的当日联盟报告；预计首发与分钟待确认。"
+        },
+        {
+          "team": "PHX",
+          "query_or_page": "https://arizonasports.com/nba/phoenix-suns/suns-meltdown-mavericks-loss",
+          "checked_at_utc": "2026-11-29T20:11:58Z",
+          "outcome": "unavailable",
+          "detail": "可读到上一场赛后Ott及Booker直接引语；页面未明确披露发布时间时区，精确UTC保留未知。"
+        },
+        {
+          "team": "PHX",
+          "query_or_page": "Phoenix Suns and Jazz November 29 Duane Rankin Kellan Olson Jordan Ott practice shootaround",
+          "checked_at_utc": "2026-11-29T20:11:58Z",
+          "outcome": "searched_no_relevant",
+          "detail": "训练/投篮热身的教练或球员原话未找到。"
+        },
+        {
+          "team": "PHX",
+          "query_or_page": "https://www.nba.com/suns/news/11-29-2026-suns-at-jazz-game-preview",
+          "checked_at_utc": "2026-11-29T20:11:58Z",
+          "outcome": "searched_no_relevant",
+          "detail": "打开比赛聚合页和已找到的当日媒体；未确认适用于本场的教练/球员原话。"
+        },
+        {
+          "team": "PHX",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_02_30PM.pdf",
+          "checked_at_utc": "2026-11-29T20:11:58Z",
+          "outcome": "found",
+          "detail": "名单见当时可核验的当日联盟报告；预计首发与分钟待确认。"
+        }
+      ]
+    },
+    "07_probability_model": {
+      "status": "partial",
+      "finding": "中值UTA 110–113 PHX，总分223，主队差-3，主胜42.0%，研究主观胜率未经校准。原中心110–113，主队分差由-3到-3。主客场交叉估算回合 100.71、主客PPP 1.0915/1.1215、未取整得分 109.93/112.95。人工修正前后相同，增量0分。健康和近期数据可能已计入窗口，未知暴露量不当成固定加减分。若Nurkic出场时间明显上升，UTA策应和篮板或改善；若Booker夹击后第二点崩盘，PHX会丢3分优势。实际状态变化已在来源记录，缺量化幅度的反事实不调中心。 1.8.0独立同包效率快照（输入截止2026-11-29T20:00:13.974037Z，远端核验2026-11-29T20:00:34.954622Z）主110.49客113.65，回合101.12，主客PPP 1.0927/1.1240，主胜40.4%，未拟合误差尺度。 V1.9.2.4未见本场符合条件的独立研究输出及计算回执。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/margin_accounting/final_margin",
+          "source_ids": [
+            "QUANT",
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "both",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_receipts/0022600304/14c44888683d121cc497ad1ccd8e9b7f7546075c4d57e11a20c22b9ae6ceb66a.json",
+          "checked_at_utc": "2026-11-29T20:11:58Z",
+          "outcome": "found",
+          "detail": "实际读回同包1.8.0；V1.9.2.4无可核当场输出。"
+        }
+      ]
+    },
+    "08_blowout_analysis": {
+      "status": "completed",
+      "finding": "若Booker受夹且丢球，或Ighodaro与Maluach无法守前板，太阳晚段容易失去阵地先手。爵士若Nurkic只能打短段且没有George、Peterson独立产出，转换失误与防守盖不住，球队进攻下限偏低。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/blowout_analysis/scenarios/expanded/conditions",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "09_adversarial_review": {
+      "status": "completed",
+      "finding": "爵士真实反转来自Nurkic传给切入者与Hayes的纵向终结，太阳客场允许进攻篮板32.4%，Mark Williams缺阵让路径更现实。但两队窗口对手分布不同，爵士常态前板不保证压倒太阳。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/counterargument",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "10_final_synthesis": {
+      "status": "completed",
+      "finding": "明确胜负概率和可复验比分；正式对账后待远端入库。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/projected_total",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "knowledge_reuse": {
+      "status": "evidence_insufficient",
+      "finding": "实际检索PHX、UTA的正式上下文、球队档案及中锋轮换和晚段崩盘历史，未找到有回执的正式对应知识条目。当前两份原始战报作为具体参考，避免拿单场小样本冒充跨场验证。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/items/15/finding",
+          "source_ids": [
+            "CTX"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "UTA",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json",
+          "checked_at_utc": "2026-11-29T20:11:58Z",
+          "outcome": "searched_no_relevant",
+          "detail": "实际检索PHX、UTA的正式上下文、球队档案及中锋轮换和晚段崩盘历史，未找到有回执的正式对应知识条目。当前两份原始战报作为具体参考，避免拿单场小样本冒充跨场验证。"
+        },
+        {
+          "team": "PHX",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json",
+          "checked_at_utc": "2026-11-29T20:11:58Z",
+          "outcome": "searched_no_relevant",
+          "detail": "实际检索PHX、UTA的正式上下文、球队档案及中锋轮换和晚段崩盘历史，未找到有回执的正式对应知识条目。当前两份原始战报作为具体参考，避免拿单场小样本冒充跨场验证。"
+        }
+      ]
+    }
+  }
+}
