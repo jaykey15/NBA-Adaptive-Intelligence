@@ -2,21 +2,43 @@
   "batch": [
     {
       "attempt": 1,
-      "away_team": "BKN",
-      "dispatch_key": "0022600298:pregame:2026-11-28T23:00:00Z",
-      "game_id": "0022600298",
-      "home_team": "CHA",
-      "outcome_path": "jobs/dispatch-outcomes/f0f1f98fe4032bda7f3d3830.json",
+      "away_team": "IND",
+      "dispatch_key": "0022600299:pregame:2026-11-29T01:00:00Z",
+      "game_id": "0022600299",
+      "home_team": "CHI",
+      "outcome_path": "jobs/dispatch-outcomes/ac5751d3478a2cc41f4cb60f.json",
       "phase": "pregame",
-      "scheduled_tipoff_utc": "2026-11-28T23:00:00Z",
-      "task_id": "0022600298-initial"
+      "scheduled_tipoff_utc": "2026-11-29T01:00:00Z",
+      "task_id": "0022600299-initial"
+    },
+    {
+      "attempt": 1,
+      "away_team": "OKC",
+      "dispatch_key": "0022600300:pregame:2026-11-29T01:00:00Z",
+      "game_id": "0022600300",
+      "home_team": "MIL",
+      "outcome_path": "jobs/dispatch-outcomes/33f77d7149e9e40898362d8f.json",
+      "phase": "pregame",
+      "scheduled_tipoff_utc": "2026-11-29T01:00:00Z",
+      "task_id": "0022600300-initial"
+    },
+    {
+      "attempt": 1,
+      "away_team": "PHI",
+      "dispatch_key": "0022600301:pregame:2026-11-29T01:30:00Z",
+      "game_id": "0022600301",
+      "home_team": "HOU",
+      "outcome_path": "jobs/dispatch-outcomes/537354dd8c75dd673df5bbd6.json",
+      "phase": "pregame",
+      "scheduled_tipoff_utc": "2026-11-29T01:30:00Z",
+      "task_id": "0022600301-initial"
     }
   ],
   "capacity": {
     "dense_slate": false,
     "initial_window_minutes": 120,
     "trial_early_dispatch": true,
-    "unfrozen_next_120": 1
+    "unfrozen_next_120": 3
   },
   "dispatched": {
     "0022600070:pregame:2026-11-28T02:00:00Z": {
@@ -88,11 +110,41 @@
       "phase": "pregame",
       "prediction_ids": [],
       "task_id": "0022600298-initial"
+    },
+    "0022600299:pregame:2026-11-29T01:00:00Z": {
+      "attempt": 1,
+      "dispatched_at_utc": "2026-11-29T00:09:25.336303Z",
+      "game_id": "0022600299",
+      "history": [],
+      "outcome_path": "jobs/dispatch-outcomes/ac5751d3478a2cc41f4cb60f.json",
+      "phase": "pregame",
+      "prediction_ids": [],
+      "task_id": "0022600299-initial"
+    },
+    "0022600300:pregame:2026-11-29T01:00:00Z": {
+      "attempt": 1,
+      "dispatched_at_utc": "2026-11-29T00:09:25.336303Z",
+      "game_id": "0022600300",
+      "history": [],
+      "outcome_path": "jobs/dispatch-outcomes/33f77d7149e9e40898362d8f.json",
+      "phase": "pregame",
+      "prediction_ids": [],
+      "task_id": "0022600300-initial"
+    },
+    "0022600301:pregame:2026-11-29T01:30:00Z": {
+      "attempt": 1,
+      "dispatched_at_utc": "2026-11-29T00:09:25.336303Z",
+      "game_id": "0022600301",
+      "history": [],
+      "outcome_path": "jobs/dispatch-outcomes/537354dd8c75dd673df5bbd6.json",
+      "phase": "pregame",
+      "prediction_ids": [],
+      "task_id": "0022600301-initial"
     }
   },
-  "generated_at_utc": "2026-11-28T22:32:25.973968Z",
+  "generated_at_utc": "2026-11-29T00:09:25.336303Z",
   "kind": "due_games",
-  "main_sha": "25809d29f5cb24d0582f6de247f6ee2da809ab05",
+  "main_sha": "624edc273011e352a72d2a177ac230baaa5f60c8",
   "reconciliation": {
     "daily": {
       "2026-11-28": {
@@ -102,9 +154,9 @@
         "scheduled": 11
       },
       "2026-11-29": {
-        "frozen": 1,
+        "frozen": 2,
         "missed": 0,
-        "not_frozen_yet": 4,
+        "not_frozen_yet": 3,
         "scheduled": 5
       },
       "2026-11-30": {
@@ -265,25 +317,35 @@
         "status": "missed"
       },
       "0022600298:pregame": {
-        "attempt": 1,
         "game_id": "0022600298",
+        "phase": "pregame",
+        "prediction_ids": [
+          "0022600298-v202-initial"
+        ],
+        "status": "frozen"
+      },
+      "0022600298:pretip": {
+        "game_id": "0022600298",
+        "phase": "pretip",
+        "status": "frozen_recent"
+      },
+      "0022600299:pregame": {
+        "attempt": 1,
+        "game_id": "0022600299",
         "phase": "pregame",
         "status": "dispatch_due"
       },
-      "0022600299:pregame": {
-        "game_id": "0022600299",
-        "phase": "pregame",
-        "status": "scheduled"
-      },
       "0022600300:pregame": {
+        "attempt": 1,
         "game_id": "0022600300",
         "phase": "pregame",
-        "status": "scheduled"
+        "status": "dispatch_due"
       },
       "0022600301:pregame": {
+        "attempt": 1,
         "game_id": "0022600301",
         "phase": "pregame",
-        "status": "scheduled"
+        "status": "dispatch_due"
       },
       "0022600302:pregame": {
         "game_id": "0022600302",
