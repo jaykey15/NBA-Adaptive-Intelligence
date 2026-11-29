@@ -1,0 +1,270 @@
+{
+  "version": "1.0",
+  "phase": "pregame",
+  "game_id": "0022600305",
+  "record_id": "0022600305-v202-initial",
+  "teams": [
+    "CLE",
+    "MIA"
+  ],
+  "checked_at_utc": "2026-11-29T18:43:46.000Z",
+  "stages": {
+    "01_data_audit": {
+      "status": "completed",
+      "finding": "比赛ID、两个最近真实完赛日期及18:30 UTC伤病PDF均核对；快照覆盖7/9。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/audit/checks/game_identity/locator",
+          "source_ids": [
+            "NBA",
+            "CLE_PRE",
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "02_team_strength": {
+      "status": "completed",
+      "finding": "PACKET 39a81e8d2b3383ddca199bc804ebc5af7e51c05df89e524d44810bfe8962cf97，部分覆盖7/9。双方最近完赛内容分别11月25日和11月27日，已与官方上场比赛核对。CLE近10场净效率−3.39、近5场−3.12，MIA为+5.37、+6.11。CLE主场10场估算进攻116.38、防守111.55、节奏102.30；MIA客场9场进攻107.83、防守110.49、节奏103.29。比较方向冲突，保留主客场因素与样本偏差。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/windows/home/home/sample_games",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "03_player_lineup": {
+      "status": "partial",
+      "finding": "真实名单和健康状态已核，正式首发、Mobley补位及14类角色未得到直接赛前观察。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/personnel",
+          "source_ids": [
+            "INJ",
+            "CLE_ROSTER",
+            "MIA_ROSTER"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "04_tactical_matchup": {
+      "status": "partial",
+      "finding": "两队官方比赛册实际定位近期成功、失败及轮换回合，热火官方战报补足边线设计。没有同口径挡拆分类和PPP。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/tactics",
+          "source_ids": [
+            "PACKET",
+            "MIA_REC",
+            "MIA_PBP",
+            "CLE_PBP"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "05_schedule_context": {
+      "status": "completed",
+      "finding": "11月25日客场102比121负纽约，11月26—28日相隔三个自然日，本场回克利夫兰。非背靠背。 11月27日客场108比105胜纽约，11月28日一个间隔自然日，再做客克利夫兰。非背靠背。 两队均由纽约结束上场；额外休息可能利于骑士衔接，缺旅行或疲劳量化资料，不计固定加分。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/schedule_context/away",
+          "source_ids": [
+            "MIA_LAST",
+            "CLE_LAST",
+            "CLE_PRE"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "06_media_intelligence": {
+      "status": "evidence_insufficient",
+      "finding": "双方原始比赛页及日期战报实际已读；未读取双方教练与球员的相关可核原话。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/media_intelligence/teams/0/phase_checks/0/detail",
+          "source_ids": [
+            "MIA_REC",
+            "CLE_PRE",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "CLE",
+          "query_or_page": "https://www.nba.com/cavaliers/videos/cavs-at-knicks-kenny-atkinson-post-game-11-25-2026",
+          "checked_at_utc": "2026-11-29T18:43:46.000Z",
+          "outcome": "unavailable",
+          "detail": "核对上场箱分、Atkinson视频页和11月29日当场骑士预览；无已读原话用于本场。 另核原始页面 https://www.nba.com/cavaliers/game/0022600057-cavaliers-vs-knicks-new-york-ny-11-25-2026/box-score"
+        },
+        {
+          "team": "CLE",
+          "query_or_page": "Chris Fedor Cleveland Miami Nov 29 2026 shootaround Mobley Atkinson",
+          "checked_at_utc": "2026-11-29T18:43:46.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "没有可归属到本场的原始训练/投篮热身谈话。"
+        },
+        {
+          "team": "CLE",
+          "query_or_page": "https://www.nba.com/cavaliers/news/preview-miacle-261129",
+          "checked_at_utc": "2026-11-29T18:43:46.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "只用按时点可确认的赛程与报道，不记录未确认教练/球员赛前谈话。"
+        },
+        {
+          "team": "CLE",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_01_30PM.pdf",
+          "checked_at_utc": "2026-11-29T18:43:46.000Z",
+          "outcome": "found",
+          "detail": "采用1:30 PM官方文件，不以前一球队文章覆盖。"
+        },
+        {
+          "team": "MIA",
+          "query_or_page": "https://www.nba.com/heat/game/0022600064-heat-vs-knicks-new-york-ny-11-27-2026/summary",
+          "checked_at_utc": "2026-11-29T18:43:46.000Z",
+          "outcome": "unavailable",
+          "detail": "已经读取上场球队原始战报及日期对应比赛聚合页；教练视频线索无可读逐字稿，球员原话未证实。 另核原始页面 https://www.nba.com/heat/news/coups-takeaways-clutch-win-knicks-brunson-towns-antetokounmpo-adebayo-nba-cup"
+        },
+        {
+          "team": "MIA",
+          "query_or_page": "Ira Winderman Anthony Chiang Miami at Cavaliers Nov 29 2026 shootaround Spoelstra",
+          "checked_at_utc": "2026-11-29T18:43:46.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "没有可归属到本场的原始训练/投篮热身谈话。"
+        },
+        {
+          "team": "MIA",
+          "query_or_page": "https://www.nba.com/heat/game/0022600305-heat-vs-cavaliers-cleveland-oh-11-29-2026",
+          "checked_at_utc": "2026-11-29T18:43:46.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "只用按时点可确认的赛程与报道，不记录未确认教练/球员赛前谈话。"
+        },
+        {
+          "team": "MIA",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_01_30PM.pdf",
+          "checked_at_utc": "2026-11-29T18:43:46.000Z",
+          "outcome": "found",
+          "detail": "采用1:30 PM官方文件，不以前一球队文章覆盖。"
+        }
+      ]
+    },
+    "07_probability_model": {
+      "status": "partial",
+      "finding": "1.8.0独立研究版的回执实际已核；V1.9.2.4当场冻结不可用。主客场交叉中心、口径差和零人工修正已记录。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/prediction",
+          "source_ids": [
+            "QUANT",
+            "QREC",
+            "PACKET"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "both",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/automation/matchups/0022600305.json",
+          "checked_at_utc": "2026-11-29T18:43:46.000Z",
+          "outcome": "unavailable",
+          "detail": "当前V1.9.2.4输出及对应计算回执未见；同包efficiency 1.8.0两件均已核。"
+        }
+      ]
+    },
+    "08_blowout_analysis": {
+      "status": "completed",
+      "finding": "保留双方实力下限三路径、实际历史样本状态和可检验的单节/篮板阈值；数值尾部尚未校准。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/blowout_analysis/scenarios/upset/mechanism",
+          "source_ids": [
+            "PACKET",
+            "INJ",
+            "MIA_REC"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "09_adversarial_review": {
+      "status": "completed",
+      "finding": "最强反证是最近十场MIA +5.37对CLE −3.39，且健康主攻人手较全；独立效率预览也接近五五开。若骑士首段Allen离场后MIA反复冲限制区、同时MIA三分开张，CLE主场效率先验可能失效。竞争解释是短时间对手投射方差、犯规奖励和板凳组合质量，而非任何一人缺阵的确定效应。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/counterargument",
+          "source_ids": [
+            "PACKET",
+            "QUANT",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "10_final_synthesis": {
+      "status": "completed",
+      "finding": "低信心预估汇总及定性反证入预测，分节与最终总分一致。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/conclusion",
+          "source_ids": [
+            "PACKET",
+            "INJ",
+            "CTX"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "knowledge_reuse": {
+      "status": "evidence_insufficient",
+      "finding": "主分支两队各检索上下文索引、球队档案与近期完赛，未找到可审计的同队缺阵、双塔与半场失效知识条目。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/conclusion",
+          "source_ids": [
+            "CTX",
+            "MIA_LAST",
+            "CLE_LAST"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "CLE",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json",
+          "checked_at_utc": "2026-11-29T18:43:46.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "CLE 同队、双塔/缺阵、末节进攻上下限与相关正式复盘条目无匹配。"
+        },
+        {
+          "team": "MIA",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json",
+          "checked_at_utc": "2026-11-29T18:43:46.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "MIA 同队、双塔/缺阵、末节进攻上下限与相关正式复盘条目无匹配。"
+        }
+      ]
+    }
+  }
+}
