@@ -3887,6 +3887,407 @@
   },
   {
     "narrative_check": "canonical_lead_and_sections_match",
+    "prediction_id": "0022600304-v202-initial",
+    "research_quality": "incomplete",
+    "review": {
+      "checks": {
+        "game_identity": {
+          "classification": "official_fact",
+          "finding": "0022600304 PHX客场对UTA，Delta Center，官方计划2026-11-29T22:00:00Z，北京时间2026-11-30T06:00:00+08:00。Delta Center，爵士3胜17负、太阳9胜9负。爵士官方预览、太阳聚合页展示3:00 PM MST及联盟PDF 5:00 PM EST均换算22:00 UTC；太阳新闻正文顶部另列7:00 PM MST，与其赛事卡、主队预览冲突，采用后者及联盟赛程。",
+          "locator": "赛程、伤病或具体归档字段，见来源映射。",
+          "source_ids": [
+            "NBA",
+            "UTAR",
+            "PHXR"
+          ],
+          "status": "confirmed"
+        },
+        "injury_time": {
+          "classification": "official_fact",
+          "finding": "NBA 11月29日美东14:30伤病报告第2、3页：Williams、Jackson、Markkanen均OUT；Bamba及Mykhailiuk待定。Nurkic上一场17:50复出，PDF未列伤停，但未确认分钟限制，实际角色待查。",
+          "locator": "赛程、伤病或具体归档字段，见来源映射。",
+          "source_ids": [
+            "INJ"
+          ],
+          "status": "confirmed"
+        },
+        "metric_definitions": {
+          "classification": "third_party",
+          "finding": "不同数据口径及缺失均对照比赛包。",
+          "locator": "赛程、伤病或具体归档字段，见来源映射。",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ],
+          "status": "confirmed"
+        },
+        "narrative_consistency": {
+          "classification": "ai_estimate",
+          "finding": "赛前规整四节、两队总分、分差与双边概率。",
+          "locator": "赛程、伤病或具体归档字段，见来源映射。",
+          "source_ids": [
+            "PACKET",
+            "QUANT"
+          ],
+          "status": "confirmed"
+        },
+        "player_affiliation": {
+          "classification": "official_fact",
+          "finding": "所列球员均需在当日NBA球队名单对应。",
+          "locator": "赛程、伤病或具体归档字段，见来源映射。",
+          "source_ids": [
+            "UTAR",
+            "PHXR",
+            "INJ"
+          ],
+          "status": "partial"
+        },
+        "source_mapping": {
+          "classification": "third_party",
+          "finding": "每条来源对应字段与截止。",
+          "locator": "赛程、伤病或具体归档字段，见来源映射。",
+          "source_ids": [
+            "NBA",
+            "PACKET",
+            "BRIEF",
+            "INJ",
+            "CTX",
+            "QUANT",
+            "QREC",
+            "UTAR",
+            "PHXR",
+            "UTA_PRE",
+            "UTA_COACH",
+            "PHX_BEAT",
+            "PHX_GAME",
+            "UTAREC",
+            "UTABOOK",
+            "PHXREC",
+            "PHXBOOK"
+          ],
+          "status": "confirmed"
+        }
+      },
+      "reviewed_at_utc": "2026-11-29T20:11:58Z",
+      "reviewer": "ChatGPT赛前证据自审"
+    },
+    "review_scope": "URL/ID mapping and timing are machine-checked; semantic support is the named reviewer's assessment.",
+    "schema": "1.1",
+    "source_verification": "attributed_review",
+    "sources": {
+      "BRIEF": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "data_utilization"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-29T20:11:58Z",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/research_briefs/0022600304/4bc65d0600e98e11d627aace0574ca5d0f8e1a83dca00db078372cfa14dde20c.json"
+      },
+      "CTX": {
+        "covers": [
+          "research",
+          "evidence_trace"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-29T20:11:58Z",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json"
+      },
+      "INJ": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "injury_status",
+          "media_intelligence",
+          "role_transition",
+          "matchup_scope"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-29T20:11:58Z",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_02_30PM.pdf"
+      },
+      "NBA": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "game_id",
+          "scheduled_tipoff_utc",
+          "venue",
+          "schedule_context"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-29T20:11:58Z",
+        "url": "https://www.nba.com/game/phx-vs-uta-0022600304"
+      },
+      "PACKET": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "team_form",
+          "schedule_context",
+          "role_transition"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-29T20:11:58Z",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/match_packets/0022600304/4bc65d0600e98e11d627aace0574ca5d0f8e1a83dca00db078372cfa14dde20c.json"
+      },
+      "PHXBOOK": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "media_intelligence",
+          "role_transition",
+          "schedule_context"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-29T20:11:58Z",
+        "url": "https://www.nba.com/game/dal-vs-phx-0022600070/box-score"
+      },
+      "PHXR": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "matchup_scope",
+          "projected_lineups",
+          "schedule_context"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-29T20:11:58Z",
+        "url": "https://www.nba.com/team/1610612756/suns/roster"
+      },
+      "PHXREC": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "media_intelligence",
+          "role_transition",
+          "schedule_context"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-29T20:11:58Z",
+        "url": "https://www.nba.com/game/dal-vs-phx-0022600070"
+      },
+      "PHX_BEAT": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "media_intelligence",
+          "role_transition",
+          "schedule_context"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-29T20:11:58Z",
+        "url": "https://arizonasports.com/nba/phoenix-suns/suns-meltdown-mavericks-loss"
+      },
+      "PHX_GAME": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "media_intelligence",
+          "role_transition",
+          "schedule_context"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-29T20:11:58Z",
+        "url": "https://www.nba.com/suns/news/11-29-2026-suns-at-jazz-game-preview"
+      },
+      "QREC": {
+        "covers": [
+          "research",
+          "evidence_trace"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-29T20:11:58Z",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_receipts/0022600304/14c44888683d121cc497ad1ccd8e9b7f7546075c4d57e11a20c22b9ae6ceb66a.json"
+      },
+      "QUANT": {
+        "covers": [
+          "research",
+          "evidence_trace"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-29T20:11:58Z",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_forecasts/0022600304/14c44888683d121cc497ad1ccd8e9b7f7546075c4d57e11a20c22b9ae6ceb66a.json"
+      },
+      "UTABOOK": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "media_intelligence",
+          "role_transition",
+          "schedule_context"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-29T20:11:58Z",
+        "url": "https://statsdmz.nba.com/pdfs/20261127/20261127_DENUTA_book.pdf"
+      },
+      "UTAR": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "matchup_scope",
+          "projected_lineups",
+          "schedule_context"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-29T20:11:58Z",
+        "url": "https://www.nba.com/team/1610612762/jazz/roster"
+      },
+      "UTAREC": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "media_intelligence",
+          "role_transition",
+          "schedule_context"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-29T20:11:58Z",
+        "url": "https://www.nba.com/jazz/news/jusuf-nurkic-makes-season-debut-in-utah-jazz-loss-to-nuggets-key-takeaways"
+      },
+      "UTA_COACH": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "media_intelligence",
+          "role_transition",
+          "schedule_context"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-29T20:11:58Z",
+        "url": "https://www.nba.com/jazz/news/jusuf-nurkic-makes-season-debut-in-utah-jazz-loss-to-nuggets-key-takeaways"
+      },
+      "UTA_PRE": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "media_intelligence",
+          "role_transition",
+          "schedule_context"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-29T20:11:58Z",
+        "url": "https://www.nba.com/jazz/news/preview-utah-jazz-host-phoenix-suns"
+      }
+    },
+    "structural_validation": "passed",
+    "unavailable_fields": {
+      "/blowout_analysis/distribution/margin_probabilities/away_ge10": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/blowout_analysis/distribution/margin_probabilities/away_ge20": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/blowout_analysis/distribution/margin_probabilities/home_ge10": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/blowout_analysis/distribution/margin_probabilities/home_ge20": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q1/cumulative": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q1/single": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q2/cumulative": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q2/single": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q3/cumulative": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q3/single": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q4/cumulative": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q4/single": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/market_snapshot": "无法验证赛前市场报价时点。",
+      "/research/candidate_rule_id": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/original_scenarios/B_favorite_cold/home_margin": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/original_scenarios/B_favorite_cold/home_probability": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/original_scenarios/C_favorite_paint/home_margin": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/original_scenarios/C_favorite_paint/home_probability": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/original_scenarios/D_star_limited/home_margin": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/original_scenarios/D_star_limited/home_probability": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/original_scenarios/E_role_breakout/home_margin": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/original_scenarios/E_role_breakout/home_probability": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/original_scenarios/F_pace/home_margin": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/original_scenarios/F_pace/home_probability": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/players/0/turnover_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/players/0/usage_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/players/1/turnover_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/players/1/usage_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/players/2/turnover_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/players/2/usage_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/players/3/turnover_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/players/3/usage_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/players/4/turnover_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/players/4/usage_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/players/5/turnover_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/players/5/usage_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/two_way_odds": "无法验证赛前市场报价时点。",
+      "/research/windows/away/away/opponent_strength": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/away/rim_attempt_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/away/rim_fg_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/away/second_chance_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/away/strength_definition": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/home/opponent_strength": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/home/rim_attempt_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/home/rim_fg_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/home/second_chance_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/home/strength_definition": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/last10/opponent_strength": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/last10/rim_attempt_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/last10/rim_fg_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/last10/second_chance_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/last10/strength_definition": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/last5/opponent_strength": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/last5/rim_attempt_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/last5/rim_fg_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/last5/second_chance_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/last5/strength_definition": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/season/opponent_strength": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/season/rim_attempt_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/season/rim_fg_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/season/second_chance_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/season/strength_definition": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/away/opponent_strength": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/away/rim_attempt_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/away/rim_fg_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/away/second_chance_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/away/strength_definition": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/home/opponent_strength": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/home/rim_attempt_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/home/rim_fg_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/home/second_chance_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/home/strength_definition": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/last10/opponent_strength": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/last10/rim_attempt_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/last10/rim_fg_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/last10/second_chance_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/last10/strength_definition": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/last5/opponent_strength": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/last5/rim_attempt_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/last5/rim_fg_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/last5/second_chance_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/last5/strength_definition": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/season/opponent_strength": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/season/rim_attempt_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/season/rim_fg_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/season/second_chance_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/season/strength_definition": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/source_references/0/published_at_utc": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/source_references/11/published_at_utc": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/source_references/12/published_at_utc": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/source_references/13/published_at_utc": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/source_references/14/published_at_utc": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/source_references/15/published_at_utc": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/source_references/16/published_at_utc": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/source_references/4/published_at_utc": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/source_references/5/published_at_utc": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/source_references/6/published_at_utc": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/source_references/7/published_at_utc": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/source_references/8/published_at_utc": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/team_form/away/last10/paint_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/team_form/away/last10/three_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/team_form/away/last5/paint_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/team_form/away/last5/three_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/team_form/away/season/paint_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/team_form/away/season/three_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/team_form/home/last10/paint_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/team_form/home/last10/three_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/team_form/home/last5/paint_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/team_form/home/last5/three_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/team_form/home/season/paint_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/team_form/home/season/three_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。"
+    }
+  },
+  {
+    "narrative_check": "canonical_lead_and_sections_match",
     "prediction_id": "0022600305-v202-initial",
     "research_quality": "incomplete",
     "review": {
