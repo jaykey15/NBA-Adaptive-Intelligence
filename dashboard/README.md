@@ -24,10 +24,10 @@
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
-| [MIA @ CLE](../predictions/0022600305-v202-initial/report.md) | 04:30 | 59% | 117–113 | — | Scheduled | — | awaiting_final |
-| [LAL @ MEM](../predictions/0022600302-v202-initial/report.md) | 05:00 | 52% | 114–113 | — | Scheduled | — | awaiting_final |
-| [BOS @ SAS](../predictions/0022600303-v202-initial/report.md) | 05:00 | 53% | 107–106 | — | Scheduled | — | awaiting_final |
-| [PHX @ UTA](../predictions/0022600304-v202-initial/report.md) | 06:00 | 42% | 110–113 | — | Scheduled | — | awaiting_final |
+| [MIA @ CLE](../predictions/0022600305-v202-initial/report.md) | 04:30 | 59% | 117–113 | 95–96 | Q4 7:54 | 48% | awaiting_final |
+| [LAL @ MEM](../predictions/0022600302-v202-initial/report.md) | 05:00 | 52% | 114–113 | 50–67 | Q3 5:06 | — | awaiting_final |
+| [BOS @ SAS](../predictions/0022600303-v202-initial/report.md) | 05:00 | 53% | 107–106 | 72–71 | Q3 6:28 | 56% | awaiting_final |
+| [PHX @ UTA](../predictions/0022600304-v202-initial/report.md) | 06:00 | 42% | 110–113 | 29–27 | END Q1 | 49% | awaiting_final |
 | ORL @ DET | 07:00 | — | — | — | Scheduled | — | awaiting_final |
 | ATL @ NYK | 07:00 | — | — | — | Scheduled | — | awaiting_final |
 | DEN @ TOR | 07:00 | — | — | — | Scheduled | — | awaiting_final |

@@ -3,33 +3,150 @@
   "coverage": "published",
   "games": [
     {
-      "alerts": [],
-      "checkpoint_is_current_at_report": false,
-      "clock": null,
-      "event_lag_seconds_at_retrieval": null,
+      "alerts": [
+        {
+          "alert_id": "39599fef565be0f82cb7fc50",
+          "game_id": "0022600305",
+          "kind": "player_above_full_game_range",
+          "observation_id": "f13cb77f6b6a138f38d128f9",
+          "observed": 19,
+          "pregame_prediction_id": "0022600305-v202-initial",
+          "reference": [
+            8,
+            17
+          ],
+          "retrieved_at_utc": "2026-11-29T22:39:05.456896Z",
+          "rule_version": "live-watches-1",
+          "state": "watch",
+          "subject": "Jarrett Allen"
+        }
+      ],
+      "checkpoint_is_current_at_report": true,
+      "clock": "PT07M54.00S",
+      "event_lag_seconds_at_retrieval": 57.333896,
       "first_observed_margin_difference": null,
       "game_id": "0022600305",
       "home_win_probability": 0.59,
       "jobs": {
         "initial": "frozen",
         "injury": "frozen",
-        "lineup": "due",
+        "lineup": "missed",
         "review": "awaiting_final"
       },
-      "latest_live_forecast": null,
-      "live_readiness_at_report": {
-        "as_of_utc": "2026-11-29T20:13:02.211809Z",
-        "event_age_seconds": null,
-        "max_age_seconds": 300,
-        "observation_id": null,
-        "retrieval_age_seconds": null,
-        "retrieved_at_utc": null,
-        "source_event_time_utc": null,
-        "status": "missing",
-        "usable_for_current_live_analysis": false
+      "latest_live_forecast": {
+        "changed_assumptions": [],
+        "checkpoint": "Q4_first_observed",
+        "confidence_level": "exploratory_uncalibrated",
+        "current_home_probability": 0.47906023019186134,
+        "current_observation_id": "f13cb77f6b6a138f38d128f9",
+        "data_cutoff_utc": "2026-11-29T22:39:05.456896Z",
+        "deviations_from_pregame": [],
+        "evidence_references": [
+          "f13cb77f6b6a138f38d128f9",
+          "0022600305-v202-initial"
+        ],
+        "game_id": "0022600305",
+        "generated_at_utc": "2026-11-29T22:39:05.469019Z",
+        "live_forecast_id": "07f943810ebb6830f08753f7",
+        "model_version": "checkpoint-1",
+        "original_home_probability": 0.59,
+        "period": 4,
+        "pregame_prediction_id": "0022600305-v202-initial",
+        "projected_final_margin": -0.3399999999999892,
+        "projected_final_score": {
+          "away": 114.6,
+          "home": 114.26
+        },
+        "projected_final_total": 228.86,
+        "score_time_baseline": 0.4386865317655405,
+        "triggered_scenarios": []
       },
-      "period": null,
-      "players": {},
+      "live_readiness_at_report": {
+        "as_of_utc": "2026-11-29T22:39:23.560543Z",
+        "event_age_seconds": 75.437543,
+        "max_age_seconds": 300,
+        "observation_id": "f13cb77f6b6a138f38d128f9",
+        "retrieval_age_seconds": 18.103647,
+        "retrieved_at_utc": "2026-11-29T22:39:05.456896Z",
+        "source_event_time_utc": "2026-11-29T22:38:08.123Z",
+        "status": "fresh",
+        "usable_for_current_live_analysis": true
+      },
+      "period": 4,
+      "players": {
+        "Andrew Wiggins": {
+          "fouls": 4,
+          "minutes": "PT20M18.00S",
+          "points": 6,
+          "pregame_points": [
+            7,
+            20
+          ]
+        },
+        "Bam Adebayo": {
+          "fouls": 0,
+          "minutes": "PT30M35.00S",
+          "points": 17,
+          "pregame_points": [
+            15,
+            28
+          ]
+        },
+        "Donovan Mitchell": {
+          "fouls": 3,
+          "minutes": "PT29M42.00S",
+          "points": 25,
+          "pregame_points": [
+            22,
+            35
+          ]
+        },
+        "Giannis Antetokounmpo": {
+          "fouls": 2,
+          "minutes": "PT25M56.00S",
+          "points": 29,
+          "pregame_points": [
+            20,
+            35
+          ]
+        },
+        "James Harden": {
+          "fouls": 2,
+          "minutes": "PT26M30.00S",
+          "points": 15,
+          "pregame_points": [
+            17,
+            30
+          ]
+        },
+        "Jarrett Allen": {
+          "fouls": 1,
+          "minutes": "PT27M43.00S",
+          "points": 19,
+          "pregame_points": [
+            8,
+            17
+          ]
+        },
+        "Klay Thompson": {
+          "fouls": 3,
+          "minutes": "PT23M25.00S",
+          "points": 9,
+          "pregame_points": [
+            7,
+            20
+          ]
+        },
+        "Peyton Watson": {
+          "fouls": 1,
+          "minutes": "PT20M44.00S",
+          "points": 7,
+          "pregame_points": [
+            5,
+            15
+          ]
+        }
+      },
       "prediction_ids": [
         "0022600305-v202-initial"
       ],
@@ -37,22 +154,38 @@
         117,
         113
       ],
-      "quality": null,
-      "retrieved": null,
-      "schedule_status": "Scheduled",
+      "quality": [],
+      "retrieved": "2026-11-29T22:39:05.456896Z",
+      "schedule_status": "In Progress",
       "score_home_away": [
-        null,
-        null
+        95,
+        96
       ],
-      "status": null,
+      "status": "Q4 7:54",
       "teams": "MIA @ CLE",
       "tip": "2026-11-30T04:30:00+08:00"
     },
     {
-      "alerts": [],
+      "alerts": [
+        {
+          "alert_id": "6fafab540fac01b1978e053a",
+          "game_id": "0022600302",
+          "kind": "feed_health",
+          "observation_id": "046a73412c6701372bb90cab",
+          "observed": [
+            "box_pbp_disagree"
+          ],
+          "pregame_prediction_id": "0022600302-v202-initial",
+          "reference": "synchronized recent NBA sources",
+          "retrieved_at_utc": "2026-11-29T22:39:05.832799Z",
+          "rule_version": "live-watches-1",
+          "state": "watch",
+          "subject": "0022600302"
+        }
+      ],
       "checkpoint_is_current_at_report": false,
-      "clock": null,
-      "event_lag_seconds_at_retrieval": null,
+      "clock": "PT05M06.00S",
+      "event_lag_seconds_at_retrieval": 53.877799,
       "first_observed_margin_difference": null,
       "game_id": "0022600302",
       "home_win_probability": 0.52,
@@ -64,18 +197,73 @@
       },
       "latest_live_forecast": null,
       "live_readiness_at_report": {
-        "as_of_utc": "2026-11-29T20:13:02.211809Z",
-        "event_age_seconds": null,
+        "as_of_utc": "2026-11-29T22:39:23.560543Z",
+        "event_age_seconds": 71.605543,
         "max_age_seconds": 300,
-        "observation_id": null,
-        "retrieval_age_seconds": null,
-        "retrieved_at_utc": null,
-        "source_event_time_utc": null,
-        "status": "missing",
+        "observation_id": "046a73412c6701372bb90cab",
+        "retrieval_age_seconds": 17.727744,
+        "retrieved_at_utc": "2026-11-29T22:39:05.832799Z",
+        "source_event_time_utc": "2026-11-29T22:38:11.955Z",
+        "status": "degraded",
         "usable_for_current_live_analysis": false
       },
-      "period": null,
-      "players": {},
+      "period": 3,
+      "players": {
+        "Austin Reaves": {
+          "fouls": 2,
+          "minutes": "PT25M24.00S",
+          "points": 20,
+          "pregame_points": [
+            15,
+            29
+          ]
+        },
+        "Cam Spencer": {
+          "fouls": 1,
+          "minutes": "PT12M08.00S",
+          "points": 3,
+          "pregame_points": [
+            8,
+            19
+          ]
+        },
+        "Cedric Coward": {
+          "fouls": 2,
+          "minutes": "PT19M19.00S",
+          "points": 8,
+          "pregame_points": [
+            15,
+            26
+          ]
+        },
+        "Luka Dončić": {
+          "fouls": 1,
+          "minutes": "PT24M47.00S",
+          "points": 21,
+          "pregame_points": [
+            23,
+            39
+          ]
+        },
+        "Ty Jerome": {
+          "fouls": 0,
+          "minutes": "PT18M44.00S",
+          "points": 9,
+          "pregame_points": [
+            12,
+            24
+          ]
+        },
+        "Walker Kessler": {
+          "fouls": 2,
+          "minutes": "PT24M30.00S",
+          "points": 9,
+          "pregame_points": [
+            7,
+            17
+          ]
+        }
+      },
       "prediction_ids": [
         "0022600302-v202-initial"
       ],
@@ -83,22 +271,24 @@
         114,
         113
       ],
-      "quality": null,
-      "retrieved": null,
-      "schedule_status": "Scheduled",
-      "score_home_away": [
-        null,
-        null
+      "quality": [
+        "box_pbp_disagree"
       ],
-      "status": null,
+      "retrieved": "2026-11-29T22:39:05.832799Z",
+      "schedule_status": "In Progress",
+      "score_home_away": [
+        50,
+        67
+      ],
+      "status": "Q3 5:06",
       "teams": "LAL @ MEM",
       "tip": "2026-11-30T05:00:00+08:00"
     },
     {
       "alerts": [],
-      "checkpoint_is_current_at_report": false,
-      "clock": null,
-      "event_lag_seconds_at_retrieval": null,
+      "checkpoint_is_current_at_report": true,
+      "clock": "PT06M28.00S",
+      "event_lag_seconds_at_retrieval": 30.462355,
       "first_observed_margin_difference": null,
       "game_id": "0022600303",
       "home_win_probability": 0.53,
@@ -108,20 +298,102 @@
         "lineup": "frozen",
         "review": "awaiting_final"
       },
-      "latest_live_forecast": null,
-      "live_readiness_at_report": {
-        "as_of_utc": "2026-11-29T20:13:02.211809Z",
-        "event_age_seconds": null,
-        "max_age_seconds": 300,
-        "observation_id": null,
-        "retrieval_age_seconds": null,
-        "retrieved_at_utc": null,
-        "source_event_time_utc": null,
-        "status": "missing",
-        "usable_for_current_live_analysis": false
+      "latest_live_forecast": {
+        "changed_assumptions": [],
+        "checkpoint": "Q3_first_observed",
+        "confidence_level": "exploratory_uncalibrated",
+        "current_home_probability": 0.5557916149247494,
+        "current_observation_id": "c57c4545ce15fe31db51b250",
+        "data_cutoff_utc": "2026-11-29T22:39:08.996355Z",
+        "deviations_from_pregame": [],
+        "evidence_references": [
+          "c57c4545ce15fe31db51b250",
+          "0022600303-v202-initial"
+        ],
+        "game_id": "0022600303",
+        "generated_at_utc": "2026-11-29T22:39:09.203409Z",
+        "live_forecast_id": "f88839cffbcb0a83e709c137",
+        "model_version": "checkpoint-1",
+        "original_home_probability": 0.53,
+        "period": 3,
+        "pregame_prediction_id": "0022600303-v202-initial",
+        "projected_final_margin": 1.3900000000000006,
+        "projected_final_score": {
+          "away": 111.78,
+          "home": 113.17
+        },
+        "projected_final_total": 224.95,
+        "score_time_baseline": 0.5402186127054286,
+        "triggered_scenarios": []
       },
-      "period": null,
-      "players": {},
+      "live_readiness_at_report": {
+        "as_of_utc": "2026-11-29T22:39:23.560543Z",
+        "event_age_seconds": 45.026543,
+        "max_age_seconds": 300,
+        "observation_id": "c57c4545ce15fe31db51b250",
+        "retrieval_age_seconds": 14.564188,
+        "retrieved_at_utc": "2026-11-29T22:39:08.996355Z",
+        "source_event_time_utc": "2026-11-29T22:38:38.534Z",
+        "status": "fresh",
+        "usable_for_current_live_analysis": true
+      },
+      "period": 3,
+      "players": {
+        "De'Aaron Fox": {
+          "fouls": 1,
+          "minutes": "PT20M21.00S",
+          "points": 2,
+          "pregame_points": [
+            12,
+            26
+          ]
+        },
+        "Derrick White": {
+          "fouls": 0,
+          "minutes": "PT21M11.00S",
+          "points": 14,
+          "pregame_points": [
+            10,
+            22
+          ]
+        },
+        "Jayson Tatum": {
+          "fouls": 0,
+          "minutes": "PT24M53.00S",
+          "points": 11,
+          "pregame_points": [
+            19,
+            35
+          ]
+        },
+        "Neemias Queta": {
+          "fouls": 3,
+          "minutes": "PT17M01.00S",
+          "points": 10,
+          "pregame_points": [
+            6,
+            17
+          ]
+        },
+        "Stephon Castle": {
+          "fouls": 2,
+          "minutes": "PT24M03.00S",
+          "points": 14,
+          "pregame_points": [
+            13,
+            26
+          ]
+        },
+        "Victor Wembanyama": {
+          "fouls": 2,
+          "minutes": "PT21M43.00S",
+          "points": 23,
+          "pregame_points": [
+            19,
+            34
+          ]
+        }
+      },
       "prediction_ids": [
         "0022600303-v202-initial"
       ],
@@ -129,45 +401,127 @@
         107,
         106
       ],
-      "quality": null,
-      "retrieved": null,
-      "schedule_status": "Scheduled",
+      "quality": [],
+      "retrieved": "2026-11-29T22:39:08.996355Z",
+      "schedule_status": "In Progress",
       "score_home_away": [
-        null,
-        null
+        72,
+        71
       ],
-      "status": null,
+      "status": "Q3 6:28",
       "teams": "BOS @ SAS",
       "tip": "2026-11-30T05:00:00+08:00"
     },
     {
       "alerts": [],
-      "checkpoint_is_current_at_report": false,
-      "clock": null,
-      "event_lag_seconds_at_retrieval": null,
+      "checkpoint_is_current_at_report": true,
+      "clock": "PT00M00.00S",
+      "event_lag_seconds_at_retrieval": 111.979138,
       "first_observed_margin_difference": null,
       "game_id": "0022600304",
       "home_win_probability": 0.42,
       "jobs": {
         "initial": "frozen",
         "injury": "frozen",
-        "lineup": "scheduled",
+        "lineup": "missed",
         "review": "awaiting_final"
       },
-      "latest_live_forecast": null,
-      "live_readiness_at_report": {
-        "as_of_utc": "2026-11-29T20:13:02.211809Z",
-        "event_age_seconds": null,
-        "max_age_seconds": 300,
-        "observation_id": null,
-        "retrieval_age_seconds": null,
-        "retrieved_at_utc": null,
-        "source_event_time_utc": null,
-        "status": "missing",
-        "usable_for_current_live_analysis": false
+      "latest_live_forecast": {
+        "changed_assumptions": [],
+        "checkpoint": "Q1_end",
+        "confidence_level": "exploratory_uncalibrated",
+        "current_home_probability": 0.49278362276547755,
+        "current_observation_id": "fed647a8af3a701edb689150",
+        "data_cutoff_utc": "2026-11-29T22:39:09.307138Z",
+        "deviations_from_pregame": [],
+        "evidence_references": [
+          "fed647a8af3a701edb689150",
+          "0022600304-v202-initial"
+        ],
+        "game_id": "0022600304",
+        "generated_at_utc": "2026-11-29T22:39:09.310724Z",
+        "live_forecast_id": "e8b6b621879f53885cb7671c",
+        "model_version": "checkpoint-1",
+        "original_home_probability": 0.42,
+        "period": 1,
+        "pregame_prediction_id": "0022600304-v202-initial",
+        "projected_final_margin": -0.25,
+        "projected_final_score": {
+          "away": 111.75,
+          "home": 111.5
+        },
+        "projected_final_total": 223.25,
+        "score_time_baseline": 0.5574797879872463,
+        "triggered_scenarios": []
       },
-      "period": null,
-      "players": {},
+      "live_readiness_at_report": {
+        "as_of_utc": "2026-11-29T22:39:23.560543Z",
+        "event_age_seconds": 126.232543,
+        "max_age_seconds": 300,
+        "observation_id": "fed647a8af3a701edb689150",
+        "retrieval_age_seconds": 14.253405,
+        "retrieved_at_utc": "2026-11-29T22:39:09.307138Z",
+        "source_event_time_utc": "2026-11-29T22:37:17.328Z",
+        "status": "fresh",
+        "usable_for_current_live_analysis": true
+      },
+      "period": 1,
+      "players": {
+        "Collin Gillespie": {
+          "fouls": 0,
+          "minutes": "PT06M57.00S",
+          "points": 5,
+          "pregame_points": [
+            8,
+            21
+          ]
+        },
+        "Darryn Peterson": {
+          "fouls": 0,
+          "minutes": "PT10M17.00S",
+          "points": 11,
+          "pregame_points": [
+            13,
+            26
+          ]
+        },
+        "Devin Booker": {
+          "fouls": 1,
+          "minutes": "PT12M00.00S",
+          "points": 6,
+          "pregame_points": [
+            22,
+            36
+          ]
+        },
+        "Jusuf Nurkić": {
+          "fouls": 1,
+          "minutes": "PT04M43.00S",
+          "points": 5,
+          "pregame_points": [
+            4,
+            13
+          ]
+        },
+        "Keyonte George": {
+          "fouls": 1,
+          "minutes": "PT10M15.00S",
+          "points": 4,
+          "pregame_points": [
+            16,
+            29
+          ]
+        },
+        "Oso Ighodaro": {
+          "fouls": 0,
+          "minutes": "PT05M03.00S",
+          "points": 4,
+          "pregame_points": [
+            4,
+            14
+          ]
+        }
+      },
       "prediction_ids": [
         "0022600304-v202-initial"
       ],
@@ -175,14 +529,14 @@
         110,
         113
       ],
-      "quality": null,
-      "retrieved": null,
-      "schedule_status": "Scheduled",
+      "quality": [],
+      "retrieved": "2026-11-29T22:39:09.307138Z",
+      "schedule_status": "End of Period",
       "score_home_away": [
-        null,
-        null
+        29,
+        27
       ],
-      "status": null,
+      "status": "END Q1",
       "teams": "PHX @ UTA",
       "tip": "2026-11-30T06:00:00+08:00"
     },
@@ -195,14 +549,14 @@
       "game_id": "0022600306",
       "home_win_probability": null,
       "jobs": {
-        "initial": "scheduled",
-        "injury": "scheduled",
-        "lineup": "scheduled",
+        "initial": "due",
+        "injury": "missed",
+        "lineup": "due",
         "review": "awaiting_final"
       },
       "latest_live_forecast": null,
       "live_readiness_at_report": {
-        "as_of_utc": "2026-11-29T20:13:02.211809Z",
+        "as_of_utc": "2026-11-29T22:39:23.560543Z",
         "event_age_seconds": null,
         "max_age_seconds": 300,
         "observation_id": null,
@@ -239,14 +593,14 @@
       "game_id": "0022600307",
       "home_win_probability": null,
       "jobs": {
-        "initial": "scheduled",
-        "injury": "scheduled",
-        "lineup": "scheduled",
+        "initial": "due",
+        "injury": "missed",
+        "lineup": "due",
         "review": "awaiting_final"
       },
       "latest_live_forecast": null,
       "live_readiness_at_report": {
-        "as_of_utc": "2026-11-29T20:13:02.211809Z",
+        "as_of_utc": "2026-11-29T22:39:23.560543Z",
         "event_age_seconds": null,
         "max_age_seconds": 300,
         "observation_id": null,
@@ -283,14 +637,14 @@
       "game_id": "0022600308",
       "home_win_probability": null,
       "jobs": {
-        "initial": "scheduled",
-        "injury": "scheduled",
-        "lineup": "scheduled",
+        "initial": "due",
+        "injury": "missed",
+        "lineup": "due",
         "review": "awaiting_final"
       },
       "latest_live_forecast": null,
       "live_readiness_at_report": {
-        "as_of_utc": "2026-11-29T20:13:02.211809Z",
+        "as_of_utc": "2026-11-29T22:39:23.560543Z",
         "event_age_seconds": null,
         "max_age_seconds": 300,
         "observation_id": null,
@@ -327,14 +681,14 @@
       "game_id": "0022600309",
       "home_win_probability": null,
       "jobs": {
-        "initial": "scheduled",
-        "injury": "scheduled",
-        "lineup": "scheduled",
+        "initial": "due",
+        "injury": "missed",
+        "lineup": "due",
         "review": "awaiting_final"
       },
       "latest_live_forecast": null,
       "live_readiness_at_report": {
-        "as_of_utc": "2026-11-29T20:13:02.211809Z",
+        "as_of_utc": "2026-11-29T22:39:23.560543Z",
         "event_age_seconds": null,
         "max_age_seconds": 300,
         "observation_id": null,
@@ -378,7 +732,7 @@
       },
       "latest_live_forecast": null,
       "live_readiness_at_report": {
-        "as_of_utc": "2026-11-29T20:13:02.211809Z",
+        "as_of_utc": "2026-11-29T22:39:23.560543Z",
         "event_age_seconds": null,
         "max_age_seconds": 300,
         "observation_id": null,
@@ -422,7 +776,7 @@
       },
       "latest_live_forecast": null,
       "live_readiness_at_report": {
-        "as_of_utc": "2026-11-29T20:13:02.211809Z",
+        "as_of_utc": "2026-11-29T22:39:23.560543Z",
         "event_age_seconds": null,
         "max_age_seconds": 300,
         "observation_id": null,
@@ -451,7 +805,7 @@
       "tip": "2026-11-30T10:00:00+08:00"
     }
   ],
-  "report_generated_at_utc": "2026-11-29T20:13:02.211809Z",
+  "report_generated_at_utc": "2026-11-29T22:39:23.560543Z",
   "research_date": "2026-11-30",
   "scheduled_count": 10,
   "with_frozen_prediction": 4
