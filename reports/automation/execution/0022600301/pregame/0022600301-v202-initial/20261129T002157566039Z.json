@@ -1,0 +1,252 @@
+{
+  "version": "1.0",
+  "phase": "pregame",
+  "game_id": "0022600301",
+  "record_id": "0022600301-v202-initial",
+  "teams": [
+    "HOU",
+    "PHI"
+  ],
+  "checked_at_utc": "2026-11-29T00:21:57.566039Z",
+  "stages": {
+    "01_data_audit": {
+      "status": "completed",
+      "finding": "两队最近比赛的原始日期已核对。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/data_utilization/source_freshness",
+          "source_ids": [
+            "PACKET",
+            "BRIEF",
+            "NBA"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "02_team_strength": {
+      "status": "completed",
+      "finding": "PACKET SHA-256 c6798f25a10b984f395a68d6e40c7547c3bd13de95d5904ede0fa1c036a9f564，coverage_status partial。数据内容最近日期主队2026-11-25、客队2026-11-27，实际球队赛程交叉核对。HOU 派生赛季19场进攻121.32 / 防守112.93 / 节奏97.29；last15 15场净效率+7.74, last10 10场净效率+6.14, last5 5场净效率+2.40, home 10场净效率+10.44. PHI 派生赛季20场进攻115.14 / 防守112.15 / 节奏99.65；last15 15场净效率+3.15, last10 10场净效率+3.61, last5 5场净效率+4.45, away 9场净效率+4.95。赛季派生与估算窗口回合口径区分。火箭赛季派生进攻121.32、防守112.93；费城115.14/112.15。休斯敦主场9胜1负，费城客场8胜1负；同口径主客窗火箭净+10.44、费城+4.95，不能照搬健康期客场战绩到今天。HOU两侧区域覆盖未充分，两队空间分箱比较按准入规则隔离。使用完整球队四要素、阵容及真实人员新闻。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/team_strength",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "03_player_lineup": {
+      "status": "completed",
+      "finding": "7:00 PM EST联盟报告确认费城恩比德、詹姆斯、杰伦·布朗、韦德、巴洛、胡克波蒂缺阵，波普存疑；休斯敦亚当斯、科普兰和菲利普斯缺阵。76人上场詹姆斯21分7板6助，恩比德14分11板，巴洛12分，西蒙斯19分；前三名本场不能延续。76人主创马克西，埃奇库姆第二侧，西蒙斯替补接续。预计波普若不打，其22分钟重分：爱德华兹+5、鲁珀特+5、西蒙斯+4、菲隆+4、洛夫+4；名单与分钟都为预测。火箭申京、杜兰特、阿门、范弗利特、史密斯五人样本322回合+12.78，仍可用但不是今天的直接效应。亚当斯缺席意味着卡佩拉与申京负责更多传统护板，塔里·伊森可在轮换提高冲抢。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/personnel",
+          "source_ids": [
+            "INJ",
+            "HOUR",
+            "PHIR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "04_tactical_matchup": {
+      "status": "completed",
+      "finding": "火箭可用申京肘区手递手向范弗利特/阿门分球，杜兰特中距离解低位及换防，申京和伊森冲抢延长回合。球队进攻篮板率33.3%，费城22.3%，为不同方向的球权优势并非对位估计；费城若无恩比德更需要博纳与贾巴里·沃克篮板协作。亚当斯缺阵会限制阵容优势，不能直接从上一场前板推本场。费城替代手段是马克西早攻、埃奇库姆下坡和西蒙斯接球，错位时靠挡拆把申京拉到弧顶；火箭需防止长篮板后退防失位。费城赛季失误/回合12.1%，火箭14.5%，若短轮转保持低失误，客队可避免被二次回合扩大。比赛缺少可比球队挡拆PPP，不使用覆盖受限的区域百分比。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/tactics",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "05_schedule_context": {
+      "status": "completed",
+      "finding": "两队最近比赛日期与NBA球队赛程卡相符。休斯敦11月25日116–104太阳，申京23分11篮板11助攻，杜兰特20分；费城11月27日在印第安纳111–87获胜，赛后跨城打第二晚。昨晚的球星产量今天大半缺席。不能把球队短轮换与旅行视为唯一原因；保留客队三分效率和中立回合检验。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/schedule",
+          "source_ids": [
+            "NBA",
+            "HOUR",
+            "PHIR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "06_media_intelligence": {
+      "status": "evidence_insufficient",
+      "finding": "两队各四时段实际核对，存在未取得的公开访谈。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/media_intelligence/teams/0/phase_checks/0/detail",
+          "source_ids": [
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "HOU",
+          "query_or_page": "https://www.nba.com/news/starting-5-november-26-2026",
+          "checked_at_utc": "2026-11-29T00:21:57.566039Z",
+          "outcome": "searched_no_relevant",
+          "detail": "已读乌度卡谈杜兰特里程碑，页面显示日期但未独立锁定发言时间；采访时序核验保留缺口。"
+        },
+        {
+          "team": "HOU",
+          "query_or_page": "Houston Rockets November 27–28 2026 this fixture practice shootaround coach player",
+          "checked_at_utc": "2026-11-29T00:21:57.566039Z",
+          "outcome": "searched_no_relevant",
+          "detail": "查找本队赛前训练发言，未取得可归因到本场的原话。"
+        },
+        {
+          "team": "HOU",
+          "query_or_page": "https://www.reuters.com/sports/basketball/rockets-look-control-glass-again-encounter-vs-76ers--flm-2026-11-28/",
+          "checked_at_utc": "2026-11-29T00:21:57.566039Z",
+          "outcome": "found",
+          "detail": "content_status=statement_read; 本场赛前署名报道转述乌度卡关于进入油漆区和前板的原话；实际话语时点以署名文章发布观测。"
+        },
+        {
+          "team": "HOU",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-28_06_45PM.pdf",
+          "checked_at_utc": "2026-11-29T00:21:57.566039Z",
+          "outcome": "found",
+          "detail": "亚当斯缺阵削弱双塔和前板样本。"
+        },
+        {
+          "team": "PHI",
+          "query_or_page": "https://www.reuters.com/sports/basketball/lebron-james-76ers-handle-pacers-clinch-nba-cup-east-group-b--flm-2026-11-28/",
+          "checked_at_utc": "2026-11-29T00:21:57.566039Z",
+          "outcome": "searched_no_relevant",
+          "detail": "已读赛后真实比分和球员表现，但未取得对应教练和球员直接发言。"
+        },
+        {
+          "team": "PHI",
+          "query_or_page": "Philadelphia 76ers November 27–28 2026 this fixture practice shootaround coach player",
+          "checked_at_utc": "2026-11-29T00:21:57.566039Z",
+          "outcome": "searched_no_relevant",
+          "detail": "查找本队赛前训练发言，未取得可归因到本场的原话。"
+        },
+        {
+          "team": "PHI",
+          "query_or_page": "Philadelphia 76ers November 28 2026 current pregame 2026 coach player this matchup",
+          "checked_at_utc": "2026-11-29T00:21:57.566039Z",
+          "outcome": "searched_no_relevant",
+          "detail": "查看当日赛前报道，未确认本场教练球员赛前原文及独立时间。"
+        },
+        {
+          "team": "PHI",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-28_06_45PM.pdf",
+          "checked_at_utc": "2026-11-29T00:21:57.566039Z",
+          "outcome": "found",
+          "detail": "詹姆斯、恩比德、布朗等缺阵，波普存疑。"
+        }
+      ]
+    },
+    "07_probability_model": {
+      "status": "completed",
+      "finding": "中值HOU 117–105 PHI，总分222，主队差+12，主胜81.8%，固定尺度8 logistic未校准。原中心113–110，主队分差由+3到+12。在中性场地切分预估上调火箭4分、下调费城5分。火箭三名主要创造者可用、费城护筐和多位侧翼缺失，加上客场第二晚；亚当斯缺阵使前板改投更保守。经验幅度未校准，不依赖隔离的投篮区域或公开盘价。 本场当前索引未给出可用同包量化预览，未取得独立冻结配对。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/margin_accounting/final_margin",
+          "source_ids": [
+            "QUANT",
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "08_blowout_analysis": {
+      "status": "completed",
+      "finding": "火箭常态在内线形成额外球权但费城外围仍有回击。扩大需同时有至少一种火箭稳健半场得分，以及费城阵地和防守篮板转弱。若马克西、埃奇库姆的突破投射有效，且博纳/沃克维持篮板，费城可能靠低失误和快攻逆转。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/blowout_analysis/scenarios/expanded/conditions",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "09_adversarial_review": {
+      "status": "completed",
+      "finding": "费城客场8胜1负且本季保护球权更好。马克西和埃奇库姆让火箭回合加速、火箭二次冲抢被封锁、杜兰特早期遭到夹击或申京犯规，都可能让预测偏向休斯敦过度。亚当斯缺席削弱篮板对位，费城上一战91以下丢分既非今天全名单，也不能单凭赛前伤停推断防守崩溃。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/counterargument",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "10_final_synthesis": {
+      "status": "completed",
+      "finding": "明确胜负概率和可复验比分；正式对账后待远端入库。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/projected_total",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "knowledge_reuse": {
+      "status": "evidence_insufficient",
+      "finding": "分别核查同场上下文，未出现两队可使用的既有正式知识案例。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/items/14/finding",
+          "source_ids": [
+            "CTX"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "HOU",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/automation/matchups/0022600301.json",
+          "checked_at_utc": "2026-11-29T00:21:57.566039Z",
+          "outcome": "searched_no_relevant",
+          "detail": "HOU球队档案无合格知识和正式复盘条目。"
+        },
+        {
+          "team": "PHI",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/automation/matchups/0022600301.json",
+          "checked_at_utc": "2026-11-29T00:21:57.566039Z",
+          "outcome": "searched_no_relevant",
+          "detail": "PHI球队档案无合格知识和正式复盘条目。"
+        }
+      ]
+    }
+  }
+}
