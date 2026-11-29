@@ -216,7 +216,7 @@ def build_handoff(root,books,ledger,observations,forecasts,at):
     except (ValueError,TypeError,KeyError,AttributeError,OSError,IndexError) as exc:
         supervision={"status":"audit_error","error":str(exc)}
     from research_repair import build as build_repair
-    try:repair_loop=build_repair(root,execution,supervision)
+    try:repair_loop=build_repair(root,execution,supervision,at)
     except (ValueError,TypeError,KeyError,AttributeError,OSError) as exc:
         repair_loop={"status":"audit_error","error":str(exc)}
     return {"generated_at_utc":at,"research_repair":repair_loop,"supervision":supervision,"execution_quality":execution,"mode":"external_ai_plus_free_deterministic_tools","quantitative_shadow":shadow,"learning_coverage":bounded_case_index(learning,at),
