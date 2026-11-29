@@ -1,0 +1,365 @@
+{
+  "version": "1.0",
+  "phase": "postgame",
+  "game_id": "0022600301",
+  "record_id": "0022600301-v202-initial",
+  "teams": [
+    "HOU",
+    "PHI"
+  ],
+  "checked_at_utc": "2026-11-29T09:03:10.896Z",
+  "stages": {
+    "result_and_numeric": {
+      "status": "completed",
+      "finding": "主HOU117→131（-14），客PHI105→93（+12），以预测减实际。 冻结主胜概率 81.80%，Brier 0.0331。冻结里面的场地效率基线为主队 +3，人工净修正 +9 后主队 +12。本组未见冻结记录包含可独立计入的 V1.9.2.4 对照，不用赛后重算作配对。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/assessment/score/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "review",
+          "pointer": "/assessment/margin/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "players_and_quarters": {
+      "status": "completed",
+      "finding": "各节与原版逐项比对，球员区间按出场动静分别记录。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/assessment/players/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "review",
+          "pointer": "/assessment/quarters/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "home_tactics_coach_lineup": {
+      "status": "partial",
+      "finding": "火箭四节均领先，末节38–18。Q4开场斯马特接博格丹诺维奇的远投，随后汤普森跑动扣篮，并接申京传球反手上篮。费城尝试菲隆后撤和波普中距离应对，追分能力不足。火箭三分48.57%对26.47%与净胜38同时出现，全队进攻篮板与命中率贡献不能靠总板拆分。一次比赛需要区分极高命中、被迫替代轮换和垃圾时间。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/assessment/tactics/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600301:471",
+          "revision": "53d14512fbe110b8ea238831",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600301:496",
+          "revision": "8717488620ff7491635f9360",
+          "pointer": "/action/description",
+          "source_ids": []
+        }
+      ],
+      "attempts": [
+        {
+          "team": "HOU",
+          "query_or_page": "https://statsdmz.nba.com/pdfs/20261128/20261128_PHIHOU_book.pdf",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "searched_no_relevant",
+          "detail": "有限同场动作可定位，未取得全场教练和五人对位标签。"
+        }
+      ]
+    },
+    "home_key_plays": {
+      "status": "completed",
+      "finding": "0022600301:471 Smart 28' 3PT Jump Shot (6 PTS) (Bogdanovic 1 AST)；0022600301:496 Thompson 2' Running Reverse Layup (18 PTS) (Sengun 3 AST)",
+      "evidence": [
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600301:471",
+          "revision": "53d14512fbe110b8ea238831",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600301:496",
+          "revision": "8717488620ff7491635f9360",
+          "pointer": "/action/description",
+          "source_ids": []
+        }
+      ],
+      "attempts": []
+    },
+    "home_role_and_fallback": {
+      "status": "partial",
+      "finding": "火箭四节均领先，末节38–18。Q4开场斯马特接博格丹诺维奇的远投，随后汤普森跑动扣篮，并接申京传球反手上篮。费城尝试菲隆后撤和波普中距离应对，追分能力不足。火箭三分48.57%对26.47%与净胜38同时出现，全队进攻篮板与命中率贡献不能靠总板拆分。一次比赛需要区分极高命中、被迫替代轮换和垃圾时间。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/role_transition_review/summary",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600301:471",
+          "revision": "53d14512fbe110b8ea238831",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600301:496",
+          "revision": "8717488620ff7491635f9360",
+          "pointer": "/action/description",
+          "source_ids": []
+        }
+      ],
+      "attempts": []
+    },
+    "home_media": {
+      "status": "evidence_insufficient",
+      "finding": "赛后四类渠道已定向检索；采访文本不足。比分和回合解释以官方档案为基础。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/media_intelligence/teams/1/summary",
+          "source_ids": [
+            "RESULT"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "HOU",
+          "query_or_page": "site:nba.com \"Houston Rockets\" Philadelphia 76ers vs Houston Rockets November 28 2026 postgame media availability coach video",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "unavailable",
+          "detail": "Ime Udoka NBA media-availability video found, no verified transcript"
+        },
+        {
+          "team": "HOU",
+          "query_or_page": "\"Houston Rockets\" Philadelphia 76ers vs Houston Rockets November 28 2026 postgame player interview locker room player media November 28 2026",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "searched_no_relevant",
+          "detail": "本场球员媒体定向检索未读到可核验发言正文。"
+        },
+        {
+          "team": "HOU",
+          "query_or_page": "site:nba.com/rockets \"Houston Rockets\" Philadelphia 76ers vs Houston Rockets November 28 2026 postgame coach or team recap",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "searched_no_relevant",
+          "detail": "未使用可作为球队独立赛后声明的正文；官方联盟赛果另列。"
+        }
+      ]
+    },
+    "away_tactics_coach_lineup": {
+      "status": "partial",
+      "finding": "火箭四节均领先，末节38–18。Q4开场斯马特接博格丹诺维奇的远投，随后汤普森跑动扣篮，并接申京传球反手上篮。费城尝试菲隆后撤和波普中距离应对，追分能力不足。火箭三分48.57%对26.47%与净胜38同时出现，全队进攻篮板与命中率贡献不能靠总板拆分。一次比赛需要区分极高命中、被迫替代轮换和垃圾时间。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/assessment/tactics/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600301:483",
+          "revision": "ee56b710868d921c0cde1c2b",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600301:498",
+          "revision": "0346fe35140480fee8fbe7f7",
+          "pointer": "/action/description",
+          "source_ids": []
+        }
+      ],
+      "attempts": [
+        {
+          "team": "PHI",
+          "query_or_page": "https://statsdmz.nba.com/pdfs/20261128/20261128_PHIHOU_book.pdf",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "searched_no_relevant",
+          "detail": "有限同场动作可定位，未取得全场教练和五人对位标签。"
+        }
+      ]
+    },
+    "away_key_plays": {
+      "status": "completed",
+      "finding": "0022600301:483 Philon Jr. 15' Step Back Jump Shot (4 PTS)；0022600301:498 Caldwell-Pope 12' Pullup Jump Shot (14 PTS)",
+      "evidence": [
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600301:483",
+          "revision": "ee56b710868d921c0cde1c2b",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600301:498",
+          "revision": "0346fe35140480fee8fbe7f7",
+          "pointer": "/action/description",
+          "source_ids": []
+        }
+      ],
+      "attempts": []
+    },
+    "away_role_and_fallback": {
+      "status": "partial",
+      "finding": "火箭四节均领先，末节38–18。Q4开场斯马特接博格丹诺维奇的远投，随后汤普森跑动扣篮，并接申京传球反手上篮。费城尝试菲隆后撤和波普中距离应对，追分能力不足。火箭三分48.57%对26.47%与净胜38同时出现，全队进攻篮板与命中率贡献不能靠总板拆分。一次比赛需要区分极高命中、被迫替代轮换和垃圾时间。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/role_transition_review/summary",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600301:483",
+          "revision": "ee56b710868d921c0cde1c2b",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+          "event_id": "0022600301:498",
+          "revision": "0346fe35140480fee8fbe7f7",
+          "pointer": "/action/description",
+          "source_ids": []
+        }
+      ],
+      "attempts": []
+    },
+    "away_media": {
+      "status": "evidence_insufficient",
+      "finding": "赛后四类渠道已定向检索；采访文本不足。比分和回合解释以官方档案为基础。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/media_intelligence/teams/0/summary",
+          "source_ids": [
+            "RESULT"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "PHI",
+          "query_or_page": "site:nba.com \"Philadelphia 76ers\" Philadelphia 76ers vs Houston Rockets November 28 2026 postgame media availability coach video",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "searched_no_relevant",
+          "detail": "没有可核验的本场教练发言原文。"
+        },
+        {
+          "team": "PHI",
+          "query_or_page": "\"Philadelphia 76ers\" Philadelphia 76ers vs Houston Rockets November 28 2026 postgame player interview locker room player media November 28 2026",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "searched_no_relevant",
+          "detail": "本场球员媒体定向检索未读到可核验发言正文。"
+        },
+        {
+          "team": "PHI",
+          "query_or_page": "site:nba.com/sixers \"Philadelphia 76ers\" Philadelphia 76ers vs Houston Rockets November 28 2026 postgame coach or team recap",
+          "checked_at_utc": "2026-11-29T08:59:09.561Z",
+          "outcome": "searched_no_relevant",
+          "detail": "未使用可作为球队独立赛后声明的正文；官方联盟赛果另列。"
+        }
+      ]
+    },
+    "pressure_and_evidence_review": {
+      "status": "completed",
+      "finding": "核对 A–F、六类压力及全部冻结证据。未触发或缺分母均标明。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/assessment/pressure/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "review",
+          "pointer": "/evidence_review/summary",
+          "source_ids": [
+            "RESULT"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "error_attribution": {
+      "status": "completed",
+      "finding": "球队方向正确，总分222对224，但火箭低估14、费城高估12，误差互相抵消。次场分别核验外线稳定性和短轮换落后时的产量，不从总分小误差推断模型准确。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/errors/0/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "knowledge_and_next_test": {
+      "status": "completed",
+      "finding": "汤普森末节连续跑动终结，9:10明确接申京助攻；火箭外线48.57%仍是异常高单场条件。下一场独立核对汤普森早攻与申京策应在两队轮换相近时是否仍有效。申京和汤普森共同出场且对手轮换允许二次跑动",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/evidence_review/summary",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "review",
+          "pointer": "/hypothesis_checks/H1/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        }
+      ],
+      "attempts": []
+    }
+  }
+}
