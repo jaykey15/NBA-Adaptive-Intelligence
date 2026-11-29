@@ -1,0 +1,262 @@
+{
+  "version": "1.0",
+  "phase": "pregame",
+  "game_id": "0022600308",
+  "record_id": "0022600308-v202-initial",
+  "teams": [
+    "TOR",
+    "DEN"
+  ],
+  "checked_at_utc": "2026-11-29T22:47:36.000Z",
+  "stages": {
+    "01_data_audit": {
+      "status": "completed",
+      "finding": "两队最近比赛的原始日期已核对。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/data_utilization/source_freshness",
+          "source_ids": [
+            "PACKET",
+            "BRIEF",
+            "NBA"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "02_team_strength": {
+      "status": "completed",
+      "finding": "PACKET SHA-256 849c67b8f65e96956143e1831e81882fb1f171e7d1777b22f7a7d44661cb1ad8，coverage_status partial。数据内容最近日期主队2026-11-27、客队2026-11-27，实际球队赛程交叉核对。TOR 派生赛季18场进攻114.90 / 防守113.01 / 节奏97.38；last15 15场净效率-0.54, last10 10场净效率-1.35, last5 5场净效率+1.93, home 10场净效率+4.78. DEN 派生赛季17场进攻116.03 / 防守115.14 / 节奏98.82；last15 15场净效率+1.78, last10 10场净效率+1.57, last5 5场净效率+2.48, away 8场净效率+3.69。赛季派生与估算窗口回合口径区分。TOR home(10场)进/防 113.63/108.85，近10/5净效 -1.35/1.93；DEN away(8场)进/防 113.89/110.19，近10/5净效 1.57/2.48。TOR阵地主场样本与DEN客场接近。TOR近10场净效略负，主场比分主差仅约一分，保留DEN近期更强作为反证。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/team_strength",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "03_player_lineup": {
+      "status": "partial",
+      "finding": "缺Barrett及Leonard，Graves/Walter补站位，实质损失是冲框和厚侧防守，由Barnes、Quickley继续拉扯。Quickley上场24分14助10板，当前状态可用而未知分钟。DEN最近常用五人均未列伤停，备阵由DeRozan与Bagley承担发起和中锋。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/personnel",
+          "source_ids": [
+            "INJ",
+            "TORR",
+            "DENR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "04_tactical_matchup": {
+      "status": "partial",
+      "finding": "DEN 0022600072官方比赛册Q1 10:01 Jokić给Murray反手上篮，6:29传Cameron Johnson三分，Q3 11:47给Braun空接，9:05其坏传被断；这些是真实不同读秒和传导，不等于测得挡拆PPP。TOR可让Poeltl守中路、Barnes向强侧夹后快收，DEN可用Gordon切入或Murray二次持球；若快速夹击导致DEN活球失误，其退防压力升。TOR 0022600067 Barnes34分、Quickley24/14/10。TOR主要拟定Quickley—Poeltl及Barnes第二传，Walter和Graves提供低侧空间；对DEN可由Braun上抢、Gordon守侧翼，迫使TOR依赖Barnes高位错位。TOR上场逐回合精确位置未核齐，不能从大胜归因守转攻，双队战术PPP不足。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/tactics",
+          "source_ids": [
+            "PACKET",
+            "INJ",
+            "TORBOOK",
+            "DENBOOK"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "05_schedule_context": {
+      "status": "completed",
+      "finding": "实际最新完赛均11月27日，间隔一个自然日。丹佛从盐湖城出发，TOR留主场，无量化旅程影响。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/schedule",
+          "source_ids": [
+            "NBA",
+            "TORR",
+            "DENR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "06_media_intelligence": {
+      "status": "evidence_insufficient",
+      "finding": "两队各四时段实际核对，存在未取得的公开访谈。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/media_intelligence/teams/0/phase_checks/0/detail",
+          "source_ids": [
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "TOR",
+          "query_or_page": "https://www.nba.com/game/bkn-vs-tor-0022600067",
+          "checked_at_utc": "2026-11-29T22:47:36.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "已检索实际球队Barnes赛后原始视频条目，未读取可核发言文本。"
+        },
+        {
+          "team": "TOR",
+          "query_or_page": "Nov 29 Toronto Michael Grange Raptors Nuggets Scottie Barnes coach shootaround",
+          "checked_at_utc": "2026-11-29T22:47:36.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "未取得可归属的训练/投篮热身原话。"
+        },
+        {
+          "team": "TOR",
+          "query_or_page": "https://www.nba.com/game/den-vs-tor-0022600308",
+          "checked_at_utc": "2026-11-29T22:47:36.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "已检查赛程和当日来源，未取得当场可独立归属的发言。"
+        },
+        {
+          "team": "TOR",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_05_00PM.pdf",
+          "checked_at_utc": "2026-11-29T22:47:36.000Z",
+          "outcome": "found",
+          "detail": "使用本次可验证的最新版联盟PDF，正式首发与实际轮换仍需临场。"
+        },
+        {
+          "team": "DEN",
+          "query_or_page": "https://www.nba.com/game/den-vs-uta-0022600072",
+          "checked_at_utc": "2026-11-29T22:47:36.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "已打开Nuggets赛后原始采访页面，能核发言人和比赛，未取得可读原话。"
+        },
+        {
+          "team": "DEN",
+          "query_or_page": "Nov 29 Denver Bennett Durando Nuggets Raptors shootaround Adelman",
+          "checked_at_utc": "2026-11-29T22:47:36.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "未取得可归属的训练/投篮热身原话。"
+        },
+        {
+          "team": "DEN",
+          "query_or_page": "https://www.nba.com/game/den-vs-tor-0022600308",
+          "checked_at_utc": "2026-11-29T22:47:36.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "已检查赛程和当日来源，未取得当场可独立归属的发言。"
+        },
+        {
+          "team": "DEN",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_05_00PM.pdf",
+          "checked_at_utc": "2026-11-29T22:47:36.000Z",
+          "outcome": "found",
+          "detail": "使用本次可验证的最新版联盟PDF，正式首发与实际轮换仍需临场。"
+        }
+      ]
+    },
+    "07_probability_model": {
+      "status": "partial",
+      "finding": "中值TOR 111–110 DEN，总分221，主队差+1，主胜51.0%，研究主观胜率未经校准。原中心111–110，主队分差由+1到+1。主客场交叉估算回合98.76，主/客PPP 1.1191/1.1137。人工分差修正前后相同（0分），伤病与近况可能已进入窗口，未重复计入。Toronto两翼缺阵使DEN可能更有利，但无法建立新增影响和重复计入边界，未数值调分。 1.8.0独立同包效率快照（输入截止2026-11-29T22:39:14.319052Z，远端核验2026-11-29T22:39:37.099356Z）主112.59客112.59，回合99.95，主客PPP 1.1265/1.1265，主胜50.0%，未拟合误差尺度。 V1.9.2.4未见本场符合条件的独立研究输出及计算回执。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/margin_accounting/final_margin",
+          "source_ids": [
+            "QUANT",
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "both",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_receipts/0022600308/75009ee5c7d467dfa68121e6f6d89ba3f5223ac69974643679e82698a6e4d39f.json",
+          "checked_at_utc": "2026-11-29T22:47:36.000Z",
+          "outcome": "found",
+          "detail": "实际读回同包1.8.0；V1.9.2.4无可核当场输出。"
+        }
+      ]
+    },
+    "08_blowout_analysis": {
+      "status": "completed",
+      "finding": "DEN若三分投射不足且Jokić被迫高位送高风险横传，TOR可跑起来。TOR若Barnes下场后镜面空间变弱，DEN可压Quickley外线使球权停滞。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/blowout_analysis/scenarios/expanded/conditions",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "09_adversarial_review": {
+      "status": "completed",
+      "finding": "掘金早季同对手128–109赢球，但当时阵容与本场不完全同。Jokić前一场15助、核心可用，足以抵消弱主场差；保留接近50%。多伦多大胜篮网的投射和对手防守并不具有良好可迁移性。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/counterargument",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "10_final_synthesis": {
+      "status": "completed",
+      "finding": "明确胜负概率和可复验比分；正式对账后待远端入库。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/projected_total",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "knowledge_reuse": {
+      "status": "completed",
+      "finding": "DEN正式条目 den-20261125-structural-risk-observation 与0022600054-v12-initial 对达拉斯，DEN曾18失误、对手前板率14/43。仅设DEN失误和TOR转换检验，非长期因果。TOR球队索引无匹配已审长期条目。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/items/12/finding",
+          "source_ids": [
+            "CTX"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "TOR",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json",
+          "checked_at_utc": "2026-11-29T22:47:36.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "DEN正式条目 den-20261125-structural-risk-observation 与0022600054-v12-initial 对达拉斯，DEN曾18失误、对手前板率14/43。仅设DEN失误和TOR转换检验，非长期因果。TOR球队索引无匹配已审长期条目。"
+        },
+        {
+          "team": "DEN",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json",
+          "checked_at_utc": "2026-11-29T22:47:36.000Z",
+          "outcome": "found",
+          "detail": "DEN正式条目 den-20261125-structural-risk-observation 与0022600054-v12-initial 对达拉斯，DEN曾18失误、对手前板率14/43。仅设DEN失误和TOR转换检验，非长期因果。TOR球队索引无匹配已审长期条目。"
+        }
+      ]
+    }
+  }
+}
