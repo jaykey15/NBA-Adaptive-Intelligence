@@ -200,6 +200,22 @@ def select(root,ledger,books,at,previous,requests=None):
             state(gid,"postgame","deferred_for_pregame");continue
         tip=eligible[0][0]["scheduled_tipoff_utc"] if eligible else result["actual_tipoff_utc"]
         add(gid,"postgame",tip,home_team=result["home_team"],away_team=result["away_team"],review_prediction_ids=missing,shadow_feedback_stages=ready if shadow_needed else [],result_receipt_utc=stamp,review_not_before_utc=due.isoformat().replace("+00:00","Z"))
+    # Attach at most one repair case to an existing normal research event.
+    # Never create a repair-only event until the receiver protocol is validated.
+    if batch and not any(x["phase"] in ("pregame","pretip") for x in batch):
+        try:
+            handoff=read(root/"reports/automation/handoff.json")
+            candidates=defaultdict(list)
+            for item in handoff.get("research_repair",{}).get("items",[]):
+                if item.get("status")=="OPEN":
+                    candidates[item["record_id"]].append(item)
+            for pid,items in sorted(candidates.items()):
+                if pid in ledger.rows["review"] and not lease(root,pid+"-repair",at):
+                    batch[0]["repair_candidate"]={"record_id":pid,"game_id":items[0]["game_id"],
+                        "task_id":pid+"-repair","items":items,
+                        "mode":"optional_after_all_due_normal_work"}
+                    break
+        except (OSError,ValueError,KeyError,TypeError):pass
     batch.sort(key=lambda a:({"pregame":0,"pretip":1,"postgame":2}[a["phase"]],a["scheduled_tipoff_utc"],a["game_id"]))
     for x in batch:
         key=x["dispatch_key"];prior=sent.get(key,{})
