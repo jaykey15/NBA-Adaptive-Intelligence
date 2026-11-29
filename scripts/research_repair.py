@@ -1,9 +1,10 @@
 """Conservative repair projection. Never infer independent verification from a research receipt."""
 from collections import Counter
 from records import read,utc
-from datetime import timedelta
+from reliability import lease
+from supervision import slug
 
-def build(root, execution, supervision):
+def build(root, execution, supervision, at):
     items={}
     for path in sorted((root/"jobs/research-repair").glob("backlog-*.json")):
         for item in read(path).get("items",[]):
@@ -25,6 +26,21 @@ def build(root, execution, supervision):
             item["audit_path"]=row["audit_path"]
             item["finding"]=defect.get("finding")
             item["repair"]=defect.get("repair")
+    for item in items.values():
+        pid=item["record_id"]
+        if not slug(pid):continue
+        claim=lease(root,pid+"-repair",at)
+        if claim:item.update(status="CLAIMED",claim=claim)
+        for path in sorted((root/"reports/research-supplements"/pid).glob("*.json")):
+            try:
+                d=read(path)
+                if d["record_id"]!=pid or d["game_id"]!=item["game_id"] or utc(d["submitted_at_utc"])>utc(at):continue
+                fix=d["repairs"][item["stage"]]
+                if not all(isinstance(fix.get(k),str) and fix[k].strip() for k in ("finding","evidence_locator")):continue
+                if item.get("source") and d.get("source_receipt_path")!=item["source"]:continue
+                if fix.get("unresolved_reason"):continue
+                item.update(status="SUBMITTED",supplement=str(path.relative_to(root)))
+            except (OSError,ValueError,KeyError,TypeError,AttributeError):continue
     # A validated supervision projection is the only closure authority.
     for row in supervision.get("items",[]):
         if row.get("phase")!="postgame" or not row.get("first_audit"):continue
@@ -36,9 +52,9 @@ def build(root, execution, supervision):
                 if key not in items:continue
                 if latest.get("round")==2 and first["assessment"][stage]["verdict"] in ("omission","unsupported_claim") and verdict["verdict"]=="verified":
                     items[key].update(status="VERIFIED",verification=row["latest_audit"])
-                elif verdict["verdict"] in ("omission","unsupported_claim"):
-                    items[key]["status"]="OPEN"
+                elif latest.get("round")==2 and verdict["verdict"] in ("omission","unsupported_claim"):
+                    items[key].update(status="REJECTED",verification=row["latest_audit"])
         except (OSError,ValueError,KeyError,TypeError):continue
     counts=dict(Counter(x["status"] for x in items.values()))
     return {"items":list(items.values()),"open_count":sum(x["status"]!="VERIFIED" for x in items.values()),"counts":counts,
-            "status":"verification_projection","note":"No automatic closure or dispatch; independent verification required."}
+            "status":"verification_projection","note":"Submitted evidence is not verification; expired claims reopen unless evidence exists."}
