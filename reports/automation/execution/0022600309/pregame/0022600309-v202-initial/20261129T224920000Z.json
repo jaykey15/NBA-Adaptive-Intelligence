@@ -1,0 +1,262 @@
+{
+  "version": "1.0",
+  "phase": "pregame",
+  "game_id": "0022600309",
+  "record_id": "0022600309-v202-initial",
+  "teams": [
+    "POR",
+    "NOP"
+  ],
+  "checked_at_utc": "2026-11-29T22:49:20.000Z",
+  "stages": {
+    "01_data_audit": {
+      "status": "completed",
+      "finding": "两队最近比赛的原始日期已核对。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/data_utilization/source_freshness",
+          "source_ids": [
+            "PACKET",
+            "BRIEF",
+            "NBA"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "02_team_strength": {
+      "status": "completed",
+      "finding": "PACKET SHA-256 4af3cd03d82faa940c1804c7060ecfcb030b6100cd82c7084fd55c64407270af，coverage_status partial。数据内容最近日期主队2026-11-27、客队2026-11-27，实际球队赛程交叉核对。POR 派生赛季19场进攻116.86 / 防守109.70 / 节奏99.87；last15 15场净效率+6.68, last10 10场净效率+8.59, last5 5场净效率+10.56, home 7场净效率+7.69. NOP 派生赛季20场进攻110.89 / 防守117.94 / 节奏100.87；last15 15场净效率-9.03, last10 10场净效率-14.49, last5 5场净效率-8.79, away 8场净效率-12.21。赛季派生与估算窗口回合口径区分。POR home(7场)进/防 112.20/104.52，近10/5净效 8.59/10.56；NOP away(8场)进/防 110.61/122.82，近10/5净效 -14.49/-8.79。POR主场进攻与NOP客场防守交叉支持更强一侧，NOP近10场明显负值。Morant回归后多人持球分工和Lillard仍缺阵，使阵容有分化。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/team_strength",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "03_player_lineup": {
+      "status": "partial",
+      "finding": "POR Lillard/Sharpe缺阵；Morant可出场但真实限时未知，维持上场Holiday/Avdija预估首发。Williams若不打，Potter接Clingan替补；其对护筐/篮板的真实影响待观察。NOP缺Zion、Murray、Mathurin，由Bey补前场空间、Murphy提高用量、Poole补Fears下场、Queen增加禁区终结。三名缺阵职责拆开，避免同一假说多次计分。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/personnel",
+          "source_ids": [
+            "INJ",
+            "PORR",
+            "NOPR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "04_tactical_matchup": {
+      "status": "partial",
+      "finding": "POR 0022600074比赛册Q1 3:44 Avdija助Camara转换三分，3:07同人助Henderson转换三分；2:33 Clingan换下Avdija，随后1:18 Henderson助Holiday抛投、1.8秒助Clingan远投。明示替补起手与转换不同。NOP可用Jones守Avdija、Missi抢早段回防；POR外线不灵可继续Clingan顺下及Avdija造罚球。NOP 0022600073 Q1 2:47 Fears转Poole及Watford转Zion，2:30 Queen盖帽、2:21 Queen助Zion进近筐；Q4 3:47 Murphy突破得分。Zion缺阵需Queen–Murphy或Poole–Missi联络，POR可Clingan沉退、Holiday上抢第一传，若Fears一端失误太多且替补外线被封则进入下限。单场勇士首节37–11及快船比赛样本不能证明当前对手机制，防守覆盖及战术PPP缺失。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/tactics",
+          "source_ids": [
+            "PACKET",
+            "INJ",
+            "PORBOOK",
+            "NOPBOOK"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "05_schedule_context": {
+      "status": "completed",
+      "finding": "两队比赛内容均覆盖11月27日最近完赛；各有一天间隔，NOP从快船客场去波特兰。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/schedule",
+          "source_ids": [
+            "NBA",
+            "PORR",
+            "NOPR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "06_media_intelligence": {
+      "status": "evidence_insufficient",
+      "finding": "两队各四时段实际核对，存在未取得的公开访谈。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/media_intelligence/teams/0/phase_checks/0/detail",
+          "source_ids": [
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "POR",
+          "query_or_page": "https://www.nba.com/game/gsw-vs-por-0022600074",
+          "checked_at_utc": "2026-11-29T22:49:20.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "已读官方比赛册和Henderson/Williams赛后原始视频入口，采访未取得可读逐字。"
+        },
+        {
+          "team": "POR",
+          "query_or_page": "November 29 Portland Pelicans Sean Highkin Ja Morant shootaround",
+          "checked_at_utc": "2026-11-29T22:49:20.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "未取得可归属的训练/投篮热身原话。"
+        },
+        {
+          "team": "POR",
+          "query_or_page": "https://www.nba.com/game/nop-vs-por-0022600309",
+          "checked_at_utc": "2026-11-29T22:49:20.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "已检查赛程和当日来源，未取得当场可独立归属的发言。"
+        },
+        {
+          "team": "POR",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_05_00PM.pdf",
+          "checked_at_utc": "2026-11-29T22:49:20.000Z",
+          "outcome": "found",
+          "detail": "使用本次可验证的最新版联盟PDF，正式首发与实际轮换仍需临场。"
+        },
+        {
+          "team": "NOP",
+          "query_or_page": "https://www.nba.com/game/nop-vs-lac-0022600073",
+          "checked_at_utc": "2026-11-29T22:49:20.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "已读日期比赛及球队赛前展望、官方赛后技术统计，未核实赛前和赛后直接采访原话。"
+        },
+        {
+          "team": "NOP",
+          "query_or_page": "Nov 29 New Orleans Portland Pelicans Christian Clark Zion Murphy shootaround",
+          "checked_at_utc": "2026-11-29T22:49:20.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "未取得可归属的训练/投篮热身原话。"
+        },
+        {
+          "team": "NOP",
+          "query_or_page": "https://www.nba.com/game/nop-vs-por-0022600309",
+          "checked_at_utc": "2026-11-29T22:49:20.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "已检查赛程和当日来源，未取得当场可独立归属的发言。"
+        },
+        {
+          "team": "NOP",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_05_00PM.pdf",
+          "checked_at_utc": "2026-11-29T22:49:20.000Z",
+          "outcome": "found",
+          "detail": "使用本次可验证的最新版联盟PDF，正式首发与实际轮换仍需临场。"
+        }
+      ]
+    },
+    "07_probability_model": {
+      "status": "partial",
+      "finding": "中值POR 119–109 NOP，总分228，主队差+10，主胜67.0%，研究主观胜率未经校准。原中心119–109，主队分差由+10到+10。主客场交叉估算回合101.51，主/客PPP 1.1751/1.0756。人工分差修正前后相同（0分），伤病与近况可能已进入窗口，未重复计入。Zion缺阵可能降低NO对罚球线及限制区施压，Morant有效推进可能让POR保持替补节奏；不能识别效果幅度，保留0人工分差增量。 1.8.0独立同包效率快照（输入截止2026-11-29T22:39:14.319052Z，远端核验2026-11-29T22:39:37.101379Z）主117.93客110.62，回合102.31，主客PPP 1.1527/1.0813，主胜71.3%，未拟合误差尺度。 V1.9.2.4未见本场符合条件的独立研究输出及计算回执。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/margin_accounting/final_margin",
+          "source_ids": [
+            "QUANT",
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "both",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_receipts/0022600309/2f13be18b0cdb1612e7227cc6a8bc10414c4fa47d32c4a71735be71c108becb2.json",
+          "checked_at_utc": "2026-11-29T22:49:20.000Z",
+          "outcome": "found",
+          "detail": "实际读回同包1.8.0；V1.9.2.4无可核当场输出。"
+        }
+      ]
+    },
+    "08_blowout_analysis": {
+      "status": "completed",
+      "finding": "POR若Morant回归导致次阵容真正的失误压力上升、且Clingan下场被冲框，会把近10分优势吃掉。NOP若Murphy之外无短顺下和有效二发起，POR的转换可扩大分差。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/blowout_analysis/scenarios/expanded/conditions",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "09_adversarial_review": {
+      "status": "completed",
+      "finding": "新奥尔良近期输得多，但已在紧局由Murphy与替补成功结束，球队三分和先发变化会放大波动。Morant体能与Clingan身后替补是独立不确定项。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/counterargument",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "10_final_synthesis": {
+      "status": "completed",
+      "finding": "明确胜负概率和可复验比分；正式对账后待远端入库。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/projected_total",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "knowledge_reuse": {
+      "status": "completed",
+      "finding": "POR正式条目 por-20261126-perimeter-upset-observation 与复盘0022600063-initial 所记POR三分38%、SAS27.78%，用于复核不同出手质量而非固定抄值。NOP档案无有回执的同类知识条目；最新赛例另用官方比赛册。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/items/12/finding",
+          "source_ids": [
+            "CTX"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "POR",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json",
+          "checked_at_utc": "2026-11-29T22:49:20.000Z",
+          "outcome": "found",
+          "detail": "POR正式条目 por-20261126-perimeter-upset-observation 与复盘0022600063-initial 所记POR三分38%、SAS27.78%，用于复核不同出手质量而非固定抄值。NOP档案无有回执的同类知识条目；最新赛例另用官方比赛册。"
+        },
+        {
+          "team": "NOP",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json",
+          "checked_at_utc": "2026-11-29T22:49:20.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "POR正式条目 por-20261126-perimeter-upset-observation 与复盘0022600063-initial 所记POR三分38%、SAS27.78%，用于复核不同出手质量而非固定抄值。NOP档案无有回执的同类知识条目；最新赛例另用官方比赛册。"
+        }
+      ]
+    }
+  }
+}

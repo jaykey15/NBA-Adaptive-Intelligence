@@ -1,0 +1,2693 @@
+{
+  "kind": "prediction",
+  "data": {
+    "game_id": "0022600309",
+    "prediction_id": "0022600309-v202-initial",
+    "synthetic": false,
+    "schema_version": "1.1",
+    "system_version": "2.0.2",
+    "rule_version": "1.0.0",
+    "model_name": "NBA-AI-production-v2.0.2",
+    "home_team": "POR",
+    "away_team": "NOP",
+    "venue": "Moda Center",
+    "scheduled_tipoff_utc": "2026-11-29T23:00:00Z",
+    "prediction_created_at_utc": "2026-11-29T22:49:20.000Z",
+    "data_cutoff_utc": "2026-11-29T22:49:20.000Z",
+    "source_references": [
+      {
+        "source_id": "NBA",
+        "title": "NBA比赛页",
+        "url": "https://www.nba.com/game/nop-vs-por-0022600309",
+        "published_at_utc": null,
+        "retrieved_at_utc": "2026-11-29T22:49:20.000Z",
+        "applies_to": "0022600309",
+        "grade": "official",
+        "covers": [
+          "research",
+          "evidence_trace",
+          "game_id",
+          "scheduled_tipoff_utc",
+          "venue",
+          "schedule_context"
+        ]
+      },
+      {
+        "source_id": "PACKET",
+        "title": "不可变比赛数据包",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/match_packets/0022600309/4af3cd03d82faa940c1804c7060ecfcb030b6100cd82c7084fd55c64407270af.json",
+        "published_at_utc": "2026-11-29T17:58:36.965148Z",
+        "retrieved_at_utc": "2026-11-29T22:49:20.000Z",
+        "applies_to": "0022600309",
+        "grade": "single_source",
+        "covers": [
+          "research",
+          "evidence_trace",
+          "team_form",
+          "schedule_context",
+          "role_transition"
+        ]
+      },
+      {
+        "source_id": "BRIEF",
+        "title": "不可变研究锚点",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/research_briefs/0022600309/4af3cd03d82faa940c1804c7060ecfcb030b6100cd82c7084fd55c64407270af.json",
+        "published_at_utc": "2026-11-29T17:58:36.965148Z",
+        "retrieved_at_utc": "2026-11-29T22:49:20.000Z",
+        "applies_to": "0022600309",
+        "grade": "single_source",
+        "covers": [
+          "research",
+          "evidence_trace",
+          "data_utilization"
+        ]
+      },
+      {
+        "source_id": "INJ",
+        "title": "赛前NBA正式伤停PDF",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_05_00PM.pdf",
+        "published_at_utc": "2026-11-29T22:00:00Z",
+        "retrieved_at_utc": "2026-11-29T22:49:20.000Z",
+        "applies_to": "0022600309",
+        "grade": "official",
+        "covers": [
+          "research",
+          "evidence_trace",
+          "injury_status",
+          "media_intelligence",
+          "role_transition",
+          "matchup_scope"
+        ]
+      },
+      {
+        "source_id": "CTX",
+        "title": "两队单场上下文",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json",
+        "published_at_utc": null,
+        "retrieved_at_utc": "2026-11-29T22:49:20.000Z",
+        "applies_to": "0022600309",
+        "grade": "single_source",
+        "covers": [
+          "research",
+          "evidence_trace"
+        ]
+      },
+      {
+        "source_id": "QUANT",
+        "title": "同比赛统计量化预览",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_forecasts/0022600309/2f13be18b0cdb1612e7227cc6a8bc10414c4fa47d32c4a71735be71c108becb2.json",
+        "published_at_utc": null,
+        "retrieved_at_utc": "2026-11-29T22:49:20.000Z",
+        "applies_to": "0022600309",
+        "grade": "single_source",
+        "covers": [
+          "research",
+          "evidence_trace"
+        ]
+      },
+      {
+        "source_id": "QREC",
+        "title": "同比赛量化远端回执",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_receipts/0022600309/2f13be18b0cdb1612e7227cc6a8bc10414c4fa47d32c4a71735be71c108becb2.json",
+        "published_at_utc": null,
+        "retrieved_at_utc": "2026-11-29T22:49:20.000Z",
+        "applies_to": "0022600309",
+        "grade": "single_source",
+        "covers": [
+          "research",
+          "evidence_trace"
+        ]
+      },
+      {
+        "source_id": "PORR",
+        "title": "POR 官方名单和最近赛程",
+        "url": "https://www.nba.com/team/1610612757/blazers/roster",
+        "published_at_utc": null,
+        "retrieved_at_utc": "2026-11-29T22:49:20.000Z",
+        "applies_to": "POR",
+        "grade": "official",
+        "covers": [
+          "research",
+          "evidence_trace",
+          "matchup_scope",
+          "projected_lineups",
+          "schedule_context"
+        ]
+      },
+      {
+        "source_id": "NOPR",
+        "title": "NOP 官方名单和最近赛程",
+        "url": "https://www.nba.com/team/1610612740/pelicans/roster",
+        "published_at_utc": null,
+        "retrieved_at_utc": "2026-11-29T22:49:20.000Z",
+        "applies_to": "NOP",
+        "grade": "official",
+        "covers": [
+          "research",
+          "evidence_trace",
+          "matchup_scope",
+          "projected_lineups",
+          "schedule_context"
+        ]
+      },
+      {
+        "source_id": "KNOW",
+        "title": "POR对SAS投射与替代发起观察",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/knowledge/teams/POR/por-20261126-perimeter-upset-observation/data.json",
+        "published_at_utc": null,
+        "retrieved_at_utc": "2026-11-29T22:49:20.000Z",
+        "applies_to": "POR",
+        "grade": "single_source",
+        "covers": [
+          "research",
+          "evidence_trace",
+          "media_intelligence",
+          "role_transition",
+          "schedule_context"
+        ]
+      },
+      {
+        "source_id": "CASE1",
+        "title": "POR原正式复盘",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reviews/0022600063-initial/data.json",
+        "published_at_utc": null,
+        "retrieved_at_utc": "2026-11-29T22:49:20.000Z",
+        "applies_to": "POR",
+        "grade": "single_source",
+        "covers": [
+          "research",
+          "evidence_trace",
+          "media_intelligence",
+          "role_transition",
+          "schedule_context"
+        ]
+      },
+      {
+        "source_id": "PORREC",
+        "title": "POR上场正式战报",
+        "url": "https://www.nba.com/game/gsw-vs-por-0022600074",
+        "published_at_utc": null,
+        "retrieved_at_utc": "2026-11-29T22:49:20.000Z",
+        "applies_to": "POR",
+        "grade": "official",
+        "covers": [
+          "research",
+          "evidence_trace",
+          "media_intelligence",
+          "role_transition",
+          "schedule_context"
+        ]
+      },
+      {
+        "source_id": "PORBOOK",
+        "title": "POR上场官方比分、球员或逐回合",
+        "url": "https://statsdmz.nba.com/pdfs/20261127/20261127_GSWPOR_book.pdf",
+        "published_at_utc": null,
+        "retrieved_at_utc": "2026-11-29T22:49:20.000Z",
+        "applies_to": "POR",
+        "grade": "official",
+        "covers": [
+          "research",
+          "evidence_trace",
+          "media_intelligence",
+          "role_transition",
+          "schedule_context"
+        ]
+      },
+      {
+        "source_id": "NOPREC",
+        "title": "NOP上场正式战报",
+        "url": "https://www.nba.com/game/nop-vs-lac-0022600073",
+        "published_at_utc": null,
+        "retrieved_at_utc": "2026-11-29T22:49:20.000Z",
+        "applies_to": "NOP",
+        "grade": "official",
+        "covers": [
+          "research",
+          "evidence_trace",
+          "media_intelligence",
+          "role_transition",
+          "schedule_context"
+        ]
+      },
+      {
+        "source_id": "NOPBOOK",
+        "title": "NOP上场官方比分、球员或逐回合",
+        "url": "https://statsdmz.nba.com/pdfs/20261127/20261127_NOPLAC_book.pdf",
+        "published_at_utc": null,
+        "retrieved_at_utc": "2026-11-29T22:49:20.000Z",
+        "applies_to": "NOP",
+        "grade": "official",
+        "covers": [
+          "research",
+          "evidence_trace",
+          "media_intelligence",
+          "role_transition",
+          "schedule_context"
+        ]
+      }
+    ],
+    "matchup_scope": {
+      "game_id": "0022600309",
+      "home_team": "POR",
+      "away_team": "NOP",
+      "scheduled_tipoff_utc": "2026-11-29T23:00:00Z",
+      "roster_status": {
+        "POR": "partial",
+        "NOP": "partial"
+      },
+      "players": [
+        {
+          "team": "POR",
+          "player": "Jrue Holiday",
+          "source_id": "PORR",
+          "source_kind": "team_roster",
+          "locator": "NBA POR 官网页球员或当场伤病PDF Jrue Holiday"
+        },
+        {
+          "team": "POR",
+          "player": "Deni Avdija",
+          "source_id": "PORR",
+          "source_kind": "team_roster",
+          "locator": "NBA POR 官网页球员或当场伤病PDF Deni Avdija"
+        },
+        {
+          "team": "POR",
+          "player": "Sidy Cissoko",
+          "source_id": "PORR",
+          "source_kind": "team_roster",
+          "locator": "NBA POR 官网页球员或当场伤病PDF Sidy Cissoko"
+        },
+        {
+          "team": "POR",
+          "player": "Toumani Camara",
+          "source_id": "PORR",
+          "source_kind": "team_roster",
+          "locator": "NBA POR 官网页球员或当场伤病PDF Toumani Camara"
+        },
+        {
+          "team": "POR",
+          "player": "Donovan Clingan",
+          "source_id": "PORR",
+          "source_kind": "team_roster",
+          "locator": "NBA POR 官网页球员或当场伤病PDF Donovan Clingan"
+        },
+        {
+          "team": "POR",
+          "player": "Scoot Henderson",
+          "source_id": "PORR",
+          "source_kind": "team_roster",
+          "locator": "NBA POR 官网页球员或当场伤病PDF Scoot Henderson"
+        },
+        {
+          "team": "POR",
+          "player": "Ja Morant",
+          "source_id": "PORR",
+          "source_kind": "team_roster",
+          "locator": "NBA POR 官网页球员或当场伤病PDF Ja Morant"
+        },
+        {
+          "team": "POR",
+          "player": "Micah Potter",
+          "source_id": "PORR",
+          "source_kind": "team_roster",
+          "locator": "NBA POR 官网页球员或当场伤病PDF Micah Potter"
+        },
+        {
+          "team": "POR",
+          "player": "Jayson Kent",
+          "source_id": "PORR",
+          "source_kind": "team_roster",
+          "locator": "NBA POR 官网页球员或当场伤病PDF Jayson Kent"
+        },
+        {
+          "team": "POR",
+          "player": "Vít Krejčí",
+          "source_id": "PORR",
+          "source_kind": "team_roster",
+          "locator": "NBA POR 官网页球员或当场伤病PDF Vít Krejčí"
+        },
+        {
+          "team": "POR",
+          "player": "Damian Lillard",
+          "source_id": "PORR",
+          "source_kind": "team_roster",
+          "locator": "NBA POR 官网页球员或当场伤病PDF Damian Lillard"
+        },
+        {
+          "team": "POR",
+          "player": "Shaedon Sharpe",
+          "source_id": "PORR",
+          "source_kind": "team_roster",
+          "locator": "NBA POR 官网页球员或当场伤病PDF Shaedon Sharpe"
+        },
+        {
+          "team": "POR",
+          "player": "Robert Williams III",
+          "source_id": "PORR",
+          "source_kind": "team_roster",
+          "locator": "NBA POR 官网页球员或当场伤病PDF Robert Williams III"
+        },
+        {
+          "team": "POR",
+          "player": "Yang Hansen",
+          "source_id": "PORR",
+          "source_kind": "team_roster",
+          "locator": "NBA POR 官网页球员或当场伤病PDF Yang Hansen"
+        },
+        {
+          "team": "POR",
+          "player": "Chris Youngblood",
+          "source_id": "PORR",
+          "source_kind": "team_roster",
+          "locator": "NBA POR 官网页球员或当场伤病PDF Chris Youngblood"
+        },
+        {
+          "team": "NOP",
+          "player": "Jeremiah Fears",
+          "source_id": "NOPR",
+          "source_kind": "team_roster",
+          "locator": "NBA NOP 官网页球员或当场伤病PDF Jeremiah Fears"
+        },
+        {
+          "team": "NOP",
+          "player": "Herbert Jones",
+          "source_id": "NOPR",
+          "source_kind": "team_roster",
+          "locator": "NBA NOP 官网页球员或当场伤病PDF Herbert Jones"
+        },
+        {
+          "team": "NOP",
+          "player": "Trey Murphy III",
+          "source_id": "NOPR",
+          "source_kind": "team_roster",
+          "locator": "NBA NOP 官网页球员或当场伤病PDF Trey Murphy III"
+        },
+        {
+          "team": "NOP",
+          "player": "Saddiq Bey",
+          "source_id": "NOPR",
+          "source_kind": "team_roster",
+          "locator": "NBA NOP 官网页球员或当场伤病PDF Saddiq Bey"
+        },
+        {
+          "team": "NOP",
+          "player": "Yves Missi",
+          "source_id": "NOPR",
+          "source_kind": "team_roster",
+          "locator": "NBA NOP 官网页球员或当场伤病PDF Yves Missi"
+        },
+        {
+          "team": "NOP",
+          "player": "Jordan Poole",
+          "source_id": "NOPR",
+          "source_kind": "team_roster",
+          "locator": "NBA NOP 官网页球员或当场伤病PDF Jordan Poole"
+        },
+        {
+          "team": "NOP",
+          "player": "Derik Queen",
+          "source_id": "NOPR",
+          "source_kind": "team_roster",
+          "locator": "NBA NOP 官网页球员或当场伤病PDF Derik Queen"
+        },
+        {
+          "team": "NOP",
+          "player": "Trendon Watford",
+          "source_id": "NOPR",
+          "source_kind": "team_roster",
+          "locator": "NBA NOP 官网页球员或当场伤病PDF Trendon Watford"
+        },
+        {
+          "team": "NOP",
+          "player": "Bryce McGowens",
+          "source_id": "NOPR",
+          "source_kind": "team_roster",
+          "locator": "NBA NOP 官网页球员或当场伤病PDF Bryce McGowens"
+        },
+        {
+          "team": "NOP",
+          "player": "Malik Dia",
+          "source_id": "NOPR",
+          "source_kind": "team_roster",
+          "locator": "NBA NOP 官网页球员或当场伤病PDF Malik Dia"
+        },
+        {
+          "team": "NOP",
+          "player": "Bennedict Mathurin",
+          "source_id": "NOPR",
+          "source_kind": "team_roster",
+          "locator": "NBA NOP 官网页球员或当场伤病PDF Bennedict Mathurin"
+        },
+        {
+          "team": "NOP",
+          "player": "Dejounte Murray",
+          "source_id": "NOPR",
+          "source_kind": "team_roster",
+          "locator": "NBA NOP 官网页球员或当场伤病PDF Dejounte Murray"
+        },
+        {
+          "team": "NOP",
+          "player": "Jaron Pierre Jr.",
+          "source_id": "NOPR",
+          "source_kind": "team_roster",
+          "locator": "NBA NOP 官网页球员或当场伤病PDF Jaron Pierre Jr."
+        },
+        {
+          "team": "NOP",
+          "player": "Julian Reese",
+          "source_id": "NOPR",
+          "source_kind": "team_roster",
+          "locator": "NBA NOP 官网页球员或当场伤病PDF Julian Reese"
+        },
+        {
+          "team": "NOP",
+          "player": "Zion Williamson",
+          "source_id": "NOPR",
+          "source_kind": "team_roster",
+          "locator": "NBA NOP 官网页球员或当场伤病PDF Zion Williamson"
+        }
+      ],
+      "limitations": "已读取球队官方名单，结构化只登记所见名单行；正式首发与出场限制另核。"
+    },
+    "injury_status": [
+      {
+        "team": "POR",
+        "player": "Vít Krejčí",
+        "status": "out",
+        "functional_impact": "左踝，弱侧轮换"
+      },
+      {
+        "team": "POR",
+        "player": "Damian Lillard",
+        "status": "out",
+        "functional_impact": "右小腿，第一持球由Avdija、Holiday、Henderson分担"
+      },
+      {
+        "team": "POR",
+        "player": "Ja Morant",
+        "status": "available",
+        "functional_impact": "腿筋恢复；官方可上，首发与限时未知"
+      },
+      {
+        "team": "POR",
+        "player": "Shaedon Sharpe",
+        "status": "out",
+        "functional_impact": "右膝术后，减少后场单打深度"
+      },
+      {
+        "team": "POR",
+        "player": "Robert Williams III",
+        "status": "questionable",
+        "functional_impact": "生病，若缺，Potter顶Clingan下场"
+      },
+      {
+        "team": "POR",
+        "player": "Yang Hansen",
+        "status": "out",
+        "functional_impact": "左踝，五号位薄"
+      },
+      {
+        "team": "POR",
+        "player": "Chris Youngblood",
+        "status": "out",
+        "functional_impact": "右脚跟"
+      },
+      {
+        "team": "NOP",
+        "player": "Malik Dia",
+        "status": "out",
+        "functional_impact": "双向"
+      },
+      {
+        "team": "NOP",
+        "player": "Bennedict Mathurin",
+        "status": "out",
+        "functional_impact": "足底筋膜，缺侧翼自主终结"
+      },
+      {
+        "team": "NOP",
+        "player": "Dejounte Murray",
+        "status": "out",
+        "functional_impact": "左踝扭伤，Fears主控、Poole第二持球"
+      },
+      {
+        "team": "NOP",
+        "player": "Jaron Pierre Jr.",
+        "status": "out",
+        "functional_impact": "双向"
+      },
+      {
+        "team": "NOP",
+        "player": "Julian Reese",
+        "status": "out",
+        "functional_impact": "双向"
+      },
+      {
+        "team": "NOP",
+        "player": "Zion Williamson",
+        "status": "out",
+        "functional_impact": "左大腿挫伤，失去篮下造压迫，Murphy、Bey及Queen补衔接"
+      }
+    ],
+    "projected_lineups": {
+      "home": {
+        "starters": [
+          "Jrue Holiday",
+          "Deni Avdija",
+          "Sidy Cissoko",
+          "Toumani Camara",
+          "Donovan Clingan"
+        ],
+        "rotation": [
+          {
+            "player": "Jrue Holiday",
+            "minutes": 27,
+            "role": "先投传与领防"
+          },
+          {
+            "player": "Deni Avdija",
+            "minutes": 36,
+            "role": "推进、近筐与二次传"
+          },
+          {
+            "player": "Sidy Cissoko",
+            "minutes": 24,
+            "role": "弱侧切入和卡位"
+          },
+          {
+            "player": "Toumani Camara",
+            "minutes": 34,
+            "role": "领防与外线"
+          },
+          {
+            "player": "Donovan Clingan",
+            "minutes": 33,
+            "role": "篮板和护筐"
+          },
+          {
+            "player": "Scoot Henderson",
+            "minutes": 27,
+            "role": "替补发起"
+          },
+          {
+            "player": "Ja Morant",
+            "minutes": 22,
+            "role": "可用后的有条件替补推进，限时未知"
+          },
+          {
+            "player": "Micah Potter",
+            "minutes": 20,
+            "role": "中锋备用与外弹"
+          },
+          {
+            "player": "Jayson Kent",
+            "minutes": 17,
+            "role": "弱侧侧翼"
+          }
+        ]
+      },
+      "away": {
+        "starters": [
+          "Jeremiah Fears",
+          "Herbert Jones",
+          "Trey Murphy III",
+          "Saddiq Bey",
+          "Yves Missi"
+        ],
+        "rotation": [
+          {
+            "player": "Jeremiah Fears",
+            "minutes": 34,
+            "role": "首持球"
+          },
+          {
+            "player": "Herbert Jones",
+            "minutes": 34,
+            "role": "第一道持球防守、切入"
+          },
+          {
+            "player": "Trey Murphy III",
+            "minutes": 37,
+            "role": "主要投射与二次发起"
+          },
+          {
+            "player": "Saddiq Bey",
+            "minutes": 31,
+            "role": "填Zion先发、空间端和板"
+          },
+          {
+            "player": "Yves Missi",
+            "minutes": 28,
+            "role": "五号位顺下与护筐"
+          },
+          {
+            "player": "Jordan Poole",
+            "minutes": 28,
+            "role": "替补主发起"
+          },
+          {
+            "player": "Derik Queen",
+            "minutes": 21,
+            "role": "近筐技术与传球"
+          },
+          {
+            "player": "Trendon Watford",
+            "minutes": 18,
+            "role": "替补肘区"
+          },
+          {
+            "player": "Bryce McGowens",
+            "minutes": 9,
+            "role": "外线接应"
+          }
+        ]
+      }
+    },
+    "team_form": {
+      "home": {
+        "season": {
+          "off_rating": 114.31811153489332,
+          "def_rating": 107.25698381610144,
+          "net_rating": 7.0611277187918775,
+          "pace": 102.1157894736842,
+          "rebound_rate": 0.28205128205128205,
+          "turnover_rate": 0.15256159158849605,
+          "free_throw_rate": 0.3226197695573075,
+          "three_pct": null,
+          "paint_points": null
+        },
+        "last10": {
+          "off_rating": 112.89399411845974,
+          "def_rating": 104.30852428602444,
+          "net_rating": 8.585469832435313,
+          "pace": 101.334,
+          "rebound_rate": 0.2708803611738149,
+          "turnover_rate": 0.14210432826099828,
+          "free_throw_rate": 0.2800453514739229,
+          "three_pct": null,
+          "paint_points": null
+        },
+        "last5": {
+          "off_rating": 115.57007930498546,
+          "def_rating": 105.00936516159885,
+          "net_rating": 10.560714143386601,
+          "pace": 100.372,
+          "rebound_rate": 0.30454545454545456,
+          "turnover_rate": 0.13748854262144822,
+          "free_throw_rate": 0.2918552036199095,
+          "three_pct": null,
+          "paint_points": null
+        }
+      },
+      "away": {
+        "season": {
+          "off_rating": 108.99794523820903,
+          "def_rating": 116.21350408563102,
+          "net_rating": -7.215558847421991,
+          "pace": 102.49959183673468,
+          "rebound_rate": 0.26490066225165565,
+          "turnover_rate": 0.15052324747933293,
+          "free_throw_rate": 0.3426294820717131,
+          "three_pct": null,
+          "paint_points": null
+        },
+        "last10": {
+          "off_rating": 105.32910450683269,
+          "def_rating": 119.81675085163867,
+          "net_rating": -14.487646344805984,
+          "pace": 101.10284536082473,
+          "rebound_rate": 0.27348643006263046,
+          "turnover_rate": 0.14291867340146444,
+          "free_throw_rate": 0.3231292517006803,
+          "three_pct": null,
+          "paint_points": null
+        },
+        "last5": {
+          "off_rating": 106.23755028707575,
+          "def_rating": 115.02558293949929,
+          "net_rating": -8.788032652423546,
+          "pace": 100.32195918367346,
+          "rebound_rate": 0.3093220338983051,
+          "turnover_rate": 0.1542787954536578,
+          "free_throw_rate": 0.2847682119205298,
+          "three_pct": null,
+          "paint_points": null
+        }
+      }
+    },
+    "schedule_context": {
+      "home": "11月27日主场116–94胜勇士，0022600074。",
+      "away": "11月27日客场105–104胜快船，0022600073。"
+    },
+    "data_quality": "最新赛果日前置核对；部分数据包，战术PPP与历史伤病不齐。",
+    "projected_home_score": 119,
+    "projected_away_score": 109,
+    "projected_margin": 10,
+    "projected_total": 228,
+    "home_win_probability": 0.67,
+    "away_win_probability": 0.33,
+    "probability_method": "主客场效率交叉的中心比分；胜率是低信心未校准研究判断。",
+    "score_intervals": {
+      "home": [
+        105,
+        133
+      ],
+      "away": [
+        95,
+        123
+      ]
+    },
+    "player_projections": [
+      {
+        "team": "POR",
+        "player": "Deni Avdija",
+        "points": [
+          17,
+          34
+        ],
+        "rebounds": [
+          5,
+          14
+        ],
+        "assists": [
+          4,
+          11
+        ],
+        "minutes": [
+          31,
+          41
+        ]
+      },
+      {
+        "team": "POR",
+        "player": "Scoot Henderson",
+        "points": [
+          10,
+          23
+        ],
+        "rebounds": [
+          2,
+          8
+        ],
+        "assists": [
+          3,
+          10
+        ],
+        "minutes": [
+          22,
+          34
+        ]
+      },
+      {
+        "team": "POR",
+        "player": "Donovan Clingan",
+        "points": [
+          6,
+          18
+        ],
+        "rebounds": [
+          7,
+          17
+        ],
+        "assists": [
+          0,
+          6
+        ],
+        "minutes": [
+          25,
+          38
+        ]
+      },
+      {
+        "team": "NOP",
+        "player": "Trey Murphy III",
+        "points": [
+          16,
+          33
+        ],
+        "rebounds": [
+          3,
+          12
+        ],
+        "assists": [
+          1,
+          7
+        ],
+        "minutes": [
+          31,
+          42
+        ]
+      },
+      {
+        "team": "NOP",
+        "player": "Jeremiah Fears",
+        "points": [
+          10,
+          23
+        ],
+        "rebounds": [
+          1,
+          7
+        ],
+        "assists": [
+          3,
+          10
+        ],
+        "minutes": [
+          27,
+          38
+        ]
+      },
+      {
+        "team": "NOP",
+        "player": "Derik Queen",
+        "points": [
+          6,
+          18
+        ],
+        "rebounds": [
+          4,
+          13
+        ],
+        "assists": [
+          1,
+          6
+        ],
+        "minutes": [
+          15,
+          28
+        ]
+      }
+    ],
+    "quarter_projections": {
+      "Q1": "30–27，观察Avdija首拍及Fears高位",
+      "Q2": "30–27，Morant或Henderson首次换人",
+      "Q3": "30–27，复核NOP中路与POR末端封框",
+      "Q4": "29–28，比赛末段三分与二次得分"
+    },
+    "key_matchup_hypotheses": [
+      {
+        "id": "H1",
+        "claim": "POR第二波推进能维持Avdija休息时效率。",
+        "test": "由真实轮换拆Morant、Henderson的发起及助攻前动作。"
+      },
+      {
+        "id": "H2",
+        "claim": "NOP以Murphy和Queen的内外替代维持下限。",
+        "test": "分Queen换人窗口、Murphy接球条件、失误和罚球。"
+      }
+    ],
+    "pressure_test_scenarios": {
+      "availability": "Morant和Williams的实际轮换",
+      "rebounding": "Clingan下场护框与防守板",
+      "perimeter": "三分低于30%时备用冲筐",
+      "pace_turnovers": "速率变快且NOP活球失误",
+      "fatigue_rotation": "Avdija与Murphy分别离场",
+      "late_game": "末5分钟夹击与罚球"
+    },
+    "market_snapshot": null,
+    "primary_risk_factors": [
+      "Morant回归但实际使用未知",
+      "NOP缺三个自主发起/终结点",
+      "缺正式轮换声明和战术PPP"
+    ],
+    "confidence_level": "low",
+    "media_intelligence": {
+      "teams": [
+        {
+          "team": "POR",
+          "checks": [
+            {
+              "channel": "official_team",
+              "checked_at_utc": "2026-11-29T22:49:20.000Z",
+              "query_or_page": "https://www.nba.com/blazers",
+              "detail": "已读官方比赛册和Henderson/Williams赛后原始视频入口，采访未取得可读逐字。",
+              "status": "found"
+            },
+            {
+              "channel": "league_media",
+              "checked_at_utc": "2026-11-29T22:49:20.000Z",
+              "query_or_page": "https://statsdmz.nba.com/pdfs/20261127/20261127_GSWPOR_book.pdf",
+              "detail": "已读取官方赛事档案并核对比分、名单或具体回合。",
+              "status": "found"
+            },
+            {
+              "channel": "beat_reporting",
+              "checked_at_utc": "2026-11-29T22:49:20.000Z",
+              "query_or_page": "November 29 Portland Pelicans Sean Highkin Ja Morant shootaround",
+              "detail": "检索本场记者、双方球队和日期限定信息；无可以作为临场实质证据的原话。",
+              "status": "searched_no_relevant"
+            },
+            {
+              "channel": "player_media",
+              "checked_at_utc": "2026-11-29T22:49:20.000Z",
+              "query_or_page": "Scoot Henderson and Robert Williams Nov 27 Portland game postgame 116 94 official",
+              "detail": "检索球员发言，未核实相关直接原话。",
+              "status": "searched_no_relevant"
+            }
+          ],
+          "phase_checks": [
+            {
+              "phase": "previous_game_postgame",
+              "checked_at_utc": "2026-11-29T22:49:20.000Z",
+              "query_or_page": "https://www.nba.com/game/gsw-vs-por-0022600074",
+              "detail": "已读官方比赛册和Henderson/Williams赛后原始视频入口，采访未取得可读逐字。",
+              "status": "searched_no_relevant",
+              "source_ids": []
+            },
+            {
+              "phase": "practice_shootaround",
+              "checked_at_utc": "2026-11-29T22:49:20.000Z",
+              "query_or_page": "November 29 Portland Pelicans Sean Highkin Ja Morant shootaround",
+              "detail": "未取得可归属的训练/投篮热身原话。",
+              "status": "searched_no_relevant",
+              "source_ids": []
+            },
+            {
+              "phase": "current_pregame",
+              "checked_at_utc": "2026-11-29T22:49:20.000Z",
+              "query_or_page": "https://www.nba.com/game/nop-vs-por-0022600309",
+              "detail": "已检查赛程和当日来源，未取得当场可独立归属的发言。",
+              "status": "searched_no_relevant",
+              "source_ids": []
+            },
+            {
+              "phase": "latest_team_news",
+              "checked_at_utc": "2026-11-29T22:49:20.000Z",
+              "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_05_00PM.pdf",
+              "detail": "使用本次可验证的最新版联盟PDF，正式首发与实际轮换仍需临场。",
+              "status": "found",
+              "source_ids": [
+                "INJ"
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "POR_INJ",
+              "source_ids": [
+                "INJ"
+              ],
+              "speaker": "NBA",
+              "role": "team",
+              "observed_at_utc": "2026-11-29T22:00:00Z",
+              "evidence_type": "official_action",
+              "event_time_status": "confirmed",
+              "topic": "availability",
+              "statement_summary": "Vít Krejčí out，Damian Lillard out，Ja Morant available，Shaedon Sharpe out，Robert Williams III questionable，Yang Hansen out，Chris Youngblood out",
+              "interpretation": "名单状态不确认首发或时间限制。",
+              "test_indicator": "正式首发和轮换。",
+              "application": "verified_fact"
+            }
+          ],
+          "summary": "已读官方比赛册和Henderson/Williams赛后原始视频入口，采访未取得可读逐字。"
+        },
+        {
+          "team": "NOP",
+          "checks": [
+            {
+              "channel": "official_team",
+              "checked_at_utc": "2026-11-29T22:49:20.000Z",
+              "query_or_page": "https://www.nba.com/pelicans",
+              "detail": "已读日期比赛及球队赛前展望、官方赛后技术统计，未核实赛前和赛后直接采访原话。",
+              "status": "found"
+            },
+            {
+              "channel": "league_media",
+              "checked_at_utc": "2026-11-29T22:49:20.000Z",
+              "query_or_page": "https://statsdmz.nba.com/pdfs/20261127/20261127_NOPLAC_book.pdf",
+              "detail": "已读取官方赛事档案并核对比分、名单或具体回合。",
+              "status": "found"
+            },
+            {
+              "channel": "beat_reporting",
+              "checked_at_utc": "2026-11-29T22:49:20.000Z",
+              "query_or_page": "Nov 29 New Orleans Portland Pelicans Christian Clark Zion Murphy shootaround",
+              "detail": "检索本场记者、双方球队和日期限定信息；无可以作为临场实质证据的原话。",
+              "status": "searched_no_relevant"
+            },
+            {
+              "channel": "player_media",
+              "checked_at_utc": "2026-11-29T22:49:20.000Z",
+              "query_or_page": "Nov 27 2026 Trey Murphy Zion Pelicans Clippers postgame official",
+              "detail": "检索球员发言，未核实相关直接原话。",
+              "status": "searched_no_relevant"
+            }
+          ],
+          "phase_checks": [
+            {
+              "phase": "previous_game_postgame",
+              "checked_at_utc": "2026-11-29T22:49:20.000Z",
+              "query_or_page": "https://www.nba.com/game/nop-vs-lac-0022600073",
+              "detail": "已读日期比赛及球队赛前展望、官方赛后技术统计，未核实赛前和赛后直接采访原话。",
+              "status": "searched_no_relevant",
+              "source_ids": []
+            },
+            {
+              "phase": "practice_shootaround",
+              "checked_at_utc": "2026-11-29T22:49:20.000Z",
+              "query_or_page": "Nov 29 New Orleans Portland Pelicans Christian Clark Zion Murphy shootaround",
+              "detail": "未取得可归属的训练/投篮热身原话。",
+              "status": "searched_no_relevant",
+              "source_ids": []
+            },
+            {
+              "phase": "current_pregame",
+              "checked_at_utc": "2026-11-29T22:49:20.000Z",
+              "query_or_page": "https://www.nba.com/game/nop-vs-por-0022600309",
+              "detail": "已检查赛程和当日来源，未取得当场可独立归属的发言。",
+              "status": "searched_no_relevant",
+              "source_ids": []
+            },
+            {
+              "phase": "latest_team_news",
+              "checked_at_utc": "2026-11-29T22:49:20.000Z",
+              "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_05_00PM.pdf",
+              "detail": "使用本次可验证的最新版联盟PDF，正式首发与实际轮换仍需临场。",
+              "status": "found",
+              "source_ids": [
+                "INJ"
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "NOP_INJ",
+              "source_ids": [
+                "INJ"
+              ],
+              "speaker": "NBA",
+              "role": "team",
+              "observed_at_utc": "2026-11-29T22:00:00Z",
+              "evidence_type": "official_action",
+              "event_time_status": "confirmed",
+              "topic": "availability",
+              "statement_summary": "Malik Dia out，Bennedict Mathurin out，Dejounte Murray out，Jaron Pierre Jr. out，Julian Reese out，Zion Williamson out",
+              "interpretation": "名单状态不确认首发或时间限制。",
+              "test_indicator": "正式首发和轮换。",
+              "application": "verified_fact"
+            }
+          ],
+          "summary": "已读日期比赛及球队赛前展望、官方赛后技术统计，未核实赛前和赛后直接采访原话。"
+        }
+      ],
+      "impact_summary": "核查名单、教练球员发言与球队消息，未证实的轮换和媒体线索仅影响条件解释。"
+    },
+    "data_utilization": {
+      "packet_sha256": "4af3cd03d82faa940c1804c7060ecfcb030b6100cd82c7084fd55c64407270af",
+      "source_freshness": "within_age_limit",
+      "modules": [
+        {
+          "module": "four_factors",
+          "values": {
+            "/away/windows/season/efg_pct": 0.5113830392714855,
+            "/away/windows/season/fta_rate": 0.3426294820717131,
+            "/away/windows/season/opp_efg_pct": 0.5610034207525656,
+            "/away/windows/season/opp_fta_rate": 0.33238312428734323,
+            "/away/windows/season/opp_orb_pct": 0.27177700348432055,
+            "/away/windows/season/opp_tov_per_est_possession": 0.14908969274143452,
+            "/away/windows/season/orb_pct": 0.26490066225165565,
+            "/away/windows/season/tov_per_est_possession": 0.15052324747933293,
+            "/home/windows/season/efg_pct": 0.5466949666464523,
+            "/home/windows/season/fta_rate": 0.3226197695573075,
+            "/home/windows/season/opp_efg_pct": 0.507845503922752,
+            "/home/windows/season/opp_fta_rate": 0.3035606517803259,
+            "/home/windows/season/opp_orb_pct": 0.2540792540792541,
+            "/home/windows/season/opp_tov_per_est_possession": 0.1401917328110504,
+            "/home/windows/season/orb_pct": 0.28205128205128205,
+            "/home/windows/season/tov_per_est_possession": 0.15256159158849605
+          },
+          "status": "used",
+          "interpretation": "POR主场ORB 26.6%对NOP客场限制29.7%，反向27.3%对28.0%。",
+          "limitations": "派生聚合口径受对手、阵容及样本约束，只支持条件检验。"
+        },
+        {
+          "module": "injury_history",
+          "values": {},
+          "status": "unavailable",
+          "interpretation": "历史伤病比较缺失；官方本场名单单独核验。",
+          "limitations": "派生聚合口径受对手、阵容及样本约束，只支持条件检验。"
+        },
+        {
+          "module": "lineups_pairs",
+          "values": {
+            "/away/player_pair_evidence/pairs/0/cells/a_only/poss": 265,
+            "/away/player_pair_evidence/pairs/0/cells/b_only/poss": 317,
+            "/away/player_pair_evidence/pairs/0/cells/both/poss": 976,
+            "/away/player_pair_evidence/pairs/0/cells/neither/poss": 493,
+            "/away/player_pair_evidence/pairs/0/player_ids/0": "1629627",
+            "/away/player_pair_evidence/pairs/0/player_ids/1": "1642847",
+            "/away/player_pair_evidence/pairs/0/raw_interaction_contrast": -25.26823819365255,
+            "/away/top_five_player_lineups_by_reported_poss/0/group_name": "Zion Williamson - Saddiq Bey - Herbert Jones - Yves Missi - Jeremiah Fears",
+            "/away/top_five_player_lineups_by_reported_poss/0/net_rating": 5.669890073559799,
+            "/away/top_five_player_lineups_by_reported_poss/0/poss": 109,
+            "/home/player_pair_evidence/pairs/0/cells/a_only/poss": 314,
+            "/home/player_pair_evidence/pairs/0/cells/b_only/poss": 261,
+            "/home/player_pair_evidence/pairs/0/cells/both/poss": 862,
+            "/home/player_pair_evidence/pairs/0/cells/neither/poss": 452,
+            "/home/player_pair_evidence/pairs/0/player_ids/0": "1641739",
+            "/home/player_pair_evidence/pairs/0/player_ids/1": "203081",
+            "/home/player_pair_evidence/pairs/0/raw_interaction_contrast": -18.49869503409964,
+            "/home/top_five_player_lineups_by_reported_poss/0/group_name": "Deni Avdija - Sidy Cissoko - Toumani Camara - Donovan Clingan - Damian Lillard",
+            "/home/top_five_player_lineups_by_reported_poss/0/net_rating": -3.9808294209702666,
+            "/home/top_five_player_lineups_by_reported_poss/0/poss": 142
+          },
+          "status": "used",
+          "interpretation": "Deni Avdija - Sidy Cissoko - Toumani Camara - Donovan Clingan - Damian Lillard、142个报告回合、净效-3.98；Zion Williamson - Saddiq Bey - Herbert Jones - Yves Missi - Jeremiah Fears、109个报告回合、净效5.67。POR最常用两组皆含Lillard，NOP首组含Zion，皆不可直接复用净效。",
+          "limitations": "派生聚合口径受对手、阵容及样本约束，只支持条件检验。"
+        },
+        {
+          "module": "players",
+          "values": {
+            "/away/player_season_advanced/5/ts_pct": 0.604,
+            "/away/player_season_advanced/5/usg_pct": 0.18,
+            "/away/players_from_logs/0/last5/games": 5,
+            "/away/players_from_logs/0/last5/min": 32.342,
+            "/away/players_from_logs/0/last5/pts": 17.4,
+            "/away/players_from_logs/0/player_name": "Trey Murphy III",
+            "/home/player_season_advanced/2/ts_pct": 0.622,
+            "/home/player_season_advanced/2/usg_pct": 0.291,
+            "/home/players_from_logs/0/last5/games": 5,
+            "/home/players_from_logs/0/last5/min": 33.65566666666667,
+            "/home/players_from_logs/0/last5/pts": 27.4,
+            "/home/players_from_logs/0/player_name": "Deni Avdija"
+          },
+          "status": "used",
+          "interpretation": "Avdija26分、Camara20分、Henderson18分7助；NOP Zion/Murphy各25，Queen11分8板。",
+          "limitations": "派生聚合口径受对手、阵容及样本约束，只支持条件检验。"
+        },
+        {
+          "module": "playtypes",
+          "values": {},
+          "status": "unavailable",
+          "interpretation": "未取得双方同口径战术PPP；使用实际游戏册、比分和当场阵容条件。",
+          "limitations": "派生聚合口径受对手、阵容及样本约束，只支持条件检验。"
+        },
+        {
+          "module": "recent_form",
+          "values": {
+            "/away/windows/last10/games": 10,
+            "/away/windows/last10/net_rating_est": -14.487646344805984,
+            "/away/windows/last15/games": 15,
+            "/away/windows/last15/net_rating_est": -9.027365814655283,
+            "/away/windows/last5/games": 5,
+            "/away/windows/last5/net_rating_est": -8.788032652423546,
+            "/home/windows/last10/games": 10,
+            "/home/windows/last10/net_rating_est": 8.585469832435313,
+            "/home/windows/last15/games": 15,
+            "/home/windows/last15/net_rating_est": 6.684141546526868,
+            "/home/windows/last5/games": 5,
+            "/home/windows/last5/net_rating_est": 10.560714143386601
+          },
+          "status": "used",
+          "interpretation": "POR home(7场)进/防 112.20/104.52，近10/5净效 8.59/10.56；NOP away(8场)进/防 110.61/122.82，近10/5净效 -14.49/-8.79",
+          "limitations": "派生聚合口径受对手、阵容及样本约束，只支持条件检验。"
+        },
+        {
+          "module": "shot_zones",
+          "values": {
+            "/away/shot_zone_profile/data/defense/coverage_ratio": 1,
+            "/away/shot_zone_profile/data/defense/zones/noncorner_three/fg_pct": 0.34519572953736655,
+            "/away/shot_zone_profile/data/defense/zones/noncorner_three/fga": 562,
+            "/away/shot_zone_profile/data/defense/zones/noncorner_three/frequency": 0.3204104903078677,
+            "/away/shot_zone_profile/data/offense/coverage_ratio": 1,
+            "/away/shot_zone_profile/data/offense/zones/two_0_to_lt4ft/fg_pct": 0.6196513470681458,
+            "/away/shot_zone_profile/data/offense/zones/two_0_to_lt4ft/fga": 631,
+            "/away/shot_zone_profile/data/offense/zones/two_0_to_lt4ft/frequency": 0.3591348890153671,
+            "/home/shot_zone_profile/data/defense/coverage_ratio": 1,
+            "/home/shot_zone_profile/data/defense/zones/noncorner_three/fg_pct": 0.3346303501945525,
+            "/home/shot_zone_profile/data/defense/zones/noncorner_three/fga": 514,
+            "/home/shot_zone_profile/data/defense/zones/noncorner_three/frequency": 0.3101991550995776,
+            "/home/shot_zone_profile/data/offense/coverage_ratio": 1,
+            "/home/shot_zone_profile/data/offense/zones/noncorner_three/fg_pct": 0.34991974317817015,
+            "/home/shot_zone_profile/data/offense/zones/noncorner_three/fga": 623,
+            "/home/shot_zone_profile/data/offense/zones/noncorner_three/frequency": 0.37780473013947846
+          },
+          "status": "used",
+          "interpretation": "按实际PACKET读取，替代进攻看禁区与三分构成；无逐动作精确率。",
+          "limitations": "派生聚合口径受对手、阵容及样本约束，只支持条件检验。"
+        },
+        {
+          "module": "strength",
+          "values": {
+            "/away/derived_season_advanced/def_rating": 117.94374393792434,
+            "/away/derived_season_advanced/gp": 20,
+            "/away/derived_season_advanced/net_rating": -7.054098823680292,
+            "/away/derived_season_advanced/off_rating": 110.88964511424405,
+            "/away/derived_season_advanced/pace": 100.87346938775511,
+            "/home/derived_season_advanced/def_rating": 109.69952556668424,
+            "/home/derived_season_advanced/gp": 19,
+            "/home/derived_season_advanced/net_rating": 7.160326909606582,
+            "/home/derived_season_advanced/off_rating": 116.85985247629083,
+            "/home/derived_season_advanced/pace": 99.86842105263158
+          },
+          "status": "used",
+          "interpretation": "POR home(7场)进/防 112.20/104.52，近10/5净效 8.59/10.56；NOP away(8场)进/防 110.61/122.82，近10/5净效 -14.49/-8.79",
+          "limitations": "派生聚合口径受对手、阵容及样本约束，只支持条件检验。"
+        },
+        {
+          "module": "venue_rest",
+          "values": {
+            "/away/schedule_features/current_streak": 1,
+            "/away/schedule_features/last_game_date": "2026-11-27",
+            "/away/windows/away/games": 8,
+            "/away/windows/away/net_rating_est": -12.209274213045791,
+            "/away/windows/away/wins": 2,
+            "/fixture_context/NOP/log_based/b2b_date_proxy": false,
+            "/fixture_context/NOP/log_based/date_gap_to_fixture": 2,
+            "/fixture_context/POR/log_based/b2b_date_proxy": false,
+            "/fixture_context/POR/log_based/date_gap_to_fixture": 2,
+            "/home/schedule_features/current_streak": 3,
+            "/home/schedule_features/last_game_date": "2026-11-27",
+            "/home/windows/home/games": 7,
+            "/home/windows/home/net_rating_est": 7.68521364893944,
+            "/home/windows/home/wins": 5
+          },
+          "status": "used",
+          "interpretation": "两队比赛内容均覆盖11月27日最近完赛；各有一天间隔，NOP从快船客场去波特兰。",
+          "limitations": "派生聚合口径受对手、阵容及样本约束，只支持条件检验。"
+        }
+      ],
+      "current_injury_check": {
+        "status": "verified",
+        "source_ids": [
+          "INJ"
+        ],
+        "detail": "联盟17:00美东PDF第4—5页确认Morant可打，Lillard、Sharpe、Zion、Murray、Mathurin缺阵，Robert Williams III存疑。球队预览中的Morant早期存疑已更新。"
+      },
+      "synthesis": "PACKET SHA-256 4af3cd03d82faa940c1804c7060ecfcb030b6100cd82c7084fd55c64407270af，coverage_status partial。数据内容最近日期主队2026-11-27、客队2026-11-27，实际球队赛程交叉核对。POR 派生赛季19场进攻116.86 / 防守109.70 / 节奏99.87；last15 15场净效率+6.68, last10 10场净效率+8.59, last5 5场净效率+10.56, home 7场净效率+7.69. NOP 派生赛季20场进攻110.89 / 防守117.94 / 节奏100.87；last15 15场净效率-9.03, last10 10场净效率-14.49, last5 5场净效率-8.79, away 8场净效率-12.21。赛季派生与估算窗口回合口径区分。POR home(7场)进/防 112.20/104.52，近10/5净效 8.59/10.56；NOP away(8场)进/防 110.61/122.82，近10/5净效 -14.49/-8.79。POR主场进攻与NOP客场防守交叉支持更强一侧，NOP近10场明显负值。Morant回归后多人持球分工和Lillard仍缺阵，使阵容有分化。",
+      "adversarial_check": "新奥尔良近期输得多，但已在紧局由Murphy与替补成功结束，球队三分和先发变化会放大波动。Morant体能与Clingan身后替补是独立不确定项。"
+    },
+    "evidence_trace": {
+      "items": [
+        {
+          "id": "EV_FOUR_FACTORS",
+          "finding": "POR主场ORB 26.6%对NOP客场限制29.7%，反向27.3%对28.0%。",
+          "interpretation": "POR主场ORB 26.6%对NOP客场限制29.7%，反向27.3%对28.0%。",
+          "limitation": "派生聚合口径受对手、阵容及样本约束，只支持条件检验。",
+          "impact": "changes_hypothesis",
+          "target": "tactics",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ],
+          "modules": [
+            "four_factors"
+          ],
+          "anchor_paths": [
+            "/away/windows/season/efg_pct",
+            "/away/windows/season/fta_rate",
+            "/away/windows/season/opp_efg_pct",
+            "/away/windows/season/opp_fta_rate",
+            "/away/windows/season/opp_orb_pct",
+            "/away/windows/season/opp_tov_per_est_possession",
+            "/away/windows/season/orb_pct",
+            "/away/windows/season/tov_per_est_possession",
+            "/home/windows/season/efg_pct",
+            "/home/windows/season/fta_rate",
+            "/home/windows/season/opp_efg_pct",
+            "/home/windows/season/opp_fta_rate",
+            "/home/windows/season/opp_orb_pct",
+            "/home/windows/season/opp_tov_per_est_possession",
+            "/home/windows/season/orb_pct",
+            "/home/windows/season/tov_per_est_possession"
+          ],
+          "media_item_ids": [],
+          "verification": "按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。"
+        },
+        {
+          "id": "EV_INJURY_HISTORY",
+          "finding": "历史伤病比较缺失；官方本场名单单独核验。",
+          "interpretation": "历史伤病比较缺失；官方本场名单单独核验。",
+          "limitation": "派生聚合口径受对手、阵容及样本约束，只支持条件检验。",
+          "impact": "uncertain",
+          "target": "data_quality",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ],
+          "modules": [
+            "injury_history"
+          ],
+          "anchor_paths": [],
+          "media_item_ids": [],
+          "verification": "按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。"
+        },
+        {
+          "id": "EV_LINEUPS_PAIRS",
+          "finding": "Deni Avdija - Sidy Cissoko - Toumani Camara - Donovan Clingan - Damian Lillard、142个报告回合、净效-3.98；Zion Williamson - Saddiq Bey - Herbert Jones - Yves Missi - Jeremiah Fears、109个报告回合、净效5.67。POR最常用两组皆含Lillard，NOP首组含Zion，皆不可直接复用净效。",
+          "interpretation": "Deni Avdija - Sidy Cissoko - Toumani Camara - Donovan Clingan - Damian Lillard、142个报告回合、净效-3.98；Zion Williamson - Saddiq Bey - Herbert Jones - Yves Missi - Jeremiah Fears、109个报告回合、净效5.67。POR最常用两组皆含Lillard，NOP首组含Zion，皆不可直接复用净效。",
+          "limitation": "派生聚合口径受对手、阵容及样本约束，只支持条件检验。",
+          "impact": "changes_hypothesis",
+          "target": "tactics",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ],
+          "modules": [
+            "lineups_pairs"
+          ],
+          "anchor_paths": [
+            "/away/player_pair_evidence/pairs/0/cells/a_only/poss",
+            "/away/player_pair_evidence/pairs/0/cells/b_only/poss",
+            "/away/player_pair_evidence/pairs/0/cells/both/poss",
+            "/away/player_pair_evidence/pairs/0/cells/neither/poss",
+            "/away/player_pair_evidence/pairs/0/player_ids/0",
+            "/away/player_pair_evidence/pairs/0/player_ids/1",
+            "/away/player_pair_evidence/pairs/0/raw_interaction_contrast",
+            "/away/top_five_player_lineups_by_reported_poss/0/group_name",
+            "/away/top_five_player_lineups_by_reported_poss/0/net_rating",
+            "/away/top_five_player_lineups_by_reported_poss/0/poss",
+            "/home/player_pair_evidence/pairs/0/cells/a_only/poss",
+            "/home/player_pair_evidence/pairs/0/cells/b_only/poss",
+            "/home/player_pair_evidence/pairs/0/cells/both/poss",
+            "/home/player_pair_evidence/pairs/0/cells/neither/poss",
+            "/home/player_pair_evidence/pairs/0/player_ids/0",
+            "/home/player_pair_evidence/pairs/0/player_ids/1",
+            "/home/player_pair_evidence/pairs/0/raw_interaction_contrast",
+            "/home/top_five_player_lineups_by_reported_poss/0/group_name",
+            "/home/top_five_player_lineups_by_reported_poss/0/net_rating",
+            "/home/top_five_player_lineups_by_reported_poss/0/poss"
+          ],
+          "media_item_ids": [],
+          "verification": "按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。"
+        },
+        {
+          "id": "EV_PLAYERS",
+          "finding": "Avdija26分、Camara20分、Henderson18分7助；NOP Zion/Murphy各25，Queen11分8板。",
+          "interpretation": "Avdija26分、Camara20分、Henderson18分7助；NOP Zion/Murphy各25，Queen11分8板。",
+          "limitation": "派生聚合口径受对手、阵容及样本约束，只支持条件检验。",
+          "impact": "changes_rotation",
+          "target": "rotation",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ],
+          "modules": [
+            "players"
+          ],
+          "anchor_paths": [
+            "/away/player_season_advanced/5/ts_pct",
+            "/away/player_season_advanced/5/usg_pct",
+            "/away/players_from_logs/0/last5/games",
+            "/away/players_from_logs/0/last5/min",
+            "/away/players_from_logs/0/last5/pts",
+            "/away/players_from_logs/0/player_name",
+            "/home/player_season_advanced/2/ts_pct",
+            "/home/player_season_advanced/2/usg_pct",
+            "/home/players_from_logs/0/last5/games",
+            "/home/players_from_logs/0/last5/min",
+            "/home/players_from_logs/0/last5/pts",
+            "/home/players_from_logs/0/player_name"
+          ],
+          "media_item_ids": [],
+          "verification": "按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。"
+        },
+        {
+          "id": "EV_PLAYTYPES",
+          "finding": "未取得双方同口径战术PPP；使用实际游戏册、比分和当场阵容条件。",
+          "interpretation": "未取得双方同口径战术PPP；使用实际游戏册、比分和当场阵容条件。",
+          "limitation": "派生聚合口径受对手、阵容及样本约束，只支持条件检验。",
+          "impact": "uncertain",
+          "target": "data_quality",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ],
+          "modules": [
+            "playtypes"
+          ],
+          "anchor_paths": [],
+          "media_item_ids": [],
+          "verification": "按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。"
+        },
+        {
+          "id": "EV_RECENT_FORM",
+          "finding": "POR home(7场)进/防 112.20/104.52，近10/5净效 8.59/10.56；NOP away(8场)进/防 110.61/122.82，近10/5净效 -14.49/-8.79",
+          "interpretation": "POR home(7场)进/防 112.20/104.52，近10/5净效 8.59/10.56；NOP away(8场)进/防 110.61/122.82，近10/5净效 -14.49/-8.79",
+          "limitation": "派生聚合口径受对手、阵容及样本约束，只支持条件检验。",
+          "impact": "changes_hypothesis",
+          "target": "context",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ],
+          "modules": [
+            "recent_form"
+          ],
+          "anchor_paths": [
+            "/away/windows/last10/games",
+            "/away/windows/last10/net_rating_est",
+            "/away/windows/last15/games",
+            "/away/windows/last15/net_rating_est",
+            "/away/windows/last5/games",
+            "/away/windows/last5/net_rating_est",
+            "/home/windows/last10/games",
+            "/home/windows/last10/net_rating_est",
+            "/home/windows/last15/games",
+            "/home/windows/last15/net_rating_est",
+            "/home/windows/last5/games",
+            "/home/windows/last5/net_rating_est"
+          ],
+          "media_item_ids": [],
+          "verification": "按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。"
+        },
+        {
+          "id": "EV_SHOT_ZONES",
+          "finding": "按实际PACKET读取，替代进攻看禁区与三分构成；无逐动作精确率。",
+          "interpretation": "按实际PACKET读取，替代进攻看禁区与三分构成；无逐动作精确率。",
+          "limitation": "派生聚合口径受对手、阵容及样本约束，只支持条件检验。",
+          "impact": "uncertain",
+          "target": "tactics",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ],
+          "modules": [
+            "shot_zones"
+          ],
+          "anchor_paths": [
+            "/away/shot_zone_profile/data/defense/coverage_ratio",
+            "/away/shot_zone_profile/data/defense/zones/noncorner_three/fg_pct",
+            "/away/shot_zone_profile/data/defense/zones/noncorner_three/fga",
+            "/away/shot_zone_profile/data/defense/zones/noncorner_three/frequency",
+            "/away/shot_zone_profile/data/offense/coverage_ratio",
+            "/away/shot_zone_profile/data/offense/zones/two_0_to_lt4ft/fg_pct",
+            "/away/shot_zone_profile/data/offense/zones/two_0_to_lt4ft/fga",
+            "/away/shot_zone_profile/data/offense/zones/two_0_to_lt4ft/frequency",
+            "/home/shot_zone_profile/data/defense/coverage_ratio",
+            "/home/shot_zone_profile/data/defense/zones/noncorner_three/fg_pct",
+            "/home/shot_zone_profile/data/defense/zones/noncorner_three/fga",
+            "/home/shot_zone_profile/data/defense/zones/noncorner_three/frequency",
+            "/home/shot_zone_profile/data/offense/coverage_ratio",
+            "/home/shot_zone_profile/data/offense/zones/noncorner_three/fg_pct",
+            "/home/shot_zone_profile/data/offense/zones/noncorner_three/fga",
+            "/home/shot_zone_profile/data/offense/zones/noncorner_three/frequency"
+          ],
+          "media_item_ids": [],
+          "verification": "按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。"
+        },
+        {
+          "id": "EV_STRENGTH",
+          "finding": "POR home(7场)进/防 112.20/104.52，近10/5净效 8.59/10.56；NOP away(8场)进/防 110.61/122.82，近10/5净效 -14.49/-8.79",
+          "interpretation": "POR home(7场)进/防 112.20/104.52，近10/5净效 8.59/10.56；NOP away(8场)进/防 110.61/122.82，近10/5净效 -14.49/-8.79",
+          "limitation": "派生聚合口径受对手、阵容及样本约束，只支持条件检验。",
+          "impact": "changes_hypothesis",
+          "target": "context",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ],
+          "modules": [
+            "strength"
+          ],
+          "anchor_paths": [
+            "/away/derived_season_advanced/def_rating",
+            "/away/derived_season_advanced/gp",
+            "/away/derived_season_advanced/net_rating",
+            "/away/derived_season_advanced/off_rating",
+            "/away/derived_season_advanced/pace",
+            "/home/derived_season_advanced/def_rating",
+            "/home/derived_season_advanced/gp",
+            "/home/derived_season_advanced/net_rating",
+            "/home/derived_season_advanced/off_rating",
+            "/home/derived_season_advanced/pace"
+          ],
+          "media_item_ids": [],
+          "verification": "按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。"
+        },
+        {
+          "id": "EV_VENUE_REST",
+          "finding": "两队比赛内容均覆盖11月27日最近完赛；各有一天间隔，NOP从快船客场去波特兰。",
+          "interpretation": "两队比赛内容均覆盖11月27日最近完赛；各有一天间隔，NOP从快船客场去波特兰。",
+          "limitation": "派生聚合口径受对手、阵容及样本约束，只支持条件检验。",
+          "impact": "no_change",
+          "target": "context",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ],
+          "modules": [
+            "venue_rest"
+          ],
+          "anchor_paths": [
+            "/away/schedule_features/current_streak",
+            "/away/schedule_features/last_game_date",
+            "/away/windows/away/games",
+            "/away/windows/away/net_rating_est",
+            "/away/windows/away/wins",
+            "/fixture_context/NOP/log_based/b2b_date_proxy",
+            "/fixture_context/NOP/log_based/date_gap_to_fixture",
+            "/fixture_context/POR/log_based/b2b_date_proxy",
+            "/fixture_context/POR/log_based/date_gap_to_fixture",
+            "/home/schedule_features/current_streak",
+            "/home/schedule_features/last_game_date",
+            "/home/windows/home/games",
+            "/home/windows/home/net_rating_est",
+            "/home/windows/home/wins"
+          ],
+          "media_item_ids": [],
+          "verification": "按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。"
+        },
+        {
+          "id": "EV_POR_INJ",
+          "finding": "Vít Krejčí out，Damian Lillard out，Ja Morant available，Shaedon Sharpe out，Robert Williams III questionable，Yang Hansen out，Chris Youngblood out",
+          "interpretation": "Vít Krejčí out，Damian Lillard out，Ja Morant available，Shaedon Sharpe out，Robert Williams III questionable，Yang Hansen out，Chris Youngblood out",
+          "limitation": "名单状态不确认首发或时间限制。",
+          "impact": "changes_rotation",
+          "target": "rotation",
+          "source_ids": [
+            "INJ"
+          ],
+          "modules": [],
+          "anchor_paths": [],
+          "media_item_ids": [
+            "POR_INJ"
+          ],
+          "verification": "按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。"
+        },
+        {
+          "id": "EV_NOP_INJ",
+          "finding": "Malik Dia out，Bennedict Mathurin out，Dejounte Murray out，Jaron Pierre Jr. out，Julian Reese out，Zion Williamson out",
+          "interpretation": "Malik Dia out，Bennedict Mathurin out，Dejounte Murray out，Jaron Pierre Jr. out，Julian Reese out，Zion Williamson out",
+          "limitation": "名单状态不确认首发或时间限制。",
+          "impact": "changes_rotation",
+          "target": "rotation",
+          "source_ids": [
+            "INJ"
+          ],
+          "modules": [],
+          "anchor_paths": [],
+          "media_item_ids": [
+            "NOP_INJ"
+          ],
+          "verification": "按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。"
+        },
+        {
+          "id": "EV_MATCH",
+          "finding": "主客场交叉估算回合101.51，主/客PPP 1.1751/1.0756。人工分差修正前后相同（0分），伤病与近况可能已进入窗口，未重复计入。Zion缺阵可能降低NO对罚球线及限制区施压，Morant有效推进可能让POR保持替补节奏；不能识别效果幅度，保留0人工分差增量。",
+          "interpretation": "主客场交叉估算回合101.51，主/客PPP 1.1751/1.0756。人工分差修正前后相同（0分），伤病与近况可能已进入窗口，未重复计入。Zion缺阵可能降低NO对罚球线及限制区施压，Morant有效推进可能让POR保持替补节奏；不能识别效果幅度，保留0人工分差增量。",
+          "limitation": "估计幅度未预注册，也无独立经验因果效应校准。",
+          "impact": "supports_away",
+          "target": "margin",
+          "source_ids": [
+            "PACKET",
+            "INJ",
+            "QUANT",
+            "QREC"
+          ],
+          "modules": [],
+          "anchor_paths": [],
+          "media_item_ids": [],
+          "verification": "按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。"
+        },
+        {
+          "id": "EV_CONTEXT",
+          "finding": "POR正式条目 por-20261126-perimeter-upset-observation 与复盘0022600063-initial 所记POR三分38%、SAS27.78%，用于复核不同出手质量而非固定抄值。NOP档案无有回执的同类知识条目；最新赛例另用官方比赛册。",
+          "interpretation": "POR正式条目 por-20261126-perimeter-upset-observation 与复盘0022600063-initial 所记POR三分38%、SAS27.78%，用于复核不同出手质量而非固定抄值。NOP档案无有回执的同类知识条目；最新赛例另用官方比赛册。",
+          "limitation": "既有观察为单场或不同对手，不能证明确定效应。",
+          "impact": "uncertain",
+          "target": "context",
+          "source_ids": [
+            "CTX",
+            "KNOW",
+            "CASE1"
+          ],
+          "modules": [],
+          "anchor_paths": [],
+          "media_item_ids": [],
+          "verification": "按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。"
+        },
+        {
+          "id": "EV_SOURCE",
+          "finding": "真实赛程、名单、官方比赛册与日期战报用于身份、近期证据和战术解释。",
+          "interpretation": "真实赛程、名单、官方比赛册与日期战报用于身份、近期证据和战术解释。",
+          "limitation": "回合描述只定位动作与参与者，未给出防守覆盖或可靠战术PPP。",
+          "impact": "no_change",
+          "target": "context",
+          "source_ids": [
+            "NBA",
+            "PORR",
+            "NOPR",
+            "PORREC",
+            "PORBOOK",
+            "NOPREC",
+            "NOPBOOK"
+          ],
+          "modules": [],
+          "anchor_paths": [],
+          "media_item_ids": [],
+          "verification": "按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。"
+        }
+      ],
+      "margin_accounting": {
+        "mode": "quantified",
+        "baseline_margin": 10,
+        "final_margin": 10,
+        "baseline_method": "主队主场与客队客场攻防效率等权交换，节奏取均值，比分四舍五入。",
+        "baseline_source_ids": [
+          "PACKET",
+          "QUANT"
+        ],
+        "explanation": "主客场交叉估算回合101.51，主/客PPP 1.1751/1.0756。人工分差修正前后相同（0分），伤病与近况可能已进入窗口，未重复计入。Zion缺阵可能降低NO对罚球线及限制区施压，Morant有效推进可能让POR保持替补节奏；不能识别效果幅度，保留0人工分差增量。"
+      }
+    },
+    "role_transition": {
+      "summary": "双方各七类角色已审阅，未能取得直接追踪的角色保持未知。",
+      "teams": [
+        {
+          "team": "POR",
+          "summary": "Avdija拉推进与第一分球；实际球权角色需由逐回合核对。",
+          "roles": [
+            {
+              "id": "POR_ROLE_1",
+              "role": "primary_initiator",
+              "status": "unknown",
+              "baseline_players": [
+                "Deni Avdija"
+              ],
+              "expected_players": [],
+              "baseline_window": "赛季及双方最新已结束比赛",
+              "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+              "change_basis": "insufficient",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [
+                "POR_INJ"
+              ],
+              "evidence_ids": [
+                "EV_PLAYERS",
+                "EV_POR_INJ"
+              ],
+              "measurements": [],
+              "mechanism": "Avdija拉推进与第一分球",
+              "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+              "verification": "观察抢板到推进间隔"
+            },
+            {
+              "id": "POR_ROLE_2",
+              "role": "secondary_initiator",
+              "status": "unknown",
+              "baseline_players": [
+                "Scoot Henderson"
+              ],
+              "expected_players": [],
+              "baseline_window": "赛季及双方最新已结束比赛",
+              "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+              "change_basis": "insufficient",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [
+                "POR_INJ"
+              ],
+              "evidence_ids": [
+                "EV_PLAYERS",
+                "EV_POR_INJ"
+              ],
+              "measurements": [],
+              "mechanism": "Henderson与Morant分担二阵发起",
+              "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+              "verification": "Avdija首个休息窗口"
+            },
+            {
+              "id": "POR_ROLE_3",
+              "role": "pick_roll_handler",
+              "status": "unknown",
+              "baseline_players": [
+                "Ja Morant"
+              ],
+              "expected_players": [],
+              "baseline_window": "赛季及双方最新已结束比赛",
+              "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+              "change_basis": "insufficient",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [
+                "POR_INJ"
+              ],
+              "evidence_ids": [
+                "EV_PLAYERS",
+                "EV_POR_INJ"
+              ],
+              "measurements": [],
+              "mechanism": "Morant利用Clingan高掩护攻筐",
+              "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+              "verification": "分出场区间并看实际出手"
+            },
+            {
+              "id": "POR_ROLE_4",
+              "role": "primary_finisher",
+              "status": "unknown",
+              "baseline_players": [
+                "Donovan Clingan"
+              ],
+              "expected_players": [],
+              "baseline_window": "赛季及双方最新已结束比赛",
+              "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+              "change_basis": "insufficient",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [
+                "POR_INJ"
+              ],
+              "evidence_ids": [
+                "EV_PLAYERS",
+                "EV_POR_INJ"
+              ],
+              "measurements": [],
+              "mechanism": "Clingan纵向顺下卡位争板",
+              "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+              "verification": "区别补篮和守盖"
+            },
+            {
+              "id": "POR_ROLE_5",
+              "role": "off_ball",
+              "status": "unknown",
+              "baseline_players": [
+                "Toumani Camara"
+              ],
+              "expected_players": [],
+              "baseline_window": "赛季及双方最新已结束比赛",
+              "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+              "change_basis": "insufficient",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [
+                "POR_INJ"
+              ],
+              "evidence_ids": [
+                "EV_PLAYERS",
+                "EV_POR_INJ"
+              ],
+              "measurements": [],
+              "mechanism": "Camara弱侧接球投和跑动",
+              "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+              "verification": "接助攻后定点对比转换"
+            },
+            {
+              "id": "POR_ROLE_6",
+              "role": "defensive_assignment",
+              "status": "unknown",
+              "baseline_players": [
+                "Jrue Holiday"
+              ],
+              "expected_players": [],
+              "baseline_window": "赛季及双方最新已结束比赛",
+              "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+              "change_basis": "insufficient",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [
+                "POR_INJ"
+              ],
+              "evidence_ids": [
+                "EV_PLAYERS",
+                "EV_POR_INJ"
+              ],
+              "measurements": [],
+              "mechanism": "Holiday领防Fears或Poole",
+              "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+              "verification": "持球对手实际录"
+            },
+            {
+              "id": "POR_ROLE_7",
+              "role": "development_priority",
+              "status": "unknown",
+              "baseline_players": [
+                "Scoot Henderson"
+              ],
+              "expected_players": [],
+              "baseline_window": "赛季及双方最新已结束比赛",
+              "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+              "change_basis": "insufficient",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [
+                "POR_INJ"
+              ],
+              "evidence_ids": [
+                "EV_PLAYERS",
+                "EV_POR_INJ"
+              ],
+              "measurements": [],
+              "mechanism": "Henderson备用组织转化",
+              "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+              "verification": "轮换和进攻失误"
+            }
+          ]
+        },
+        {
+          "team": "NOP",
+          "summary": "Fears启动高位进攻；实际球权角色需由逐回合核对。",
+          "roles": [
+            {
+              "id": "NOP_ROLE_1",
+              "role": "primary_initiator",
+              "status": "unknown",
+              "baseline_players": [
+                "Jeremiah Fears"
+              ],
+              "expected_players": [],
+              "baseline_window": "赛季及双方最新已结束比赛",
+              "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+              "change_basis": "insufficient",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [
+                "NOP_INJ"
+              ],
+              "evidence_ids": [
+                "EV_PLAYERS",
+                "EV_NOP_INJ"
+              ],
+              "measurements": [],
+              "mechanism": "Fears启动高位进攻",
+              "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+              "verification": "上半场高位动作与时间"
+            },
+            {
+              "id": "NOP_ROLE_2",
+              "role": "secondary_initiator",
+              "status": "unknown",
+              "baseline_players": [
+                "Jordan Poole"
+              ],
+              "expected_players": [],
+              "baseline_window": "赛季及双方最新已结束比赛",
+              "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+              "change_basis": "insufficient",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [
+                "NOP_INJ"
+              ],
+              "evidence_ids": [
+                "EV_PLAYERS",
+                "EV_NOP_INJ"
+              ],
+              "measurements": [],
+              "mechanism": "Poole补Murray的次次持球",
+              "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+              "verification": "Fears离场回合"
+            },
+            {
+              "id": "NOP_ROLE_3",
+              "role": "pick_roll_handler",
+              "status": "unknown",
+              "baseline_players": [
+                "Jeremiah Fears"
+              ],
+              "expected_players": [],
+              "baseline_window": "赛季及双方最新已结束比赛",
+              "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+              "change_basis": "insufficient",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [
+                "NOP_INJ"
+              ],
+              "evidence_ids": [
+                "EV_PLAYERS",
+                "EV_NOP_INJ"
+              ],
+              "measurements": [],
+              "mechanism": "Fears与Missi顺下",
+              "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+              "verification": "顺下触球和受迫出球"
+            },
+            {
+              "id": "NOP_ROLE_4",
+              "role": "primary_finisher",
+              "status": "unknown",
+              "baseline_players": [
+                "Trey Murphy III"
+              ],
+              "expected_players": [],
+              "baseline_window": "赛季及双方最新已结束比赛",
+              "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+              "change_basis": "insufficient",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [
+                "NOP_INJ"
+              ],
+              "evidence_ids": [
+                "EV_PLAYERS",
+                "EV_NOP_INJ"
+              ],
+              "measurements": [],
+              "mechanism": "Murphy补Zion的终结体量",
+              "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+              "verification": "三分、突破和罚球数量"
+            },
+            {
+              "id": "NOP_ROLE_5",
+              "role": "off_ball",
+              "status": "unknown",
+              "baseline_players": [
+                "Saddiq Bey"
+              ],
+              "expected_players": [],
+              "baseline_window": "赛季及双方最新已结束比赛",
+              "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+              "change_basis": "insufficient",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [
+                "NOP_INJ"
+              ],
+              "evidence_ids": [
+                "EV_PLAYERS",
+                "EV_NOP_INJ"
+              ],
+              "measurements": [],
+              "mechanism": "Bey外线拉开禁区",
+              "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+              "verification": "接球出手时间"
+            },
+            {
+              "id": "NOP_ROLE_6",
+              "role": "defensive_assignment",
+              "status": "unknown",
+              "baseline_players": [
+                "Herbert Jones"
+              ],
+              "expected_players": [],
+              "baseline_window": "赛季及双方最新已结束比赛",
+              "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+              "change_basis": "insufficient",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [
+                "NOP_INJ"
+              ],
+              "evidence_ids": [
+                "EV_PLAYERS",
+                "EV_NOP_INJ"
+              ],
+              "measurements": [],
+              "mechanism": "Jones限Avdija并回收",
+              "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+              "verification": "实际换防和轮转"
+            },
+            {
+              "id": "NOP_ROLE_7",
+              "role": "development_priority",
+              "status": "unknown",
+              "baseline_players": [
+                "Derik Queen"
+              ],
+              "expected_players": [],
+              "baseline_window": "赛季及双方最新已结束比赛",
+              "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+              "change_basis": "insufficient",
+              "source_ids": [
+                "PACKET",
+                "INJ"
+              ],
+              "media_item_ids": [
+                "NOP_INJ"
+              ],
+              "evidence_ids": [
+                "EV_PLAYERS",
+                "EV_NOP_INJ"
+              ],
+              "measurements": [],
+              "mechanism": "Queen为替补肘区和近筐支点",
+              "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+              "verification": "与Watford不在场时比较"
+            }
+          ]
+        }
+      ]
+    },
+    "research": {
+      "variant": "production",
+      "candidate_rule_id": null,
+      "two_way_odds": null,
+      "sections": {
+        "identity": "0022600309 NOP客场对POR，Moda Center，官方计划2026-11-29T23:00:00Z，北京时间2026-11-30T07:00:00+08:00。Moda Center，美东18:00 / 波特兰15:00 / 北京07:00，球队日期预览与NBA当日同场伤报。",
+        "team_strength": "PACKET SHA-256 4af3cd03d82faa940c1804c7060ecfcb030b6100cd82c7084fd55c64407270af，coverage_status partial。数据内容最近日期主队2026-11-27、客队2026-11-27，实际球队赛程交叉核对。POR 派生赛季19场进攻116.86 / 防守109.70 / 节奏99.87；last15 15场净效率+6.68, last10 10场净效率+8.59, last5 5场净效率+10.56, home 7场净效率+7.69. NOP 派生赛季20场进攻110.89 / 防守117.94 / 节奏100.87；last15 15场净效率-9.03, last10 10场净效率-14.49, last5 5场净效率-8.79, away 8场净效率-12.21。赛季派生与估算窗口回合口径区分。POR home(7场)进/防 112.20/104.52，近10/5净效 8.59/10.56；NOP away(8场)进/防 110.61/122.82，近10/5净效 -14.49/-8.79。POR主场进攻与NOP客场防守交叉支持更强一侧，NOP近10场明显负值。Morant回归后多人持球分工和Lillard仍缺阵，使阵容有分化。",
+        "personnel": "POR Lillard/Sharpe缺阵；Morant可出场但真实限时未知，维持上场Holiday/Avdija预估首发。Williams若不打，Potter接Clingan替补；其对护筐/篮板的真实影响待观察。NOP缺Zion、Murray、Mathurin，由Bey补前场空间、Murphy提高用量、Poole补Fears下场、Queen增加禁区终结。三名缺阵职责拆开，避免同一假说多次计分。",
+        "tactics": "POR 0022600074比赛册Q1 3:44 Avdija助Camara转换三分，3:07同人助Henderson转换三分；2:33 Clingan换下Avdija，随后1:18 Henderson助Holiday抛投、1.8秒助Clingan远投。明示替补起手与转换不同。NOP可用Jones守Avdija、Missi抢早段回防；POR外线不灵可继续Clingan顺下及Avdija造罚球。NOP 0022600073 Q1 2:47 Fears转Poole及Watford转Zion，2:30 Queen盖帽、2:21 Queen助Zion进近筐；Q4 3:47 Murphy突破得分。Zion缺阵需Queen–Murphy或Poole–Missi联络，POR可Clingan沉退、Holiday上抢第一传，若Fears一端失误太多且替补外线被封则进入下限。单场勇士首节37–11及快船比赛样本不能证明当前对手机制，防守覆盖及战术PPP缺失。",
+        "schedule": "两队比赛内容均覆盖11月27日最近完赛；各有一天间隔，NOP从快船客场去波特兰。",
+        "stress": "POR若Morant回归导致次阵容真正的失误压力上升、且Clingan下场被冲框，会把近10分优势吃掉。NOP若Murphy之外无短顺下和有效二发起，POR的转换可扩大分差。",
+        "prediction": "中值POR 119–109 NOP，总分228，主队差+10，主胜67.0%，研究主观胜率未经校准。原中心119–109，主队分差由+10到+10。主客场交叉估算回合101.51，主/客PPP 1.1751/1.0756。人工分差修正前后相同（0分），伤病与近况可能已进入窗口，未重复计入。Zion缺阵可能降低NO对罚球线及限制区施压，Morant有效推进可能让POR保持替补节奏；不能识别效果幅度，保留0人工分差增量。 1.8.0独立同包效率快照（输入截止2026-11-29T22:39:14.319052Z，远端核验2026-11-29T22:39:37.101379Z）主117.93客110.62，回合102.31，主客PPP 1.1527/1.0813，主胜71.3%，未拟合误差尺度。 V1.9.2.4未见本场符合条件的独立研究输出及计算回执。",
+        "quarters": "Q1 30–27，观察Avdija首拍及Fears高位 Q2 30–27，Morant或Henderson首次换人 Q3 30–27，复核NOP中路与POR末端封框 Q4 29–28，比赛末段三分与二次得分",
+        "counterargument": "新奥尔良近期输得多，但已在紧局由Murphy与替补成功结束，球队三分和先发变化会放大波动。Morant体能与Clingan身后替补是独立不确定项。",
+        "conclusion": "POR 119–109 NOP，低信心。优先观察POR没有Lillard的替补组织、NOP失去Zion后的中路第一替代和Murphy在下场前后出手质量。 POR正式条目 por-20261126-perimeter-upset-observation 与复盘0022600063-initial 所记POR三分38%、SAS27.78%，用于复核不同出手质量而非固定抄值。NOP档案无有回执的同类知识条目；最新赛例另用官方比赛册。 双市场检索时效不足，报价留空。"
+      },
+      "windows": {
+        "home": {
+          "season": {
+            "sample_games": 19,
+            "record": "13-6",
+            "opponent_strength": null,
+            "strength_definition": null,
+            "efg_pct": 0.5466949666464523,
+            "ts_pct": 0.5889287762601695,
+            "three_attempt_rate": 0.5033353547604609,
+            "rim_attempt_rate": null,
+            "rim_fg_pct": null,
+            "orb_pct": 0.28205128205128205,
+            "drb_pct": 0.745920745920746,
+            "second_chance_points": null,
+            "source_ids": [
+              "PACKET"
+            ]
+          },
+          "last5": {
+            "sample_games": 5,
+            "record": "4-1",
+            "opponent_strength": null,
+            "strength_definition": null,
+            "efg_pct": 0.5429864253393665,
+            "ts_pct": 0.5814419761007298,
+            "three_attempt_rate": 0.502262443438914,
+            "rim_attempt_rate": null,
+            "rim_fg_pct": null,
+            "orb_pct": 0.30454545454545456,
+            "drb_pct": 0.7542372881355932,
+            "second_chance_points": null,
+            "source_ids": [
+              "PACKET"
+            ]
+          },
+          "last10": {
+            "sample_games": 10,
+            "record": "7-3",
+            "opponent_strength": null,
+            "strength_definition": null,
+            "efg_pct": 0.5334467120181405,
+            "ts_pct": 0.5773811927161141,
+            "three_attempt_rate": 0.5079365079365079,
+            "rim_attempt_rate": null,
+            "rim_fg_pct": null,
+            "orb_pct": 0.2708803611738149,
+            "drb_pct": 0.7527352297592997,
+            "second_chance_points": null,
+            "source_ids": [
+              "PACKET"
+            ]
+          },
+          "home": {
+            "sample_games": 7,
+            "record": "5-2",
+            "opponent_strength": null,
+            "strength_definition": null,
+            "efg_pct": 0.5174326465927099,
+            "ts_pct": 0.5653337088144185,
+            "three_attempt_rate": 0.5213946117274167,
+            "rim_attempt_rate": null,
+            "rim_fg_pct": null,
+            "orb_pct": 0.26605504587155965,
+            "drb_pct": 0.7198795180722891,
+            "second_chance_points": null,
+            "source_ids": [
+              "PACKET"
+            ]
+          },
+          "away": {
+            "sample_games": 12,
+            "record": "8-4",
+            "opponent_strength": null,
+            "strength_definition": null,
+            "efg_pct": 0.5648330058939096,
+            "ts_pct": 0.6032160152786303,
+            "three_attempt_rate": 0.49214145383104124,
+            "rim_attempt_rate": null,
+            "rim_fg_pct": null,
+            "orb_pct": 0.2926829268292683,
+            "drb_pct": 0.7623574144486692,
+            "second_chance_points": null,
+            "source_ids": [
+              "PACKET"
+            ]
+          }
+        },
+        "away": {
+          "season": {
+            "sample_games": 20,
+            "record": "6-14",
+            "opponent_strength": null,
+            "strength_definition": null,
+            "efg_pct": 0.5113830392714855,
+            "ts_pct": 0.5640789760025323,
+            "three_attempt_rate": 0.34490608992601024,
+            "rim_attempt_rate": null,
+            "rim_fg_pct": null,
+            "orb_pct": 0.26490066225165565,
+            "drb_pct": 0.7282229965156795,
+            "second_chance_points": null,
+            "source_ids": [
+              "PACKET"
+            ]
+          },
+          "last5": {
+            "sample_games": 5,
+            "record": "1-4",
+            "opponent_strength": null,
+            "strength_definition": null,
+            "efg_pct": 0.4922737306843267,
+            "ts_pct": 0.5335844318895167,
+            "three_attempt_rate": 0.3620309050772627,
+            "rim_attempt_rate": null,
+            "rim_fg_pct": null,
+            "orb_pct": 0.3093220338983051,
+            "drb_pct": 0.7297297297297297,
+            "second_chance_points": null,
+            "source_ids": [
+              "PACKET"
+            ]
+          },
+          "last10": {
+            "sample_games": 10,
+            "record": "2-8",
+            "opponent_strength": null,
+            "strength_definition": null,
+            "efg_pct": 0.4846938775510204,
+            "ts_pct": 0.5340480444709153,
+            "three_attempt_rate": 0.36961451247165533,
+            "rim_attempt_rate": null,
+            "rim_fg_pct": null,
+            "orb_pct": 0.27348643006263046,
+            "drb_pct": 0.7235576923076923,
+            "second_chance_points": null,
+            "source_ids": [
+              "PACKET"
+            ]
+          },
+          "home": {
+            "sample_games": 12,
+            "record": "4-8",
+            "opponent_strength": null,
+            "strength_definition": null,
+            "efg_pct": 0.5115606936416185,
+            "ts_pct": 0.566504097408845,
+            "three_attempt_rate": 0.33140655105973027,
+            "rim_attempt_rate": null,
+            "rim_fg_pct": null,
+            "orb_pct": 0.25925925925925924,
+            "drb_pct": 0.7455621301775148,
+            "second_chance_points": null,
+            "source_ids": [
+              "PACKET"
+            ]
+          },
+          "away": {
+            "sample_games": 8,
+            "record": "2-6",
+            "opponent_strength": null,
+            "strength_definition": null,
+            "efg_pct": 0.5111265646731572,
+            "ts_pct": 0.5604969126727433,
+            "three_attempt_rate": 0.36439499304589706,
+            "rim_attempt_rate": null,
+            "rim_fg_pct": null,
+            "orb_pct": 0.273224043715847,
+            "drb_pct": 0.7033898305084746,
+            "second_chance_points": null,
+            "source_ids": [
+              "PACKET"
+            ]
+          }
+        }
+      },
+      "context_flags": {
+        "home_b2b": false,
+        "away_b2b": false,
+        "pace_band": "medium",
+        "favorite": "POR",
+        "key_absence": true
+      },
+      "players": [
+        {
+          "team": "POR",
+          "player": "Jrue Holiday",
+          "usage_rate": null,
+          "turnover_rate": null,
+          "shot_locations": "先投传与领防",
+          "replacement_function": "先投传与领防",
+          "defensive_assignment": "具体换防人和协防职责未由追踪验证。",
+          "lineup_units": "估计角色，未经官宣",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        },
+        {
+          "team": "POR",
+          "player": "Deni Avdija",
+          "usage_rate": null,
+          "turnover_rate": null,
+          "shot_locations": "推进、近筐与二次传",
+          "replacement_function": "推进、近筐与二次传",
+          "defensive_assignment": "具体换防人和协防职责未由追踪验证。",
+          "lineup_units": "估计角色，未经官宣",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        },
+        {
+          "team": "POR",
+          "player": "Sidy Cissoko",
+          "usage_rate": null,
+          "turnover_rate": null,
+          "shot_locations": "弱侧切入和卡位",
+          "replacement_function": "弱侧切入和卡位",
+          "defensive_assignment": "具体换防人和协防职责未由追踪验证。",
+          "lineup_units": "估计角色，未经官宣",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        },
+        {
+          "team": "NOP",
+          "player": "Jeremiah Fears",
+          "usage_rate": null,
+          "turnover_rate": null,
+          "shot_locations": "首持球",
+          "replacement_function": "首持球",
+          "defensive_assignment": "具体换防人和协防职责未由追踪验证。",
+          "lineup_units": "估计角色，未经官宣",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        },
+        {
+          "team": "NOP",
+          "player": "Herbert Jones",
+          "usage_rate": null,
+          "turnover_rate": null,
+          "shot_locations": "第一道持球防守、切入",
+          "replacement_function": "第一道持球防守、切入",
+          "defensive_assignment": "具体换防人和协防职责未由追踪验证。",
+          "lineup_units": "估计角色，未经官宣",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        },
+        {
+          "team": "NOP",
+          "player": "Trey Murphy III",
+          "usage_rate": null,
+          "turnover_rate": null,
+          "shot_locations": "主要投射与二次发起",
+          "replacement_function": "主要投射与二次发起",
+          "defensive_assignment": "具体换防人和协防职责未由追踪验证。",
+          "lineup_units": "估计角色，未经官宣",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "original_scenarios": {
+        "A_normal": {
+          "team": "POR",
+          "trigger": "双方阵容接近预测",
+          "mechanism": "POR多发起优势兑现",
+          "observable": "替补失误与续攻",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ],
+          "home_margin": 10,
+          "home_probability": 0.67
+        },
+        "B_favorite_cold": {
+          "team": "POR",
+          "trigger": "POR三分≤30%",
+          "mechanism": "NOP收筐诱导低效",
+          "observable": "弱侧投射与罚球",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ],
+          "home_margin": null,
+          "home_probability": null
+        },
+        "C_favorite_paint": {
+          "team": "POR",
+          "trigger": "POR前板不兑现",
+          "mechanism": "NOP压缩差距",
+          "observable": "主队前板",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ],
+          "home_margin": null,
+          "home_probability": null
+        },
+        "D_star_limited": {
+          "team": "NOP",
+          "trigger": "Murphy不足30分钟",
+          "mechanism": "NOP替补出球困难",
+          "observable": "得分来源分配",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ],
+          "home_margin": null,
+          "home_probability": null
+        },
+        "E_role_breakout": {
+          "team": "NOP",
+          "trigger": "Queen至少15分",
+          "mechanism": "肘区和禁区提高客队下限",
+          "observable": "实际中锋回合",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ],
+          "home_margin": null,
+          "home_probability": null
+        },
+        "F_pace": {
+          "team": "POR",
+          "trigger": "比赛节奏超108",
+          "mechanism": "活球失误扩大预期差",
+          "observable": "快攻",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ],
+          "home_margin": null,
+          "home_probability": null
+        }
+      },
+      "audit": {
+        "reviewer": "ChatGPT赛前证据自审",
+        "reviewed_at_utc": "2026-11-29T22:49:20.000Z",
+        "checks": {
+          "game_identity": {
+            "status": "confirmed",
+            "classification": "official_fact",
+            "finding": "0022600309 NOP客场对POR，Moda Center，官方计划2026-11-29T23:00:00Z，北京时间2026-11-30T07:00:00+08:00。Moda Center，美东18:00 / 波特兰15:00 / 北京07:00，球队日期预览与NBA当日同场伤报。",
+            "locator": "赛程、伤病或具体归档字段，见来源映射。",
+            "source_ids": [
+              "NBA",
+              "PORR",
+              "NOPR"
+            ]
+          },
+          "injury_time": {
+            "status": "confirmed",
+            "classification": "official_fact",
+            "finding": "联盟17:00美东PDF第4—5页确认Morant可打，Lillard、Sharpe、Zion、Murray、Mathurin缺阵，Robert Williams III存疑。球队预览中的Morant早期存疑已更新。",
+            "locator": "赛程、伤病或具体归档字段，见来源映射。",
+            "source_ids": [
+              "INJ"
+            ]
+          },
+          "metric_definitions": {
+            "status": "confirmed",
+            "classification": "third_party",
+            "finding": "不同数据口径及缺失均对照比赛包。",
+            "locator": "赛程、伤病或具体归档字段，见来源映射。",
+            "source_ids": [
+              "PACKET",
+              "BRIEF"
+            ]
+          },
+          "player_affiliation": {
+            "status": "partial",
+            "classification": "official_fact",
+            "finding": "所列球员均需在当日NBA球队名单对应。",
+            "locator": "赛程、伤病或具体归档字段，见来源映射。",
+            "source_ids": [
+              "PORR",
+              "NOPR",
+              "INJ"
+            ]
+          },
+          "narrative_consistency": {
+            "status": "confirmed",
+            "classification": "ai_estimate",
+            "finding": "赛前规整四节、两队总分、分差与双边概率。",
+            "locator": "赛程、伤病或具体归档字段，见来源映射。",
+            "source_ids": [
+              "PACKET",
+              "QUANT"
+            ]
+          },
+          "source_mapping": {
+            "status": "confirmed",
+            "classification": "third_party",
+            "finding": "每条来源对应字段与截止。",
+            "locator": "赛程、伤病或具体归档字段，见来源映射。",
+            "source_ids": [
+              "NBA",
+              "PACKET",
+              "BRIEF",
+              "INJ",
+              "CTX",
+              "QUANT",
+              "QREC",
+              "PORR",
+              "NOPR",
+              "KNOW",
+              "CASE1",
+              "PORREC",
+              "PORBOOK",
+              "NOPREC",
+              "NOPBOOK"
+            ]
+          }
+        }
+      }
+    },
+    "blowout_analysis": {
+      "favorite": "POR",
+      "distribution": {
+        "basis": "home minus away; final includes OT; quarters regulation only; p10/p50/p90; first eligible production freeze; research only",
+        "method": "blowout-residual-v1",
+        "status": "insufficient_history",
+        "tail_status": "insufficient_history",
+        "quarter_status": "insufficient_history",
+        "sample_games": 7,
+        "margin_probabilities": {
+          "away_ge10": null,
+          "away_ge20": null,
+          "home_ge10": null,
+          "home_ge20": null
+        },
+        "quarter_margin_distributions": {
+          "Q1": {
+            "single": null,
+            "cumulative": null
+          },
+          "Q2": {
+            "single": null,
+            "cumulative": null
+          },
+          "Q3": {
+            "single": null,
+            "cumulative": null
+          },
+          "Q4": {
+            "single": null,
+            "cumulative": null
+          }
+        }
+      },
+      "scenarios": {
+        "expanded": {
+          "conditions": "POR三后场分担且NOP内线深度不足",
+          "mechanism": "主队持续转换、抢二次机会",
+          "observable_indicators": [
+            "主队≥10/20",
+            "活球失误与前板"
+          ],
+          "source_ids": [
+            "INJ",
+            "PACKET"
+          ]
+        },
+        "normal": {
+          "conditions": "双方第一发动仍在",
+          "mechanism": "POR凭主场防守控制差距",
+          "observable_indicators": [
+            "实际阵容",
+            "转换积分"
+          ],
+          "source_ids": [
+            "INJ",
+            "PACKET"
+          ]
+        },
+        "upset": {
+          "conditions": "POR替补轮换不顺且Murphy外线高效",
+          "mechanism": "NOP以第二持球稳定和侧翼投射抵消差距",
+          "observable_indicators": [
+            "Clingan下场",
+            "客队≥10/20"
+          ],
+          "source_ids": [
+            "INJ",
+            "PACKET"
+          ]
+        }
+      }
+    },
+    "missing_data": {
+      "/source_references/0/published_at_utc": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/source_references/4/published_at_utc": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/source_references/5/published_at_utc": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/source_references/6/published_at_utc": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/source_references/7/published_at_utc": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/source_references/8/published_at_utc": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/source_references/9/published_at_utc": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/source_references/10/published_at_utc": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/source_references/11/published_at_utc": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/source_references/12/published_at_utc": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/source_references/13/published_at_utc": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/source_references/14/published_at_utc": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/team_form/home/season/three_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/team_form/home/season/paint_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/team_form/home/last10/three_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/team_form/home/last10/paint_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/team_form/home/last5/three_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/team_form/home/last5/paint_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/team_form/away/season/three_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/team_form/away/season/paint_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/team_form/away/last10/three_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/team_form/away/last10/paint_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/team_form/away/last5/three_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/team_form/away/last5/paint_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/market_snapshot": "无法验证赛前市场报价时点。",
+      "/research/candidate_rule_id": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/two_way_odds": "无法验证赛前市场报价时点。",
+      "/research/windows/home/season/opponent_strength": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/season/strength_definition": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/season/rim_attempt_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/season/rim_fg_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/season/second_chance_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/last5/opponent_strength": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/last5/strength_definition": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/last5/rim_attempt_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/last5/rim_fg_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/last5/second_chance_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/last10/opponent_strength": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/last10/strength_definition": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/last10/rim_attempt_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/last10/rim_fg_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/last10/second_chance_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/home/opponent_strength": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/home/strength_definition": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/home/rim_attempt_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/home/rim_fg_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/home/second_chance_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/away/opponent_strength": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/away/strength_definition": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/away/rim_attempt_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/away/rim_fg_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/home/away/second_chance_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/season/opponent_strength": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/season/strength_definition": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/season/rim_attempt_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/season/rim_fg_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/season/second_chance_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/last5/opponent_strength": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/last5/strength_definition": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/last5/rim_attempt_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/last5/rim_fg_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/last5/second_chance_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/last10/opponent_strength": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/last10/strength_definition": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/last10/rim_attempt_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/last10/rim_fg_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/last10/second_chance_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/home/opponent_strength": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/home/strength_definition": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/home/rim_attempt_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/home/rim_fg_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/home/second_chance_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/away/opponent_strength": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/away/strength_definition": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/away/rim_attempt_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/away/rim_fg_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/windows/away/away/second_chance_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/players/0/usage_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/players/0/turnover_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/players/1/usage_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/players/1/turnover_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/players/2/usage_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/players/2/turnover_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/players/3/usage_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/players/3/turnover_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/players/4/usage_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/players/4/turnover_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/players/5/usage_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/players/5/turnover_rate": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/original_scenarios/B_favorite_cold/home_margin": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/original_scenarios/B_favorite_cold/home_probability": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/original_scenarios/C_favorite_paint/home_margin": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/original_scenarios/C_favorite_paint/home_probability": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/original_scenarios/D_star_limited/home_margin": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/original_scenarios/D_star_limited/home_probability": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/original_scenarios/E_role_breakout/home_margin": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/original_scenarios/E_role_breakout/home_probability": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/original_scenarios/F_pace/home_margin": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/research/original_scenarios/F_pace/home_probability": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/blowout_analysis/distribution/margin_probabilities/away_ge10": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/blowout_analysis/distribution/margin_probabilities/away_ge20": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/blowout_analysis/distribution/margin_probabilities/home_ge10": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/blowout_analysis/distribution/margin_probabilities/home_ge20": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q1/single": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q1/cumulative": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q2/single": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q2/cumulative": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q3/single": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q3/cumulative": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q4/single": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q4/cumulative": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。"
+    },
+    "analysis_markdown": "NOP @ POR | 主队胜率 0.67 | 主队 119，客队 109 | 主队分差 10 | 总分 228\n\n## 1. 核实赛前基础信息\n\n0022600309 NOP客场对POR，Moda Center，官方计划2026-11-29T23:00:00Z，北京时间2026-11-30T07:00:00+08:00。Moda Center，美东18:00 / 波特兰15:00 / 北京07:00，球队日期预览与NBA当日同场伤报。\n\n## 2. 比较球队基础实力\n\nPACKET SHA-256 4af3cd03d82faa940c1804c7060ecfcb030b6100cd82c7084fd55c64407270af，coverage_status partial。数据内容最近日期主队2026-11-27、客队2026-11-27，实际球队赛程交叉核对。POR 派生赛季19场进攻116.86 / 防守109.70 / 节奏99.87；last15 15场净效率+6.68, last10 10场净效率+8.59, last5 5场净效率+10.56, home 7场净效率+7.69. NOP 派生赛季20场进攻110.89 / 防守117.94 / 节奏100.87；last15 15场净效率-9.03, last10 10场净效率-14.49, last5 5场净效率-8.79, away 8场净效率-12.21。赛季派生与估算窗口回合口径区分。POR home(7场)进/防 112.20/104.52，近10/5净效 8.59/10.56；NOP away(8场)进/防 110.61/122.82，近10/5净效 -14.49/-8.79。POR主场进攻与NOP客场防守交叉支持更强一侧，NOP近10场明显负值。Morant回归后多人持球分工和Lillard仍缺阵，使阵容有分化。\n\n## 3. 实际阵容和球员表现分析\n\nPOR Lillard/Sharpe缺阵；Morant可出场但真实限时未知，维持上场Holiday/Avdija预估首发。Williams若不打，Potter接Clingan替补；其对护筐/篮板的真实影响待观察。NOP缺Zion、Murray、Mathurin，由Bey补前场空间、Murphy提高用量、Poole补Fears下场、Queen增加禁区终结。三名缺阵职责拆开，避免同一假说多次计分。\n\n## 4. 双方战术克制分析\n\nPOR 0022600074比赛册Q1 3:44 Avdija助Camara转换三分，3:07同人助Henderson转换三分；2:33 Clingan换下Avdija，随后1:18 Henderson助Holiday抛投、1.8秒助Clingan远投。明示替补起手与转换不同。NOP可用Jones守Avdija、Missi抢早段回防；POR外线不灵可继续Clingan顺下及Avdija造罚球。NOP 0022600073 Q1 2:47 Fears转Poole及Watford转Zion，2:30 Queen盖帽、2:21 Queen助Zion进近筐；Q4 3:47 Murphy突破得分。Zion缺阵需Queen–Murphy或Poole–Missi联络，POR可Clingan沉退、Holiday上抢第一传，若Fears一端失误太多且替补外线被封则进入下限。单场勇士首节37–11及快船比赛样本不能证明当前对手机制，防守覆盖及战术PPP缺失。\n\n## 5. 赛程、体能及外部变量\n\n两队比赛内容均覆盖11月27日最近完赛；各有一天间隔，NOP从快船客场去波特兰。\n\n## 6. 反向压力测试\n\nPOR若Morant回归导致次阵容真正的失误压力上升、且Clingan下场被冲框，会把近10分优势吃掉。NOP若Murphy之外无短顺下和有效二发起，POR的转换可扩大分差。\n\n## 7. 建立预测结果\n\n中值POR 119–109 NOP，总分228，主队差+10，主胜67.0%，研究主观胜率未经校准。原中心119–109，主队分差由+10到+10。主客场交叉估算回合101.51，主/客PPP 1.1751/1.0756。人工分差修正前后相同（0分），伤病与近况可能已进入窗口，未重复计入。Zion缺阵可能降低NO对罚球线及限制区施压，Morant有效推进可能让POR保持替补节奏；不能识别效果幅度，保留0人工分差增量。 1.8.0独立同包效率快照（输入截止2026-11-29T22:39:14.319052Z，远端核验2026-11-29T22:39:37.101379Z）主117.93客110.62，回合102.31，主客PPP 1.1527/1.0813，主胜71.3%，未拟合误差尺度。 V1.9.2.4未见本场符合条件的独立研究输出及计算回执。\n\n## 8. 四节走势推演\n\nQ1 30–27，观察Avdija首拍及Fears高位 Q2 30–27，Morant或Henderson首次换人 Q3 30–27，复核NOP中路与POR末端封框 Q4 29–28，比赛末段三分与二次得分\n\n## 9. 赛前反方审查\n\n新奥尔良近期输得多，但已在紧局由Murphy与替补成功结束，球队三分和先发变化会放大波动。Morant体能与Clingan身后替补是独立不确定项。\n\n## 10. 最终报告格式\n\nPOR 119–109 NOP，低信心。优先观察POR没有Lillard的替补组织、NOP失去Zion后的中路第一替代和Murphy在下场前后出手质量。 POR正式条目 por-20261126-perimeter-upset-observation 与复盘0022600063-initial 所记POR三分38%、SAS27.78%，用于复核不同出手质量而非固定抄值。NOP档案无有回执的同类知识条目；最新赛例另用官方比赛册。 双市场检索时效不足，报价留空。\n\n## 11. 强弱差距与大胜路径（Blowout Analysis）\n\n优势方：POR\n\n### 优势扩大\nPOR三后场分担且NOP内线深度不足；主队持续转换、抢二次机会。观测：主队≥10/20；活球失误与前板。来源：INJ,PACKET\n\n### 正常比赛\n双方第一发动仍在；POR凭主场防守控制差距。观测：实际阵容；转换积分。来源：INJ,PACKET\n\n### 优势缩小/冷门\nPOR替补轮换不顺且Murphy外线高效；NOP以第二持球稳定和侧翼投射抵消差距。观测：Clingan下场；客队≥10/20。来源：INJ,PACKET\n\n分差概率状态：insufficient_history；分节状态：insufficient_history；历史场数：7\n\n主队/客队净胜≥10/20分：away_ge10=未知；away_ge20=未知；home_ge10=未知；home_ge20=未知\n\nQ1 单节=未知；累计=未知\n\nQ2 单节=未知；累计=未知\n\nQ3 单节=未知；累计=未知\n\nQ4 单节=未知；累计=未知\n\nhome minus away; final includes OT; quarters regulation only; p10/p50/p90; first eligible production freeze; research only\n\n## 12. 赛前采访及球队动态\n\n### POR\n\n检索覆盖：official_team=found（已读官方比赛册和Henderson/Williams赛后原始视频入口，采访未取得可读逐字。）；league_media=found（已读取官方赛事档案并核对比分、名单或具体回合。）；beat_reporting=searched_no_relevant（检索本场记者、双方球队和日期限定信息；无可以作为临场实质证据的原话。）；player_media=searched_no_relevant（检索球员发言，未核实相关直接原话。）\n\n时段核验：previous_game_postgame=searched_no_relevant（已读官方比赛册和Henderson/Williams赛后原始视频入口，采访未取得可读逐字。）；practice_shootaround=searched_no_relevant（未取得可归属的训练/投篮热身原话。）；current_pregame=searched_no_relevant（已检查赛程和当日来源，未取得当场可独立归属的发言。）；latest_team_news=found（使用本次可验证的最新版联盟PDF，正式首发与实际轮换仍需临场。）\n\n已读官方比赛册和Henderson/Williams赛后原始视频入口，采访未取得可读逐字。\n\nPOR_INJ｜NBA｜availability｜Vít Krejčí out，Damian Lillard out，Ja Morant available，Shaedon Sharpe out，Robert Williams III questionable，Yang Hansen out，Chris Youngblood out；解读：名单状态不确认首发或时间限制。；用途：verified_fact；待核验：正式首发和轮换。；来源：INJ\n\n### NOP\n\n检索覆盖：official_team=found（已读日期比赛及球队赛前展望、官方赛后技术统计，未核实赛前和赛后直接采访原话。）；league_media=found（已读取官方赛事档案并核对比分、名单或具体回合。）；beat_reporting=searched_no_relevant（检索本场记者、双方球队和日期限定信息；无可以作为临场实质证据的原话。）；player_media=searched_no_relevant（检索球员发言，未核实相关直接原话。）\n\n时段核验：previous_game_postgame=searched_no_relevant（已读日期比赛及球队赛前展望、官方赛后技术统计，未核实赛前和赛后直接采访原话。）；practice_shootaround=searched_no_relevant（未取得可归属的训练/投篮热身原话。）；current_pregame=searched_no_relevant（已检查赛程和当日来源，未取得当场可独立归属的发言。）；latest_team_news=found（使用本次可验证的最新版联盟PDF，正式首发与实际轮换仍需临场。）\n\n已读日期比赛及球队赛前展望、官方赛后技术统计，未核实赛前和赛后直接采访原话。\n\nNOP_INJ｜NBA｜availability｜Malik Dia out，Bennedict Mathurin out，Dejounte Murray out，Jaron Pierre Jr. out，Julian Reese out，Zion Williamson out；解读：名单状态不确认首发或时间限制。；用途：verified_fact；待核验：正式首发和轮换。；来源：INJ\n\n核查名单、教练球员发言与球队消息，未证实的轮换和媒体线索仅影响条件解释。\n\n## 13. 数据使用审计\n\nfour_factors｜used｜16项核对值；POR主场ORB 26.6%对NOP客场限制29.7%，反向27.3%对28.0%。；限制：派生聚合口径受对手、阵容及样本约束，只支持条件检验。\n\ninjury_history｜unavailable｜0项核对值；历史伤病比较缺失；官方本场名单单独核验。；限制：派生聚合口径受对手、阵容及样本约束，只支持条件检验。\n\nlineups_pairs｜used｜20项核对值；Deni Avdija - Sidy Cissoko - Toumani Camara - Donovan Clingan - Damian Lillard、142个报告回合、净效-3.98；Zion Williamson - Saddiq Bey - Herbert Jones - Yves Missi - Jeremiah Fears、109个报告回合、净效5.67。POR最常用两组皆含Lillard，NOP首组含Zion，皆不可直接复用净效。；限制：派生聚合口径受对手、阵容及样本约束，只支持条件检验。\n\nplayers｜used｜12项核对值；Avdija26分、Camara20分、Henderson18分7助；NOP Zion/Murphy各25，Queen11分8板。；限制：派生聚合口径受对手、阵容及样本约束，只支持条件检验。\n\nplaytypes｜unavailable｜0项核对值；未取得双方同口径战术PPP；使用实际游戏册、比分和当场阵容条件。；限制：派生聚合口径受对手、阵容及样本约束，只支持条件检验。\n\nrecent_form｜used｜12项核对值；POR home(7场)进/防 112.20/104.52，近10/5净效 8.59/10.56；NOP away(8场)进/防 110.61/122.82，近10/5净效 -14.49/-8.79；限制：派生聚合口径受对手、阵容及样本约束，只支持条件检验。\n\nshot_zones｜used｜16项核对值；按实际PACKET读取，替代进攻看禁区与三分构成；无逐动作精确率。；限制：派生聚合口径受对手、阵容及样本约束，只支持条件检验。\n\nstrength｜used｜10项核对值；POR home(7场)进/防 112.20/104.52，近10/5净效 8.59/10.56；NOP away(8场)进/防 110.61/122.82，近10/5净效 -14.49/-8.79；限制：派生聚合口径受对手、阵容及样本约束，只支持条件检验。\n\nvenue_rest｜used｜14项核对值；两队比赛内容均覆盖11月27日最近完赛；各有一天间隔，NOP从快船客场去波特兰。；限制：派生聚合口径受对手、阵容及样本约束，只支持条件检验。\n\n伤病核验：verified；联盟17:00美东PDF第4—5页确认Morant可打，Lillard、Sharpe、Zion、Murray、Mathurin缺阵，Robert Williams III存疑。球队预览中的Morant早期存疑已更新。\n\n综合：PACKET SHA-256 4af3cd03d82faa940c1804c7060ecfcb030b6100cd82c7084fd55c64407270af，coverage_status partial。数据内容最近日期主队2026-11-27、客队2026-11-27，实际球队赛程交叉核对。POR 派生赛季19场进攻116.86 / 防守109.70 / 节奏99.87；last15 15场净效率+6.68, last10 10场净效率+8.59, last5 5场净效率+10.56, home 7场净效率+7.69. NOP 派生赛季20场进攻110.89 / 防守117.94 / 节奏100.87；last15 15场净效率-9.03, last10 10场净效率-14.49, last5 5场净效率-8.79, away 8场净效率-12.21。赛季派生与估算窗口回合口径区分。POR home(7场)进/防 112.20/104.52，近10/5净效 8.59/10.56；NOP away(8场)进/防 110.61/122.82，近10/5净效 -14.49/-8.79。POR主场进攻与NOP客场防守交叉支持更强一侧，NOP近10场明显负值。Morant回归后多人持球分工和Lillard仍缺阵，使阵容有分化。；反方：新奥尔良近期输得多，但已在紧局由Murphy与替补成功结束，球队三分和先发变化会放大波动。Morant体能与Clingan身后替补是独立不确定项。\n\n## 14. 证据—判断追踪\n\n分差账本（主队减客队）：quantified；基础方法：主队主场与客队客场攻防效率等权交换，节奏取均值，比分四舍五入。；主客场交叉估算回合101.51，主/客PPP 1.1751/1.0756。人工分差修正前后相同（0分），伤病与近况可能已进入窗口，未重复计入。Zion缺阵可能降低NO对罚球线及限制区施压，Morant有效推进可能让POR保持替补节奏；不能识别效果幅度，保留0人工分差增量。\n\n基础分差 10 → 最终 10\n\nEV_FOUR_FACTORS｜POR主场ORB 26.6%对NOP客场限制29.7%，反向27.3%对28.0%。；依据：PACKET,BRIEF；数据库字段：/away/windows/season/efg_pct,/away/windows/season/fta_rate,/away/windows/season/opp_efg_pct,/away/windows/season/opp_fta_rate,/away/windows/season/opp_orb_pct,/away/windows/season/opp_tov_per_est_possession,/away/windows/season/orb_pct,/away/windows/season/tov_per_est_possession,/home/windows/season/efg_pct,/home/windows/season/fta_rate,/home/windows/season/opp_efg_pct,/home/windows/season/opp_fta_rate,/home/windows/season/opp_orb_pct,/home/windows/season/opp_tov_per_est_possession,/home/windows/season/orb_pct,/home/windows/season/tov_per_est_possession；采访：；解释：POR主场ORB 26.6%对NOP客场限制29.7%，反向27.3%对28.0%。；影响：tactics/changes_hypothesis；限制：派生聚合口径受对手、阵容及样本约束，只支持条件检验。；赛后检验：按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。\n\nEV_INJURY_HISTORY｜历史伤病比较缺失；官方本场名单单独核验。；依据：PACKET,BRIEF；数据库字段：；采访：；解释：历史伤病比较缺失；官方本场名单单独核验。；影响：data_quality/uncertain；限制：派生聚合口径受对手、阵容及样本约束，只支持条件检验。；赛后检验：按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。\n\nEV_LINEUPS_PAIRS｜Deni Avdija - Sidy Cissoko - Toumani Camara - Donovan Clingan - Damian Lillard、142个报告回合、净效-3.98；Zion Williamson - Saddiq Bey - Herbert Jones - Yves Missi - Jeremiah Fears、109个报告回合、净效5.67。POR最常用两组皆含Lillard，NOP首组含Zion，皆不可直接复用净效。；依据：PACKET,BRIEF；数据库字段：/away/player_pair_evidence/pairs/0/cells/a_only/poss,/away/player_pair_evidence/pairs/0/cells/b_only/poss,/away/player_pair_evidence/pairs/0/cells/both/poss,/away/player_pair_evidence/pairs/0/cells/neither/poss,/away/player_pair_evidence/pairs/0/player_ids/0,/away/player_pair_evidence/pairs/0/player_ids/1,/away/player_pair_evidence/pairs/0/raw_interaction_contrast,/away/top_five_player_lineups_by_reported_poss/0/group_name,/away/top_five_player_lineups_by_reported_poss/0/net_rating,/away/top_five_player_lineups_by_reported_poss/0/poss,/home/player_pair_evidence/pairs/0/cells/a_only/poss,/home/player_pair_evidence/pairs/0/cells/b_only/poss,/home/player_pair_evidence/pairs/0/cells/both/poss,/home/player_pair_evidence/pairs/0/cells/neither/poss,/home/player_pair_evidence/pairs/0/player_ids/0,/home/player_pair_evidence/pairs/0/player_ids/1,/home/player_pair_evidence/pairs/0/raw_interaction_contrast,/home/top_five_player_lineups_by_reported_poss/0/group_name,/home/top_five_player_lineups_by_reported_poss/0/net_rating,/home/top_five_player_lineups_by_reported_poss/0/poss；采访：；解释：Deni Avdija - Sidy Cissoko - Toumani Camara - Donovan Clingan - Damian Lillard、142个报告回合、净效-3.98；Zion Williamson - Saddiq Bey - Herbert Jones - Yves Missi - Jeremiah Fears、109个报告回合、净效5.67。POR最常用两组皆含Lillard，NOP首组含Zion，皆不可直接复用净效。；影响：tactics/changes_hypothesis；限制：派生聚合口径受对手、阵容及样本约束，只支持条件检验。；赛后检验：按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。\n\nEV_PLAYERS｜Avdija26分、Camara20分、Henderson18分7助；NOP Zion/Murphy各25，Queen11分8板。；依据：PACKET,BRIEF；数据库字段：/away/player_season_advanced/5/ts_pct,/away/player_season_advanced/5/usg_pct,/away/players_from_logs/0/last5/games,/away/players_from_logs/0/last5/min,/away/players_from_logs/0/last5/pts,/away/players_from_logs/0/player_name,/home/player_season_advanced/2/ts_pct,/home/player_season_advanced/2/usg_pct,/home/players_from_logs/0/last5/games,/home/players_from_logs/0/last5/min,/home/players_from_logs/0/last5/pts,/home/players_from_logs/0/player_name；采访：；解释：Avdija26分、Camara20分、Henderson18分7助；NOP Zion/Murphy各25，Queen11分8板。；影响：rotation/changes_rotation；限制：派生聚合口径受对手、阵容及样本约束，只支持条件检验。；赛后检验：按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。\n\nEV_PLAYTYPES｜未取得双方同口径战术PPP；使用实际游戏册、比分和当场阵容条件。；依据：PACKET,BRIEF；数据库字段：；采访：；解释：未取得双方同口径战术PPP；使用实际游戏册、比分和当场阵容条件。；影响：data_quality/uncertain；限制：派生聚合口径受对手、阵容及样本约束，只支持条件检验。；赛后检验：按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。\n\nEV_RECENT_FORM｜POR home(7场)进/防 112.20/104.52，近10/5净效 8.59/10.56；NOP away(8场)进/防 110.61/122.82，近10/5净效 -14.49/-8.79；依据：PACKET,BRIEF；数据库字段：/away/windows/last10/games,/away/windows/last10/net_rating_est,/away/windows/last15/games,/away/windows/last15/net_rating_est,/away/windows/last5/games,/away/windows/last5/net_rating_est,/home/windows/last10/games,/home/windows/last10/net_rating_est,/home/windows/last15/games,/home/windows/last15/net_rating_est,/home/windows/last5/games,/home/windows/last5/net_rating_est；采访：；解释：POR home(7场)进/防 112.20/104.52，近10/5净效 8.59/10.56；NOP away(8场)进/防 110.61/122.82，近10/5净效 -14.49/-8.79；影响：context/changes_hypothesis；限制：派生聚合口径受对手、阵容及样本约束，只支持条件检验。；赛后检验：按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。\n\nEV_SHOT_ZONES｜按实际PACKET读取，替代进攻看禁区与三分构成；无逐动作精确率。；依据：PACKET,BRIEF；数据库字段：/away/shot_zone_profile/data/defense/coverage_ratio,/away/shot_zone_profile/data/defense/zones/noncorner_three/fg_pct,/away/shot_zone_profile/data/defense/zones/noncorner_three/fga,/away/shot_zone_profile/data/defense/zones/noncorner_three/frequency,/away/shot_zone_profile/data/offense/coverage_ratio,/away/shot_zone_profile/data/offense/zones/two_0_to_lt4ft/fg_pct,/away/shot_zone_profile/data/offense/zones/two_0_to_lt4ft/fga,/away/shot_zone_profile/data/offense/zones/two_0_to_lt4ft/frequency,/home/shot_zone_profile/data/defense/coverage_ratio,/home/shot_zone_profile/data/defense/zones/noncorner_three/fg_pct,/home/shot_zone_profile/data/defense/zones/noncorner_three/fga,/home/shot_zone_profile/data/defense/zones/noncorner_three/frequency,/home/shot_zone_profile/data/offense/coverage_ratio,/home/shot_zone_profile/data/offense/zones/noncorner_three/fg_pct,/home/shot_zone_profile/data/offense/zones/noncorner_three/fga,/home/shot_zone_profile/data/offense/zones/noncorner_three/frequency；采访：；解释：按实际PACKET读取，替代进攻看禁区与三分构成；无逐动作精确率。；影响：tactics/uncertain；限制：派生聚合口径受对手、阵容及样本约束，只支持条件检验。；赛后检验：按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。\n\nEV_STRENGTH｜POR home(7场)进/防 112.20/104.52，近10/5净效 8.59/10.56；NOP away(8场)进/防 110.61/122.82，近10/5净效 -14.49/-8.79；依据：PACKET,BRIEF；数据库字段：/away/derived_season_advanced/def_rating,/away/derived_season_advanced/gp,/away/derived_season_advanced/net_rating,/away/derived_season_advanced/off_rating,/away/derived_season_advanced/pace,/home/derived_season_advanced/def_rating,/home/derived_season_advanced/gp,/home/derived_season_advanced/net_rating,/home/derived_season_advanced/off_rating,/home/derived_season_advanced/pace；采访：；解释：POR home(7场)进/防 112.20/104.52，近10/5净效 8.59/10.56；NOP away(8场)进/防 110.61/122.82，近10/5净效 -14.49/-8.79；影响：context/changes_hypothesis；限制：派生聚合口径受对手、阵容及样本约束，只支持条件检验。；赛后检验：按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。\n\nEV_VENUE_REST｜两队比赛内容均覆盖11月27日最近完赛；各有一天间隔，NOP从快船客场去波特兰。；依据：PACKET,BRIEF；数据库字段：/away/schedule_features/current_streak,/away/schedule_features/last_game_date,/away/windows/away/games,/away/windows/away/net_rating_est,/away/windows/away/wins,/fixture_context/NOP/log_based/b2b_date_proxy,/fixture_context/NOP/log_based/date_gap_to_fixture,/fixture_context/POR/log_based/b2b_date_proxy,/fixture_context/POR/log_based/date_gap_to_fixture,/home/schedule_features/current_streak,/home/schedule_features/last_game_date,/home/windows/home/games,/home/windows/home/net_rating_est,/home/windows/home/wins；采访：；解释：两队比赛内容均覆盖11月27日最近完赛；各有一天间隔，NOP从快船客场去波特兰。；影响：context/no_change；限制：派生聚合口径受对手、阵容及样本约束，只支持条件检验。；赛后检验：按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。\n\nEV_POR_INJ｜Vít Krejčí out，Damian Lillard out，Ja Morant available，Shaedon Sharpe out，Robert Williams III questionable，Yang Hansen out，Chris Youngblood out；依据：INJ；数据库字段：；采访：POR_INJ；解释：Vít Krejčí out，Damian Lillard out，Ja Morant available，Shaedon Sharpe out，Robert Williams III questionable，Yang Hansen out，Chris Youngblood out；影响：rotation/changes_rotation；限制：名单状态不确认首发或时间限制。；赛后检验：按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。\n\nEV_NOP_INJ｜Malik Dia out，Bennedict Mathurin out，Dejounte Murray out，Jaron Pierre Jr. out，Julian Reese out，Zion Williamson out；依据：INJ；数据库字段：；采访：NOP_INJ；解释：Malik Dia out，Bennedict Mathurin out，Dejounte Murray out，Jaron Pierre Jr. out，Julian Reese out，Zion Williamson out；影响：rotation/changes_rotation；限制：名单状态不确认首发或时间限制。；赛后检验：按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。\n\nEV_MATCH｜主客场交叉估算回合101.51，主/客PPP 1.1751/1.0756。人工分差修正前后相同（0分），伤病与近况可能已进入窗口，未重复计入。Zion缺阵可能降低NO对罚球线及限制区施压，Morant有效推进可能让POR保持替补节奏；不能识别效果幅度，保留0人工分差增量。；依据：PACKET,INJ,QUANT,QREC；数据库字段：；采访：；解释：主客场交叉估算回合101.51，主/客PPP 1.1751/1.0756。人工分差修正前后相同（0分），伤病与近况可能已进入窗口，未重复计入。Zion缺阵可能降低NO对罚球线及限制区施压，Morant有效推进可能让POR保持替补节奏；不能识别效果幅度，保留0人工分差增量。；影响：margin/supports_away；限制：估计幅度未预注册，也无独立经验因果效应校准。；赛后检验：按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。\n\nEV_CONTEXT｜POR正式条目 por-20261126-perimeter-upset-observation 与复盘0022600063-initial 所记POR三分38%、SAS27.78%，用于复核不同出手质量而非固定抄值。NOP档案无有回执的同类知识条目；最新赛例另用官方比赛册。；依据：CTX,KNOW,CASE1；数据库字段：；采访：；解释：POR正式条目 por-20261126-perimeter-upset-observation 与复盘0022600063-initial 所记POR三分38%、SAS27.78%，用于复核不同出手质量而非固定抄值。NOP档案无有回执的同类知识条目；最新赛例另用官方比赛册。；影响：context/uncertain；限制：既有观察为单场或不同对手，不能证明确定效应。；赛后检验：按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。\n\nEV_SOURCE｜真实赛程、名单、官方比赛册与日期战报用于身份、近期证据和战术解释。；依据：NBA,PORR,NOPR,PORREC,PORBOOK,NOPREC,NOPBOOK；数据库字段：；采访：；解释：真实赛程、名单、官方比赛册与日期战报用于身份、近期证据和战术解释。；影响：context/no_change；限制：回合描述只定位动作与参与者，未给出防守覆盖或可靠战术PPP。；赛后检验：按赛前固定的可观察条件核对正式赛果和逐回合；无法核验则记未知。\n\n## 15. 球员战术角色变化\n\n双方各七类角色已审阅，未能取得直接追踪的角色保持未知。\n\n### POR｜Avdija拉推进与第一分球；实际球权角色需由逐回合核对。\n\nPOR_ROLE_1｜primary_initiator｜unknown｜Deni Avdija → 未知；基线：赛季及双方最新已结束比赛 / 先验候选为近况、出场与战术解释，暂无直接tracking。；依据：insufficient；机制：Avdija拉推进与第一分球；对位影响：用于建立赛前可证伪的攻防观察条件。；替代解释：实际对位、协防策略和上场条件可产生同样的表面数据。；验证：观察抢板到推进间隔；证据：EV_PLAYERS,EV_POR_INJ；来源：PACKET,INJ\n\nPOR_ROLE_2｜secondary_initiator｜unknown｜Scoot Henderson → 未知；基线：赛季及双方最新已结束比赛 / 先验候选为近况、出场与战术解释，暂无直接tracking。；依据：insufficient；机制：Henderson与Morant分担二阵发起；对位影响：用于建立赛前可证伪的攻防观察条件。；替代解释：实际对位、协防策略和上场条件可产生同样的表面数据。；验证：Avdija首个休息窗口；证据：EV_PLAYERS,EV_POR_INJ；来源：PACKET,INJ\n\nPOR_ROLE_3｜pick_roll_handler｜unknown｜Ja Morant → 未知；基线：赛季及双方最新已结束比赛 / 先验候选为近况、出场与战术解释，暂无直接tracking。；依据：insufficient；机制：Morant利用Clingan高掩护攻筐；对位影响：用于建立赛前可证伪的攻防观察条件。；替代解释：实际对位、协防策略和上场条件可产生同样的表面数据。；验证：分出场区间并看实际出手；证据：EV_PLAYERS,EV_POR_INJ；来源：PACKET,INJ\n\nPOR_ROLE_4｜primary_finisher｜unknown｜Donovan Clingan → 未知；基线：赛季及双方最新已结束比赛 / 先验候选为近况、出场与战术解释，暂无直接tracking。；依据：insufficient；机制：Clingan纵向顺下卡位争板；对位影响：用于建立赛前可证伪的攻防观察条件。；替代解释：实际对位、协防策略和上场条件可产生同样的表面数据。；验证：区别补篮和守盖；证据：EV_PLAYERS,EV_POR_INJ；来源：PACKET,INJ\n\nPOR_ROLE_5｜off_ball｜unknown｜Toumani Camara → 未知；基线：赛季及双方最新已结束比赛 / 先验候选为近况、出场与战术解释，暂无直接tracking。；依据：insufficient；机制：Camara弱侧接球投和跑动；对位影响：用于建立赛前可证伪的攻防观察条件。；替代解释：实际对位、协防策略和上场条件可产生同样的表面数据。；验证：接助攻后定点对比转换；证据：EV_PLAYERS,EV_POR_INJ；来源：PACKET,INJ\n\nPOR_ROLE_6｜defensive_assignment｜unknown｜Jrue Holiday → 未知；基线：赛季及双方最新已结束比赛 / 先验候选为近况、出场与战术解释，暂无直接tracking。；依据：insufficient；机制：Holiday领防Fears或Poole；对位影响：用于建立赛前可证伪的攻防观察条件。；替代解释：实际对位、协防策略和上场条件可产生同样的表面数据。；验证：持球对手实际录；证据：EV_PLAYERS,EV_POR_INJ；来源：PACKET,INJ\n\nPOR_ROLE_7｜development_priority｜unknown｜Scoot Henderson → 未知；基线：赛季及双方最新已结束比赛 / 先验候选为近况、出场与战术解释，暂无直接tracking。；依据：insufficient；机制：Henderson备用组织转化；对位影响：用于建立赛前可证伪的攻防观察条件。；替代解释：实际对位、协防策略和上场条件可产生同样的表面数据。；验证：轮换和进攻失误；证据：EV_PLAYERS,EV_POR_INJ；来源：PACKET,INJ\n\n### NOP｜Fears启动高位进攻；实际球权角色需由逐回合核对。\n\nNOP_ROLE_1｜primary_initiator｜unknown｜Jeremiah Fears → 未知；基线：赛季及双方最新已结束比赛 / 先验候选为近况、出场与战术解释，暂无直接tracking。；依据：insufficient；机制：Fears启动高位进攻；对位影响：用于建立赛前可证伪的攻防观察条件。；替代解释：实际对位、协防策略和上场条件可产生同样的表面数据。；验证：上半场高位动作与时间；证据：EV_PLAYERS,EV_NOP_INJ；来源：PACKET,INJ\n\nNOP_ROLE_2｜secondary_initiator｜unknown｜Jordan Poole → 未知；基线：赛季及双方最新已结束比赛 / 先验候选为近况、出场与战术解释，暂无直接tracking。；依据：insufficient；机制：Poole补Murray的次次持球；对位影响：用于建立赛前可证伪的攻防观察条件。；替代解释：实际对位、协防策略和上场条件可产生同样的表面数据。；验证：Fears离场回合；证据：EV_PLAYERS,EV_NOP_INJ；来源：PACKET,INJ\n\nNOP_ROLE_3｜pick_roll_handler｜unknown｜Jeremiah Fears → 未知；基线：赛季及双方最新已结束比赛 / 先验候选为近况、出场与战术解释，暂无直接tracking。；依据：insufficient；机制：Fears与Missi顺下；对位影响：用于建立赛前可证伪的攻防观察条件。；替代解释：实际对位、协防策略和上场条件可产生同样的表面数据。；验证：顺下触球和受迫出球；证据：EV_PLAYERS,EV_NOP_INJ；来源：PACKET,INJ\n\nNOP_ROLE_4｜primary_finisher｜unknown｜Trey Murphy III → 未知；基线：赛季及双方最新已结束比赛 / 先验候选为近况、出场与战术解释，暂无直接tracking。；依据：insufficient；机制：Murphy补Zion的终结体量；对位影响：用于建立赛前可证伪的攻防观察条件。；替代解释：实际对位、协防策略和上场条件可产生同样的表面数据。；验证：三分、突破和罚球数量；证据：EV_PLAYERS,EV_NOP_INJ；来源：PACKET,INJ\n\nNOP_ROLE_5｜off_ball｜unknown｜Saddiq Bey → 未知；基线：赛季及双方最新已结束比赛 / 先验候选为近况、出场与战术解释，暂无直接tracking。；依据：insufficient；机制：Bey外线拉开禁区；对位影响：用于建立赛前可证伪的攻防观察条件。；替代解释：实际对位、协防策略和上场条件可产生同样的表面数据。；验证：接球出手时间；证据：EV_PLAYERS,EV_NOP_INJ；来源：PACKET,INJ\n\nNOP_ROLE_6｜defensive_assignment｜unknown｜Herbert Jones → 未知；基线：赛季及双方最新已结束比赛 / 先验候选为近况、出场与战术解释，暂无直接tracking。；依据：insufficient；机制：Jones限Avdija并回收；对位影响：用于建立赛前可证伪的攻防观察条件。；替代解释：实际对位、协防策略和上场条件可产生同样的表面数据。；验证：实际换防和轮转；证据：EV_PLAYERS,EV_NOP_INJ；来源：PACKET,INJ\n\nNOP_ROLE_7｜development_priority｜unknown｜Derik Queen → 未知；基线：赛季及双方最新已结束比赛 / 先验候选为近况、出场与战术解释，暂无直接tracking。；依据：insufficient；机制：Queen为替补肘区和近筐支点；对位影响：用于建立赛前可证伪的攻防观察条件。；替代解释：实际对位、协防策略和上场条件可产生同样的表面数据。；验证：与Watford不在场时比较；证据：EV_PLAYERS,EV_NOP_INJ；来源：PACKET,INJ"
+  }
+}
