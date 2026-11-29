@@ -211,7 +211,7 @@ def select(root,ledger,books,at,previous,requests=None):
             for item in current_repair.get("items",[]):
                 if item.get("status")=="OPEN":
                     candidates[item["record_id"]].append(item)
-            for pid,items in sorted(candidates.items(), key=lambda pair: (pair[0]!="0022600300-v202-initial",pair[0])):
+            for pid,items in sorted(candidates.items()):
                 key=pid+":repair";prior=sent.get(key)
                 if pid not in ledger.rows["review"] or lease(root,pid+"-repair",at):continue
                 attempt=1 if not prior else prior.get("attempt",1)+1
