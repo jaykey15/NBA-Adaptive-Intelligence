@@ -1,0 +1,6154 @@
+{
+  "analysis_contract": [
+    "Compare season and recent windows with samples and definitions.",
+    "Use player and lineup roles to evaluate replacement minutes.",
+    "Use play-type player evidence for specific testable hypotheses; do not invent team PPP.",
+    "Distinguish observed, inferred and unknown. Recheck current injury and roster.",
+    "No market/trading integration."
+  ],
+  "away": {
+    "derived_season_advanced": {
+      "def_rating": 111.18769883351007,
+      "dreb_pct": 0.7307692307692307,
+      "efg_pct": 0.5253456221198156,
+      "gp": 19.0,
+      "net_rating": 2.5907855332095977,
+      "off_rating": 113.77848436671967,
+      "oreb_pct": 0.25690276110444177,
+      "pace": 99.28947368421052,
+      "poss": 1887.0,
+      "tm_tov_pct": 0.12341344018837332,
+      "ts_pct": 0.560036309759813
+    },
+    "derived_season_fourfactors": {
+      "efg_pct": 0.5253456221198156,
+      "fta_rate": 0.2367511520737327,
+      "gp": 19.0,
+      "opp_efg_pct": 0.5168899242865463,
+      "opp_fta_rate": 0.23471170646476414,
+      "opp_oreb_pct": 0.2692307692307692,
+      "opp_tov_pct": 0.14200291235063875,
+      "oreb_pct": 0.25690276110444177,
+      "tm_tov_pct": 0.12341344018837332
+    },
+    "five_player_lineup_count": 222,
+    "free_results_context": null,
+    "limitations": [
+      "Player log participation does not prove current roster or injury availability.",
+      "Lineup samples are observational and may be truncated by provider.",
+      "Season aggregate snapshots cannot reconstruct past as-of values.",
+      "Team aggregate is derived; not official season endpoint.",
+      "Lineups and shots exclude explicitly quarantined games; denominators must be checked."
+    ],
+    "player_pair_evidence": {
+      "definition": "both - A only - B only + neither; possession-weighted lineup NetRtg; not causal or adjusted for teammates/opponents; minimum 100 possessions in each comparison cell.",
+      "group_count": 222,
+      "invalid_groups": 0,
+      "pairs": [
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 34,
+              "net_rating_weighted": -4.056886201282752,
+              "poss": 264.0
+            },
+            "b_only": {
+              "lineup_groups": 81,
+              "net_rating_weighted": 0.08768203797124612,
+              "poss": 539.0
+            },
+            "both": {
+              "lineup_groups": 55,
+              "net_rating_weighted": 6.706277290525032,
+              "poss": 674.0
+            },
+            "neither": {
+              "lineup_groups": 52,
+              "net_rating_weighted": 4.105898766071358,
+              "poss": 302.0
+            }
+          },
+          "player_ids": [
+            "1628392",
+            "1628983"
+          ],
+          "raw_interaction_contrast": 14.781380219907895,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 73,
+              "net_rating_weighted": 6.665917846710198,
+              "poss": 571.0
+            },
+            "b_only": {
+              "lineup_groups": 58,
+              "net_rating_weighted": -6.347528705265707,
+              "poss": 387.0
+            },
+            "both": {
+              "lineup_groups": 63,
+              "net_rating_weighted": 1.1854399093595798,
+              "poss": 642.0
+            },
+            "neither": {
+              "lineup_groups": 28,
+              "net_rating_weighted": 14.667357984093472,
+              "poss": 179.0
+            }
+          },
+          "player_ids": [
+            "1628983",
+            "1642272"
+          ],
+          "raw_interaction_contrast": 15.53440875200856,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 38,
+              "net_rating_weighted": -0.7570019735117738,
+              "poss": 313.0
+            },
+            "b_only": {
+              "lineup_groups": 70,
+              "net_rating_weighted": -13.320286488894526,
+              "poss": 404.0
+            },
+            "both": {
+              "lineup_groups": 51,
+              "net_rating_weighted": 5.897527287015056,
+              "poss": 625.0
+            },
+            "neither": {
+              "lineup_groups": 63,
+              "net_rating_weighted": 15.260040703280183,
+              "poss": 437.0
+            }
+          },
+          "player_ids": [
+            "1628392",
+            "1642272"
+          ],
+          "raw_interaction_contrast": 35.234856452701536,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 66,
+              "net_rating_weighted": -3.65548757231583,
+              "poss": 409.0
+            },
+            "b_only": {
+              "lineup_groups": 50,
+              "net_rating_weighted": 12.638319279663143,
+              "poss": 313.0
+            },
+            "both": {
+              "lineup_groups": 55,
+              "net_rating_weighted": -0.3231399516964571,
+              "poss": 620.0
+            },
+            "neither": {
+              "lineup_groups": 51,
+              "net_rating_weighted": 5.665680171829955,
+              "poss": 437.0
+            }
+          },
+          "player_ids": [
+            "1642272",
+            "1642349"
+          ],
+          "raw_interaction_contrast": -3.6402914872138155,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 78,
+              "net_rating_weighted": 6.39909083010717,
+              "poss": 614.0
+            },
+            "b_only": {
+              "lineup_groups": 30,
+              "net_rating_weighted": 1.886410968328219,
+              "poss": 196.0
+            },
+            "both": {
+              "lineup_groups": 58,
+              "net_rating_weighted": 1.0655254467355104,
+              "poss": 599.0
+            },
+            "neither": {
+              "lineup_groups": 56,
+              "net_rating_weighted": -0.5426299448038583,
+              "poss": 370.0
+            }
+          },
+          "player_ids": [
+            "1628983",
+            "1629026"
+          ],
+          "raw_interaction_contrast": -7.762606296503737,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 48,
+              "net_rating_weighted": 8.524586158589045,
+              "poss": 362.0
+            },
+            "b_only": {
+              "lineup_groups": 64,
+              "net_rating_weighted": 9.502337303128208,
+              "poss": 357.0
+            },
+            "both": {
+              "lineup_groups": 41,
+              "net_rating_weighted": 0.6304040751145666,
+              "poss": 576.0
+            },
+            "neither": {
+              "lineup_groups": 69,
+              "net_rating_weighted": -4.3493644037122285,
+              "poss": 484.0
+            }
+          },
+          "player_ids": [
+            "1628392",
+            "1642349"
+          ],
+          "raw_interaction_contrast": -21.745883790314917,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 87,
+              "net_rating_weighted": 1.197845949015511,
+              "poss": 649.0
+            },
+            "b_only": {
+              "lineup_groups": 56,
+              "net_rating_weighted": -0.09333963925893217,
+              "poss": 369.0
+            },
+            "both": {
+              "lineup_groups": 49,
+              "net_rating_weighted": 6.719662218739905,
+              "poss": 564.0
+            },
+            "neither": {
+              "lineup_groups": 30,
+              "net_rating_weighted": 1.0325167365555805,
+              "poss": 197.0
+            }
+          },
+          "player_ids": [
+            "1628983",
+            "1642349"
+          ],
+          "raw_interaction_contrast": 6.647672645538907,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 79,
+              "net_rating_weighted": 3.749267240211445,
+              "poss": 683.0
+            },
+            "b_only": {
+              "lineup_groups": 30,
+              "net_rating_weighted": -6.012361466325661,
+              "poss": 171.0
+            },
+            "both": {
+              "lineup_groups": 57,
+              "net_rating_weighted": 3.785928277765955,
+              "poss": 530.0
+            },
+            "neither": {
+              "lineup_groups": 56,
+              "net_rating_weighted": 3.0305753948268137,
+              "poss": 395.0
+            }
+          },
+          "player_ids": [
+            "1628983",
+            "1643530"
+          ],
+          "raw_interaction_contrast": 9.079597898706984,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 49,
+              "net_rating_weighted": 6.206581598356253,
+              "poss": 314.0
+            },
+            "b_only": {
+              "lineup_groups": 66,
+              "net_rating_weighted": 10.390105075176379,
+              "poss": 452.0
+            },
+            "both": {
+              "lineup_groups": 39,
+              "net_rating_weighted": -1.9560921611163449,
+              "poss": 481.0
+            },
+            "neither": {
+              "lineup_groups": 68,
+              "net_rating_weighted": -1.81965940577321,
+              "poss": 532.0
+            }
+          },
+          "player_ids": [
+            "1629026",
+            "1642349"
+          ],
+          "raw_interaction_contrast": -20.372438240422184,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 79,
+              "net_rating_weighted": 2.3601470616618783,
+              "poss": 758.0
+            },
+            "b_only": {
+              "lineup_groups": 42,
+              "net_rating_weighted": -1.0329972274371824,
+              "poss": 269.0
+            },
+            "both": {
+              "lineup_groups": 57,
+              "net_rating_weighted": 6.106153933056416,
+              "poss": 455.0
+            },
+            "neither": {
+              "lineup_groups": 44,
+              "net_rating_weighted": 1.5045108565505234,
+              "poss": 297.0
+            }
+          },
+          "player_ids": [
+            "1628983",
+            "1642892"
+          ],
+          "raw_interaction_contrast": 6.283514955382244,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 48,
+              "net_rating_weighted": 10.698460420178508,
+              "poss": 342.0
+            },
+            "b_only": {
+              "lineup_groups": 81,
+              "net_rating_weighted": 1.6587603892103648,
+              "poss": 576.0
+            },
+            "both": {
+              "lineup_groups": 40,
+              "net_rating_weighted": -5.851848060296132,
+              "poss": 453.0
+            },
+            "neither": {
+              "lineup_groups": 53,
+              "net_rating_weighted": 6.79613408314511,
+              "poss": 408.0
+            }
+          },
+          "player_ids": [
+            "1629026",
+            "1642272"
+          ],
+          "raw_interaction_contrast": -11.412934786539896,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 59,
+              "net_rating_weighted": 2.3973379390464014,
+              "poss": 514.0
+            },
+            "b_only": {
+              "lineup_groups": 58,
+              "net_rating_weighted": -3.2582073951980393,
+              "poss": 371.0
+            },
+            "both": {
+              "lineup_groups": 30,
+              "net_rating_weighted": 5.228257632088147,
+              "poss": 424.0
+            },
+            "neither": {
+              "lineup_groups": 75,
+              "net_rating_weighted": 5.310716998805371,
+              "poss": 470.0
+            }
+          },
+          "player_ids": [
+            "1628392",
+            "1629026"
+          ],
+          "raw_interaction_contrast": 11.399844087045157,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 72,
+              "net_rating_weighted": -0.7030911044049446,
+              "poss": 638.0
+            },
+            "b_only": {
+              "lineup_groups": 38,
+              "net_rating_weighted": 7.178378190299649,
+              "poss": 310.0
+            },
+            "both": {
+              "lineup_groups": 49,
+              "net_rating_weighted": -3.188923433551466,
+              "poss": 391.0
+            },
+            "neither": {
+              "lineup_groups": 63,
+              "net_rating_weighted": 9.559997569616735,
+              "poss": 440.0
+            }
+          },
+          "player_ids": [
+            "1642272",
+            "1643530"
+          ],
+          "raw_interaction_contrast": -0.10421294982943508,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 21,
+              "net_rating_weighted": 41.034600890716,
+              "poss": 139.0
+            },
+            "b_only": {
+              "lineup_groups": 84,
+              "net_rating_weighted": -3.6000821795673827,
+              "poss": 827.0
+            },
+            "both": {
+              "lineup_groups": 52,
+              "net_rating_weighted": 19.54549086731243,
+              "poss": 386.0
+            },
+            "neither": {
+              "lineup_groups": 65,
+              "net_rating_weighted": -12.96216874378131,
+              "poss": 427.0
+            }
+          },
+          "player_ids": [
+            "1627936",
+            "1628983"
+          ],
+          "raw_interaction_contrast": -30.851196587617494,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 60,
+              "net_rating_weighted": 2.463124012974087,
+              "poss": 396.0
+            },
+            "b_only": {
+              "lineup_groups": 48,
+              "net_rating_weighted": -1.4654115274746948,
+              "poss": 373.0
+            },
+            "both": {
+              "lineup_groups": 39,
+              "net_rating_weighted": 4.649471573848564,
+              "poss": 328.0
+            },
+            "neither": {
+              "lineup_groups": 75,
+              "net_rating_weighted": 4.07980893971154,
+              "poss": 682.0
+            }
+          },
+          "player_ids": [
+            "1642892",
+            "1643530"
+          ],
+          "raw_interaction_contrast": 7.731568028060712,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 25,
+              "net_rating_weighted": -11.546605446905295,
+              "poss": 185.0
+            },
+            "b_only": {
+              "lineup_groups": 64,
+              "net_rating_weighted": 3.6940218637831355,
+              "poss": 429.0
+            },
+            "both": {
+              "lineup_groups": 35,
+              "net_rating_weighted": 3.1040284942274656,
+              "poss": 295.0
+            },
+            "neither": {
+              "lineup_groups": 98,
+              "net_rating_weighted": 5.025233568750217,
+              "poss": 870.0
+            }
+          },
+          "player_ids": [
+            "1642877",
+            "1642892"
+          ],
+          "raw_interaction_contrast": 15.981845646099842,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 34,
+              "net_rating_weighted": 26.923545802856147,
+              "poss": 232.0
+            },
+            "b_only": {
+              "lineup_groups": 82,
+              "net_rating_weighted": -11.817320053612056,
+              "poss": 736.0
+            },
+            "both": {
+              "lineup_groups": 39,
+              "net_rating_weighted": 23.897973966994865,
+              "poss": 293.0
+            },
+            "neither": {
+              "lineup_groups": 67,
+              "net_rating_weighted": 0.35797981343943647,
+              "poss": 518.0
+            }
+          },
+          "player_ids": [
+            "1627936",
+            "1642272"
+          ],
+          "raw_interaction_contrast": 9.149728031190211,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 69,
+              "net_rating_weighted": 3.4307024380229967,
+              "poss": 640.0
+            },
+            "b_only": {
+              "lineup_groups": 51,
+              "net_rating_weighted": -1.424925067827879,
+              "poss": 408.0
+            },
+            "both": {
+              "lineup_groups": 36,
+              "net_rating_weighted": 5.32354131108547,
+              "poss": 293.0
+            },
+            "neither": {
+              "lineup_groups": 66,
+              "net_rating_weighted": 3.566614716178745,
+              "poss": 438.0
+            }
+          },
+          "player_ids": [
+            "1642349",
+            "1643530"
+          ],
+          "raw_interaction_contrast": 6.884378657069098,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 51,
+              "net_rating_weighted": 8.917094688188111,
+              "poss": 660.0
+            },
+            "b_only": {
+              "lineup_groups": 61,
+              "net_rating_weighted": 11.068819154459632,
+              "poss": 446.0
+            },
+            "both": {
+              "lineup_groups": 38,
+              "net_rating_weighted": -8.763559559456576,
+              "poss": 278.0
+            },
+            "neither": {
+              "lineup_groups": 72,
+              "net_rating_weighted": -9.239117207769478,
+              "poss": 395.0
+            }
+          },
+          "player_ids": [
+            "1628392",
+            "1642892"
+          ],
+          "raw_interaction_contrast": -37.988590609873796,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 50,
+              "net_rating_weighted": -3.875876806740657,
+              "poss": 529.0
+            },
+            "b_only": {
+              "lineup_groups": 61,
+              "net_rating_weighted": -1.2181251916869906,
+              "poss": 458.0
+            },
+            "both": {
+              "lineup_groups": 38,
+              "net_rating_weighted": 11.497462868995148,
+              "poss": 266.0
+            },
+            "neither": {
+              "lineup_groups": 73,
+              "net_rating_weighted": 8.148612220344138,
+              "poss": 526.0
+            }
+          },
+          "player_ids": [
+            "1629026",
+            "1642892"
+          ],
+          "raw_interaction_contrast": 24.740077087766934,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 58,
+              "net_rating_weighted": 1.4617041654805436,
+              "poss": 536.0
+            },
+            "b_only": {
+              "lineup_groups": 57,
+              "net_rating_weighted": 1.7056907619568726,
+              "poss": 442.0
+            },
+            "both": {
+              "lineup_groups": 30,
+              "net_rating_weighted": 0.8668450181055225,
+              "poss": 259.0
+            },
+            "neither": {
+              "lineup_groups": 77,
+              "net_rating_weighted": 5.487736851150253,
+              "poss": 542.0
+            }
+          },
+          "player_ids": [
+            "1629026",
+            "1643530"
+          ],
+          "raw_interaction_contrast": 3.18718694181836,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 89,
+              "net_rating_weighted": 4.0646555108466735,
+              "poss": 783.0
+            },
+            "b_only": {
+              "lineup_groups": 28,
+              "net_rating_weighted": 15.630909616416863,
+              "poss": 234.0
+            },
+            "both": {
+              "lineup_groups": 32,
+              "net_rating_weighted": -19.82953842325985,
+              "poss": 246.0
+            },
+            "neither": {
+              "lineup_groups": 73,
+              "net_rating_weighted": 5.376091704230055,
+              "poss": 516.0
+            }
+          },
+          "player_ids": [
+            "1642272",
+            "1642877"
+          ],
+          "raw_interaction_contrast": -34.149011846293334,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 108,
+              "net_rating_weighted": 3.9215629184905643,
+              "poss": 973.0
+            },
+            "b_only": {
+              "lineup_groups": 32,
+              "net_rating_weighted": -8.216851643622629,
+              "poss": 240.0
+            },
+            "both": {
+              "lineup_groups": 28,
+              "net_rating_weighted": 3.1317116357877253,
+              "poss": 240.0
+            },
+            "neither": {
+              "lineup_groups": 54,
+              "net_rating_weighted": 6.567508787375259,
+              "poss": 326.0
+            }
+          },
+          "player_ids": [
+            "1628983",
+            "1642877"
+          ],
+          "raw_interaction_contrast": 13.994509148295048,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 44,
+              "net_rating_weighted": 10.416591726752154,
+              "poss": 286.0
+            },
+            "b_only": {
+              "lineup_groups": 60,
+              "net_rating_weighted": -9.757097035859486,
+              "poss": 699.0
+            },
+            "both": {
+              "lineup_groups": 29,
+              "net_rating_weighted": 42.96746345079919,
+              "poss": 239.0
+            },
+            "neither": {
+              "lineup_groups": 89,
+              "net_rating_weighted": -3.0484742126685846,
+              "poss": 555.0
+            }
+          },
+          "player_ids": [
+            "1627936",
+            "1628392"
+          ],
+          "raw_interaction_contrast": 39.259494547237935,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 46,
+              "net_rating_weighted": 41.085982115658915,
+              "poss": 287.0
+            },
+            "b_only": {
+              "lineup_groups": 60,
+              "net_rating_weighted": -1.0329675052348717,
+              "poss": 463.0
+            },
+            "both": {
+              "lineup_groups": 27,
+              "net_rating_weighted": 6.120555173941233,
+              "poss": 238.0
+            },
+            "neither": {
+              "lineup_groups": 89,
+              "net_rating_weighted": -10.156574034352845,
+              "poss": 791.0
+            }
+          },
+          "player_ids": [
+            "1627936",
+            "1643530"
+          ],
+          "raw_interaction_contrast": -44.08903347083565,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 83,
+              "net_rating_weighted": -0.9408065246905389,
+              "poss": 795.0
+            },
+            "b_only": {
+              "lineup_groups": 61,
+              "net_rating_weighted": 7.036579153796056,
+              "poss": 490.0
+            },
+            "both": {
+              "lineup_groups": 38,
+              "net_rating_weighted": -4.049145299145297,
+              "poss": 234.0
+            },
+            "neither": {
+              "lineup_groups": 40,
+              "net_rating_weighted": 11.476047631785336,
+              "poss": 260.0
+            }
+          },
+          "player_ids": [
+            "1642272",
+            "1642892"
+          ],
+          "raw_interaction_contrast": 1.331129703534522,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 40,
+              "net_rating_weighted": 12.565052849163289,
+              "poss": 301.0
+            },
+            "b_only": {
+              "lineup_groups": 72,
+              "net_rating_weighted": -8.054782689014404,
+              "poss": 709.0
+            },
+            "both": {
+              "lineup_groups": 33,
+              "net_rating_weighted": 42.26021469193738,
+              "poss": 224.0
+            },
+            "neither": {
+              "lineup_groups": 77,
+              "net_rating_weighted": -5.139950623092905,
+              "poss": 545.0
+            }
+          },
+          "player_ids": [
+            "1627936",
+            "1642349"
+          ],
+          "raw_interaction_contrast": 32.609993908695586,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 72,
+              "net_rating_weighted": 2.6023272994993265,
+              "poss": 709.0
+            },
+            "b_only": {
+              "lineup_groups": 66,
+              "net_rating_weighted": 1.1800533524446581,
+              "poss": 500.0
+            },
+            "both": {
+              "lineup_groups": 33,
+              "net_rating_weighted": 8.528558522936333,
+              "poss": 224.0
+            },
+            "neither": {
+              "lineup_groups": 51,
+              "net_rating_weighted": 1.129425265289557,
+              "poss": 346.0
+            }
+          },
+          "player_ids": [
+            "1642349",
+            "1642892"
+          ],
+          "raw_interaction_contrast": 5.875603136281905,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 66,
+              "net_rating_weighted": 4.796860053189408,
+              "poss": 512.0
+            },
+            "b_only": {
+              "lineup_groups": 20,
+              "net_rating_weighted": 19.274691358024693,
+              "poss": 90.0
+            },
+            "both": {
+              "lineup_groups": 33,
+              "net_rating_weighted": 0.20958225531646368,
+              "poss": 212.0
+            },
+            "neither": {
+              "lineup_groups": 103,
+              "net_rating_weighted": 0.5192839118269292,
+              "poss": 965.0
+            }
+          },
+          "player_ids": [
+            "1642892",
+            "1643717"
+          ],
+          "raw_interaction_contrast": null,
+          "status": "insufficient_comparison_cells"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 79,
+              "net_rating_weighted": 8.53397288989358,
+              "poss": 731.0
+            },
+            "b_only": {
+              "lineup_groups": 34,
+              "net_rating_weighted": 4.5411993386657175,
+              "poss": 278.0
+            },
+            "both": {
+              "lineup_groups": 26,
+              "net_rating_weighted": -12.291519891234884,
+              "poss": 202.0
+            },
+            "neither": {
+              "lineup_groups": 83,
+              "net_rating_weighted": -0.49585492629674915,
+              "poss": 568.0
+            }
+          },
+          "player_ids": [
+            "1642349",
+            "1642877"
+          ],
+          "raw_interaction_contrast": -25.86254704609093,
+          "status": "exploratory_unadjusted"
+        }
+      ],
+      "status": "observational_partial_lineup_coverage"
+    },
+    "player_season_advanced": [
+      {
+        "ast_pct": 0.177,
+        "def_rating": 91.7,
+        "dreb_pct": 0.124,
+        "e_tov_pct": 11.5,
+        "efg_pct": 0.577,
+        "gp": 13.0,
+        "min": 257.9816666666667,
+        "net_rating": 26.8,
+        "off_rating": 118.6,
+        "oreb_pct": 0.025,
+        "player_id": "1627936",
+        "player_name": "Alex Caruso",
+        "poss": 555.0,
+        "team_id": "1610612760",
+        "ts_pct": 0.627,
+        "usg_pct": 0.147
+      },
+      {
+        "ast_pct": 0.199,
+        "def_rating": 111.6,
+        "dreb_pct": 0.293,
+        "e_tov_pct": 13.4,
+        "efg_pct": 0.54,
+        "gp": 19.0,
+        "min": 487.40833333333336,
+        "net_rating": 2.4,
+        "off_rating": 114.0,
+        "oreb_pct": 0.096,
+        "player_id": "1628392",
+        "player_name": "Isaiah Hartenstein",
+        "poss": 1019.0,
+        "team_id": "1610612760",
+        "ts_pct": 0.573,
+        "usg_pct": 0.144
+      },
+      {
+        "ast_pct": 0.238,
+        "def_rating": 113.6,
+        "dreb_pct": 0.084,
+        "e_tov_pct": 6.3,
+        "efg_pct": 0.53,
+        "gp": 18.0,
+        "min": 610.2033333333334,
+        "net_rating": 4.1,
+        "off_rating": 117.7,
+        "oreb_pct": 0.022,
+        "player_id": "1628983",
+        "player_name": "Shai Gilgeous-Alexander",
+        "poss": 1285.0,
+        "team_id": "1610612760",
+        "ts_pct": 0.583,
+        "usg_pct": 0.358
+      },
+      {
+        "ast_pct": 0.099,
+        "def_rating": 111.5,
+        "dreb_pct": 0.119,
+        "e_tov_pct": 4.1,
+        "efg_pct": 0.596,
+        "gp": 19.0,
+        "min": 410.40166666666664,
+        "net_rating": -0.4,
+        "off_rating": 111.1,
+        "oreb_pct": 0.043,
+        "player_id": "1629026",
+        "player_name": "Kenrich Williams",
+        "poss": 863.0,
+        "team_id": "1610612760",
+        "ts_pct": 0.608,
+        "usg_pct": 0.139
+      },
+      {
+        "ast_pct": 0.067,
+        "def_rating": 98.4,
+        "dreb_pct": 0.135,
+        "e_tov_pct": 12.1,
+        "efg_pct": 0.444,
+        "gp": 3.0,
+        "min": 89.82833333333333,
+        "net_rating": 5.3,
+        "off_rating": 103.7,
+        "oreb_pct": 0.132,
+        "player_id": "1631096",
+        "player_name": "Chet Holmgren",
+        "poss": 187.0,
+        "team_id": "1610612760",
+        "ts_pct": 0.558,
+        "usg_pct": 0.167
+      },
+      {
+        "ast_pct": 0.172,
+        "def_rating": 97.4,
+        "dreb_pct": 0.141,
+        "e_tov_pct": 7.0,
+        "efg_pct": 0.423,
+        "gp": 3.0,
+        "min": 94.83833333333334,
+        "net_rating": 3.6,
+        "off_rating": 101.0,
+        "oreb_pct": 0.0,
+        "player_id": "1631114",
+        "player_name": "Jalen Williams",
+        "poss": 191.0,
+        "team_id": "1610612760",
+        "ts_pct": 0.472,
+        "usg_pct": 0.21
+      },
+      {
+        "ast_pct": 0.106,
+        "def_rating": 118.7,
+        "dreb_pct": 0.156,
+        "e_tov_pct": 10.3,
+        "efg_pct": 0.311,
+        "gp": 9.0,
+        "min": 154.305,
+        "net_rating": -8.7,
+        "off_rating": 110.0,
+        "oreb_pct": 0.013,
+        "player_id": "1631119",
+        "player_name": "Jaylin Williams",
+        "poss": 321.0,
+        "team_id": "1610612760",
+        "ts_pct": 0.332,
+        "usg_pct": 0.123
+      },
+      {
+        "ast_pct": 0.125,
+        "def_rating": 64.0,
+        "dreb_pct": 0.4,
+        "e_tov_pct": 33.3,
+        "efg_pct": 0.333,
+        "gp": 2.0,
+        "min": 10.933333333333334,
+        "net_rating": 24.0,
+        "off_rating": 88.0,
+        "oreb_pct": 0.0,
+        "player_id": "1631207",
+        "player_name": "Dalen Terry",
+        "poss": 25.0,
+        "team_id": "1610612760",
+        "ts_pct": 0.333,
+        "usg_pct": 0.185
+      },
+      {
+        "ast_pct": 0.129,
+        "def_rating": 101.0,
+        "dreb_pct": 0.13,
+        "e_tov_pct": 11.1,
+        "efg_pct": 0.475,
+        "gp": 3.0,
+        "min": 48.875,
+        "net_rating": 5.8,
+        "off_rating": 106.8,
+        "oreb_pct": 0.018,
+        "player_id": "1641717",
+        "player_name": "Cason Wallace",
+        "poss": 103.0,
+        "team_id": "1610612760",
+        "ts_pct": 0.475,
+        "usg_pct": 0.192
+      },
+      {
+        "ast_pct": 0.19,
+        "def_rating": 115.1,
+        "dreb_pct": 0.086,
+        "e_tov_pct": 26.3,
+        "efg_pct": 0.4,
+        "gp": 3.0,
+        "min": 34.21666666666667,
+        "net_rating": -34.2,
+        "off_rating": 80.8,
+        "oreb_pct": 0.025,
+        "player_id": "1642260",
+        "player_name": "Nikola Topić",
+        "poss": 73.0,
+        "team_id": "1610612760",
+        "ts_pct": 0.4,
+        "usg_pct": 0.181
+      },
+      {
+        "ast_pct": 0.081,
+        "def_rating": 113.9,
+        "dreb_pct": 0.086,
+        "e_tov_pct": 9.2,
+        "efg_pct": 0.496,
+        "gp": 19.0,
+        "min": 529.5,
+        "net_rating": -2.5,
+        "off_rating": 111.4,
+        "oreb_pct": 0.017,
+        "player_id": "1642272",
+        "player_name": "Jared McCain",
+        "poss": 1119.0,
+        "team_id": "1610612760",
+        "ts_pct": 0.522,
+        "usg_pct": 0.218
+      },
+      {
+        "ast_pct": 0.189,
+        "def_rating": 108.9,
+        "dreb_pct": 0.092,
+        "e_tov_pct": 7.4,
+        "efg_pct": 0.514,
+        "gp": 17.0,
+        "min": 479.7216666666667,
+        "net_rating": 5.2,
+        "off_rating": 114.1,
+        "oreb_pct": 0.02,
+        "player_id": "1642349",
+        "player_name": "Ajay Mitchell",
+        "poss": 1006.0,
+        "team_id": "1610612760",
+        "ts_pct": 0.549,
+        "usg_pct": 0.25
+      },
+      {
+        "ast_pct": 0.089,
+        "def_rating": 118.8,
+        "dreb_pct": 0.126,
+        "e_tov_pct": 8.9,
+        "efg_pct": 0.421,
+        "gp": 17.0,
+        "min": 192.92166666666665,
+        "net_rating": -20.8,
+        "off_rating": 98.0,
+        "oreb_pct": 0.023,
+        "player_id": "1642363",
+        "player_name": "Nique Clifford",
+        "poss": 401.0,
+        "team_id": "1610612760",
+        "ts_pct": 0.438,
+        "usg_pct": 0.148
+      },
+      {
+        "ast_pct": 0.028,
+        "def_rating": 111.8,
+        "dreb_pct": 0.11,
+        "e_tov_pct": 5.8,
+        "efg_pct": 0.409,
+        "gp": 13.0,
+        "min": 237.52666666666667,
+        "net_rating": -4.5,
+        "off_rating": 107.3,
+        "oreb_pct": 0.077,
+        "player_id": "1642877",
+        "player_name": "Micah Peavy",
+        "poss": 493.0,
+        "team_id": "1610612760",
+        "ts_pct": 0.429,
+        "usg_pct": 0.114
+      },
+      {
+        "ast_pct": 0.11,
+        "def_rating": 109.5,
+        "dreb_pct": 0.069,
+        "e_tov_pct": 5.0,
+        "efg_pct": 0.617,
+        "gp": 19.0,
+        "min": 369.77166666666665,
+        "net_rating": 2.6,
+        "off_rating": 112.1,
+        "oreb_pct": 0.008,
+        "player_id": "1642892",
+        "player_name": "Bennett Stirtz",
+        "poss": 787.0,
+        "team_id": "1610612760",
+        "ts_pct": 0.639,
+        "usg_pct": 0.144
+      },
+      {
+        "ast_pct": 0.184,
+        "def_rating": 100.0,
+        "dreb_pct": 0.115,
+        "e_tov_pct": 9.9,
+        "efg_pct": 0.583,
+        "gp": 11.0,
+        "min": 75.155,
+        "net_rating": -3.2,
+        "off_rating": 96.8,
+        "oreb_pct": 0.083,
+        "player_id": "1642964",
+        "player_name": "Brooks Barnhizer",
+        "poss": 155.0,
+        "team_id": "1610612760",
+        "ts_pct": 0.688,
+        "usg_pct": 0.114
+      },
+      {
+        "ast_pct": 0.121,
+        "def_rating": 111.3,
+        "dreb_pct": 0.165,
+        "e_tov_pct": 15.0,
+        "efg_pct": 0.653,
+        "gp": 16.0,
+        "min": 357.79,
+        "net_rating": 1.6,
+        "off_rating": 112.9,
+        "oreb_pct": 0.125,
+        "player_id": "1643530",
+        "player_name": "Aday Mara",
+        "poss": 760.0,
+        "team_id": "1610612760",
+        "ts_pct": 0.653,
+        "usg_pct": 0.17
+      },
+      {
+        "ast_pct": 0.075,
+        "def_rating": 107.4,
+        "dreb_pct": 0.056,
+        "e_tov_pct": 4.0,
+        "efg_pct": 0.382,
+        "gp": 10.0,
+        "min": 168.195,
+        "net_rating": 4.5,
+        "off_rating": 111.9,
+        "oreb_pct": 0.041,
+        "player_id": "1643717",
+        "player_name": "Josh Dix",
+        "poss": 352.0,
+        "team_id": "1610612760",
+        "ts_pct": 0.382,
+        "usg_pct": 0.1
+      }
+    ],
+    "players_from_logs": [
+      {
+        "last10": {
+          "ast": 4.8,
+          "fg3a": 6.0,
+          "fga": 23.9,
+          "games": 10,
+          "min": 34.04383333333333,
+          "pts": 33.6,
+          "reb": 3.9,
+          "tov": 2.4
+        },
+        "last5": {
+          "ast": 5.0,
+          "fg3a": 7.0,
+          "fga": 25.8,
+          "games": 5,
+          "min": 35.593333333333334,
+          "pts": 36.2,
+          "reb": 3.6,
+          "tov": 2.2
+        },
+        "last_game": "2026-11-25",
+        "player_id": "1628983",
+        "player_name": "Shai Gilgeous-Alexander",
+        "season": {
+          "ast": 4.666666666666667,
+          "fg3a": 6.611111111111111,
+          "fga": 23.833333333333332,
+          "games": 18,
+          "min": 33.90018518518519,
+          "pts": 32.05555555555556,
+          "reb": 4.055555555555555,
+          "tov": 2.1666666666666665
+        }
+      },
+      {
+        "last10": {
+          "ast": 3.3333333333333335,
+          "fg3a": 3.0,
+          "fga": 13.0,
+          "games": 3,
+          "min": 31.61277777777778,
+          "pts": 13.666666666666666,
+          "reb": 4.666666666666667,
+          "tov": 1.3333333333333333
+        },
+        "last5": {
+          "ast": 3.3333333333333335,
+          "fg3a": 3.0,
+          "fga": 13.0,
+          "games": 3,
+          "min": 31.61277777777778,
+          "pts": 13.666666666666666,
+          "reb": 4.666666666666667,
+          "tov": 1.3333333333333333
+        },
+        "last_game": "2026-10-25",
+        "player_id": "1631114",
+        "player_name": "Jalen Williams",
+        "season": {
+          "ast": 3.3333333333333335,
+          "fg3a": 3.0,
+          "fga": 13.0,
+          "games": 3,
+          "min": 31.61277777777778,
+          "pts": 13.666666666666666,
+          "reb": 4.666666666666667,
+          "tov": 1.3333333333333333
+        }
+      },
+      {
+        "last10": {
+          "ast": 1.3333333333333333,
+          "fg3a": 2.0,
+          "fga": 9.0,
+          "games": 3,
+          "min": 29.942777777777778,
+          "pts": 12.0,
+          "reb": 9.333333333333334,
+          "tov": 1.6666666666666667
+        },
+        "last5": {
+          "ast": 1.3333333333333333,
+          "fg3a": 2.0,
+          "fga": 9.0,
+          "games": 3,
+          "min": 29.942777777777778,
+          "pts": 12.0,
+          "reb": 9.333333333333334,
+          "tov": 1.6666666666666667
+        },
+        "last_game": "2026-10-25",
+        "player_id": "1631096",
+        "player_name": "Chet Holmgren",
+        "season": {
+          "ast": 1.3333333333333333,
+          "fg3a": 2.0,
+          "fga": 9.0,
+          "games": 3,
+          "min": 29.942777777777778,
+          "pts": 12.0,
+          "reb": 9.333333333333334,
+          "tov": 1.6666666666666667
+        }
+      },
+      {
+        "last10": {
+          "ast": 3.6,
+          "fg3a": 3.3,
+          "fga": 14.8,
+          "games": 10,
+          "min": 29.140666666666664,
+          "pts": 17.3,
+          "reb": 3.6,
+          "tov": 1.6
+        },
+        "last5": {
+          "ast": 3.8,
+          "fg3a": 3.2,
+          "fga": 14.6,
+          "games": 5,
+          "min": 30.419999999999998,
+          "pts": 15.0,
+          "reb": 3.6,
+          "tov": 1.6
+        },
+        "last_game": "2026-11-25",
+        "player_id": "1642349",
+        "player_name": "Ajay Mitchell",
+        "season": {
+          "ast": 3.5294117647058822,
+          "fg3a": 3.176470588235294,
+          "fga": 14.235294117647058,
+          "games": 17,
+          "min": 28.21892156862745,
+          "pts": 17.176470588235293,
+          "reb": 3.588235294117647,
+          "tov": 1.5294117647058822
+        }
+      },
+      {
+        "last10": {
+          "ast": 1.6,
+          "fg3a": 7.8,
+          "fga": 13.6,
+          "games": 10,
+          "min": 30.109500000000004,
+          "pts": 16.3,
+          "reb": 3.3,
+          "tov": 1.3
+        },
+        "last5": {
+          "ast": 1.0,
+          "fg3a": 7.6,
+          "fga": 14.2,
+          "games": 5,
+          "min": 31.04266666666667,
+          "pts": 15.6,
+          "reb": 2.8,
+          "tov": 1.2
+        },
+        "last_game": "2026-11-25",
+        "player_id": "1642272",
+        "player_name": "Jared McCain",
+        "season": {
+          "ast": 1.631578947368421,
+          "fg3a": 6.894736842105263,
+          "fga": 12.421052631578947,
+          "games": 19,
+          "min": 27.86842105263158,
+          "pts": 13.947368421052632,
+          "reb": 3.263157894736842,
+          "tov": 1.5263157894736843
+        }
+      },
+      {
+        "last10": {
+          "ast": 4.8,
+          "fg3a": 0.0,
+          "fga": 6.8,
+          "games": 10,
+          "min": 26.466833333333334,
+          "pts": 9.2,
+          "reb": 11.9,
+          "tov": 1.8
+        },
+        "last5": {
+          "ast": 4.6,
+          "fg3a": 0.0,
+          "fga": 6.4,
+          "games": 5,
+          "min": 27.939,
+          "pts": 7.8,
+          "reb": 11.6,
+          "tov": 1.8
+        },
+        "last_game": "2026-11-25",
+        "player_id": "1628392",
+        "player_name": "Isaiah Hartenstein",
+        "season": {
+          "ast": 3.9473684210526314,
+          "fg3a": 0.10526315789473684,
+          "fga": 6.631578947368421,
+          "games": 19,
+          "min": 25.653070175438597,
+          "pts": 8.368421052631579,
+          "reb": 10.842105263157896,
+          "tov": 1.736842105263158
+        }
+      },
+      {
+        "last10": {
+          "ast": 2.2,
+          "fg3a": 0.1,
+          "fga": 8.4,
+          "games": 10,
+          "min": 25.083000000000002,
+          "pts": 12.5,
+          "reb": 8.3,
+          "tov": 1.4
+        },
+        "last5": {
+          "ast": 3.0,
+          "fg3a": 0.0,
+          "fga": 9.2,
+          "games": 5,
+          "min": 26.84666666666667,
+          "pts": 13.8,
+          "reb": 8.8,
+          "tov": 2.0
+        },
+        "last_game": "2026-11-20",
+        "player_id": "1643530",
+        "player_name": "Aday Mara",
+        "season": {
+          "ast": 1.875,
+          "fg3a": 0.0625,
+          "fga": 6.9375,
+          "games": 16,
+          "min": 22.361875,
+          "pts": 10.0,
+          "reb": 7.0625,
+          "tov": 1.6875
+        }
+      },
+      {
+        "last10": {
+          "ast": 2.0,
+          "fg3a": 3.8,
+          "fga": 8.1,
+          "games": 10,
+          "min": 24.895833333333336,
+          "pts": 10.2,
+          "reb": 4.2,
+          "tov": 0.3
+        },
+        "last5": {
+          "ast": 2.0,
+          "fg3a": 4.6,
+          "fga": 9.0,
+          "games": 5,
+          "min": 25.614666666666665,
+          "pts": 12.2,
+          "reb": 5.0,
+          "tov": 0.6
+        },
+        "last_game": "2026-11-25",
+        "player_id": "1629026",
+        "player_name": "Kenrich Williams",
+        "season": {
+          "ast": 1.5789473684210527,
+          "fg3a": 3.473684210526316,
+          "fga": 6.578947368421052,
+          "games": 19,
+          "min": 21.600087719298244,
+          "pts": 8.473684210526315,
+          "reb": 4.0,
+          "tov": 0.3684210526315789
+        }
+      },
+      {
+        "last10": {
+          "ast": 2.4,
+          "fg3a": 3.4,
+          "fga": 5.3,
+          "games": 10,
+          "min": 19.128833333333333,
+          "pts": 7.2,
+          "reb": 2.9,
+          "tov": 1.4
+        },
+        "last5": {
+          "ast": 2.4,
+          "fg3a": 4.0,
+          "fga": 7.0,
+          "games": 5,
+          "min": 22.098,
+          "pts": 9.2,
+          "reb": 2.4,
+          "tov": 1.8
+        },
+        "last_game": "2026-11-25",
+        "player_id": "1627936",
+        "player_name": "Alex Caruso",
+        "season": {
+          "ast": 2.769230769230769,
+          "fg3a": 3.4615384615384617,
+          "fga": 5.461538461538462,
+          "games": 13,
+          "min": 19.84474358974359,
+          "pts": 7.6923076923076925,
+          "reb": 3.5384615384615383,
+          "tov": 1.1538461538461537
+        }
+      },
+      {
+        "last10": {
+          "ast": 2.0,
+          "fg3a": 4.9,
+          "fga": 7.4,
+          "games": 10,
+          "min": 21.8385,
+          "pts": 9.1,
+          "reb": 2.4,
+          "tov": 0.4
+        },
+        "last5": {
+          "ast": 2.8,
+          "fg3a": 5.6,
+          "fga": 7.6,
+          "games": 5,
+          "min": 23.324,
+          "pts": 11.2,
+          "reb": 3.0,
+          "tov": 0.2
+        },
+        "last_game": "2026-11-25",
+        "player_id": "1642892",
+        "player_name": "Bennett Stirtz",
+        "season": {
+          "ast": 1.5789473684210527,
+          "fg3a": 4.052631578947368,
+          "fga": 6.052631578947368,
+          "games": 19,
+          "min": 19.461666666666666,
+          "pts": 8.210526315789474,
+          "reb": 1.631578947368421,
+          "tov": 0.42105263157894735
+        }
+      },
+      {
+        "last10": {
+          "ast": 0.5,
+          "fg3a": 2.2,
+          "fga": 4.9,
+          "games": 10,
+          "min": 20.294666666666664,
+          "pts": 4.1,
+          "reb": 4.2,
+          "tov": 0.3
+        },
+        "last5": {
+          "ast": 0.8,
+          "fg3a": 2.0,
+          "fga": 4.6,
+          "games": 5,
+          "min": 20.579,
+          "pts": 5.0,
+          "reb": 4.2,
+          "tov": 0.6
+        },
+        "last_game": "2026-11-25",
+        "player_id": "1642877",
+        "player_name": "Micah Peavy",
+        "season": {
+          "ast": 0.38461538461538464,
+          "fg3a": 1.8461538461538463,
+          "fga": 4.230769230769231,
+          "games": 13,
+          "min": 18.27128205128205,
+          "pts": 3.923076923076923,
+          "reb": 3.6923076923076925,
+          "tov": 0.3076923076923077
+        }
+      },
+      {
+        "last10": {
+          "ast": 1.4444444444444444,
+          "fg3a": 3.3333333333333335,
+          "fga": 4.111111111111111,
+          "games": 9,
+          "min": 17.145,
+          "pts": 2.888888888888889,
+          "reb": 3.3333333333333335,
+          "tov": 0.6666666666666666
+        },
+        "last5": {
+          "ast": 1.2,
+          "fg3a": 3.2,
+          "fga": 4.2,
+          "games": 5,
+          "min": 18.271,
+          "pts": 2.4,
+          "reb": 2.8,
+          "tov": 0.8
+        },
+        "last_game": "2026-11-20",
+        "player_id": "1631119",
+        "player_name": "Jaylin Williams",
+        "season": {
+          "ast": 1.4444444444444444,
+          "fg3a": 3.3333333333333335,
+          "fga": 4.111111111111111,
+          "games": 9,
+          "min": 17.145,
+          "pts": 2.888888888888889,
+          "reb": 3.3333333333333335,
+          "tov": 0.6666666666666666
+        }
+      },
+      {
+        "last10": {
+          "ast": 1.0,
+          "fg3a": 2.3,
+          "fga": 3.8,
+          "games": 10,
+          "min": 16.819499999999998,
+          "pts": 2.9,
+          "reb": 1.7,
+          "tov": 0.2
+        },
+        "last5": {
+          "ast": 2.0,
+          "fg3a": 2.8,
+          "fga": 4.8,
+          "games": 5,
+          "min": 20.255666666666666,
+          "pts": 4.0,
+          "reb": 2.6,
+          "tov": 0.0
+        },
+        "last_game": "2026-11-23",
+        "player_id": "1643717",
+        "player_name": "Josh Dix",
+        "season": {
+          "ast": 1.0,
+          "fg3a": 2.3,
+          "fga": 3.8,
+          "games": 10,
+          "min": 16.819499999999998,
+          "pts": 2.9,
+          "reb": 1.7,
+          "tov": 0.2
+        }
+      },
+      {
+        "last10": {
+          "ast": 1.3333333333333333,
+          "fg3a": 3.3333333333333335,
+          "fga": 6.666666666666667,
+          "games": 3,
+          "min": 16.291666666666668,
+          "pts": 6.333333333333333,
+          "reb": 2.6666666666666665,
+          "tov": 1.0
+        },
+        "last5": {
+          "ast": 1.3333333333333333,
+          "fg3a": 3.3333333333333335,
+          "fga": 6.666666666666667,
+          "games": 3,
+          "min": 16.291666666666668,
+          "pts": 6.333333333333333,
+          "reb": 2.6666666666666665,
+          "tov": 1.0
+        },
+        "last_game": "2026-10-25",
+        "player_id": "1641717",
+        "player_name": "Cason Wallace",
+        "season": {
+          "ast": 1.3333333333333333,
+          "fg3a": 3.3333333333333335,
+          "fga": 6.666666666666667,
+          "games": 3,
+          "min": 16.291666666666668,
+          "pts": 6.333333333333333,
+          "reb": 2.6666666666666665,
+          "tov": 1.0
+        }
+      },
+      {
+        "last10": {
+          "ast": 0.3333333333333333,
+          "fg3a": 1.4444444444444444,
+          "fga": 4.444444444444445,
+          "games": 9,
+          "min": 15.927592592592593,
+          "pts": 4.444444444444445,
+          "reb": 2.2222222222222223,
+          "tov": 0.2222222222222222
+        },
+        "last5": {
+          "ast": 0.2,
+          "fg3a": 1.4,
+          "fga": 5.2,
+          "games": 5,
+          "min": 14.431666666666667,
+          "pts": 4.4,
+          "reb": 2.0,
+          "tov": 0.2
+        },
+        "last_game": "2026-11-25",
+        "player_id": "1642363",
+        "player_name": "Nique Clifford",
+        "season": {
+          "ast": 0.3333333333333333,
+          "fg3a": 1.4444444444444444,
+          "fga": 4.444444444444445,
+          "games": 9,
+          "min": 15.927592592592593,
+          "pts": 4.444444444444445,
+          "reb": 2.2222222222222223,
+          "tov": 0.2222222222222222
+        }
+      },
+      {
+        "last10": {
+          "ast": 1.3333333333333333,
+          "fg3a": 1.0,
+          "fga": 3.3333333333333335,
+          "games": 3,
+          "min": 11.405555555555557,
+          "pts": 2.6666666666666665,
+          "reb": 1.3333333333333333,
+          "tov": 1.6666666666666667
+        },
+        "last5": {
+          "ast": 1.3333333333333333,
+          "fg3a": 1.0,
+          "fga": 3.3333333333333335,
+          "games": 3,
+          "min": 11.405555555555557,
+          "pts": 2.6666666666666665,
+          "reb": 1.3333333333333333,
+          "tov": 1.6666666666666667
+        },
+        "last_game": "2026-11-18",
+        "player_id": "1642260",
+        "player_name": "Nikola Topić",
+        "season": {
+          "ast": 1.3333333333333333,
+          "fg3a": 1.0,
+          "fga": 3.3333333333333335,
+          "games": 3,
+          "min": 11.405555555555557,
+          "pts": 2.6666666666666665,
+          "reb": 1.3333333333333333,
+          "tov": 1.6666666666666667
+        }
+      },
+      {
+        "last10": {
+          "ast": 0.9,
+          "fg3a": 0.1,
+          "fga": 1.2,
+          "games": 10,
+          "min": 7.437166666666667,
+          "pts": 2.5,
+          "reb": 1.7,
+          "tov": 0.3
+        },
+        "last5": {
+          "ast": 1.6,
+          "fg3a": 0.0,
+          "fga": 1.6,
+          "games": 5,
+          "min": 8.914333333333333,
+          "pts": 3.4,
+          "reb": 2.6,
+          "tov": 0.6
+        },
+        "last_game": "2026-11-23",
+        "player_id": "1642964",
+        "player_name": "Brooks Barnhizer",
+        "season": {
+          "ast": 0.8181818181818182,
+          "fg3a": 0.09090909090909091,
+          "fga": 1.0909090909090908,
+          "games": 11,
+          "min": 6.832272727272727,
+          "pts": 2.272727272727273,
+          "reb": 1.5454545454545454,
+          "tov": 0.2727272727272727
+        }
+      },
+      {
+        "last10": {
+          "ast": 0.5,
+          "fg3a": 0.5,
+          "fga": 1.5,
+          "games": 2,
+          "min": 5.466666666666667,
+          "pts": 1.0,
+          "reb": 3.0,
+          "tov": 1.0
+        },
+        "last5": {
+          "ast": 0.5,
+          "fg3a": 0.5,
+          "fga": 1.5,
+          "games": 2,
+          "min": 5.466666666666667,
+          "pts": 1.0,
+          "reb": 3.0,
+          "tov": 1.0
+        },
+        "last_game": "2026-11-07",
+        "player_id": "1631207",
+        "player_name": "Dalen Terry",
+        "season": {
+          "ast": 0.5,
+          "fg3a": 0.5,
+          "fga": 1.5,
+          "games": 2,
+          "min": 5.466666666666667,
+          "pts": 1.0,
+          "reb": 3.0,
+          "tov": 1.0
+        }
+      }
+    ],
+    "playtype_player_evidence": {},
+    "schedule_features": {
+      "b2b_date_proxy": null,
+      "current_streak": -3,
+      "date_gap_to_fixture": null,
+      "games_last_four_calendar_days": null,
+      "interpretation": "Date-based rest proxy, not elapsed hours. Calendar gaps need schedule completeness and injury check. Streak is not a reversal signal.",
+      "last_game_date": "2026-11-25",
+      "recent10": {
+        "games": 10,
+        "mean_margin": 0.9,
+        "wins": 3
+      },
+      "recent5": {
+        "games": 5,
+        "mean_margin": -4.2,
+        "wins": 1
+      },
+      "rest_splits": {
+        "b2b": {
+          "games": 4,
+          "mean_margin": 8.75,
+          "wins": 2
+        },
+        "b2b_AA": {
+          "games": 2,
+          "mean_margin": -7.5,
+          "wins": 0
+        },
+        "b2b_AH": {
+          "games": 1,
+          "mean_margin": 39.0,
+          "wins": 1
+        },
+        "b2b_HH": {
+          "games": 1,
+          "mean_margin": 11.0,
+          "wins": 1
+        },
+        "one_day_rest": {
+          "games": 10,
+          "mean_margin": 4.2,
+          "wins": 6
+        },
+        "one_day_rest_AA": {
+          "games": 3,
+          "mean_margin": 8.666666666666666,
+          "wins": 2
+        },
+        "one_day_rest_AH": {
+          "games": 3,
+          "mean_margin": 4.333333333333333,
+          "wins": 2
+        },
+        "one_day_rest_HA": {
+          "games": 3,
+          "mean_margin": -1.0,
+          "wins": 1
+        },
+        "one_day_rest_HH": {
+          "games": 1,
+          "mean_margin": 6.0,
+          "wins": 1
+        },
+        "two_plus_days_rest": {
+          "games": 4,
+          "mean_margin": -9.75,
+          "wins": 1
+        },
+        "two_plus_days_rest_AA": {
+          "games": 1,
+          "mean_margin": -21.0,
+          "wins": 0
+        },
+        "two_plus_days_rest_AH": {
+          "games": 1,
+          "mean_margin": -5.0,
+          "wins": 0
+        },
+        "two_plus_days_rest_HA": {
+          "games": 1,
+          "mean_margin": -20.0,
+          "wins": 0
+        },
+        "two_plus_days_rest_HH": {
+          "games": 1,
+          "mean_margin": 7.0,
+          "wins": 1
+        }
+      },
+      "venue_splits": {
+        "away": {
+          "games": 11,
+          "mean_margin": -1.9090909090909092,
+          "wins": 4
+        },
+        "home": {
+          "games": 8,
+          "mean_margin": 8.875,
+          "wins": 6
+        }
+      }
+    },
+    "shot_zone_profile": {
+      "ambiguous_duplicate_rows": 0,
+      "data": {
+        "defense": {
+          "attempts": 1717,
+          "coverage_ratio": 1.0,
+          "expected_box_fga": 1717.0,
+          "zones": {
+            "corner_three_proxy": {
+              "fg_pct": 0.38823529411764707,
+              "fga": 255,
+              "fgm": 99,
+              "frequency": 0.1485148514851485
+            },
+            "noncorner_three": {
+              "fg_pct": 0.34408602150537637,
+              "fga": 558,
+              "fgm": 192,
+              "frequency": 0.32498543972044264
+            },
+            "two_0_to_lt4ft": {
+              "fg_pct": 0.5906976744186047,
+              "fga": 430,
+              "fgm": 254,
+              "frequency": 0.250436808386721
+            },
+            "two_14ft_plus": {
+              "fg_pct": 0.4125874125874126,
+              "fga": 143,
+              "fgm": 59,
+              "frequency": 0.08328479906814211
+            },
+            "two_4_to_lt14ft": {
+              "fg_pct": 0.4169184290030212,
+              "fga": 331,
+              "fgm": 138,
+              "frequency": 0.19277810133954573
+            }
+          }
+        },
+        "offense": {
+          "attempts": 1736,
+          "coverage_ratio": 1.0,
+          "expected_box_fga": 1736.0,
+          "zones": {
+            "corner_three_proxy": {
+              "fg_pct": 0.2727272727272727,
+              "fga": 154,
+              "fgm": 42,
+              "frequency": 0.08870967741935484
+            },
+            "noncorner_three": {
+              "fg_pct": 0.3774403470715835,
+              "fga": 461,
+              "fgm": 174,
+              "frequency": 0.26555299539170507
+            },
+            "two_0_to_lt4ft": {
+              "fg_pct": 0.6375,
+              "fga": 480,
+              "fgm": 306,
+              "frequency": 0.2764976958525346
+            },
+            "two_14ft_plus": {
+              "fg_pct": 0.44,
+              "fga": 200,
+              "fgm": 88,
+              "frequency": 0.1152073732718894
+            },
+            "two_4_to_lt14ft": {
+              "fg_pct": 0.4399092970521542,
+              "fga": 441,
+              "fgm": 194,
+              "frequency": 0.2540322580645161
+            }
+          }
+        }
+      },
+      "definition": "Official labels when present; otherwise custom two-point distance buckets <4/4–<14/14+ ft and three-point corner proxy |x|>=220, -60<=y<=90 in tenths of feet. Not official restricted-area labels; observed valid attempts denominator. Compare box FGA before treating as complete.",
+      "derived_zone_rows": 3453,
+      "invalid_rows": 0,
+      "status": "partial_observed_shots"
+    },
+    "tactics_coverage": {
+      "cut": {
+        "defensive": "not_published_for_defense",
+        "offensive": "missing"
+      },
+      "handoff": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "isolation": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "misc": {
+        "defensive": "not_published_for_defense",
+        "offensive": "missing"
+      },
+      "offrebound": {
+        "defensive": "not_published_for_defense",
+        "offensive": "missing"
+      },
+      "offscreen": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "postup": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "prballhandler": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "prrollman": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "spotup": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "transition": {
+        "defensive": "not_published_for_defense",
+        "offensive": "missing"
+      }
+    },
+    "team": "OKC",
+    "top_five_player_lineups_by_reported_poss": [
+      {
+        "def_rating": 115.49295774647888,
+        "gp": 10.0,
+        "group_id": "1628392-1628983-1629026-1642272-1642349",
+        "group_name": "Isaiah Hartenstein - Shai Gilgeous-Alexander - Kenrich Williams - Jared McCain - Ajay Mitchell",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 68.03999999999999,
+        "net_rating": 2.816901408450704,
+        "off_rating": 118.30985915492958,
+        "poss": 142.0
+      },
+      {
+        "def_rating": 106.55737704918033,
+        "gp": 3.0,
+        "group_id": "1628392-1628983-1631096-1631114-1641717",
+        "group_name": "Isaiah Hartenstein - Shai Gilgeous-Alexander - Chet Holmgren - Jalen Williams - Cason Wallace",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 28.736666666666668,
+        "net_rating": -6.557377049180332,
+        "off_rating": 100.0,
+        "poss": 60.0
+      },
+      {
+        "def_rating": 121.27659574468085,
+        "gp": 2.0,
+        "group_id": "1628392-1628983-1642272-1642349-1643530",
+        "group_name": "Isaiah Hartenstein - Shai Gilgeous-Alexander - Jared McCain - Ajay Mitchell - Aday Mara",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 22.666666666666668,
+        "net_rating": 13.50601295097134,
+        "off_rating": 134.7826086956522,
+        "poss": 46.0
+      },
+      {
+        "def_rating": 117.14285714285714,
+        "gp": 5.0,
+        "group_id": "1627936-1628983-1642877-1642892-1643530",
+        "group_name": "Alex Caruso - Shai Gilgeous-Alexander - Micah Peavy - Bennett Stirtz - Aday Mara",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 16.55833333333333,
+        "net_rating": 2.857142857142861,
+        "off_rating": 120.0,
+        "poss": 35.0
+      },
+      {
+        "def_rating": 158.06451612903226,
+        "gp": 2.0,
+        "group_id": "1628392-1628983-1629026-1631119-1642349",
+        "group_name": "Isaiah Hartenstein - Shai Gilgeous-Alexander - Kenrich Williams - Jaylin Williams - Ajay Mitchell",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 16.0,
+        "net_rating": -38.70967741935483,
+        "off_rating": 119.35483870967742,
+        "poss": 31.0
+      },
+      {
+        "def_rating": 120.6896551724138,
+        "gp": 3.0,
+        "group_id": "1627936-1628392-1628983-1629026-1642272",
+        "group_name": "Alex Caruso - Isaiah Hartenstein - Shai Gilgeous-Alexander - Kenrich Williams - Jared McCain",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 14.930000000000003,
+        "net_rating": 12.64367816091955,
+        "off_rating": 133.33333333333334,
+        "poss": 30.0
+      },
+      {
+        "def_rating": 121.42857142857143,
+        "gp": 1.0,
+        "group_id": "1627936-1628392-1628983-1642272-1643530",
+        "group_name": "Alex Caruso - Isaiah Hartenstein - Shai Gilgeous-Alexander - Jared McCain - Aday Mara",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 13.516666666666667,
+        "net_rating": 19.950738916256157,
+        "off_rating": 141.3793103448276,
+        "poss": 29.0
+      },
+      {
+        "def_rating": 106.89655172413794,
+        "gp": 4.0,
+        "group_id": "1628392-1628983-1629026-1642349-1642892",
+        "group_name": "Isaiah Hartenstein - Shai Gilgeous-Alexander - Kenrich Williams - Ajay Mitchell - Bennett Stirtz",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 12.883333333333333,
+        "net_rating": -6.896551724137936,
+        "off_rating": 100.0,
+        "poss": 28.0
+      },
+      {
+        "def_rating": 144.82758620689654,
+        "gp": 2.0,
+        "group_id": "1628392-1629026-1642272-1642349-1642877",
+        "group_name": "Isaiah Hartenstein - Kenrich Williams - Jared McCain - Ajay Mitchell - Micah Peavy",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 15.566666666666666,
+        "net_rating": -48.39901477832511,
+        "off_rating": 96.42857142857143,
+        "poss": 28.0
+      },
+      {
+        "def_rating": 128.0,
+        "gp": 7.0,
+        "group_id": "1628983-1629026-1642272-1642349-1643530",
+        "group_name": "Shai Gilgeous-Alexander - Kenrich Williams - Jared McCain - Ajay Mitchell - Aday Mara",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 12.33666666666666,
+        "net_rating": -38.71428571428571,
+        "off_rating": 89.28571428571429,
+        "poss": 28.0
+      },
+      {
+        "def_rating": 126.08695652173913,
+        "gp": 3.0,
+        "group_id": "1628392-1628983-1642272-1642349-1642877",
+        "group_name": "Isaiah Hartenstein - Shai Gilgeous-Alexander - Jared McCain - Ajay Mitchell - Micah Peavy",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 12.433333333333334,
+        "net_rating": 3.0797101449275317,
+        "off_rating": 129.16666666666666,
+        "poss": 24.0
+      },
+      {
+        "def_rating": 133.33333333333334,
+        "gp": 4.0,
+        "group_id": "1628983-1629026-1642349-1642892-1643530",
+        "group_name": "Shai Gilgeous-Alexander - Kenrich Williams - Ajay Mitchell - Bennett Stirtz - Aday Mara",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 11.35,
+        "net_rating": 12.5,
+        "off_rating": 145.83333333333334,
+        "poss": 24.0
+      },
+      {
+        "def_rating": 78.26086956521739,
+        "gp": 3.0,
+        "group_id": "1642877-1642892-1642964-1643530-1643717",
+        "group_name": "Micah Peavy - Bennett Stirtz - Brooks Barnhizer - Aday Mara - Josh Dix",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 12.583333333333334,
+        "net_rating": 0.9057971014492807,
+        "off_rating": 79.16666666666667,
+        "poss": 24.0
+      },
+      {
+        "def_rating": 129.16666666666666,
+        "gp": 4.0,
+        "group_id": "1628983-1642272-1642877-1642892-1643530",
+        "group_name": "Shai Gilgeous-Alexander - Jared McCain - Micah Peavy - Bennett Stirtz - Aday Mara",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 11.216666666666667,
+        "net_rating": 5.615942028985529,
+        "off_rating": 134.7826086956522,
+        "poss": 23.0
+      },
+      {
+        "def_rating": 110.0,
+        "gp": 3.0,
+        "group_id": "1627936-1628983-1642363-1642892-1643530",
+        "group_name": "Alex Caruso - Shai Gilgeous-Alexander - Nique Clifford - Bennett Stirtz - Aday Mara",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 9.725,
+        "net_rating": -5.454545454545453,
+        "off_rating": 104.54545454545455,
+        "poss": 22.0
+      },
+      {
+        "def_rating": 134.7826086956522,
+        "gp": 1.0,
+        "group_id": "1628392-1628983-1642349-1642877-1642892",
+        "group_name": "Isaiah Hartenstein - Shai Gilgeous-Alexander - Ajay Mitchell - Micah Peavy - Bennett Stirtz",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 11.666666666666666,
+        "net_rating": -30.23715415019764,
+        "off_rating": 104.54545454545455,
+        "poss": 22.0
+      },
+      {
+        "def_rating": 80.95238095238095,
+        "gp": 4.0,
+        "group_id": "1628392-1628983-1629026-1642349-1643530",
+        "group_name": "Isaiah Hartenstein - Shai Gilgeous-Alexander - Kenrich Williams - Ajay Mitchell - Aday Mara",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 10.866666666666667,
+        "net_rating": 49.04761904761905,
+        "off_rating": 130.0,
+        "poss": 20.0
+      },
+      {
+        "def_rating": 66.66666666666667,
+        "gp": 2.0,
+        "group_id": "1631207-1642877-1642892-1642964-1643717",
+        "group_name": "Dalen Terry - Micah Peavy - Bennett Stirtz - Brooks Barnhizer - Josh Dix",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 8.783333333333333,
+        "net_rating": 8.333333333333329,
+        "off_rating": 75.0,
+        "poss": 20.0
+      },
+      {
+        "def_rating": 129.41176470588235,
+        "gp": 1.0,
+        "group_id": "1627936-1628983-1642272-1642349-1643530",
+        "group_name": "Alex Caruso - Shai Gilgeous-Alexander - Jared McCain - Ajay Mitchell - Aday Mara",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 7.95,
+        "net_rating": 9.477124183006538,
+        "off_rating": 138.88888888888889,
+        "poss": 18.0
+      },
+      {
+        "def_rating": 150.0,
+        "gp": 2.0,
+        "group_id": "1628392-1631119-1642272-1642349-1642892",
+        "group_name": "Isaiah Hartenstein - Jaylin Williams - Jared McCain - Ajay Mitchell - Bennett Stirtz",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 9.35,
+        "net_rating": -11.111111111111114,
+        "off_rating": 138.88888888888889,
+        "poss": 18.0
+      }
+    ],
+    "windows": {
+      "away": {
+        "def_rating_est": 112.69297663660325,
+        "definition": "aggregated counts; possessions=(both sides FGA+0.44 FTA-OREB+TOV)/2; per48 incl OT; percentages 0-1; not official possession counts",
+        "drb_pct": 0.7323943661971831,
+        "efg_pct": 0.5199203187250996,
+        "estimated_possessions": 1115.42,
+        "fta_rate": 0.23804780876494025,
+        "game_ids": [
+          "0022600003",
+          "0022600142",
+          "0022600153",
+          "0022600158",
+          "0022600029",
+          "0022600216",
+          "0022600226",
+          "0022600042",
+          "0022600244",
+          "0022600281",
+          "0022600289"
+        ],
+        "games": 11,
+        "last_date": "2026-11-23",
+        "net_rating_est": -1.882698893690269,
+        "off_rating_est": 110.81027774291297,
+        "opp_efg_pct": 0.5292338709677419,
+        "opp_fta_rate": 0.24899193548387097,
+        "opp_orb_pct": 0.2676056338028169,
+        "opp_tov_per_est_possession": 0.12999587599289952,
+        "opponent_points_pg": 114.27272727272727,
+        "orb_pct": 0.26078028747433263,
+        "pace_est": 101.40181818181819,
+        "points_pg": 112.36363636363636,
+        "three_attempt_rate": 0.3555776892430279,
+        "tov_per_est_possession": 0.12192716644851266,
+        "ts_pct": 0.5571784052796711,
+        "unresolved_venue_games": 0,
+        "wins": 4
+      },
+      "home": {
+        "def_rating_est": 102.29431535876077,
+        "definition": "aggregated counts; possessions=(both sides FGA+0.44 FTA-OREB+TOV)/2; per48 incl OT; percentages 0-1; not official possession counts",
+        "drb_pct": 0.7286821705426356,
+        "efg_pct": 0.5327868852459017,
+        "estimated_possessions": 821.1600000000001,
+        "fta_rate": 0.23497267759562843,
+        "game_ids": [
+          "0022600007",
+          "0022600116",
+          "0022600124",
+          "0022600180",
+          "0022600192",
+          "0022600265",
+          "0022600048",
+          "0022600058"
+        ],
+        "games": 8,
+        "last_date": "2026-11-25",
+        "net_rating_est": 8.646305226752398,
+        "off_rating_est": 110.94062058551316,
+        "opp_efg_pct": 0.5,
+        "opp_fta_rate": 0.21517241379310345,
+        "opp_orb_pct": 0.2713178294573643,
+        "opp_tov_per_est_possession": 0.15831263091236786,
+        "opponent_points_pg": 105.0,
+        "orb_pct": 0.2514450867052023,
+        "pace_est": 102.64500000000002,
+        "points_pg": 113.875,
+        "three_attempt_rate": 0.3524590163934426,
+        "tov_per_est_possession": 0.1254323152613376,
+        "ts_pct": 0.5639609746434231,
+        "unresolved_venue_games": 0,
+        "wins": 6
+      },
+      "last10": {
+        "def_rating_est": 110.88650324809139,
+        "definition": "aggregated counts; possessions=(both sides FGA+0.44 FTA-OREB+TOV)/2; per48 incl OT; percentages 0-1; not official possession counts",
+        "drb_pct": 0.7264770240700219,
+        "efg_pct": 0.533879781420765,
+        "estimated_possessions": 1019.06,
+        "fta_rate": 0.23934426229508196,
+        "game_ids": [
+          "0022600192",
+          "0022600216",
+          "0022600226",
+          "0022600042",
+          "0022600244",
+          "0022600265",
+          "0022600048",
+          "0022600281",
+          "0022600289",
+          "0022600058"
+        ],
+        "games": 10,
+        "last_date": "2026-11-25",
+        "net_rating_est": 0.8831668400290464,
+        "off_rating_est": 111.76967008812044,
+        "opp_efg_pct": 0.5290570175438597,
+        "opp_fta_rate": 0.2236842105263158,
+        "opp_orb_pct": 0.2735229759299781,
+        "opp_tov_per_est_possession": 0.13640021196004162,
+        "opponent_points_pg": 113.0,
+        "orb_pct": 0.2494331065759637,
+        "pace_est": 101.90599999999999,
+        "points_pg": 113.9,
+        "three_attempt_rate": 0.34863387978142074,
+        "tov_per_est_possession": 0.11873687515946069,
+        "ts_pct": 0.5631031482360386,
+        "unresolved_venue_games": 0,
+        "wins": 3
+      },
+      "last15": {
+        "def_rating_est": 110.98444645360797,
+        "definition": "aggregated counts; possessions=(both sides FGA+0.44 FTA-OREB+TOV)/2; per48 incl OT; percentages 0-1; not official possession counts",
+        "drb_pct": 0.7324749642346209,
+        "efg_pct": 0.530380673499268,
+        "estimated_possessions": 1526.3400000000001,
+        "fta_rate": 0.24231332357247437,
+        "game_ids": [
+          "0022600142",
+          "0022600153",
+          "0022600158",
+          "0022600180",
+          "0022600029",
+          "0022600192",
+          "0022600216",
+          "0022600226",
+          "0022600042",
+          "0022600244",
+          "0022600265",
+          "0022600048",
+          "0022600281",
+          "0022600289",
+          "0022600058"
+        ],
+        "games": 15,
+        "last_date": "2026-11-25",
+        "net_rating_est": 0.5241296172543469,
+        "off_rating_est": 111.50857607086232,
+        "opp_efg_pct": 0.5248175182481751,
+        "opp_fta_rate": 0.23065693430656933,
+        "opp_orb_pct": 0.2675250357653791,
+        "opp_tov_per_est_possession": 0.13103240431358673,
+        "opponent_points_pg": 112.93333333333334,
+        "orb_pct": 0.2450532724505327,
+        "pace_est": 101.75600000000001,
+        "points_pg": 113.46666666666667,
+        "three_attempt_rate": 0.35505124450951686,
+        "tov_per_est_possession": 0.11792916388222806,
+        "ts_pct": 0.5629647270514143,
+        "unresolved_venue_games": 0,
+        "wins": 6
+      },
+      "last5": {
+        "def_rating_est": 116.7056986729118,
+        "definition": "aggregated counts; possessions=(both sides FGA+0.44 FTA-OREB+TOV)/2; per48 incl OT; percentages 0-1; not official possession counts",
+        "drb_pct": 0.6982758620689655,
+        "efg_pct": 0.5426439232409381,
+        "estimated_possessions": 512.4,
+        "fta_rate": 0.21108742004264391,
+        "game_ids": [
+          "0022600265",
+          "0022600048",
+          "0022600281",
+          "0022600289",
+          "0022600058"
+        ],
+        "games": 5,
+        "last_date": "2026-11-25",
+        "net_rating_est": -4.0983606557377055,
+        "off_rating_est": 112.60733801717409,
+        "opp_efg_pct": 0.5550847457627118,
+        "opp_fta_rate": 0.2033898305084746,
+        "opp_orb_pct": 0.3017241379310345,
+        "opp_tov_per_est_possession": 0.13075722092115535,
+        "opponent_points_pg": 119.6,
+        "orb_pct": 0.22510822510822512,
+        "pace_est": 102.47999999999999,
+        "points_pg": 115.4,
+        "three_attempt_rate": 0.35607675906183367,
+        "tov_per_est_possession": 0.10343481654957065,
+        "ts_pct": 0.562860933354144,
+        "unresolved_venue_games": 0,
+        "wins": 1
+      },
+      "season": {
+        "def_rating_est": 108.28367534519617,
+        "definition": "aggregated counts; possessions=(both sides FGA+0.44 FTA-OREB+TOV)/2; per48 incl OT; percentages 0-1; not official possession counts",
+        "drb_pct": 0.7307692307692307,
+        "efg_pct": 0.5253456221198156,
+        "estimated_possessions": 1936.58,
+        "fta_rate": 0.2367511520737327,
+        "game_ids": [
+          "0022600003",
+          "0022600007",
+          "0022600116",
+          "0022600124",
+          "0022600142",
+          "0022600153",
+          "0022600158",
+          "0022600180",
+          "0022600029",
+          "0022600192",
+          "0022600216",
+          "0022600226",
+          "0022600042",
+          "0022600244",
+          "0022600265",
+          "0022600048",
+          "0022600281",
+          "0022600289",
+          "0022600058"
+        ],
+        "games": 19,
+        "last_date": "2026-11-25",
+        "net_rating_est": 2.5818711336479776,
+        "off_rating_est": 110.86554647884415,
+        "opp_efg_pct": 0.5168899242865463,
+        "opp_fta_rate": 0.23471170646476414,
+        "opp_orb_pct": 0.2692307692307692,
+        "opp_tov_per_est_possession": 0.14200291235063875,
+        "opponent_points_pg": 110.36842105263158,
+        "orb_pct": 0.25690276110444177,
+        "pace_est": 101.92526315789473,
+        "points_pg": 113.0,
+        "three_attempt_rate": 0.3542626728110599,
+        "tov_per_est_possession": 0.12341344018837332,
+        "ts_pct": 0.560036309759813,
+        "unresolved_venue_games": 0,
+        "wins": 10
+      }
+    }
+  },
+  "away_team": "OKC",
+  "coverage_status": "repacked_existing_snapshot",
+  "date_only_log_cutoff_exclusive": "2026-11-28",
+  "dual_source_quality": {
+    "blockers": [],
+    "conversion": {
+      "candidate_core_nonempty": true,
+      "core_rows": {
+        "lineups": 5081,
+        "player_advanced": 484,
+        "player_log": 6266,
+        "shots": 48883,
+        "team_advanced": 30,
+        "team_fourfactors": 30,
+        "team_log": 562
+      },
+      "excluded": {
+        "lineups": {
+          "0022600009": "Named player minutes mismatch above 1 second",
+          "0022600064": "Missing lineup stints",
+          "0022600065": "Missing lineup stints",
+          "0022600066": "Missing lineup stints",
+          "0022600067": "Missing lineup stints",
+          "0022600068": "Missing lineup stints",
+          "0022600069": "Missing lineup stints",
+          "0022600070": "Missing lineup stints",
+          "0022600071": "Missing lineup stints",
+          "0022600072": "Missing lineup stints",
+          "0022600073": "Missing lineup stints",
+          "0022600074": "Missing lineup stints",
+          "0022600124": "Named player plus-minus mismatch",
+          "0022600129": "Named player plus-minus mismatch",
+          "0022600144": "Named player plus-minus mismatch"
+        },
+        "shots": {
+          "0022600091": "Shot denominator mismatch",
+          "0022600109": "Shot denominator mismatch",
+          "0022600200": "Shot denominator mismatch"
+        }
+      },
+      "expected_games": 281,
+      "latest_game_date": "2026-11-27",
+      "lineup_encoding_types": {
+        "str": 18530
+      },
+      "lineup_identity_methods": {
+        "exact_names_or_ids": 266
+      },
+      "lineup_valid_games": 266,
+      "named_lineup_checks": {
+        "exceptions": [
+          {
+            "id": "0022600009",
+            "max_seconds_delta": 196.0,
+            "plus_minus_mismatch_players": 7
+          },
+          {
+            "id": "0022600124",
+            "max_seconds_delta": 2.2737367544323206e-13,
+            "plus_minus_mismatch_players": 10
+          },
+          {
+            "id": "0022600129",
+            "max_seconds_delta": 4.547473508864641e-13,
+            "plus_minus_mismatch_players": 2
+          },
+          {
+            "id": "0022600144",
+            "max_seconds_delta": 2.2737367544323206e-13,
+            "plus_minus_mismatch_players": 10
+          }
+        ],
+        "games_checked": 270,
+        "plus_minus_exact": 266,
+        "seconds_within_1": 269
+      },
+      "neutral": [
+        "0022600189"
+      ],
+      "profile_count": 30,
+      "ramiro_possession_points_quarantined": [
+        "0022600003",
+        "0022600004",
+        "0022600005",
+        "0022600017",
+        "0022600023",
+        "0022600025",
+        "0022600032",
+        "0022600033",
+        "0022600034",
+        "0022600056",
+        "0022600061",
+        "0022600064",
+        "0022600065",
+        "0022600066",
+        "0022600067",
+        "0022600068",
+        "0022600069",
+        "0022600070",
+        "0022600071",
+        "0022600072",
+        "0022600073",
+        "0022600074",
+        "0022600092",
+        "0022600095",
+        "0022600100",
+        "0022600107",
+        "0022600111",
+        "0022600113",
+        "0022600124",
+        "0022600128",
+        "0022600131",
+        "0022600135",
+        "0022600145",
+        "0022600148",
+        "0022600153",
+        "0022600157",
+        "0022600158",
+        "0022600159",
+        "0022600170",
+        "0022600172",
+        "0022600173",
+        "0022600175",
+        "0022600183",
+        "0022600195",
+        "0022600210",
+        "0022600213",
+        "0022600218",
+        "0022600220",
+        "0022600226",
+        "0022600237",
+        "0022600238",
+        "0022600247",
+        "0022600249",
+        "0022600250",
+        "0022600251",
+        "0022600255",
+        "0022600266",
+        "0022600267",
+        "0022600272",
+        "0022600283"
+      ],
+      "rotation_quarantined": [
+        "0022600129",
+        "0022600142",
+        "0022600155",
+        "0022600265"
+      ],
+      "team_games": 281
+    },
+    "mode": "production",
+    "recent_schedule": {
+      "conflicts": [],
+      "days": [
+        "2026-11-25",
+        "2026-11-26",
+        "2026-11-27"
+      ],
+      "matched": 20,
+      "missing": [],
+      "nonfinal": [],
+      "official_final_games": 20,
+      "official_page_days": [
+        "2026-11-25",
+        "2026-11-26",
+        "2026-11-27"
+      ],
+      "passed": true,
+      "scope": "existing official-page-sourced schedule archive, prior three US dates; date-only log cutoff",
+      "unexpected": []
+    },
+    "team_issues": {
+      "BOS": [
+        "offense shot coverage",
+        "defense shot coverage"
+      ],
+      "DAL": [
+        "offense shot coverage",
+        "defense shot coverage"
+      ],
+      "HOU": [
+        "offense shot coverage",
+        "defense shot coverage"
+      ],
+      "MIL": [
+        "offense shot coverage",
+        "defense shot coverage"
+      ],
+      "SAS": [
+        "offense shot coverage",
+        "defense shot coverage"
+      ]
+    }
+  },
+  "four_factor_matchup": {
+    "BKN_offense": [
+      {
+        "attack_metric": "efg_pct",
+        "attack_value": 0.5362849533954727,
+        "defense_metric": "opp_efg_pct",
+        "defense_value": 0.5168899242865463,
+        "interpretation": "compare denominators and league context; not additive predicted points"
+      },
+      {
+        "attack_metric": "orb_pct",
+        "attack_value": 0.2695417789757412,
+        "defense_metric": "opp_orb_pct",
+        "defense_value": 0.2692307692307692,
+        "interpretation": "compare denominators and league context; not additive predicted points"
+      },
+      {
+        "attack_metric": "tov_per_est_possession",
+        "attack_value": 0.17032427120864724,
+        "defense_metric": "opp_tov_per_est_possession",
+        "defense_value": 0.14200291235063875,
+        "interpretation": "compare denominators and league context; not additive predicted points"
+      },
+      {
+        "attack_metric": "fta_rate",
+        "attack_value": 0.3262316910785619,
+        "defense_metric": "opp_fta_rate",
+        "defense_value": 0.23471170646476414,
+        "interpretation": "compare denominators and league context; not additive predicted points"
+      }
+    ],
+    "OKC_offense": [
+      {
+        "attack_metric": "efg_pct",
+        "attack_value": 0.5253456221198156,
+        "defense_metric": "opp_efg_pct",
+        "defense_value": 0.5657383419689119,
+        "interpretation": "compare denominators and league context; not additive predicted points"
+      },
+      {
+        "attack_metric": "orb_pct",
+        "attack_value": 0.25690276110444177,
+        "defense_metric": "opp_orb_pct",
+        "defense_value": 0.2849462365591398,
+        "interpretation": "compare denominators and league context; not additive predicted points"
+      },
+      {
+        "attack_metric": "tov_per_est_possession",
+        "attack_value": 0.12341344018837332,
+        "defense_metric": "opp_tov_per_est_possession",
+        "defense_value": 0.153946937438585,
+        "interpretation": "compare denominators and league context; not additive predicted points"
+      },
+      {
+        "attack_metric": "fta_rate",
+        "attack_value": 0.2367511520737327,
+        "defense_metric": "opp_fta_rate",
+        "defense_value": 0.3238341968911917,
+        "interpretation": "compare denominators and league context; not additive predicted points"
+      }
+    ]
+  },
+  "game_id": "0022600314",
+  "generated_at_utc": "2026-11-29T16:21:47.694487Z",
+  "home": {
+    "derived_season_advanced": {
+      "def_rating": 119.8993851313583,
+      "dreb_pct": 0.7150537634408602,
+      "efg_pct": 0.5362849533954727,
+      "gp": 18.0,
+      "net_rating": -9.302619933366103,
+      "off_rating": 110.5967651979922,
+      "oreb_pct": 0.2695417789757412,
+      "pace": 98.92750287686997,
+      "poss": 1793.0,
+      "tm_tov_pct": 0.17032427120864724,
+      "ts_pct": 0.5772589659990685
+    },
+    "derived_season_fourfactors": {
+      "efg_pct": 0.5362849533954727,
+      "fta_rate": 0.3262316910785619,
+      "gp": 18.0,
+      "opp_efg_pct": 0.5657383419689119,
+      "opp_fta_rate": 0.3238341968911917,
+      "opp_oreb_pct": 0.2849462365591398,
+      "opp_tov_pct": 0.153946937438585,
+      "oreb_pct": 0.2695417789757412,
+      "tm_tov_pct": 0.17032427120864724
+    },
+    "five_player_lineup_count": 182,
+    "free_results_context": null,
+    "limitations": [
+      "Player log participation does not prove current roster or injury availability.",
+      "Lineup samples are observational and may be truncated by provider.",
+      "Season aggregate snapshots cannot reconstruct past as-of values.",
+      "Team aggregate is derived; not official season endpoint.",
+      "Lineups and shots exclude explicitly quarantined games; denominators must be checked."
+    ],
+    "player_pair_evidence": {
+      "definition": "both - A only - B only + neither; possession-weighted lineup NetRtg; not causal or adjusted for teammates/opponents; minimum 100 possessions in each comparison cell.",
+      "group_count": 182,
+      "invalid_groups": 0,
+      "pairs": [
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 43,
+              "net_rating_weighted": -13.032457420690935,
+              "poss": 261.0
+            },
+            "b_only": {
+              "lineup_groups": 47,
+              "net_rating_weighted": -6.747995624022396,
+              "poss": 346.0
+            },
+            "both": {
+              "lineup_groups": 58,
+              "net_rating_weighted": -5.0373485283123856,
+              "poss": 830.0
+            },
+            "neither": {
+              "lineup_groups": 34,
+              "net_rating_weighted": -17.24654830685959,
+              "poss": 257.0
+            }
+          },
+          "player_ids": [
+            "1629008",
+            "203944"
+          ],
+          "raw_interaction_contrast": -2.503443790458645,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 22,
+              "net_rating_weighted": -11.010574983581948,
+              "poss": 136.0
+            },
+            "b_only": {
+              "lineup_groups": 69,
+              "net_rating_weighted": -12.225702996715928,
+              "poss": 464.0
+            },
+            "both": {
+              "lineup_groups": 36,
+              "net_rating_weighted": -1.1841005251893801,
+              "poss": 712.0
+            },
+            "neither": {
+              "lineup_groups": 55,
+              "net_rating_weighted": -16.587424355748965,
+              "poss": 382.0
+            }
+          },
+          "player_ids": [
+            "1630549",
+            "203944"
+          ],
+          "raw_interaction_contrast": 5.46475309935953,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 64,
+              "net_rating_weighted": -12.491990974815403,
+              "poss": 393.0
+            },
+            "b_only": {
+              "lineup_groups": 21,
+              "net_rating_weighted": 2.217336269967849,
+              "poss": 150.0
+            },
+            "both": {
+              "lineup_groups": 37,
+              "net_rating_weighted": -3.829682252431463,
+              "poss": 698.0
+            },
+            "neither": {
+              "lineup_groups": 60,
+              "net_rating_weighted": -15.672781106555941,
+              "poss": 453.0
+            }
+          },
+          "player_ids": [
+            "1629008",
+            "1630549"
+          ],
+          "raw_interaction_contrast": -9.22780865413985,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 64,
+              "net_rating_weighted": -7.002505773298234,
+              "poss": 617.0
+            },
+            "b_only": {
+              "lineup_groups": 25,
+              "net_rating_weighted": -21.355056980056982,
+              "poss": 156.0
+            },
+            "both": {
+              "lineup_groups": 37,
+              "net_rating_weighted": -6.881697475051907,
+              "poss": 474.0
+            },
+            "neither": {
+              "lineup_groups": 56,
+              "net_rating_weighted": -7.686309869990549,
+              "poss": 447.0
+            }
+          },
+          "player_ids": [
+            "1629008",
+            "1642849"
+          ],
+          "raw_interaction_contrast": 13.789555408312761,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 18,
+              "net_rating_weighted": -35.83994708994709,
+              "poss": 108.0
+            },
+            "b_only": {
+              "lineup_groups": 73,
+              "net_rating_weighted": -11.280358991577831,
+              "poss": 722.0
+            },
+            "both": {
+              "lineup_groups": 32,
+              "net_rating_weighted": 3.5872542456126966,
+              "poss": 454.0
+            },
+            "neither": {
+              "lineup_groups": 59,
+              "net_rating_weighted": -9.666146380363326,
+              "poss": 410.0
+            }
+          },
+          "player_ids": [
+            "1642856",
+            "203944"
+          ],
+          "raw_interaction_contrast": 41.041413946774284,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 28,
+              "net_rating_weighted": -2.6112645794966265,
+              "poss": 181.0
+            },
+            "b_only": {
+              "lineup_groups": 71,
+              "net_rating_weighted": -0.5435091626360736,
+              "poss": 727.0
+            },
+            "both": {
+              "lineup_groups": 34,
+              "net_rating_weighted": -13.631791989253013,
+              "poss": 449.0
+            },
+            "neither": {
+              "lineup_groups": 49,
+              "net_rating_weighted": -21.84330983019098,
+              "poss": 337.0
+            }
+          },
+          "player_ids": [
+            "1642849",
+            "203944"
+          ],
+          "raw_interaction_contrast": -32.32032807731129,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 31,
+              "net_rating_weighted": -8.814580228514656,
+              "poss": 183.0
+            },
+            "b_only": {
+              "lineup_groups": 61,
+              "net_rating_weighted": -6.16415737411161,
+              "poss": 345.0
+            },
+            "both": {
+              "lineup_groups": 43,
+              "net_rating_weighted": -19.73398111170508,
+              "poss": 413.0
+            },
+            "neither": {
+              "lineup_groups": 47,
+              "net_rating_weighted": -3.2666711700576263,
+              "poss": 753.0
+            }
+          },
+          "player_ids": [
+            "1629021",
+            "1641730"
+          ],
+          "raw_interaction_contrast": -8.021914679136442,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 53,
+              "net_rating_weighted": -23.342804264997756,
+              "poss": 346.0
+            },
+            "b_only": {
+              "lineup_groups": 54,
+              "net_rating_weighted": -5.648753333635534,
+              "poss": 764.0
+            },
+            "both": {
+              "lineup_groups": 51,
+              "net_rating_weighted": -5.340189848333693,
+              "poss": 412.0
+            },
+            "neither": {
+              "lineup_groups": 24,
+              "net_rating_weighted": 1.4114882210812418,
+              "poss": 172.0
+            }
+          },
+          "player_ids": [
+            "1641730",
+            "203944"
+          ],
+          "raw_interaction_contrast": 25.062855971380838,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 34,
+              "net_rating_weighted": -24.878835261927946,
+              "poss": 226.0
+            },
+            "b_only": {
+              "lineup_groups": 65,
+              "net_rating_weighted": -2.258906473795853,
+              "poss": 766.0
+            },
+            "both": {
+              "lineup_groups": 40,
+              "net_rating_weighted": -11.671910745081476,
+              "poss": 410.0
+            },
+            "neither": {
+              "lineup_groups": 43,
+              "net_rating_weighted": -7.572662782423059,
+              "poss": 292.0
+            }
+          },
+          "player_ids": [
+            "1643414",
+            "203944"
+          ],
+          "raw_interaction_contrast": 7.893168208219265,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 60,
+              "net_rating_weighted": -5.801076570979269,
+              "poss": 357.0
+            },
+            "b_only": {
+              "lineup_groups": 30,
+              "net_rating_weighted": -9.37155752049369,
+              "poss": 235.0
+            },
+            "both": {
+              "lineup_groups": 44,
+              "net_rating_weighted": -20.463302138062605,
+              "poss": 401.0
+            },
+            "neither": {
+              "lineup_groups": 48,
+              "net_rating_weighted": -2.6684102076398823,
+              "poss": 701.0
+            }
+          },
+          "player_ids": [
+            "1641730",
+            "1643414"
+          ],
+          "raw_interaction_contrast": -7.959078254229528,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 33,
+              "net_rating_weighted": -8.15396241668534,
+              "poss": 242.0
+            },
+            "b_only": {
+              "lineup_groups": 67,
+              "net_rating_weighted": -7.707347993337713,
+              "poss": 778.0
+            },
+            "both": {
+              "lineup_groups": 38,
+              "net_rating_weighted": -1.3052488080258522,
+              "poss": 398.0
+            },
+            "neither": {
+              "lineup_groups": 44,
+              "net_rating_weighted": -21.233968829077526,
+              "poss": 276.0
+            }
+          },
+          "player_ids": [
+            "1631165",
+            "203944"
+          ],
+          "raw_interaction_contrast": -6.6779072270803255,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 34,
+              "net_rating_weighted": -3.1116385702851894,
+              "poss": 455.0
+            },
+            "b_only": {
+              "lineup_groups": 38,
+              "net_rating_weighted": -23.918106623802828,
+              "poss": 237.0
+            },
+            "both": {
+              "lineup_groups": 24,
+              "net_rating_weighted": -2.352982753746114,
+              "poss": 393.0
+            },
+            "neither": {
+              "lineup_groups": 86,
+              "net_rating_weighted": -10.411380992661782,
+              "poss": 609.0
+            }
+          },
+          "player_ids": [
+            "1630549",
+            "1642849"
+          ],
+          "raw_interaction_contrast": 14.265381447680122,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 66,
+              "net_rating_weighted": -4.919564644668381,
+              "poss": 723.0
+            },
+            "b_only": {
+              "lineup_groups": 36,
+              "net_rating_weighted": 5.635579032250859,
+              "poss": 272.0
+            },
+            "both": {
+              "lineup_groups": 35,
+              "net_rating_weighted": -10.93919953044667,
+              "poss": 368.0
+            },
+            "neither": {
+              "lineup_groups": 45,
+              "net_rating_weighted": -25.07567038533806,
+              "poss": 331.0
+            }
+          },
+          "player_ids": [
+            "1629008",
+            "1631165"
+          ],
+          "raw_interaction_contrast": -36.730884303367205,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 71,
+              "net_rating_weighted": -7.832434022871539,
+              "poss": 729.0
+            },
+            "b_only": {
+              "lineup_groups": 20,
+              "net_rating_weighted": -1.8473729778992931,
+              "poss": 200.0
+            },
+            "both": {
+              "lineup_groups": 30,
+              "net_rating_weighted": -5.173000725486914,
+              "poss": 362.0
+            },
+            "neither": {
+              "lineup_groups": 61,
+              "net_rating_weighted": -15.875173213882892,
+              "poss": 403.0
+            }
+          },
+          "player_ids": [
+            "1629008",
+            "1642856"
+          ],
+          "raw_interaction_contrast": -11.368366938598975,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 34,
+              "net_rating_weighted": 2.413298038298036,
+              "poss": 222.0
+            },
+            "b_only": {
+              "lineup_groups": 78,
+              "net_rating_weighted": -6.0570605883243775,
+              "poss": 835.0
+            },
+            "both": {
+              "lineup_groups": 27,
+              "net_rating_weighted": -4.276129540059161,
+              "poss": 341.0
+            },
+            "neither": {
+              "lineup_groups": 43,
+              "net_rating_weighted": -28.275629953261536,
+              "poss": 296.0
+            }
+          },
+          "player_ids": [
+            "1642874",
+            "203944"
+          ],
+          "raw_interaction_contrast": -28.907996943294357,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 60,
+              "net_rating_weighted": -2.6153994472960016,
+              "poss": 754.0
+            },
+            "b_only": {
+              "lineup_groups": 33,
+              "net_rating_weighted": -16.045621045621047,
+              "poss": 299.0
+            },
+            "both": {
+              "lineup_groups": 41,
+              "net_rating_weighted": -16.648247721182283,
+              "poss": 337.0
+            },
+            "neither": {
+              "lineup_groups": 48,
+              "net_rating_weighted": -6.478712855703854,
+              "poss": 304.0
+            }
+          },
+          "player_ids": [
+            "1629008",
+            "1643414"
+          ],
+          "raw_interaction_contrast": -4.465940083969089,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 32,
+              "net_rating_weighted": -21.003983342386384,
+              "poss": 263.0
+            },
+            "b_only": {
+              "lineup_groups": 63,
+              "net_rating_weighted": -2.7006536210038763,
+              "poss": 843.0
+            },
+            "both": {
+              "lineup_groups": 42,
+              "net_rating_weighted": -12.730194480194479,
+              "poss": 333.0
+            },
+            "neither": {
+              "lineup_groups": 45,
+              "net_rating_weighted": -9.057986990649532,
+              "poss": 255.0
+            }
+          },
+          "player_ids": [
+            "1629021",
+            "203944"
+          ],
+          "raw_interaction_contrast": 1.91645549254625,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 42,
+              "net_rating_weighted": -6.075484355559546,
+              "poss": 518.0
+            },
+            "b_only": {
+              "lineup_groups": 34,
+              "net_rating_weighted": -13.140879235706821,
+              "poss": 232.0
+            },
+            "both": {
+              "lineup_groups": 16,
+              "net_rating_weighted": 2.4441912862965487,
+              "poss": 330.0
+            },
+            "neither": {
+              "lineup_groups": 90,
+              "net_rating_weighted": -14.593547738906047,
+              "poss": 614.0
+            }
+          },
+          "player_ids": [
+            "1630549",
+            "1642856"
+          ],
+          "raw_interaction_contrast": 7.067007138656869,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 39,
+              "net_rating_weighted": -17.91052448794986,
+              "poss": 268.0
+            },
+            "b_only": {
+              "lineup_groups": 39,
+              "net_rating_weighted": -17.678306352263977,
+              "poss": 308.0
+            },
+            "both": {
+              "lineup_groups": 35,
+              "net_rating_weighted": -15.131651884700664,
+              "poss": 328.0
+            },
+            "neither": {
+              "lineup_groups": 69,
+              "net_rating_weighted": 1.086684394146084,
+              "poss": 790.0
+            }
+          },
+          "player_ids": [
+            "1629021",
+            "1643414"
+          ],
+          "raw_interaction_contrast": 21.543863349659254,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 53,
+              "net_rating_weighted": -3.2706319299583564,
+              "poss": 772.0
+            },
+            "b_only": {
+              "lineup_groups": 56,
+              "net_rating_weighted": -11.888896760434946,
+              "poss": 439.0
+            },
+            "both": {
+              "lineup_groups": 48,
+              "net_rating_weighted": -15.854366192387971,
+              "poss": 319.0
+            },
+            "neither": {
+              "lineup_groups": 25,
+              "net_rating_weighted": -9.43868123746173,
+              "poss": 164.0
+            }
+          },
+          "player_ids": [
+            "1629008",
+            "1641730"
+          ],
+          "raw_interaction_contrast": -10.133518739456399,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 38,
+              "net_rating_weighted": -6.684275547358965,
+              "poss": 530.0
+            },
+            "b_only": {
+              "lineup_groups": 41,
+              "net_rating_weighted": -8.671658273699093,
+              "poss": 245.0
+            },
+            "both": {
+              "lineup_groups": 20,
+              "net_rating_weighted": 3.780340466661219,
+              "poss": 318.0
+            },
+            "neither": {
+              "lineup_groups": 83,
+              "net_rating_weighted": -16.446865253437633,
+              "poss": 601.0
+            }
+          },
+          "player_ids": [
+            "1630549",
+            "1642874"
+          ],
+          "raw_interaction_contrast": 2.689409034281642,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 76,
+              "net_rating_weighted": -13.183414981716972,
+              "poss": 778.0
+            },
+            "b_only": {
+              "lineup_groups": 36,
+              "net_rating_weighted": -14.386536796536799,
+              "poss": 250.0
+            },
+            "both": {
+              "lineup_groups": 25,
+              "net_rating_weighted": 8.543853643693897,
+              "poss": 313.0
+            },
+            "neither": {
+              "lineup_groups": 45,
+              "net_rating_weighted": -8.98168612362738,
+              "poss": 353.0
+            }
+          },
+          "player_ids": [
+            "1629008",
+            "1642874"
+          ],
+          "raw_interaction_contrast": 27.132119298320287,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 33,
+              "net_rating_weighted": -7.755589457396688,
+              "poss": 332.0
+            },
+            "b_only": {
+              "lineup_groups": 66,
+              "net_rating_weighted": -23.019725028058364,
+              "poss": 450.0
+            },
+            "both": {
+              "lineup_groups": 38,
+              "net_rating_weighted": 0.2665836669596075,
+              "poss": 308.0
+            },
+            "neither": {
+              "lineup_groups": 45,
+              "net_rating_weighted": -2.4801587301587316,
+              "poss": 604.0
+            }
+          },
+          "player_ids": [
+            "1631165",
+            "1641730"
+          ],
+          "raw_interaction_contrast": 28.56173942225593,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 37,
+              "net_rating_weighted": -2.848516218081437,
+              "poss": 575.0
+            },
+            "b_only": {
+              "lineup_groups": 50,
+              "net_rating_weighted": -4.877730201980882,
+              "poss": 367.0
+            },
+            "both": {
+              "lineup_groups": 21,
+              "net_rating_weighted": -2.573703100018892,
+              "poss": 273.0
+            },
+            "neither": {
+              "lineup_groups": 74,
+              "net_rating_weighted": -21.33401943683781,
+              "poss": 479.0
+            }
+          },
+          "player_ids": [
+            "1630549",
+            "1631165"
+          ],
+          "raw_interaction_contrast": -16.181476116794382,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 65,
+              "net_rating_weighted": -3.8169918988175584,
+              "poss": 832.0
+            },
+            "b_only": {
+              "lineup_groups": 38,
+              "net_rating_weighted": -15.894566692786277,
+              "poss": 337.0
+            },
+            "both": {
+              "lineup_groups": 36,
+              "net_rating_weighted": -17.014414692986122,
+              "poss": 259.0
+            },
+            "neither": {
+              "lineup_groups": 43,
+              "net_rating_weighted": -5.303385057540184,
+              "poss": 266.0
+            }
+          },
+          "player_ids": [
+            "1629008",
+            "1629021"
+          ],
+          "raw_interaction_contrast": -2.6062411589224697,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 70,
+              "net_rating_weighted": -7.37989800902459,
+              "poss": 837.0
+            },
+            "b_only": {
+              "lineup_groups": 36,
+              "net_rating_weighted": -25.470262653361246,
+              "poss": 213.0
+            },
+            "both": {
+              "lineup_groups": 31,
+              "net_rating_weighted": -5.533448943882016,
+              "poss": 254.0
+            },
+            "neither": {
+              "lineup_groups": 45,
+              "net_rating_weighted": -3.441034501560818,
+              "poss": 390.0
+            }
+          },
+          "player_ids": [
+            "1629008",
+            "1643052"
+          ],
+          "raw_interaction_contrast": 23.875677216943,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 75,
+              "net_rating_weighted": -18.61329423288601,
+              "poss": 517.0
+            },
+            "b_only": {
+              "lineup_groups": 21,
+              "net_rating_weighted": -4.948303686621444,
+              "poss": 321.0
+            },
+            "both": {
+              "lineup_groups": 29,
+              "net_rating_weighted": -2.7124289410814844,
+              "poss": 241.0
+            },
+            "neither": {
+              "lineup_groups": 57,
+              "net_rating_weighted": -4.039782259294457,
+              "poss": 615.0
+            }
+          },
+          "player_ids": [
+            "1641730",
+            "1642856"
+          ],
+          "raw_interaction_contrast": 16.80938671913151,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 50,
+              "net_rating_weighted": -24.35317260455765,
+              "poss": 361.0
+            },
+            "b_only": {
+              "lineup_groups": 47,
+              "net_rating_weighted": -3.7556564437656084,
+              "poss": 405.0
+            },
+            "both": {
+              "lineup_groups": 24,
+              "net_rating_weighted": -4.134923705136469,
+              "poss": 235.0
+            },
+            "neither": {
+              "lineup_groups": 61,
+              "net_rating_weighted": -4.423372042419663,
+              "poss": 693.0
+            }
+          },
+          "player_ids": [
+            "1629021",
+            "1631165"
+          ],
+          "raw_interaction_contrast": 19.55053330076713,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 57,
+              "net_rating_weighted": -9.162269684686837,
+              "poss": 405.0
+            },
+            "b_only": {
+              "lineup_groups": 36,
+              "net_rating_weighted": -10.581260397774157,
+              "poss": 327.0
+            },
+            "both": {
+              "lineup_groups": 14,
+              "net_rating_weighted": 5.182856561132035,
+              "poss": 235.0
+            },
+            "neither": {
+              "lineup_groups": 75,
+              "net_rating_weighted": -11.549958714676738,
+              "poss": 727.0
+            }
+          },
+          "player_ids": [
+            "1631165",
+            "1642856"
+          ],
+          "raw_interaction_contrast": 13.37642792891629,
+          "status": "exploratory_unadjusted"
+        },
+        {
+          "cells": {
+            "a_only": {
+              "lineup_groups": 36,
+              "net_rating_weighted": 2.385397776283525,
+              "poss": 615.0
+            },
+            "b_only": {
+              "lineup_groups": 52,
+              "net_rating_weighted": -16.37856766889025,
+              "poss": 403.0
+            },
+            "both": {
+              "lineup_groups": 22,
+              "net_rating_weighted": -16.341362249426403,
+              "poss": 233.0
+            },
+            "neither": {
+              "lineup_groups": 72,
+              "net_rating_weighted": -12.208937976996669,
+              "poss": 443.0
+            }
+          },
+          "player_ids": [
+            "1630549",
+            "1643414"
+          ],
+          "raw_interaction_contrast": -14.55713033381635,
+          "status": "exploratory_unadjusted"
+        }
+      ],
+      "status": "observational_partial_lineup_coverage"
+    },
+    "player_season_advanced": [
+      {
+        "ast_pct": 0.082,
+        "def_rating": 118.7,
+        "dreb_pct": 0.195,
+        "e_tov_pct": 10.9,
+        "efg_pct": 0.551,
+        "gp": 17.0,
+        "min": 555.1016666666667,
+        "net_rating": -7.9,
+        "off_rating": 110.9,
+        "oreb_pct": 0.018,
+        "player_id": "1629008",
+        "player_name": "Michael Porter Jr.",
+        "poss": 1161.0,
+        "team_id": "1610612751",
+        "ts_pct": 0.591,
+        "usg_pct": 0.232
+      },
+      {
+        "ast_pct": 0.162,
+        "def_rating": 120.9,
+        "dreb_pct": 0.14,
+        "e_tov_pct": 12.3,
+        "efg_pct": 0.71,
+        "gp": 17.0,
+        "min": 290.00166666666667,
+        "net_rating": -16.5,
+        "off_rating": 104.4,
+        "oreb_pct": 0.048,
+        "player_id": "1629021",
+        "player_name": "Moritz Wagner",
+        "poss": 613.0,
+        "team_id": "1610612751",
+        "ts_pct": 0.728,
+        "usg_pct": 0.186
+      },
+      {
+        "ast_pct": 0.135,
+        "def_rating": 101.2,
+        "dreb_pct": 0.045,
+        "e_tov_pct": 6.5,
+        "efg_pct": 0.316,
+        "gp": 11.0,
+        "min": 122.05833333333334,
+        "net_rating": -3.1,
+        "off_rating": 98.1,
+        "oreb_pct": 0.025,
+        "player_id": "1629611",
+        "player_name": "Terance Mann",
+        "poss": 258.0,
+        "team_id": "1610612751",
+        "ts_pct": 0.316,
+        "usg_pct": 0.072
+      },
+      {
+        "ast_pct": 0.232,
+        "def_rating": 119.4,
+        "dreb_pct": 0.163,
+        "e_tov_pct": 13.3,
+        "efg_pct": 0.571,
+        "gp": 18.0,
+        "min": 434.64666666666665,
+        "net_rating": -3.7,
+        "off_rating": 115.7,
+        "oreb_pct": 0.149,
+        "player_id": "1630549",
+        "player_name": "Day'Ron Sharpe",
+        "poss": 900.0,
+        "team_id": "1610612751",
+        "ts_pct": 0.609,
+        "usg_pct": 0.153
+      },
+      {
+        "ast_pct": 0.126,
+        "def_rating": 114.1,
+        "dreb_pct": 0.068,
+        "e_tov_pct": 7.6,
+        "efg_pct": 0.507,
+        "gp": 17.0,
+        "min": 326.515,
+        "net_rating": -7.5,
+        "off_rating": 106.7,
+        "oreb_pct": 0.013,
+        "player_id": "1631165",
+        "player_name": "Keon Ellis",
+        "poss": 690.0,
+        "team_id": "1610612751",
+        "ts_pct": 0.521,
+        "usg_pct": 0.102
+      },
+      {
+        "ast_pct": 0.079,
+        "def_rating": 116.0,
+        "dreb_pct": 0.159,
+        "e_tov_pct": 9.8,
+        "efg_pct": 0.469,
+        "gp": 12.0,
+        "min": 74.91166666666666,
+        "net_rating": -23.6,
+        "off_rating": 92.5,
+        "oreb_pct": 0.038,
+        "player_id": "1631169",
+        "player_name": "Josh Minott",
+        "poss": 159.0,
+        "team_id": "1610612751",
+        "ts_pct": 0.504,
+        "usg_pct": 0.211
+      },
+      {
+        "ast_pct": 0.085,
+        "def_rating": 121.5,
+        "dreb_pct": 0.144,
+        "e_tov_pct": 10.3,
+        "efg_pct": 0.533,
+        "gp": 18.0,
+        "min": 389.4433333333333,
+        "net_rating": -13.8,
+        "off_rating": 107.7,
+        "oreb_pct": 0.042,
+        "player_id": "1641730",
+        "player_name": "Noah Clowney",
+        "poss": 814.0,
+        "team_id": "1610612751",
+        "ts_pct": 0.565,
+        "usg_pct": 0.141
+      },
+      {
+        "ast_pct": 0.24,
+        "def_rating": 110.7,
+        "dreb_pct": 0.104,
+        "e_tov_pct": 9.2,
+        "efg_pct": 0.333,
+        "gp": 3.0,
+        "min": 41.96333333333333,
+        "net_rating": -14.3,
+        "off_rating": 96.4,
+        "oreb_pct": 0.159,
+        "player_id": "1641761",
+        "player_name": "Grant Nelson",
+        "poss": 83.0,
+        "team_id": "1610612751",
+        "ts_pct": 0.387,
+        "usg_pct": 0.051
+      },
+      {
+        "ast_pct": 0.207,
+        "def_rating": 123.6,
+        "dreb_pct": 0.056,
+        "e_tov_pct": 9.7,
+        "efg_pct": 0.589,
+        "gp": 14.0,
+        "min": 311.92833333333334,
+        "net_rating": -12.0,
+        "off_rating": 111.6,
+        "oreb_pct": 0.018,
+        "player_id": "1642849",
+        "player_name": "Nolan Traore",
+        "poss": 647.0,
+        "team_id": "1610612751",
+        "ts_pct": 0.607,
+        "usg_pct": 0.22
+      },
+      {
+        "ast_pct": 0.166,
+        "def_rating": 121.8,
+        "dreb_pct": 0.073,
+        "e_tov_pct": 14.1,
+        "efg_pct": 0.439,
+        "gp": 12.0,
+        "min": 283.1333333333333,
+        "net_rating": -6.2,
+        "off_rating": 115.6,
+        "oreb_pct": 0.028,
+        "player_id": "1642856",
+        "player_name": "Egor Dëmin",
+        "poss": 602.0,
+        "team_id": "1610612751",
+        "ts_pct": 0.503,
+        "usg_pct": 0.228
+      },
+      {
+        "ast_pct": 0.13,
+        "def_rating": 116.5,
+        "dreb_pct": 0.16,
+        "e_tov_pct": 13.4,
+        "efg_pct": 0.578,
+        "gp": 13.0,
+        "min": 295.68333333333334,
+        "net_rating": -4.2,
+        "off_rating": 112.2,
+        "oreb_pct": 0.054,
+        "player_id": "1642874",
+        "player_name": "Danny Wolf",
+        "poss": 613.0,
+        "team_id": "1610612751",
+        "ts_pct": 0.604,
+        "usg_pct": 0.172
+      },
+      {
+        "ast_pct": 0.333,
+        "def_rating": 104.2,
+        "dreb_pct": 0.2,
+        "e_tov_pct": 12.5,
+        "efg_pct": 0.6,
+        "gp": 2.0,
+        "min": 12.166666666666666,
+        "net_rating": -20.2,
+        "off_rating": 84.0,
+        "oreb_pct": 0.0,
+        "player_id": "1642879",
+        "player_name": "Ben Saraf",
+        "poss": 25.0,
+        "team_id": "1610612751",
+        "ts_pct": 0.6,
+        "usg_pct": 0.214
+      },
+      {
+        "ast_pct": 0.261,
+        "def_rating": 123.1,
+        "dreb_pct": 0.065,
+        "e_tov_pct": 19.0,
+        "efg_pct": 0.9,
+        "gp": 5.0,
+        "min": 36.10166666666667,
+        "net_rating": -13.9,
+        "off_rating": 109.2,
+        "oreb_pct": 0.03,
+        "player_id": "1642962",
+        "player_name": "Drake Powell",
+        "poss": 76.0,
+        "team_id": "1610612751",
+        "ts_pct": 0.74,
+        "usg_pct": 0.123
+      },
+      {
+        "ast_pct": 0.09,
+        "def_rating": 110.2,
+        "dreb_pct": 0.093,
+        "e_tov_pct": 15.2,
+        "efg_pct": 0.431,
+        "gp": 15.0,
+        "min": 238.35166666666666,
+        "net_rating": -13.9,
+        "off_rating": 96.3,
+        "oreb_pct": 0.053,
+        "player_id": "1643052",
+        "player_name": "Chaney Johnson",
+        "poss": 510.0,
+        "team_id": "1610612751",
+        "ts_pct": 0.477,
+        "usg_pct": 0.133
+      },
+      {
+        "ast_pct": 0.266,
+        "def_rating": 120.2,
+        "dreb_pct": 0.076,
+        "e_tov_pct": 12.6,
+        "efg_pct": 0.48,
+        "gp": 14.0,
+        "min": 328.7183333333333,
+        "net_rating": -15.5,
+        "off_rating": 104.6,
+        "oreb_pct": 0.009,
+        "player_id": "1643414",
+        "player_name": "Mikel Brown Jr.",
+        "poss": 690.0,
+        "team_id": "1610612751",
+        "ts_pct": 0.53,
+        "usg_pct": 0.248
+      },
+      {
+        "ast_pct": 0.0,
+        "def_rating": 133.3,
+        "dreb_pct": 0.0,
+        "e_tov_pct": 0.0,
+        "efg_pct": 0.0,
+        "gp": 1.0,
+        "min": 3.6333333333333333,
+        "net_rating": -61.9,
+        "off_rating": 71.4,
+        "oreb_pct": 0.0,
+        "player_id": "1643538",
+        "player_name": "Joshua Jefferson",
+        "poss": 7.0,
+        "team_id": "1610612751",
+        "ts_pct": 0.0,
+        "usg_pct": 0.5
+      },
+      {
+        "ast_pct": 0.232,
+        "def_rating": 120.2,
+        "dreb_pct": 0.139,
+        "e_tov_pct": 13.3,
+        "efg_pct": 0.538,
+        "gp": 18.0,
+        "min": 600.6416666666667,
+        "net_rating": -7.1,
+        "off_rating": 113.1,
+        "oreb_pct": 0.048,
+        "player_id": "203944",
+        "player_name": "Julius Randle",
+        "poss": 1261.0,
+        "team_id": "1610612751",
+        "ts_pct": 0.599,
+        "usg_pct": 0.27
+      }
+    ],
+    "players_from_logs": [
+      {
+        "last10": {
+          "ast": 4.5,
+          "fg3a": 4.4,
+          "fga": 15.6,
+          "games": 10,
+          "min": 32.99516666666666,
+          "pts": 22.6,
+          "reb": 5.1,
+          "tov": 3.2
+        },
+        "last5": {
+          "ast": 4.4,
+          "fg3a": 5.2,
+          "fga": 16.0,
+          "games": 5,
+          "min": 34.17,
+          "pts": 24.4,
+          "reb": 5.4,
+          "tov": 3.2
+        },
+        "last_game": "2026-11-27",
+        "player_id": "203944",
+        "player_name": "Julius Randle",
+        "season": {
+          "ast": 4.611111111111111,
+          "fg3a": 4.722222222222222,
+          "fga": 15.277777777777779,
+          "games": 18,
+          "min": 33.368981481481484,
+          "pts": 21.88888888888889,
+          "reb": 6.0,
+          "tov": 3.5
+        }
+      },
+      {
+        "last10": {
+          "ast": 1.8,
+          "fg3a": 7.2,
+          "fga": 13.0,
+          "games": 10,
+          "min": 32.775333333333336,
+          "pts": 17.8,
+          "reb": 6.6,
+          "tov": 2.3
+        },
+        "last5": {
+          "ast": 2.4,
+          "fg3a": 5.2,
+          "fga": 10.4,
+          "games": 5,
+          "min": 31.192,
+          "pts": 12.2,
+          "reb": 5.2,
+          "tov": 2.6
+        },
+        "last_game": "2026-11-27",
+        "player_id": "1629008",
+        "player_name": "Michael Porter Jr.",
+        "season": {
+          "ast": 1.6470588235294117,
+          "fg3a": 7.9411764705882355,
+          "fga": 13.882352941176471,
+          "games": 17,
+          "min": 32.65303921568628,
+          "pts": 19.0,
+          "reb": 6.764705882352941,
+          "tov": 2.176470588235294
+        }
+      },
+      {
+        "last10": {
+          "ast": 5.1,
+          "fg3a": 1.1,
+          "fga": 7.0,
+          "games": 10,
+          "min": 25.003333333333334,
+          "pts": 10.2,
+          "reb": 7.7,
+          "tov": 1.5
+        },
+        "last5": {
+          "ast": 3.4,
+          "fg3a": 0.6,
+          "fga": 6.2,
+          "games": 5,
+          "min": 25.06,
+          "pts": 9.4,
+          "reb": 7.8,
+          "tov": 1.2
+        },
+        "last_game": "2026-11-27",
+        "player_id": "1630549",
+        "player_name": "Day'Ron Sharpe",
+        "season": {
+          "ast": 4.0,
+          "fg3a": 1.0555555555555556,
+          "fga": 6.222222222222222,
+          "games": 18,
+          "min": 24.147037037037038,
+          "pts": 8.833333333333334,
+          "reb": 7.444444444444445,
+          "tov": 1.7222222222222223
+        }
+      },
+      {
+        "last10": {
+          "ast": 2.5,
+          "fg3a": 5.9,
+          "fga": 9.5,
+          "games": 10,
+          "min": 22.549333333333333,
+          "pts": 10.7,
+          "reb": 2.0,
+          "tov": 2.3
+        },
+        "last5": {
+          "ast": 3.0,
+          "fg3a": 6.6,
+          "fga": 12.0,
+          "games": 5,
+          "min": 23.840666666666667,
+          "pts": 12.0,
+          "reb": 2.8,
+          "tov": 2.0
+        },
+        "last_game": "2026-11-27",
+        "player_id": "1642856",
+        "player_name": "Egor Dëmin",
+        "season": {
+          "ast": 2.75,
+          "fg3a": 6.166666666666667,
+          "fga": 9.583333333333334,
+          "games": 12,
+          "min": 23.594444444444445,
+          "pts": 11.083333333333334,
+          "reb": 2.3333333333333335,
+          "tov": 2.25
+        }
+      },
+      {
+        "last10": {
+          "ast": 3.2,
+          "fg3a": 5.8,
+          "fga": 10.4,
+          "games": 10,
+          "min": 23.8305,
+          "pts": 13.5,
+          "reb": 1.8,
+          "tov": 2.4
+        },
+        "last5": {
+          "ast": 3.0,
+          "fg3a": 6.2,
+          "fga": 11.0,
+          "games": 5,
+          "min": 25.678666666666665,
+          "pts": 15.4,
+          "reb": 2.2,
+          "tov": 2.8
+        },
+        "last_game": "2026-11-27",
+        "player_id": "1643414",
+        "player_name": "Mikel Brown Jr.",
+        "season": {
+          "ast": 3.5,
+          "fg3a": 5.857142857142857,
+          "fga": 10.571428571428571,
+          "games": 14,
+          "min": 23.479880952380956,
+          "pts": 12.571428571428571,
+          "reb": 2.0,
+          "tov": 2.2142857142857144
+        }
+      },
+      {
+        "last10": {
+          "ast": 2.1,
+          "fg3a": 4.0,
+          "fga": 7.5,
+          "games": 10,
+          "min": 24.976666666666667,
+          "pts": 9.5,
+          "reb": 5.0,
+          "tov": 1.7
+        },
+        "last5": {
+          "ast": 2.4,
+          "fg3a": 3.6,
+          "fga": 6.6,
+          "games": 5,
+          "min": 22.894,
+          "pts": 9.4,
+          "reb": 3.6,
+          "tov": 2.0
+        },
+        "last_game": "2026-11-27",
+        "player_id": "1642874",
+        "player_name": "Danny Wolf",
+        "season": {
+          "ast": 2.076923076923077,
+          "fg3a": 4.0,
+          "fga": 6.923076923076923,
+          "games": 13,
+          "min": 22.744871794871795,
+          "pts": 9.461538461538462,
+          "reb": 4.846153846153846,
+          "tov": 1.5384615384615385
+        }
+      },
+      {
+        "last10": {
+          "ast": 3.0,
+          "fg3a": 4.7,
+          "fga": 10.9,
+          "games": 10,
+          "min": 24.246666666666666,
+          "pts": 14.2,
+          "reb": 1.6,
+          "tov": 1.3
+        },
+        "last5": {
+          "ast": 2.8,
+          "fg3a": 3.8,
+          "fga": 11.0,
+          "games": 5,
+          "min": 22.485666666666667,
+          "pts": 13.0,
+          "reb": 0.8,
+          "tov": 1.0
+        },
+        "last_game": "2026-11-20",
+        "player_id": "1642849",
+        "player_name": "Nolan Traore",
+        "season": {
+          "ast": 2.7142857142857144,
+          "fg3a": 3.7142857142857144,
+          "fga": 9.642857142857142,
+          "games": 14,
+          "min": 22.280595238095238,
+          "pts": 12.857142857142858,
+          "reb": 1.6428571428571428,
+          "tov": 1.4285714285714286
+        }
+      },
+      {
+        "last10": {
+          "ast": 1.4,
+          "fg3a": 4.5,
+          "fga": 7.0,
+          "games": 10,
+          "min": 22.177833333333332,
+          "pts": 8.8,
+          "reb": 3.8,
+          "tov": 1.0
+        },
+        "last5": {
+          "ast": 1.6,
+          "fg3a": 4.6,
+          "fga": 7.0,
+          "games": 5,
+          "min": 22.934333333333335,
+          "pts": 8.6,
+          "reb": 3.0,
+          "tov": 1.0
+        },
+        "last_game": "2026-11-27",
+        "player_id": "1641730",
+        "player_name": "Noah Clowney",
+        "season": {
+          "ast": 1.1666666666666667,
+          "fg3a": 3.5,
+          "fga": 5.833333333333333,
+          "games": 18,
+          "min": 21.63574074074074,
+          "pts": 7.388888888888889,
+          "reb": 4.055555555555555,
+          "tov": 0.8888888888888888
+        }
+      },
+      {
+        "last10": {
+          "ast": 1.3,
+          "fg3a": 1.9,
+          "fga": 2.7,
+          "games": 10,
+          "min": 15.545833333333334,
+          "pts": 3.9,
+          "reb": 1.4,
+          "tov": 0.3
+        },
+        "last5": {
+          "ast": 1.0,
+          "fg3a": 2.0,
+          "fga": 2.6,
+          "games": 5,
+          "min": 13.951666666666664,
+          "pts": 3.2,
+          "reb": 1.0,
+          "tov": 0.0
+        },
+        "last_game": "2026-11-27",
+        "player_id": "1631165",
+        "player_name": "Keon Ellis",
+        "season": {
+          "ast": 1.588235294117647,
+          "fg3a": 2.6470588235294117,
+          "fga": 3.9411764705882355,
+          "games": 17,
+          "min": 19.206764705882353,
+          "pts": 4.352941176470588,
+          "reb": 1.5294117647058822,
+          "tov": 0.47058823529411764
+        }
+      },
+      {
+        "last10": {
+          "ast": 1.6,
+          "fg3a": 1.6,
+          "fga": 4.4,
+          "games": 10,
+          "min": 15.937333333333333,
+          "pts": 8.4,
+          "reb": 2.7,
+          "tov": 1.1
+        },
+        "last5": {
+          "ast": 1.4,
+          "fg3a": 1.4,
+          "fga": 3.2,
+          "games": 5,
+          "min": 14.017333333333331,
+          "pts": 6.2,
+          "reb": 2.4,
+          "tov": 1.6
+        },
+        "last_game": "2026-11-25",
+        "player_id": "1629021",
+        "player_name": "Moritz Wagner",
+        "season": {
+          "ast": 1.4705882352941178,
+          "fg3a": 1.8823529411764706,
+          "fga": 5.470588235294118,
+          "games": 17,
+          "min": 17.05892156862745,
+          "pts": 9.470588235294118,
+          "reb": 3.1176470588235294,
+          "tov": 1.1176470588235294
+        }
+      },
+      {
+        "last10": {
+          "ast": 0.8,
+          "fg3a": 1.0,
+          "fga": 2.6,
+          "games": 10,
+          "min": 13.7225,
+          "pts": 2.7,
+          "reb": 2.1,
+          "tov": 0.7
+        },
+        "last5": {
+          "ast": 0.6,
+          "fg3a": 0.6,
+          "fga": 2.2,
+          "games": 5,
+          "min": 9.271666666666667,
+          "pts": 2.8,
+          "reb": 2.4,
+          "tov": 0.2
+        },
+        "last_game": "2026-11-27",
+        "player_id": "1643052",
+        "player_name": "Chaney Johnson",
+        "season": {
+          "ast": 0.8666666666666667,
+          "fg3a": 1.7333333333333334,
+          "fga": 3.8666666666666667,
+          "games": 15,
+          "min": 15.89011111111111,
+          "pts": 4.133333333333334,
+          "reb": 2.466666666666667,
+          "tov": 0.9333333333333333
+        }
+      },
+      {
+        "last10": {
+          "ast": 2.0,
+          "fg3a": 0.0,
+          "fga": 1.0,
+          "games": 3,
+          "min": 13.987777777777778,
+          "pts": 1.0,
+          "reb": 4.0,
+          "tov": 0.3333333333333333
+        },
+        "last5": {
+          "ast": 2.0,
+          "fg3a": 0.0,
+          "fga": 1.0,
+          "games": 3,
+          "min": 13.987777777777778,
+          "pts": 1.0,
+          "reb": 4.0,
+          "tov": 0.3333333333333333
+        },
+        "last_game": "2026-11-27",
+        "player_id": "1641761",
+        "player_name": "Grant Nelson",
+        "season": {
+          "ast": 2.0,
+          "fg3a": 0.0,
+          "fga": 1.0,
+          "games": 3,
+          "min": 13.987777777777778,
+          "pts": 1.0,
+          "reb": 4.0,
+          "tov": 0.3333333333333333
+        }
+      },
+      {
+        "last10": {
+          "ast": 0.8,
+          "fg3a": 1.2,
+          "fga": 1.8,
+          "games": 10,
+          "min": 11.005833333333333,
+          "pts": 1.0,
+          "reb": 0.9,
+          "tov": 0.2
+        },
+        "last5": {
+          "ast": 0.2,
+          "fg3a": 0.4,
+          "fga": 1.0,
+          "games": 5,
+          "min": 5.292,
+          "pts": 0.8,
+          "reb": 0.4,
+          "tov": 0.2
+        },
+        "last_game": "2026-11-27",
+        "player_id": "1629611",
+        "player_name": "Terance Mann",
+        "season": {
+          "ast": 0.9090909090909091,
+          "fg3a": 1.0909090909090908,
+          "fga": 1.7272727272727273,
+          "games": 11,
+          "min": 11.09621212121212,
+          "pts": 1.0909090909090908,
+          "reb": 0.8181818181818182,
+          "tov": 0.18181818181818182
+        }
+      },
+      {
+        "last10": {
+          "ast": 1.2,
+          "fg3a": 0.4,
+          "fga": 1.0,
+          "games": 5,
+          "min": 7.2203333333333335,
+          "pts": 2.0,
+          "reb": 0.8,
+          "tov": 0.6
+        },
+        "last5": {
+          "ast": 1.2,
+          "fg3a": 0.4,
+          "fga": 1.0,
+          "games": 5,
+          "min": 7.2203333333333335,
+          "pts": 2.0,
+          "reb": 0.8,
+          "tov": 0.6
+        },
+        "last_game": "2026-11-14",
+        "player_id": "1642962",
+        "player_name": "Drake Powell",
+        "season": {
+          "ast": 1.2,
+          "fg3a": 0.4,
+          "fga": 1.0,
+          "games": 5,
+          "min": 7.2203333333333335,
+          "pts": 2.0,
+          "reb": 0.8,
+          "tov": 0.6
+        }
+      },
+      {
+        "last10": {
+          "ast": 0.1,
+          "fg3a": 1.3,
+          "fga": 1.6,
+          "games": 10,
+          "min": 4.442833333333334,
+          "pts": 1.5,
+          "reb": 0.6,
+          "tov": 0.3
+        },
+        "last5": {
+          "ast": 0.0,
+          "fg3a": 0.8,
+          "fga": 0.8,
+          "games": 5,
+          "min": 4.606666666666667,
+          "pts": 0.6,
+          "reb": 0.6,
+          "tov": 0.6
+        },
+        "last_game": "2026-11-27",
+        "player_id": "1631169",
+        "player_name": "Josh Minott",
+        "season": {
+          "ast": 0.25,
+          "fg3a": 2.0833333333333335,
+          "fga": 2.6666666666666665,
+          "games": 12,
+          "min": 6.242638888888888,
+          "pts": 2.8333333333333335,
+          "reb": 1.3333333333333333,
+          "tov": 0.3333333333333333
+        }
+      },
+      {
+        "last10": {
+          "ast": 1.0,
+          "fg3a": 0.5,
+          "fga": 2.5,
+          "games": 2,
+          "min": 6.083333333333333,
+          "pts": 3.0,
+          "reb": 1.5,
+          "tov": 0.5
+        },
+        "last5": {
+          "ast": 1.0,
+          "fg3a": 0.5,
+          "fga": 2.5,
+          "games": 2,
+          "min": 6.083333333333333,
+          "pts": 3.0,
+          "reb": 1.5,
+          "tov": 0.5
+        },
+        "last_game": "2026-11-27",
+        "player_id": "1642879",
+        "player_name": "Ben Saraf",
+        "season": {
+          "ast": 1.0,
+          "fg3a": 0.5,
+          "fga": 2.5,
+          "games": 2,
+          "min": 6.083333333333333,
+          "pts": 3.0,
+          "reb": 1.5,
+          "tov": 0.5
+        }
+      },
+      {
+        "last10": {
+          "ast": 0.0,
+          "fg3a": 2.0,
+          "fga": 4.0,
+          "games": 1,
+          "min": 3.6333333333333333,
+          "pts": 0.0,
+          "reb": 0.0,
+          "tov": 0.0
+        },
+        "last5": {
+          "ast": 0.0,
+          "fg3a": 2.0,
+          "fga": 4.0,
+          "games": 1,
+          "min": 3.6333333333333333,
+          "pts": 0.0,
+          "reb": 0.0,
+          "tov": 0.0
+        },
+        "last_game": "2026-10-25",
+        "player_id": "1643538",
+        "player_name": "Joshua Jefferson",
+        "season": {
+          "ast": 0.0,
+          "fg3a": 2.0,
+          "fga": 4.0,
+          "games": 1,
+          "min": 3.6333333333333333,
+          "pts": 0.0,
+          "reb": 0.0,
+          "tov": 0.0
+        }
+      }
+    ],
+    "playtype_player_evidence": {},
+    "schedule_features": {
+      "b2b_date_proxy": null,
+      "current_streak": -1,
+      "date_gap_to_fixture": null,
+      "games_last_four_calendar_days": null,
+      "interpretation": "Date-based rest proxy, not elapsed hours. Calendar gaps need schedule completeness and injury check. Streak is not a reversal signal.",
+      "last_game_date": "2026-11-27",
+      "recent10": {
+        "games": 10,
+        "mean_margin": -11.2,
+        "wins": 2
+      },
+      "recent5": {
+        "games": 5,
+        "mean_margin": -15.0,
+        "wins": 1
+      },
+      "rest_splits": {
+        "b2b": {
+          "games": 3,
+          "mean_margin": -25.666666666666668,
+          "wins": 0
+        },
+        "b2b_AA": {
+          "games": 2,
+          "mean_margin": -25.0,
+          "wins": 0
+        },
+        "b2b_AH": {
+          "games": 1,
+          "mean_margin": -27.0,
+          "wins": 0
+        },
+        "one_day_rest": {
+          "games": 8,
+          "mean_margin": -5.5,
+          "wins": 3
+        },
+        "one_day_rest_AA": {
+          "games": 2,
+          "mean_margin": -8.5,
+          "wins": 1
+        },
+        "one_day_rest_AH": {
+          "games": 2,
+          "mean_margin": -1.0,
+          "wins": 1
+        },
+        "one_day_rest_HA": {
+          "games": 2,
+          "mean_margin": 3.5,
+          "wins": 1
+        },
+        "one_day_rest_HH": {
+          "games": 2,
+          "mean_margin": -16.0,
+          "wins": 0
+        },
+        "two_plus_days_rest": {
+          "games": 6,
+          "mean_margin": -5.666666666666667,
+          "wins": 1
+        },
+        "two_plus_days_rest_AA": {
+          "games": 2,
+          "mean_margin": 7.5,
+          "wins": 1
+        },
+        "two_plus_days_rest_AH": {
+          "games": 1,
+          "mean_margin": -16.0,
+          "wins": 0
+        },
+        "two_plus_days_rest_HA": {
+          "games": 3,
+          "mean_margin": -11.0,
+          "wins": 0
+        }
+      },
+      "venue_splits": {
+        "away": {
+          "games": 11,
+          "mean_margin": -7.090909090909091,
+          "wins": 3
+        },
+        "home": {
+          "games": 7,
+          "mean_margin": -12.0,
+          "wins": 1
+        }
+      }
+    },
+    "shot_zone_profile": {
+      "ambiguous_duplicate_rows": 0,
+      "data": {
+        "defense": {
+          "attempts": 1544,
+          "coverage_ratio": 1.0,
+          "expected_box_fga": 1544.0,
+          "zones": {
+            "corner_three_proxy": {
+              "fg_pct": 0.41148325358851673,
+              "fga": 209,
+              "fgm": 86,
+              "frequency": 0.13536269430051814
+            },
+            "noncorner_three": {
+              "fg_pct": 0.3484251968503937,
+              "fga": 508,
+              "fgm": 177,
+              "frequency": 0.3290155440414508
+            },
+            "two_0_to_lt4ft": {
+              "fg_pct": 0.7105263157894737,
+              "fga": 418,
+              "fgm": 297,
+              "frequency": 0.2707253886010363
+            },
+            "two_14ft_plus": {
+              "fg_pct": 0.3404255319148936,
+              "fga": 94,
+              "fgm": 32,
+              "frequency": 0.06088082901554404
+            },
+            "two_4_to_lt14ft": {
+              "fg_pct": 0.47619047619047616,
+              "fga": 315,
+              "fgm": 150,
+              "frequency": 0.20401554404145078
+            }
+          }
+        },
+        "offense": {
+          "attempts": 1502,
+          "coverage_ratio": 1.0,
+          "expected_box_fga": 1502.0,
+          "zones": {
+            "corner_three_proxy": {
+              "fg_pct": 0.33707865168539325,
+              "fga": 178,
+              "fgm": 60,
+              "frequency": 0.118508655126498
+            },
+            "noncorner_three": {
+              "fg_pct": 0.3686200378071834,
+              "fga": 529,
+              "fgm": 195,
+              "frequency": 0.3521970705725699
+            },
+            "two_0_to_lt4ft": {
+              "fg_pct": 0.6363636363636364,
+              "fga": 418,
+              "fgm": 266,
+              "frequency": 0.2782956058588549
+            },
+            "two_14ft_plus": {
+              "fg_pct": 0.4507042253521127,
+              "fga": 71,
+              "fgm": 32,
+              "frequency": 0.04727030625832224
+            },
+            "two_4_to_lt14ft": {
+              "fg_pct": 0.4084967320261438,
+              "fga": 306,
+              "fgm": 125,
+              "frequency": 0.20372836218375498
+            }
+          }
+        }
+      },
+      "definition": "Official labels when present; otherwise custom two-point distance buckets <4/4–<14/14+ ft and three-point corner proxy |x|>=220, -60<=y<=90 in tenths of feet. Not official restricted-area labels; observed valid attempts denominator. Compare box FGA before treating as complete.",
+      "derived_zone_rows": 3046,
+      "invalid_rows": 0,
+      "status": "partial_observed_shots"
+    },
+    "tactics_coverage": {
+      "cut": {
+        "defensive": "not_published_for_defense",
+        "offensive": "missing"
+      },
+      "handoff": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "isolation": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "misc": {
+        "defensive": "not_published_for_defense",
+        "offensive": "missing"
+      },
+      "offrebound": {
+        "defensive": "not_published_for_defense",
+        "offensive": "missing"
+      },
+      "offscreen": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "postup": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "prballhandler": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "prrollman": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "spotup": {
+        "defensive": "missing",
+        "offensive": "missing"
+      },
+      "transition": {
+        "defensive": "not_published_for_defense",
+        "offensive": "missing"
+      }
+    },
+    "team": "BKN",
+    "top_five_player_lineups_by_reported_poss": [
+      {
+        "def_rating": 110.0,
+        "gp": 5.0,
+        "group_id": "1629008-1630549-1631165-1642856-203944",
+        "group_name": "Michael Porter Jr. - Day'Ron Sharpe - Keon Ellis - Egor Dëmin - Julius Randle",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 50.766666666666666,
+        "net_rating": 4.159292035398224,
+        "off_rating": 114.15929203539822,
+        "poss": 113.0
+      },
+      {
+        "def_rating": 116.12903225806451,
+        "gp": 4.0,
+        "group_id": "1629008-1630549-1642849-1642874-203944",
+        "group_name": "Michael Porter Jr. - Day'Ron Sharpe - Nolan Traore - Danny Wolf - Julius Randle",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 46.18333333333333,
+        "net_rating": 13.978494623655905,
+        "off_rating": 130.10752688172042,
+        "poss": 93.0
+      },
+      {
+        "def_rating": 135.55555555555554,
+        "gp": 4.0,
+        "group_id": "1629008-1630549-1642849-1642856-203944",
+        "group_name": "Michael Porter Jr. - Day'Ron Sharpe - Nolan Traore - Egor Dëmin - Julius Randle",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 42.075,
+        "net_rating": -15.78811369509043,
+        "off_rating": 119.76744186046511,
+        "poss": 86.0
+      },
+      {
+        "def_rating": 106.25,
+        "gp": 4.0,
+        "group_id": "1629008-1630549-1642849-1643052-203944",
+        "group_name": "Michael Porter Jr. - Day'Ron Sharpe - Nolan Traore - Chaney Johnson - Julius Randle",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 42.5,
+        "net_rating": 2.2865853658536537,
+        "off_rating": 108.53658536585365,
+        "poss": 82.0
+      },
+      {
+        "def_rating": 125.71428571428571,
+        "gp": 4.0,
+        "group_id": "1629008-1630549-1642874-1643414-203944",
+        "group_name": "Michael Porter Jr. - Day'Ron Sharpe - Danny Wolf - Mikel Brown Jr. - Julius Randle",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 33.53666666666666,
+        "net_rating": -20.308880308880305,
+        "off_rating": 105.4054054054054,
+        "poss": 74.0
+      },
+      {
+        "def_rating": 109.52380952380952,
+        "gp": 4.0,
+        "group_id": "1629021-1631165-1641730-1643414-203944",
+        "group_name": "Moritz Wagner - Keon Ellis - Noah Clowney - Mikel Brown Jr. - Julius Randle",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 21.081666666666663,
+        "net_rating": -7.142857142857139,
+        "off_rating": 102.38095238095238,
+        "poss": 42.0
+      },
+      {
+        "def_rating": 150.0,
+        "gp": 1.0,
+        "group_id": "1629021-1641730-1642856-1642874-1643414",
+        "group_name": "Moritz Wagner - Noah Clowney - Egor Dëmin - Danny Wolf - Mikel Brown Jr.",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 15.366666666666667,
+        "net_rating": -31.25,
+        "off_rating": 118.75,
+        "poss": 32.0
+      },
+      {
+        "def_rating": 129.62962962962962,
+        "gp": 5.0,
+        "group_id": "1629008-1629021-1631165-1641730-1643414",
+        "group_name": "Michael Porter Jr. - Moritz Wagner - Keon Ellis - Noah Clowney - Mikel Brown Jr.",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 12.834999999999999,
+        "net_rating": -9.629629629629619,
+        "off_rating": 120.0,
+        "poss": 30.0
+      },
+      {
+        "def_rating": 114.28571428571429,
+        "gp": 3.0,
+        "group_id": "1629008-1629021-1629611-1631165-1641730",
+        "group_name": "Michael Porter Jr. - Moritz Wagner - Terance Mann - Keon Ellis - Noah Clowney",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 13.415,
+        "net_rating": -10.714285714285722,
+        "off_rating": 103.57142857142857,
+        "poss": 28.0
+      },
+      {
+        "def_rating": 89.28571428571429,
+        "gp": 2.0,
+        "group_id": "1629008-1630549-1642856-1642874-203944",
+        "group_name": "Michael Porter Jr. - Day'Ron Sharpe - Egor Dëmin - Danny Wolf - Julius Randle",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 14.35,
+        "net_rating": 51.45502645502644,
+        "off_rating": 140.74074074074073,
+        "poss": 27.0
+      },
+      {
+        "def_rating": 164.0,
+        "gp": 2.0,
+        "group_id": "1629021-1631165-1641730-1642856-203944",
+        "group_name": "Moritz Wagner - Keon Ellis - Noah Clowney - Egor Dëmin - Julius Randle",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 12.286666666666667,
+        "net_rating": 44.33333333333334,
+        "off_rating": 208.33333333333334,
+        "poss": 24.0
+      },
+      {
+        "def_rating": 109.0909090909091,
+        "gp": 3.0,
+        "group_id": "1631165-1631169-1642874-1642962-1643052",
+        "group_name": "Keon Ellis - Josh Minott - Danny Wolf - Drake Powell - Chaney Johnson",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 11.416666666666666,
+        "net_rating": -0.7575757575757649,
+        "off_rating": 108.33333333333333,
+        "poss": 24.0
+      },
+      {
+        "def_rating": 131.8181818181818,
+        "gp": 2.0,
+        "group_id": "1629021-1641730-1642856-1643414-203944",
+        "group_name": "Moritz Wagner - Noah Clowney - Egor Dëmin - Mikel Brown Jr. - Julius Randle",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 10.466666666666667,
+        "net_rating": -40.51383399209486,
+        "off_rating": 91.30434782608695,
+        "poss": 23.0
+      },
+      {
+        "def_rating": 143.47826086956522,
+        "gp": 1.0,
+        "group_id": "1630549-1641730-1642856-1642874-203944",
+        "group_name": "Day'Ron Sharpe - Noah Clowney - Egor Dëmin - Danny Wolf - Julius Randle",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 12.516666666666667,
+        "net_rating": -8.695652173913032,
+        "off_rating": 134.7826086956522,
+        "poss": 23.0
+      },
+      {
+        "def_rating": 120.0,
+        "gp": 2.0,
+        "group_id": "1629021-1641730-1642849-1643414-203944",
+        "group_name": "Moritz Wagner - Noah Clowney - Nolan Traore - Mikel Brown Jr. - Julius Randle",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 10.433333333333334,
+        "net_rating": -24.545454545454547,
+        "off_rating": 95.45454545454545,
+        "poss": 22.0
+      },
+      {
+        "def_rating": 119.04761904761905,
+        "gp": 3.0,
+        "group_id": "1630549-1641730-1642856-1643414-203944",
+        "group_name": "Day'Ron Sharpe - Noah Clowney - Egor Dëmin - Mikel Brown Jr. - Julius Randle",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 10.466666666666667,
+        "net_rating": 30.95238095238095,
+        "off_rating": 150.0,
+        "poss": 22.0
+      },
+      {
+        "def_rating": 84.21052631578948,
+        "gp": 1.0,
+        "group_id": "1630549-1631165-1641730-1642856-203944",
+        "group_name": "Day'Ron Sharpe - Keon Ellis - Noah Clowney - Egor Dëmin - Julius Randle",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 8.431666666666661,
+        "net_rating": 40.78947368421052,
+        "off_rating": 125.0,
+        "poss": 20.0
+      },
+      {
+        "def_rating": 115.78947368421052,
+        "gp": 2.0,
+        "group_id": "1629008-1629611-1630549-1642874-203944",
+        "group_name": "Michael Porter Jr. - Terance Mann - Day'Ron Sharpe - Danny Wolf - Julius Randle",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 8.483333333333333,
+        "net_rating": 15.78947368421052,
+        "off_rating": 131.57894736842104,
+        "poss": 19.0
+      },
+      {
+        "def_rating": 126.3157894736842,
+        "gp": 4.0,
+        "group_id": "1629008-1630549-1631165-1643414-203944",
+        "group_name": "Michael Porter Jr. - Day'Ron Sharpe - Keon Ellis - Mikel Brown Jr. - Julius Randle",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 8.991666666666667,
+        "net_rating": -42.105263157894726,
+        "off_rating": 84.21052631578948,
+        "poss": 19.0
+      },
+      {
+        "def_rating": 100.0,
+        "gp": 3.0,
+        "group_id": "1629008-1630549-1641730-1643414-203944",
+        "group_name": "Michael Porter Jr. - Day'Ron Sharpe - Noah Clowney - Mikel Brown Jr. - Julius Randle",
+        "group_quantity": 5.0,
+        "group_set": "Lineups",
+        "min": 9.038333333333332,
+        "net_rating": 15.78947368421052,
+        "off_rating": 115.78947368421052,
+        "poss": 19.0
+      }
+    ],
+    "windows": {
+      "away": {
+        "def_rating_est": 116.60238586420306,
+        "definition": "aggregated counts; possessions=(both sides FGA+0.44 FTA-OREB+TOV)/2; per48 incl OT; percentages 0-1; not official possession counts",
+        "drb_pct": 0.7164835164835165,
+        "efg_pct": 0.5378378378378378,
+        "estimated_possessions": 1114.9,
+        "fta_rate": 0.3178378378378378,
+        "game_ids": [
+          "0022600105",
+          "0022600128",
+          "0022600155",
+          "0022600161",
+          "0022600190",
+          "0022600199",
+          "0022600223",
+          "0022600234",
+          "0022600291",
+          "0022600060",
+          "0022600067"
+        ],
+        "games": 11,
+        "last_date": "2026-11-27",
+        "net_rating_est": -6.996143151852183,
+        "off_rating_est": 109.60624271235088,
+        "opp_efg_pct": 0.5596133190118152,
+        "opp_fta_rate": 0.3501611170784103,
+        "opp_orb_pct": 0.2835164835164835,
+        "opp_tov_per_est_possession": 0.15517086734236252,
+        "opponent_points_pg": 118.18181818181819,
+        "orb_pct": 0.2888402625820569,
+        "pace_est": 100.40375234521576,
+        "points_pg": 111.0909090909091,
+        "three_attempt_rate": 0.4897297297297297,
+        "tov_per_est_possession": 0.16952193021795675,
+        "ts_pct": 0.5794984635228954,
+        "unresolved_venue_games": 0,
+        "wins": 3
+      },
+      "home": {
+        "def_rating_est": 117.8686009206305,
+        "definition": "aggregated counts; possessions=(both sides FGA+0.44 FTA-OREB+TOV)/2; per48 incl OT; percentages 0-1; not official possession counts",
+        "drb_pct": 0.71280276816609,
+        "efg_pct": 0.5337954939341422,
+        "estimated_possessions": 716.9,
+        "fta_rate": 0.3396880415944541,
+        "game_ids": [
+          "0022600087",
+          "0022600113",
+          "0022600017",
+          "0022600176",
+          "0022600248",
+          "0022600262",
+          "0022600044"
+        ],
+        "games": 7,
+        "last_date": "2026-11-20",
+        "net_rating_est": -11.717115357790487,
+        "off_rating_est": 106.15148556284001,
+        "opp_efg_pct": 0.5750407830342578,
+        "opp_fta_rate": 0.2838499184339315,
+        "opp_orb_pct": 0.28719723183391005,
+        "opp_tov_per_est_possession": 0.1520435207141861,
+        "opponent_points_pg": 120.71428571428571,
+        "orb_pct": 0.23859649122807017,
+        "pace_est": 102.41428571428571,
+        "points_pg": 108.71428571428571,
+        "three_attempt_rate": 0.44020797227036396,
+        "tov_per_est_possession": 0.17157204631050357,
+        "ts_pct": 0.5736988118931307,
+        "unresolved_venue_games": 0,
+        "wins": 1
+      },
+      "last10": {
+        "def_rating_est": 122.8705407490948,
+        "definition": "aggregated counts; possessions=(both sides FGA+0.44 FTA-OREB+TOV)/2; per48 incl OT; percentages 0-1; not official possession counts",
+        "drb_pct": 0.6724137931034483,
+        "efg_pct": 0.5550239234449761,
+        "estimated_possessions": 1010.8199999999999,
+        "fta_rate": 0.319377990430622,
+        "game_ids": [
+          "0022600190",
+          "0022600199",
+          "0022600223",
+          "0022600234",
+          "0022600248",
+          "0022600262",
+          "0022600044",
+          "0022600291",
+          "0022600060",
+          "0022600067"
+        ],
+        "games": 10,
+        "last_date": "2026-11-27",
+        "net_rating_est": -11.08011317544172,
+        "off_rating_est": 111.79042757365308,
+        "opp_efg_pct": 0.5839002267573696,
+        "opp_fta_rate": 0.29931972789115646,
+        "opp_orb_pct": 0.3275862068965517,
+        "opp_tov_per_est_possession": 0.14740507706614434,
+        "opponent_points_pg": 124.2,
+        "orb_pct": 0.2907268170426065,
+        "pace_est": 101.08200000000001,
+        "points_pg": 113.0,
+        "three_attempt_rate": 0.46291866028708134,
+        "tov_per_est_possession": 0.16818028927009757,
+        "ts_pct": 0.5925661786298612,
+        "unresolved_venue_games": 0,
+        "wins": 2
+      },
+      "last15": {
+        "def_rating_est": 117.38859993912203,
+        "definition": "aggregated counts; possessions=(both sides FGA+0.44 FTA-OREB+TOV)/2; per48 incl OT; percentages 0-1; not official possession counts",
+        "drb_pct": 0.7074721780604134,
+        "efg_pct": 0.5436187399030694,
+        "estimated_possessions": 1511.22,
+        "fta_rate": 0.32390953150242324,
+        "game_ids": [
+          "0022600128",
+          "0022600017",
+          "0022600155",
+          "0022600161",
+          "0022600176",
+          "0022600190",
+          "0022600199",
+          "0022600223",
+          "0022600234",
+          "0022600248",
+          "0022600262",
+          "0022600044",
+          "0022600291",
+          "0022600060",
+          "0022600067"
+        ],
+        "games": 15,
+        "last_date": "2026-11-27",
+        "net_rating_est": -8.205291089318564,
+        "off_rating_est": 109.18330884980347,
+        "opp_efg_pct": 0.5574980574980575,
+        "opp_fta_rate": 0.33022533022533024,
+        "opp_orb_pct": 0.29252782193958665,
+        "opp_tov_per_est_possession": 0.14756289620306773,
+        "opponent_points_pg": 118.26666666666667,
+        "orb_pct": 0.26744186046511625,
+        "pace_est": 100.05318620689656,
+        "points_pg": 110.0,
+        "three_attempt_rate": 0.47495961227786754,
+        "tov_per_est_possession": 0.16939955797302841,
+        "ts_pct": 0.5832697039110885,
+        "unresolved_venue_games": 0,
+        "wins": 4
+      },
+      "last5": {
+        "def_rating_est": 123.49409726419276,
+        "definition": "aggregated counts; possessions=(both sides FGA+0.44 FTA-OREB+TOV)/2; per48 incl OT; percentages 0-1; not official possession counts",
+        "drb_pct": 0.6551724137931034,
+        "efg_pct": 0.5466830466830467,
+        "estimated_possessions": 496.38,
+        "fta_rate": 0.28746928746928746,
+        "game_ids": [
+          "0022600262",
+          "0022600044",
+          "0022600291",
+          "0022600060",
+          "0022600067"
+        ],
+        "games": 5,
+        "last_date": "2026-11-27",
+        "net_rating_est": -15.109391998065998,
+        "off_rating_est": 108.38470526612676,
+        "opp_efg_pct": 0.5941043083900227,
+        "opp_fta_rate": 0.25396825396825395,
+        "opp_orb_pct": 0.3448275862068966,
+        "opp_tov_per_est_possession": 0.15109391998066,
+        "opponent_points_pg": 122.6,
+        "orb_pct": 0.25773195876288657,
+        "pace_est": 99.276,
+        "points_pg": 107.6,
+        "three_attempt_rate": 0.4619164619164619,
+        "tov_per_est_possession": 0.17929811837704984,
+        "ts_pct": 0.5867213400802652,
+        "unresolved_venue_games": 0,
+        "wins": 1
+      },
+      "season": {
+        "def_rating_est": 117.09793645594497,
+        "definition": "aggregated counts; possessions=(both sides FGA+0.44 FTA-OREB+TOV)/2; per48 incl OT; percentages 0-1; not official possession counts",
+        "drb_pct": 0.7150537634408602,
+        "efg_pct": 0.5362849533954727,
+        "estimated_possessions": 1831.8,
+        "fta_rate": 0.3262316910785619,
+        "game_ids": [
+          "0022600087",
+          "0022600105",
+          "0022600113",
+          "0022600128",
+          "0022600017",
+          "0022600155",
+          "0022600161",
+          "0022600176",
+          "0022600190",
+          "0022600199",
+          "0022600223",
+          "0022600234",
+          "0022600248",
+          "0022600262",
+          "0022600044",
+          "0022600291",
+          "0022600060",
+          "0022600067"
+        ],
+        "games": 18,
+        "last_date": "2026-11-27",
+        "net_rating_est": -8.843760235833606,
+        "off_rating_est": 108.25417622011138,
+        "opp_efg_pct": 0.5657383419689119,
+        "opp_fta_rate": 0.3238341968911917,
+        "opp_orb_pct": 0.2849462365591398,
+        "opp_tov_per_est_possession": 0.153946937438585,
+        "opponent_points_pg": 119.16666666666667,
+        "orb_pct": 0.2695417789757412,
+        "pace_est": 101.18112773302646,
+        "points_pg": 110.16666666666667,
+        "three_attempt_rate": 0.47070572569906793,
+        "tov_per_est_possession": 0.17032427120864724,
+        "ts_pct": 0.5772589659990685,
+        "unresolved_venue_games": 0,
+        "wins": 4
+      }
+    }
+  },
+  "home_team": "BKN",
+  "injury_requirement": "Read current official injury report, verify full roster and starters; historical snapshots are not clearance to play.",
+  "injury_timeline": {
+    "scope": "Historical source snapshot only; verify latest official report and complete roster separately.",
+    "teams": {},
+    "unmatched_or_invalid_rows": 0
+  },
+  "matchup_requirements": {
+    "pairs": "Use four-cell contrast only as observational evidence; no automatic point bonus.",
+    "rest": "Compare schedule dates and actual tip/end UTC; account for games not yet completed.",
+    "streak": "Assess opposition, margins, shooting and roster; no automatic reversal.",
+    "venue": "Use designated home/away splits; exclude ambiguous venues."
+  },
+  "missing_sources": {
+    "crosscheck": "not_available_from_dual_source",
+    "game_lineups": "not_available_from_dual_source",
+    "injury": "not_available_from_dual_source",
+    "metric_curves": "not_available_from_dual_source",
+    "possessions": "not_available_from_dual_source",
+    "synergy_cut_offensive": "not_available_from_dual_source",
+    "synergy_handoff_defensive": "not_available_from_dual_source",
+    "synergy_handoff_offensive": "not_available_from_dual_source",
+    "synergy_isolation_defensive": "not_available_from_dual_source",
+    "synergy_isolation_offensive": "not_available_from_dual_source",
+    "synergy_misc_offensive": "not_available_from_dual_source",
+    "synergy_offrebound_offensive": "not_available_from_dual_source",
+    "synergy_offscreen_defensive": "not_available_from_dual_source",
+    "synergy_offscreen_offensive": "not_available_from_dual_source",
+    "synergy_postup_defensive": "not_available_from_dual_source",
+    "synergy_postup_offensive": "not_available_from_dual_source",
+    "synergy_prballhandler_defensive": "not_available_from_dual_source",
+    "synergy_prballhandler_offensive": "not_available_from_dual_source",
+    "synergy_prrollman_defensive": "not_available_from_dual_source",
+    "synergy_prrollman_offensive": "not_available_from_dual_source",
+    "synergy_spotup_defensive": "not_available_from_dual_source",
+    "synergy_spotup_offensive": "not_available_from_dual_source",
+    "synergy_transition_offensive": "not_available_from_dual_source"
+  },
+  "recent_verified_results": [
+    {
+      "away_team": "OKC",
+      "final_at_utc": "2026-11-29T04:19:41.719427Z",
+      "final_score": {
+        "away": 111,
+        "home": 119
+      },
+      "final_time_bounds": {
+        "lower_event_revision": "9de7e70f2ca7b2006cf3c13c",
+        "lower_utc": "2026-11-29T02:56:34.250Z",
+        "observation_id": "768337d4a2e4cf7e3be8b840",
+        "terminal_event_revision": "27830eb992f41aad38b3bbef",
+        "tipoff_event_revision": "80ba916db343106067c1c6b9",
+        "upper_utc": "2026-11-29T04:19:41.719427Z"
+      },
+      "game_id": "0022600300",
+      "home_team": "MIL",
+      "period_scores": [
+        {
+          "away": 26,
+          "home": 27
+        },
+        {
+          "away": 38,
+          "home": 31
+        },
+        {
+          "away": 18,
+          "home": 34
+        },
+        {
+          "away": 29,
+          "home": 27
+        }
+      ],
+      "result_recorded_at_utc": "2026-11-29T04:19:54.226688Z",
+      "scope": "verified single-game observation; not a general team rule",
+      "source_references": [
+        {
+          "applies_to": "0022600300",
+          "covers": [
+            "final_score",
+            "regulation_score",
+            "period_scores",
+            "overtime_periods",
+            "player_actuals",
+            "team_stats",
+            "final_at_utc",
+            "final_time_bounds"
+          ],
+          "grade": "official",
+          "published_at_utc": null,
+          "retrieved_at_utc": "2026-11-29T04:19:41.719427Z",
+          "source_id": "archive_final_box",
+          "title": "NBA Final box archived observation 768337d4a2e4cf7e3be8b840; final_at_utc is verified upper bound, not buzzer time",
+          "url": "https://www.nba.com/game/okc-vs-mil-0022600300/box-score"
+        },
+        {
+          "applies_to": "0022600300",
+          "covers": [
+            "final_score",
+            "period_scores",
+            "final_time_bounds"
+          ],
+          "grade": "official",
+          "published_at_utc": null,
+          "retrieved_at_utc": "2026-11-29T04:19:44.434166Z",
+          "source_id": "archive_final_pbp",
+          "title": "NBA period-end cumulative score; terminal revision 27830eb992f41aad38b3bbef",
+          "url": "https://www.nba.com/game/okc-vs-mil-0022600300/play-by-play"
+        },
+        {
+          "applies_to": "0022600300",
+          "covers": [
+            "actual_tipoff_utc",
+            "final_time_bounds"
+          ],
+          "grade": "official",
+          "published_at_utc": null,
+          "retrieved_at_utc": "2026-11-29T02:59:22.418287Z",
+          "source_id": "archive_opening",
+          "title": "NBA exact opening jump archived revision 80ba916db343106067c1c6b9",
+          "url": "https://www.nba.com/game/okc-vs-mil-0022600300/play-by-play"
+        },
+        {
+          "applies_to": "0022600300",
+          "covers": [
+            "final_time_bounds"
+          ],
+          "grade": "official",
+          "published_at_utc": null,
+          "retrieved_at_utc": "2026-11-29T02:59:22.418287Z",
+          "source_id": "archive_lower",
+          "title": "Last timestamped archived in-game action revision 9de7e70f2ca7b2006cf3c13c",
+          "url": "https://www.nba.com/game/okc-vs-mil-0022600300/play-by-play"
+        },
+        {
+          "applies_to": "0022600300",
+          "covers": [
+            "player_actuals"
+          ],
+          "grade": "official",
+          "published_at_utc": null,
+          "retrieved_at_utc": "2026-11-29T02:59:19.969059Z",
+          "source_id": "archive_player_identity_0",
+          "title": "NBA player identity by stable person ID in archived observation ce33dcdf58d594ff4917d97d",
+          "url": "https://www.nba.com/game/okc-vs-mil-0022600300/box-score"
+        }
+      ],
+      "team_stats": {
+        "away": {
+          "def_rating": null,
+          "free_throw_rate": 0.09183673469387756,
+          "net_rating": null,
+          "off_rating": null,
+          "pace": null,
+          "paint_points": null,
+          "rebound_rate": 0.45161290322580644,
+          "three_pct": 0.4186046511627907,
+          "turnover_rate": null
+        },
+        "home": {
+          "def_rating": null,
+          "free_throw_rate": 0.3103448275862069,
+          "net_rating": null,
+          "off_rating": null,
+          "pace": null,
+          "paint_points": null,
+          "rebound_rate": 0.5483870967741935,
+          "three_pct": 0.36363636363636365,
+          "turnover_rate": null
+        }
+      }
+    },
+    {
+      "away_team": "BKN",
+      "final_at_utc": "2026-11-29T02:59:14.389356Z",
+      "final_score": {
+        "away": 118,
+        "home": 116
+      },
+      "final_time_bounds": {
+        "lower_event_revision": "e25085502f8b40edfa4512b4",
+        "lower_utc": "2026-11-29T00:05:46.163Z",
+        "observation_id": "3a0ec74fc66909bebdfe2f69",
+        "terminal_event_revision": "3abacca14e703f711e8cfe9c",
+        "tipoff_event_revision": "40b727c2840f4d20237b63d9",
+        "upper_utc": "2026-11-29T02:59:14.389356Z"
+      },
+      "game_id": "0022600298",
+      "home_team": "CHA",
+      "period_scores": [
+        {
+          "away": 39,
+          "home": 21
+        },
+        {
+          "away": 34,
+          "home": 29
+        },
+        {
+          "away": 23,
+          "home": 38
+        },
+        {
+          "away": 22,
+          "home": 28
+        }
+      ],
+      "result_recorded_at_utc": "2026-11-29T02:59:32.195922Z",
+      "scope": "verified single-game observation; not a general team rule",
+      "source_references": [
+        {
+          "applies_to": "0022600298",
+          "covers": [
+            "final_score",
+            "regulation_score",
+            "period_scores",
+            "overtime_periods",
+            "player_actuals",
+            "team_stats",
+            "final_at_utc",
+            "final_time_bounds"
+          ],
+          "grade": "official",
+          "published_at_utc": null,
+          "retrieved_at_utc": "2026-11-29T02:59:14.389356Z",
+          "source_id": "archive_final_box",
+          "title": "NBA Final box archived observation 3a0ec74fc66909bebdfe2f69; final_at_utc is verified upper bound, not buzzer time",
+          "url": "https://www.nba.com/game/bkn-vs-cha-0022600298/box-score"
+        },
+        {
+          "applies_to": "0022600298",
+          "covers": [
+            "final_score",
+            "period_scores",
+            "final_time_bounds"
+          ],
+          "grade": "official",
+          "published_at_utc": null,
+          "retrieved_at_utc": "2026-11-29T02:59:16.658095Z",
+          "source_id": "archive_final_pbp",
+          "title": "NBA period-end cumulative score; terminal revision 3abacca14e703f711e8cfe9c",
+          "url": "https://www.nba.com/game/bkn-vs-cha-0022600298/play-by-play"
+        },
+        {
+          "applies_to": "0022600298",
+          "covers": [
+            "actual_tipoff_utc",
+            "final_time_bounds"
+          ],
+          "grade": "official",
+          "published_at_utc": null,
+          "retrieved_at_utc": "2026-11-29T00:09:10.605721Z",
+          "source_id": "archive_opening",
+          "title": "NBA exact opening jump archived revision 40b727c2840f4d20237b63d9",
+          "url": "https://www.nba.com/game/bkn-vs-cha-0022600298/play-by-play"
+        },
+        {
+          "applies_to": "0022600298",
+          "covers": [
+            "final_time_bounds"
+          ],
+          "grade": "official",
+          "published_at_utc": null,
+          "retrieved_at_utc": "2026-11-29T00:09:10.605721Z",
+          "source_id": "archive_lower",
+          "title": "Last timestamped archived in-game action revision e25085502f8b40edfa4512b4",
+          "url": "https://www.nba.com/game/bkn-vs-cha-0022600298/play-by-play"
+        },
+        {
+          "applies_to": "0022600298",
+          "covers": [
+            "player_actuals"
+          ],
+          "grade": "official",
+          "published_at_utc": null,
+          "retrieved_at_utc": "2026-11-29T00:09:08.829783Z",
+          "source_id": "archive_player_identity_0",
+          "title": "NBA player identity by stable person ID in archived observation 728a357cc5cb383158992d86",
+          "url": "https://www.nba.com/game/bkn-vs-cha-0022600298/box-score"
+        }
+      ],
+      "team_stats": {
+        "away": {
+          "def_rating": null,
+          "free_throw_rate": 0.275,
+          "net_rating": null,
+          "off_rating": null,
+          "pace": null,
+          "paint_points": null,
+          "rebound_rate": 0.527027027027027,
+          "three_pct": 0.4358974358974359,
+          "turnover_rate": null
+        },
+        "home": {
+          "def_rating": null,
+          "free_throw_rate": 0.35714285714285715,
+          "net_rating": null,
+          "off_rating": null,
+          "pace": null,
+          "paint_points": null,
+          "rebound_rate": 0.47297297297297297,
+          "three_pct": 0.3055555555555556,
+          "turnover_rate": null
+        }
+      }
+    }
+  ],
+  "scheduled_tipoff_utc": "2026-12-01T00:30:00Z",
+  "snapshot_reuse": {
+    "note": "No new stats or injury feed; original retrieval dates apply.",
+    "scope": "public_third_party_factual_derived_research",
+    "snapshot_created_at_utc": "2026-11-28T17:39:26.743548Z"
+  },
+  "sources": {
+    "lineups": {
+      "access_reference": "https://github.com/ramirobentes/nba_data/blob/main/README.md",
+      "attribution": "NBA.com; Bill Mill (llimllib/nba_data); Ramiro Bentes (ramirobentes/nba_data). Shared NBA upstream; no independent observation claim.",
+      "dependencies": {
+        "billmill_game_rotations": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:18.688681Z",
+          "rights_status": "public_factual_research",
+          "rows": 26682,
+          "sha256": "a69d3119489fee69ce3c0bdce62a98bbf651c2ffccecc02196c13dfb832d7ae7",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/game_rotations/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "billmill_player_game_logs": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:18.394009Z",
+          "rights_status": "public_factual_research",
+          "rows": 8256,
+          "sha256": "7c283f9d969e48f07f198b9d2449525eb6106665e6ce76e0214fafc2127c5c5d",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/player_game_logs/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "billmill_player_seasons": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:18.613810Z",
+          "rights_status": "public_factual_research",
+          "rows": 640,
+          "sha256": "bdb3329007ba44b7f776c80c688e254dfc89b42d579d25b5d65166e44e8999b1",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/player_seasons/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "billmill_schedule": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:19.817171Z",
+          "rights_status": "public_factual_research",
+          "rows": 1296,
+          "sha256": "133a4b7074529de0cf4b506dcc014a900071487dbeb3c982e8f013d17805d0eb",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/schedule/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "billmill_team_game_logs": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:18.332320Z",
+          "rights_status": "public_factual_research",
+          "rows": 696,
+          "sha256": "cd29451a8a26fe69a2f441c07f11bd00a7a6b3d04647d4d8694ce436f6fe0f29",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/team_game_logs/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "billmill_team_seasons": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:18.575552Z",
+          "rights_status": "public_factual_research",
+          "rows": 31,
+          "sha256": "420aa7b4d8f2403217aa21381bf7510f7d663aeabe6148358c28391e83917702",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/team_seasons/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "ramiro_lineup_stats": {
+          "access_reference": "https://github.com/ramirobentes/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-26T13:06:18Z",
+          "retrieved_at_utc": "2026-11-28T17:39:20.778352Z",
+          "rights_status": "public_factual_research",
+          "rows": 18530,
+          "sha256": "501531e4220a79e0ddb451d784466411f0ec2ade97e827d1221dbc41ad2a295b",
+          "source_url": "https://github.com/ramirobentes/nba_data/releases/download/lineup_stats/lineup_stats_regular_2027.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "ramiro_possessions": {
+          "access_reference": "https://github.com/ramirobentes/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-26T13:06:15Z",
+          "retrieved_at_utc": "2026-11-28T17:39:20.233193Z",
+          "rights_status": "public_factual_research",
+          "rows": 53859,
+          "sha256": "172b85d1c880ed64d81afda098c8121f823ba78fc89c509df23ec1ad48cd40d4",
+          "source_url": "https://github.com/ramirobentes/nba_data/releases/download/possessions/possessions_regular_2027.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        }
+      },
+      "permission_reference": null,
+      "retrieved_at_utc": "2026-11-28T17:39:18.332320Z",
+      "rights_status": "public_factual_research",
+      "rows": 5081,
+      "sha256": "501531e4220a79e0ddb451d784466411f0ec2ade97e827d1221dbc41ad2a295b",
+      "source": "ramiro",
+      "upstream_scope": "unresolved_not_claimed",
+      "url": "https://github.com/ramirobentes/nba_data/releases/download/lineup_stats/lineup_stats_regular_2027.parquet"
+    },
+    "player_advanced": {
+      "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+      "attribution": "NBA.com; Bill Mill (llimllib/nba_data); Ramiro Bentes (ramirobentes/nba_data). Shared NBA upstream; no independent observation claim.",
+      "dependencies": {
+        "billmill_player_game_logs": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:18.394009Z",
+          "rights_status": "public_factual_research",
+          "rows": 8256,
+          "sha256": "7c283f9d969e48f07f198b9d2449525eb6106665e6ce76e0214fafc2127c5c5d",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/player_game_logs/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "billmill_player_season_stats": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:18.538406Z",
+          "rights_status": "public_factual_research",
+          "rows": 484,
+          "sha256": "f6d4837d161cfd93ca8884b3e4a85409dce1182c26323245f98ba3252ea23e24",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/player_season_stats/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "billmill_player_seasons": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:18.613810Z",
+          "rights_status": "public_factual_research",
+          "rows": 640,
+          "sha256": "bdb3329007ba44b7f776c80c688e254dfc89b42d579d25b5d65166e44e8999b1",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/player_seasons/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "billmill_schedule": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:19.817171Z",
+          "rights_status": "public_factual_research",
+          "rows": 1296,
+          "sha256": "133a4b7074529de0cf4b506dcc014a900071487dbeb3c982e8f013d17805d0eb",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/schedule/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "billmill_team_game_logs": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:18.332320Z",
+          "rights_status": "public_factual_research",
+          "rows": 696,
+          "sha256": "cd29451a8a26fe69a2f441c07f11bd00a7a6b3d04647d4d8694ce436f6fe0f29",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/team_game_logs/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "billmill_team_seasons": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:18.575552Z",
+          "rights_status": "public_factual_research",
+          "rows": 31,
+          "sha256": "420aa7b4d8f2403217aa21381bf7510f7d663aeabe6148358c28391e83917702",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/team_seasons/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        }
+      },
+      "permission_reference": null,
+      "retrieved_at_utc": "2026-11-28T17:39:18.332320Z",
+      "rights_status": "public_factual_research",
+      "rows": 484,
+      "sha256": "f6d4837d161cfd93ca8884b3e4a85409dce1182c26323245f98ba3252ea23e24",
+      "source": "billmill",
+      "upstream_scope": "unresolved_not_claimed",
+      "url": "https://basketball-data.billmill.org/nba/stats/player_season_stats/season=2027/data.parquet"
+    },
+    "player_log": {
+      "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+      "attribution": "NBA.com; Bill Mill (llimllib/nba_data); Ramiro Bentes (ramirobentes/nba_data). Shared NBA upstream; no independent observation claim.",
+      "dependencies": {
+        "billmill_player_game_logs": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:18.394009Z",
+          "rights_status": "public_factual_research",
+          "rows": 8256,
+          "sha256": "7c283f9d969e48f07f198b9d2449525eb6106665e6ce76e0214fafc2127c5c5d",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/player_game_logs/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "billmill_player_seasons": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:18.613810Z",
+          "rights_status": "public_factual_research",
+          "rows": 640,
+          "sha256": "bdb3329007ba44b7f776c80c688e254dfc89b42d579d25b5d65166e44e8999b1",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/player_seasons/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "billmill_schedule": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:19.817171Z",
+          "rights_status": "public_factual_research",
+          "rows": 1296,
+          "sha256": "133a4b7074529de0cf4b506dcc014a900071487dbeb3c982e8f013d17805d0eb",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/schedule/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "billmill_team_game_logs": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:18.332320Z",
+          "rights_status": "public_factual_research",
+          "rows": 696,
+          "sha256": "cd29451a8a26fe69a2f441c07f11bd00a7a6b3d04647d4d8694ce436f6fe0f29",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/team_game_logs/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "billmill_team_seasons": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:18.575552Z",
+          "rights_status": "public_factual_research",
+          "rows": 31,
+          "sha256": "420aa7b4d8f2403217aa21381bf7510f7d663aeabe6148358c28391e83917702",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/team_seasons/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        }
+      },
+      "permission_reference": null,
+      "retrieved_at_utc": "2026-11-28T17:39:18.332320Z",
+      "rights_status": "public_factual_research",
+      "rows": 6266,
+      "sha256": "7c283f9d969e48f07f198b9d2449525eb6106665e6ce76e0214fafc2127c5c5d",
+      "source": "billmill",
+      "upstream_scope": "unresolved_not_claimed",
+      "url": "https://basketball-data.billmill.org/nba/stats/player_game_logs/season=2027/data.parquet"
+    },
+    "shots": {
+      "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+      "attribution": "NBA.com; Bill Mill (llimllib/nba_data); Ramiro Bentes (ramirobentes/nba_data). Shared NBA upstream; no independent observation claim.",
+      "dependencies": {
+        "billmill_game_events": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:31Z",
+          "retrieved_at_utc": "2026-11-28T17:39:18.947254Z",
+          "rights_status": "public_factual_research",
+          "rows": 181026,
+          "sha256": "205911577c336e9a0b41aa152492fe2a63217a1d37591b51ee4127acbc5e36c1",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/game_events/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "billmill_schedule": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:19.817171Z",
+          "rights_status": "public_factual_research",
+          "rows": 1296,
+          "sha256": "133a4b7074529de0cf4b506dcc014a900071487dbeb3c982e8f013d17805d0eb",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/schedule/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "billmill_team_game_logs": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:18.332320Z",
+          "rights_status": "public_factual_research",
+          "rows": 696,
+          "sha256": "cd29451a8a26fe69a2f441c07f11bd00a7a6b3d04647d4d8694ce436f6fe0f29",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/team_game_logs/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "billmill_team_seasons": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:18.575552Z",
+          "rights_status": "public_factual_research",
+          "rows": 31,
+          "sha256": "420aa7b4d8f2403217aa21381bf7510f7d663aeabe6148358c28391e83917702",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/team_seasons/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        }
+      },
+      "permission_reference": null,
+      "retrieved_at_utc": "2026-11-28T17:39:18.332320Z",
+      "rights_status": "public_factual_research",
+      "rows": 48883,
+      "sha256": "205911577c336e9a0b41aa152492fe2a63217a1d37591b51ee4127acbc5e36c1",
+      "source": "billmill",
+      "upstream_scope": "unresolved_not_claimed",
+      "url": "https://basketball-data.billmill.org/nba/stats/game_events/season=2027/data.parquet"
+    },
+    "team_advanced": {
+      "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+      "attribution": "NBA.com; Bill Mill (llimllib/nba_data); Ramiro Bentes (ramirobentes/nba_data). Shared NBA upstream; no independent observation claim.",
+      "dependencies": {
+        "billmill_schedule": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:19.817171Z",
+          "rights_status": "public_factual_research",
+          "rows": 1296,
+          "sha256": "133a4b7074529de0cf4b506dcc014a900071487dbeb3c982e8f013d17805d0eb",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/schedule/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "billmill_team_game_logs": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:18.332320Z",
+          "rights_status": "public_factual_research",
+          "rows": 696,
+          "sha256": "cd29451a8a26fe69a2f441c07f11bd00a7a6b3d04647d4d8694ce436f6fe0f29",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/team_game_logs/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "billmill_team_seasons": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:18.575552Z",
+          "rights_status": "public_factual_research",
+          "rows": 31,
+          "sha256": "420aa7b4d8f2403217aa21381bf7510f7d663aeabe6148358c28391e83917702",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/team_seasons/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        }
+      },
+      "permission_reference": null,
+      "retrieved_at_utc": "2026-11-28T17:39:18.332320Z",
+      "rights_status": "public_factual_research",
+      "rows": 30,
+      "sha256": "cd29451a8a26fe69a2f441c07f11bd00a7a6b3d04647d4d8694ce436f6fe0f29",
+      "source": "billmill",
+      "upstream_scope": "unresolved_not_claimed",
+      "url": "https://basketball-data.billmill.org/nba/stats/team_game_logs/season=2027/data.parquet"
+    },
+    "team_fourfactors": {
+      "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+      "attribution": "NBA.com; Bill Mill (llimllib/nba_data); Ramiro Bentes (ramirobentes/nba_data). Shared NBA upstream; no independent observation claim.",
+      "dependencies": {
+        "billmill_schedule": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:19.817171Z",
+          "rights_status": "public_factual_research",
+          "rows": 1296,
+          "sha256": "133a4b7074529de0cf4b506dcc014a900071487dbeb3c982e8f013d17805d0eb",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/schedule/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "billmill_team_game_logs": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:18.332320Z",
+          "rights_status": "public_factual_research",
+          "rows": 696,
+          "sha256": "cd29451a8a26fe69a2f441c07f11bd00a7a6b3d04647d4d8694ce436f6fe0f29",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/team_game_logs/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "billmill_team_seasons": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:18.575552Z",
+          "rights_status": "public_factual_research",
+          "rows": 31,
+          "sha256": "420aa7b4d8f2403217aa21381bf7510f7d663aeabe6148358c28391e83917702",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/team_seasons/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        }
+      },
+      "permission_reference": null,
+      "retrieved_at_utc": "2026-11-28T17:39:18.332320Z",
+      "rights_status": "public_factual_research",
+      "rows": 30,
+      "sha256": "cd29451a8a26fe69a2f441c07f11bd00a7a6b3d04647d4d8694ce436f6fe0f29",
+      "source": "billmill",
+      "upstream_scope": "unresolved_not_claimed",
+      "url": "https://basketball-data.billmill.org/nba/stats/team_game_logs/season=2027/data.parquet"
+    },
+    "team_log": {
+      "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+      "attribution": "NBA.com; Bill Mill (llimllib/nba_data); Ramiro Bentes (ramirobentes/nba_data). Shared NBA upstream; no independent observation claim.",
+      "dependencies": {
+        "billmill_schedule": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:19.817171Z",
+          "rights_status": "public_factual_research",
+          "rows": 1296,
+          "sha256": "133a4b7074529de0cf4b506dcc014a900071487dbeb3c982e8f013d17805d0eb",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/schedule/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "billmill_team_game_logs": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:18.332320Z",
+          "rights_status": "public_factual_research",
+          "rows": 696,
+          "sha256": "cd29451a8a26fe69a2f441c07f11bd00a7a6b3d04647d4d8694ce436f6fe0f29",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/team_game_logs/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        },
+        "billmill_team_seasons": {
+          "access_reference": "https://github.com/llimllib/nba_data/blob/main/README.md",
+          "published_at_utc": "2026-11-28T16:45:30Z",
+          "retrieved_at_utc": "2026-11-28T17:39:18.575552Z",
+          "rights_status": "public_factual_research",
+          "rows": 31,
+          "sha256": "420aa7b4d8f2403217aa21381bf7510f7d663aeabe6148358c28391e83917702",
+          "source_url": "https://basketball-data.billmill.org/nba/stats/team_seasons/season=2027/data.parquet",
+          "upstream_scope": "unresolved_not_claimed"
+        }
+      },
+      "permission_reference": null,
+      "retrieved_at_utc": "2026-11-28T17:39:18.332320Z",
+      "rights_status": "public_factual_research",
+      "rows": 562,
+      "sha256": "cd29451a8a26fe69a2f441c07f11bd00a7a6b3d04647d4d8694ce436f6fe0f29",
+      "source": "billmill",
+      "upstream_scope": "unresolved_not_claimed",
+      "url": "https://basketball-data.billmill.org/nba/stats/team_game_logs/season=2027/data.parquet"
+    }
+  },
+  "version": "1.3.0",
+  "warehouse_snapshot_sha256": "31c8e3bf978d1b7e76433fa344d2c0917937f8cbb607a82fef9fa6ab97b28488"
+}

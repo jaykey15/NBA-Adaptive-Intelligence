@@ -1,0 +1,750 @@
+{
+  "as_of_utc": "2026-11-29T16:21:55.367738Z",
+  "game_lock": {
+    "away_team": "WAS",
+    "game_id": "0022600312",
+    "home_team": "CHA",
+    "scheduled_tipoff_utc": "2026-12-01T00:00:00Z"
+  },
+  "match_packet": {
+    "generated_at_utc": "2026-11-29T16:21:47.694487Z",
+    "path": "match_packets/0022600312/93d6524c4775fe3527533c9ecfa70bacfdb8b72afe00f14fea0f557e25ea9150.json",
+    "sha256": "93d6524c4775fe3527533c9ecfa70bacfdb8b72afe00f14fea0f557e25ea9150",
+    "status": "repacked_existing_snapshot"
+  },
+  "note": "Only these two current teams. Historical opponents are labeled reference evidence, never current roster/strength. Verify official current roster and availability; cross-team research only by explicit question.",
+  "quantitative_shadow_current": [],
+  "research_brief": {
+    "freshness": {
+      "age_hours": 22.71,
+      "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
+      "oldest_input_utc": "2026-11-28T17:39:18.332320Z",
+      "status": "within_age_limit"
+    },
+    "full_packet_status": "within_age_limit",
+    "matchup_quality_issues": {},
+    "module_count": 9,
+    "packet": {
+      "generated_at_utc": "2026-11-29T16:21:47.694487Z",
+      "path": "match_packets/0022600312/93d6524c4775fe3527533c9ecfa70bacfdb8b72afe00f14fea0f557e25ea9150.json",
+      "sha256": "93d6524c4775fe3527533c9ecfa70bacfdb8b72afe00f14fea0f557e25ea9150",
+      "status": "repacked_existing_snapshot"
+    },
+    "path": "research_briefs/0022600312/93d6524c4775fe3527533c9ecfa70bacfdb8b72afe00f14fea0f557e25ea9150.json",
+    "populated_modules": 7,
+    "research_quality": "standard",
+    "sha256": "8a5987584724782dd3444e0de2dc551368e0c05592faa83c7926201988df9c68"
+  },
+  "team_contexts": {
+    "CHA": {
+      "knowledge": [],
+      "prior_media": [
+        {
+          "game_id": "0022600298",
+          "note": "Historical media only; verify current affiliation and role.",
+          "prediction_id": "0022600298-v202-initial",
+          "recorded_at_utc": "2026-11-29T09:05:49.938889Z",
+          "source_references": [
+            {
+              "applies_to": "0022600298",
+              "covers": [
+                "media_intelligence",
+                "evidence_review"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-29T08:59:09.561Z",
+              "source_id": "LEAGUE",
+              "title": "NBA 官方本场完赛报道或计分簿",
+              "url": "https://statsdmz.nba.com/pdfs/20261128/20261128_BKNCHA_book.pdf"
+            }
+          ],
+          "subject_team": "CHA",
+          "teams": [
+            {
+              "checks": [
+                {
+                  "channel": "official_team",
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "Charles Lee media page located; no verified transcript",
+                  "query_or_page": "site:nba.com/hornets \"Charlotte Hornets\" Brooklyn Nets vs Charlotte Hornets November 28 2026 postgame coach or team recap",
+                  "status": "unavailable"
+                },
+                {
+                  "channel": "league_media",
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "核对 NBA 终场来源。比赛报道、计分簿或标题不算原始访谈。",
+                  "query_or_page": "https://statsdmz.nba.com/pdfs/20261128/20261128_BKNCHA_book.pdf",
+                  "status": "found"
+                },
+                {
+                  "channel": "beat_reporting",
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "查询本场随队报道；只有结果/标题或取文失败，未使用未核实的引用。",
+                  "query_or_page": "Charlotte Observer Rod Boone Brooklyn Nets vs Charlotte Hornets November 28 2026 postgame quotes game recap",
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "channel": "player_media",
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "Coby White / Ryan Kalkbrenner media pages located; no verified transcript",
+                  "query_or_page": "\"Charlotte Hornets\" Brooklyn Nets vs Charlotte Hornets November 28 2026 postgame player interview locker room player media November 28 2026",
+                  "status": "unavailable"
+                }
+              ],
+              "items": [
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "official_action",
+                  "id": "CHA_FINAL",
+                  "interpretation": "用于确认事实和阶段线索，不能单独建立战术因果。",
+                  "observed_at_utc": "2026-11-29T08:59:09.561Z",
+                  "role": "team",
+                  "source_ids": [
+                    "LEAGUE"
+                  ],
+                  "speaker": "NBA",
+                  "statement_summary": "正式终场 BKN 118–116 CHA。",
+                  "test_indicator": "以已入库比分、球员数据或实际回合核对",
+                  "topic": "other"
+                }
+              ],
+              "phase_checks": [
+                {
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "Charles Lee media page located; no verified transcript",
+                  "phase": "postgame_coach",
+                  "query_or_page": "site:nba.com \"Charlotte Hornets\" Brooklyn Nets vs Charlotte Hornets November 28 2026 postgame media availability coach video",
+                  "source_ids": [],
+                  "status": "unavailable"
+                },
+                {
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "Coby White / Ryan Kalkbrenner media pages located; no verified transcript",
+                  "phase": "postgame_player",
+                  "query_or_page": "\"Charlotte Hornets\" Brooklyn Nets vs Charlotte Hornets November 28 2026 postgame player interview locker room player media November 28 2026",
+                  "source_ids": [],
+                  "status": "unavailable"
+                },
+                {
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "未使用可作为球队独立赛后声明的正文；官方联盟赛果另列。",
+                  "phase": "postgame_team_news",
+                  "query_or_page": "site:nba.com/hornets \"Charlotte Hornets\" Brooklyn Nets vs Charlotte Hornets November 28 2026 postgame coach or team recap",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "查询本场随队报道；只有结果/标题或取文失败，未使用未核实的引用。",
+                  "phase": "independent_reporting",
+                  "query_or_page": "Charlotte Observer Rod Boone Brooklyn Nets vs Charlotte Hornets November 28 2026 postgame quotes game recap",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                }
+              ],
+              "summary": "赛后四类渠道已定向检索；采访文本不足。比分和回合解释以官方档案为基础。",
+              "team": "CHA"
+            }
+          ]
+        }
+      ],
+      "prior_role_index": [
+        {
+          "game_id": "0022600298",
+          "prediction_id": "0022600298-v202-initial",
+          "review_path": "reviews/0022600298-v202-initial/data.json",
+          "reviewed_at_utc": "2026-11-29T09:05:49.938889Z",
+          "role_ids": [
+            "CHA_R0",
+            "CHA_R1",
+            "CHA_R2",
+            "CHA_R3",
+            "CHA_R4",
+            "CHA_R5",
+            "CHA_R6"
+          ],
+          "subject_team": "CHA"
+        }
+      ],
+      "quantitative_shadow_prior_index": [],
+      "recent_results": [
+        {
+          "final_at_utc": "2026-11-29T02:59:14.389356Z",
+          "game_id": "0022600298",
+          "historical_opponent": "BKN",
+          "historical_side": "home",
+          "result_path": "results/0022600298/data.json",
+          "score_against": 118,
+          "score_for": 116,
+          "subject_team": "CHA",
+          "team_stats": {
+            "def_rating": null,
+            "free_throw_rate": 0.35714285714285715,
+            "net_rating": null,
+            "off_rating": null,
+            "pace": null,
+            "paint_points": null,
+            "rebound_rate": 0.47297297297297297,
+            "three_pct": 0.3055555555555556,
+            "turnover_rate": null
+          }
+        }
+      ],
+      "recent_review_index": [
+        {
+          "correct": 0,
+          "final_at_utc": "2026-11-29T02:59:14.389356Z",
+          "freeze_utc": "2026-11-28T22:40:28.894346Z",
+          "game_id": "0022600298",
+          "historical_opponents": [
+            "BKN"
+          ],
+          "margin_error": 7,
+          "prediction_id": "0022600298-v202-initial",
+          "prediction_path": "predictions/0022600298-v202-initial/data.json",
+          "review_path": "reviews/0022600298-v202-initial/data.json",
+          "review_receipt_utc": "2026-11-29T09:05:49.938889Z",
+          "subject_team": "CHA",
+          "total_error": -19
+        }
+      ],
+      "side": "home"
+    },
+    "WAS": {
+      "knowledge": [
+        {
+          "applicability": [
+            "当戴维斯缺阵或分钟受限，且杨、乔治和迪班萨仍属实际轮换时"
+          ],
+          "claim": "在戴维斯缺阵的这场，奇才原定杨—戴维斯内线组合未执行。乔治—迪班萨Q2有互相助攻突破，但实际91分，魔术用替补外线与多点接应拉开。下一场先核对戴维斯状态及备用内外组合，在实际名单齐备前不借用原先首发组合优势。",
+          "entry_id": "K-0022600297-core-availability-guardrail",
+          "game_id": "0022600297",
+          "invalidation_triggers": [
+            "戴维斯恢复、首发或持球结构改变，或两个可比场次出现相反进攻证据"
+          ],
+          "missing_data": {
+            "/source_references/0/published_at_utc": "来源未核实独立发布时间。",
+            "/source_references/1/published_at_utc": "来源未核实独立发布时间。"
+          },
+          "observed_metrics": [
+            "0022600297:193 Dybantsa 2' Driving Dunk (6 PTS) (George 2 AST)；0022600297:197 George 4' Driving Layup (2 PTS) (Dybantsa 2 AST)"
+          ],
+          "prediction_id": "0022600297-v202-initial",
+          "recorded_at_utc": "2026-11-29T09:03:10.894Z",
+          "source_references": [
+            {
+              "applies_to": "0022600297",
+              "covers": [
+                "claim"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-29T09:03:10.894Z",
+              "source_id": "RESULT",
+              "title": "入库官方赛果：2026-11-29T02:59:29.451654Z",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/4fbe76aac04ed204a5968d45a9916811507c8454/results/0022600297/data.json"
+            },
+            {
+              "applies_to": "0022600297",
+              "covers": [
+                "claim"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-29T09:03:10.894Z",
+              "source_id": "PBP",
+              "title": "NBA 官方文字逐回合归档",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/4fbe76aac04ed204a5968d45a9916811507c8454/live/events/2026-11-29T02-59-23.213387Z-7fea19312a1d76cd6c634fe3.jsonl"
+            },
+            {
+              "applies_to": "0022600297",
+              "covers": [
+                "claim"
+              ],
+              "grade": "official",
+              "published_at_utc": "2026-11-28T21:00:00Z",
+              "retrieved_at_utc": "2026-11-29T08:59:09.561Z",
+              "source_id": "INJ_UPDATE",
+              "title": "NBA 官方赛前伤病报告 2026-11-28 16:00 ET",
+              "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-28_04_00PM.pdf"
+            }
+          ],
+          "status": "observation",
+          "subject": "WAS-core-availability-guardrail",
+          "subject_type": "tactics",
+          "synthetic": false,
+          "team": "WAS",
+          "topic": "core-availability-guardrail",
+          "valid_until_utc": "2026-12-13T09:03:10.894Z"
+        },
+        {
+          "applicability": [
+            "WAS当前核心阵容与同一教练意图仍有效时",
+            "必须在下一场用原始采访时点、tracking或标注录像核验"
+          ],
+          "claim": "赛后审计找到教练让AJ Dybantsa更多担任挡拆初始攻击者、Trae Young更多无球移动的转录线索；本场Box为Dybantsa 7助攻、Young 12助攻。助攻不是持球权或挡拆角色证据，且原始发言时点未独立锁定，因此仅登记待核验角色假设，不作旧预测事后计分。",
+          "entry_id": "was-20261125-initiation-role-observation",
+          "game_id": "0022600053",
+          "invalidation_triggers": [
+            "教练公开撤回或角色改变",
+            "触球/挡拆数据反证",
+            "原始引语无法核实"
+          ],
+          "missing_data": {
+            "/source_references/0/published_at_utc": "来源未提供可核验的精确UTC发布时间；不推定。",
+            "/source_references/1/published_at_utc": "来源未提供可核验的精确UTC发布时间；不推定。",
+            "/source_references/2/published_at_utc": "来源未提供可核验的精确UTC发布时间；不推定。",
+            "/source_references/3/published_at_utc": "来源未提供可核验的精确UTC发布时间；不推定。"
+          },
+          "observed_metrics": [
+            "Dybantsa assists=7",
+            "Trae Young assists=12",
+            "role execution=unknown"
+          ],
+          "prediction_id": "0022600053-pre02",
+          "recorded_at_utc": "2026-11-25T08:40:54.275Z",
+          "source_references": [
+            {
+              "applies_to": "0022600053",
+              "covers": [
+                "claim"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-25T04:07:42.313197Z",
+              "source_id": "BOX",
+              "title": "Archived NBA Final box observation",
+              "url": "https://www.nba.com/game/bos-vs-was-0022600053/box-score"
+            },
+            {
+              "applies_to": "0022600053",
+              "covers": [
+                "claim"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-25T08:40:54.275Z",
+              "source_id": "RESULT",
+              "title": "Admitted official result",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/dd979479b928705ebaba45342a2f81a3075f0789/results/0022600053/data.json"
+            },
+            {
+              "applies_to": "0022600053",
+              "covers": [
+                "claim"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-25T08:40:54.275Z",
+              "source_id": "FROZEN",
+              "title": "Original immutable pregame prediction without role_transition",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/dd979479b928705ebaba45342a2f81a3075f0789/predictions/0022600053-pre02/data.json"
+            },
+            {
+              "applies_to": "0022600053",
+              "covers": [
+                "claim"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-25T08:40:54.275Z",
+              "source_id": "WAS_FCP",
+              "title": "Wizards role and gameplan quote index",
+              "url": "https://fcp.news/teams/WAS?cat=gameplan"
+            }
+          ],
+          "status": "observation",
+          "subject": "WAS",
+          "subject_type": "teams",
+          "synthetic": false,
+          "team": "WAS",
+          "topic": "player_role_transition",
+          "valid_until_utc": "2026-12-25T08:40:54.275Z"
+        }
+      ],
+      "prior_media": [
+        {
+          "game_id": "0022600297",
+          "note": "Historical media only; verify current affiliation and role.",
+          "prediction_id": "0022600297-v202-initial",
+          "recorded_at_utc": "2026-11-29T09:04:45.627331Z",
+          "source_references": [
+            {
+              "applies_to": "0022600297",
+              "covers": [
+                "media_intelligence",
+                "evidence_review"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-29T08:59:09.561Z",
+              "source_id": "LEAGUE",
+              "title": "NBA 官方本场完赛报道或计分簿",
+              "url": "https://statsdmz.nba.com/pdfs/20261128/20261128_ORLWAS_book.pdf"
+            },
+            {
+              "applies_to": "0022600297",
+              "covers": [
+                "media_intelligence",
+                "evidence_review"
+              ],
+              "grade": "corroborated",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-29T08:59:09.561Z",
+              "source_id": "REPORT",
+              "title": "Reuters / Field Level Media 本场赛后报道",
+              "url": "https://www.reuters.com/sports/basketball/magic-roll-over-wizards-after-losing-previous-two-meetings--flm-2026-11-29/"
+            }
+          ],
+          "subject_team": "WAS",
+          "teams": [
+            {
+              "checks": [
+                {
+                  "channel": "official_team",
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "已定向搜索球队赛后页面；没有可逐段核验的本场采访正文进入研究。",
+                  "query_or_page": "site:nba.com/wizards \"Washington Wizards\" Orlando Magic vs Washington Wizards November 28 2026 postgame coach or team recap",
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "channel": "league_media",
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "核对 NBA 终场来源。比赛报道、计分簿或标题不算原始访谈。",
+                  "query_or_page": "https://statsdmz.nba.com/pdfs/20261128/20261128_ORLWAS_book.pdf",
+                  "status": "found"
+                },
+                {
+                  "channel": "beat_reporting",
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "报道确认戴维斯因病缺阵、达席尔瓦6记三分、杰文·卡特半场17分，并报道奇才赛后宣布换帅。换帅时点不用于解释场内因果。",
+                  "query_or_page": "https://www.reuters.com/sports/basketball/magic-roll-over-wizards-after-losing-previous-two-meetings--flm-2026-11-29/",
+                  "status": "found"
+                },
+                {
+                  "channel": "player_media",
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "本场球员媒体定向检索未读到可核验发言正文。",
+                  "query_or_page": "\"Washington Wizards\" Orlando Magic vs Washington Wizards November 28 2026 postgame player interview locker room player media November 28 2026",
+                  "status": "searched_no_relevant"
+                }
+              ],
+              "items": [
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "official_action",
+                  "id": "WAS_FINAL",
+                  "interpretation": "用于确认事实和阶段线索，不能单独建立战术因果。",
+                  "observed_at_utc": "2026-11-29T08:59:09.561Z",
+                  "role": "team",
+                  "source_ids": [
+                    "LEAGUE"
+                  ],
+                  "speaker": "NBA",
+                  "statement_summary": "正式终场 ORL 116–91 WAS。",
+                  "test_indicator": "以已入库比分、球员数据或实际回合核对",
+                  "topic": "other"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "WAS_REPORT",
+                  "interpretation": "用于确认事实和阶段线索，不能单独建立战术因果。",
+                  "observed_at_utc": "2026-11-29T08:59:09.561Z",
+                  "role": "reporter",
+                  "source_ids": [
+                    "REPORT"
+                  ],
+                  "speaker": "Reuters / Field Level Media",
+                  "statement_summary": "报道确认戴维斯因病缺阵、达席尔瓦6记三分、杰文·卡特半场17分，并报道奇才赛后宣布换帅。换帅时点不用于解释场内因果。",
+                  "test_indicator": "以已入库比分、球员数据或实际回合核对",
+                  "topic": "other"
+                }
+              ],
+              "phase_checks": [
+                {
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "没有可核验的本场教练发言原文。",
+                  "phase": "postgame_coach",
+                  "query_or_page": "site:nba.com \"Washington Wizards\" Orlando Magic vs Washington Wizards November 28 2026 postgame media availability coach video",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "本场球员媒体定向检索未读到可核验发言正文。",
+                  "phase": "postgame_player",
+                  "query_or_page": "\"Washington Wizards\" Orlando Magic vs Washington Wizards November 28 2026 postgame player interview locker room player media November 28 2026",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "未使用可作为球队独立赛后声明的正文；官方联盟赛果另列。",
+                  "phase": "postgame_team_news",
+                  "query_or_page": "site:nba.com/wizards \"Washington Wizards\" Orlando Magic vs Washington Wizards November 28 2026 postgame coach or team recap",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "报道确认戴维斯因病缺阵、达席尔瓦6记三分、杰文·卡特半场17分，并报道奇才赛后宣布换帅。换帅时点不用于解释场内因果。",
+                  "phase": "independent_reporting",
+                  "query_or_page": "https://www.reuters.com/sports/basketball/magic-roll-over-wizards-after-losing-previous-two-meetings--flm-2026-11-29/",
+                  "source_ids": [
+                    "REPORT"
+                  ],
+                  "status": "found"
+                }
+              ],
+              "summary": "赛后四类渠道已定向检索；采访文本不足。比分和回合解释以官方档案为基础。",
+              "team": "WAS"
+            }
+          ]
+        },
+        {
+          "game_id": "0022600053",
+          "note": "Historical media only; verify current affiliation and role.",
+          "prediction_id": "0022600053-pre02",
+          "recorded_at_utc": "2026-11-25T08:43:28.639663Z",
+          "source_references": [
+            {
+              "applies_to": "0022600053",
+              "covers": [
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-25T08:40:54.275Z",
+              "source_id": "WAS_FCP",
+              "title": "Wizards role and gameplan quote index",
+              "url": "https://fcp.news/teams/WAS?cat=gameplan"
+            },
+            {
+              "applies_to": "0022600053",
+              "covers": [
+                "assessment",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-25T08:40:54.275Z",
+              "source_id": "WAS_REPORT",
+              "title": "Bullets Forever game report",
+              "url": "https://www.bulletsforever.com/washington-wizards-recaps/74340/wizards-vs-celtics-recap-washington-comes-up-short-against-celtics-131-116"
+            }
+          ],
+          "subject_team": "WAS",
+          "teams": [
+            {
+              "checks": [
+                {
+                  "channel": "official_team",
+                  "checked_at_utc": "2026-11-25T08:40:54.275Z",
+                  "detail": "本次复查未确认球队官方赛后材料。",
+                  "query_or_page": "site:nba.com/wizards Brian Keefe postgame Celtics November 24 2026",
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "channel": "league_media",
+                  "checked_at_utc": "2026-11-25T08:40:54.275Z",
+                  "detail": "AP赛报确认华盛顿从31分半场劣势追近至5分。",
+                  "query_or_page": "https://www.cbsnews.com/boston/news/tatum-scores-41-to-help-celtics-snap-4-game-skid-with-a-131-116-win-over-wizards/",
+                  "status": "found"
+                },
+                {
+                  "channel": "beat_reporting",
+                  "checked_at_utc": "2026-11-25T08:40:54.275Z",
+                  "detail": "华盛顿侧报道记录半场落后及反扑。",
+                  "query_or_page": "https://www.bulletsforever.com/washington-wizards-recaps/74340/wizards-vs-celtics-recap-washington-comes-up-short-against-celtics-131-116",
+                  "status": "found"
+                },
+                {
+                  "channel": "player_media",
+                  "checked_at_utc": "2026-11-25T08:40:54.275Z",
+                  "detail": "赛前教练/球员角色引语的转录索引被找到；原始发言时间和旧截止前可得性未在本次独立确认。",
+                  "query_or_page": "https://fcp.news/teams/WAS?cat=gameplan",
+                  "status": "found"
+                }
+              ],
+              "items": [
+                {
+                  "application": "context_only",
+                  "event_time_status": "confirmed",
+                  "evidence_type": "attributed_reporting",
+                  "id": "WAS_REPORT",
+                  "interpretation": "可核对比赛走势；不能单独证明角色或体能原因。",
+                  "observed_at_utc": "2026-11-25T08:40:54.275Z",
+                  "role": "reporter",
+                  "source_ids": [
+                    "WAS_REPORT"
+                  ],
+                  "speaker": "Bullets Forever",
+                  "statement_summary": "报道记录华盛顿半场落后31分并在下半场追近。",
+                  "test_indicator": "逐节进攻效率、阵容组合和对手投射回归。",
+                  "topic": "tactics"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "WAS_ROLE_INTENT",
+                  "interpretation": "这是角色意图线索，不等于本场实际执行；当前页面未独立锁定原始发言时间与旧预测截止前可见性，因此不作事后计分。",
+                  "observed_at_utc": "2026-11-25T08:40:54.275Z",
+                  "role": "coach",
+                  "source_ids": [
+                    "WAS_FCP"
+                  ],
+                  "speaker": "Brian Keefe（转录索引）",
+                  "statement_summary": "转录索引称教练计划让AJ Dybantsa更多作为挡拆初始攻击者，并让Trae Young更多无球移动以制造两人防守。",
+                  "test_indicator": "需用原始发布时刻、触球/持球/挡拆回合或标注录像核验。",
+                  "topic": "rotation"
+                }
+              ],
+              "phase_checks": [
+                {
+                  "checked_at_utc": "2026-11-25T08:40:54.275Z",
+                  "detail": "未确认本场直接赛后教练发言；FCP条目属于赛前角色线索。",
+                  "phase": "postgame_coach",
+                  "query_or_page": "site:nba.com/wizards Brian Keefe postgame Celtics November 24 2026",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-25T08:40:54.275Z",
+                  "detail": "未确认本场直接赛后球员发言。",
+                  "phase": "postgame_player",
+                  "query_or_page": "Wizards player postgame interview Celtics November 24 2026",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-25T08:40:54.275Z",
+                  "detail": "未确认对应球队官方赛后材料。",
+                  "phase": "postgame_team_news",
+                  "query_or_page": "site:nba.com/wizards Celtics 131 116 November 24 2026 recap",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-25T08:40:54.275Z",
+                  "detail": "独立比赛报道已核验。",
+                  "phase": "independent_reporting",
+                  "query_or_page": "https://www.bulletsforever.com/washington-wizards-recaps/74340/wizards-vs-celtics-recap-washington-comes-up-short-against-celtics-131-116",
+                  "source_ids": [
+                    "WAS_REPORT"
+                  ],
+                  "status": "found"
+                }
+              ],
+              "summary": "比赛走势有多源报道；找到角色意图转录线索，但截止时点和实际执行均未充分核验。",
+              "team": "WAS"
+            }
+          ]
+        }
+      ],
+      "prior_role_index": [
+        {
+          "game_id": "0022600297",
+          "prediction_id": "0022600297-v202-initial",
+          "review_path": "reviews/0022600297-v202-initial/data.json",
+          "reviewed_at_utc": "2026-11-29T09:04:45.627331Z",
+          "role_ids": [
+            "WAS_ROLE_1",
+            "WAS_ROLE_2",
+            "WAS_ROLE_3",
+            "WAS_ROLE_4",
+            "WAS_ROLE_5",
+            "WAS_ROLE_6",
+            "WAS_ROLE_7"
+          ],
+          "subject_team": "WAS"
+        }
+      ],
+      "quantitative_shadow_prior_index": [],
+      "recent_results": [
+        {
+          "final_at_utc": "2026-11-29T02:59:13.051737Z",
+          "game_id": "0022600297",
+          "historical_opponent": "ORL",
+          "historical_side": "home",
+          "result_path": "results/0022600297/data.json",
+          "score_against": 116,
+          "score_for": 91,
+          "subject_team": "WAS",
+          "team_stats": {
+            "def_rating": null,
+            "free_throw_rate": 0.35443037974683544,
+            "net_rating": null,
+            "off_rating": null,
+            "pace": null,
+            "paint_points": null,
+            "rebound_rate": 0.4157303370786517,
+            "three_pct": 0.3333333333333333,
+            "turnover_rate": null
+          }
+        },
+        {
+          "final_at_utc": "2026-11-25T04:07:42.313197Z",
+          "game_id": "0022600053",
+          "historical_opponent": "BOS",
+          "historical_side": "home",
+          "result_path": "results/0022600053/data.json",
+          "score_against": 131,
+          "score_for": 116,
+          "subject_team": "WAS",
+          "team_stats": {
+            "def_rating": null,
+            "free_throw_rate": 0.2826086956521739,
+            "net_rating": null,
+            "off_rating": null,
+            "pace": null,
+            "paint_points": null,
+            "rebound_rate": 0.5106382978723404,
+            "three_pct": 0.3333333333333333,
+            "turnover_rate": null
+          }
+        }
+      ],
+      "recent_review_index": [
+        {
+          "correct": 0,
+          "final_at_utc": "2026-11-29T02:59:13.051737Z",
+          "freeze_utc": "2026-11-28T20:15:58.429218Z",
+          "game_id": "0022600297",
+          "historical_opponents": [
+            "ORL"
+          ],
+          "margin_error": 27,
+          "prediction_id": "0022600297-v202-initial",
+          "prediction_path": "predictions/0022600297-v202-initial/data.json",
+          "review_path": "reviews/0022600297-v202-initial/data.json",
+          "review_receipt_utc": "2026-11-29T09:04:45.627331Z",
+          "subject_team": "WAS",
+          "total_error": 15
+        },
+        {
+          "correct": 1,
+          "final_at_utc": "2026-11-25T04:07:42.313197Z",
+          "freeze_utc": "2026-11-24T17:29:01.627063Z",
+          "game_id": "0022600053",
+          "historical_opponents": [
+            "BOS"
+          ],
+          "margin_error": 8,
+          "prediction_id": "0022600053-pre02",
+          "prediction_path": "predictions/0022600053-pre02/data.json",
+          "review_path": "reviews/0022600053-pre02/data.json",
+          "review_receipt_utc": "2026-11-25T08:43:28.639663Z",
+          "subject_team": "WAS",
+          "total_error": -28
+        }
+      ],
+      "side": "away"
+    }
+  }
+}
