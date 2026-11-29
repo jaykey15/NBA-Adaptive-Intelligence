@@ -215,7 +215,22 @@ def build_handoff(root,books,ledger,observations,forecasts,at):
     try:supervision=build_supervision(root,ledger,execution,at)
     except (ValueError,TypeError,KeyError,AttributeError,OSError,IndexError) as exc:
         supervision={"status":"audit_error","error":str(exc)}
-    return {"generated_at_utc":at,"supervision":supervision,"execution_quality":execution,"mode":"external_ai_plus_free_deterministic_tools","quantitative_shadow":shadow,"learning_coverage":bounded_case_index(learning,at),
+    # Keep objective defects visible even when independent oversight has not run.
+    repair_items={}
+    for path in sorted((root/"jobs/research-repair").glob("backlog-*.json")):
+        for item in read(path).get("items",[]):
+            repair_items[item["id"]]=dict(item)
+    for game in execution.get("games",[]):
+        for item in game.get("postgame",[]):
+            for stage in item.get("repair_stages",[]):
+                pid=item["prediction_id"]
+                key=f"{pid}:{stage}"
+                repair_items.setdefault(key,{"id":key,"game_id":game["game_id"],"record_id":pid,
+                    "stage":stage,"status":"OPEN","source":item.get("receipt_path"),
+                    "origin":"execution_quality","requires_independent_verification":True})
+    repair_loop={"items":list(repair_items.values()),"open_count":len(repair_items),
+                 "status":"registration_only","note":"No automatic closure or dispatch; independent verification required."}
+    return {"generated_at_utc":at,"research_repair":repair_loop,"supervision":supervision,"execution_quality":execution,"mode":"external_ai_plus_free_deterministic_tools","quantitative_shadow":shadow,"learning_coverage":bounded_case_index(learning,at),
             "predictive_progress":predictive_progress(learning,audits,shadow,books,at),
             "daily_coverage":days,"tasks":tasks,"pregame_contexts":contexts,"postgame_numeric_audits":audits,
             "limitations":["No paid API calls; external ChatGPT performs deep research.",
