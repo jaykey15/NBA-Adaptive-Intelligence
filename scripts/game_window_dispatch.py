@@ -206,10 +206,12 @@ def select(root,ledger,books,at,previous,requests=None):
         try:
             handoff=read(root/"reports/automation/handoff.json")
             candidates=defaultdict(list)
-            for item in handoff.get("research_repair",{}).get("items",[]):
+            from research_repair import build as repair_projection
+            current_repair=repair_projection(root,handoff.get("execution_quality",{}),handoff.get("supervision",{}),at)
+            for item in current_repair.get("items",[]):
                 if item.get("status")=="OPEN":
                     candidates[item["record_id"]].append(item)
-            for pid,items in sorted(candidates.items()):
+            for pid,items in sorted(candidates.items(), key=lambda pair: (pair[0]!="0022600300-v202-initial",pair[0])):
                 key=pid+":repair";prior=sent.get(key)
                 if pid not in ledger.rows["review"] or lease(root,pid+"-repair",at):continue
                 attempt=1 if not prior else prior.get("attempt",1)+1
@@ -247,7 +249,7 @@ def main():
     led=Ledger(PROJECT).load();require(not led.synthetic,"real ledger required")
     out=select(PROJECT,led,[read(x) for x in paths if x.exists()],at,prev)
     report={"generated_at_utc":at,"capacity":out["capacity"],"reconciliation":out["reconciliation"],
-            "delivery_candidates":len(out["batch"]),"note":"Candidate delivery is not completion; actual freeze and review ledger remains authoritative."}
+            "delivery_candidates":len(out["batch"]),"repair_delivery_candidates":len(out.get("repair_batch",[])),"note":"Candidate delivery is not completion; actual freeze and review ledger remains authoritative."}
     if a.report:
         a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_bytes(encode(report))
     print("Dispatch reconciliation: "+json.dumps(report,ensure_ascii=False,sort_keys=True))
