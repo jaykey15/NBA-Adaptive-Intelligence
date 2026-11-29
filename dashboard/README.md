@@ -20,11 +20,11 @@
 
 ## 2026-11-30 · 北京时间
 
-覆盖 published，赛程 10 场，已冻结 0 场，已复盘 0 场。
+覆盖 published，赛程 10 场，已冻结 1 场，已复盘 0 场。
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
-| MIA @ CLE | 04:30 | — | — | — | Scheduled | — | awaiting_final |
+| [MIA @ CLE](../predictions/0022600305-v202-initial/report.md) | 04:30 | 59% | 117–113 | — | Scheduled | — | awaiting_final |
 | LAL @ MEM | 05:00 | — | — | — | Scheduled | — | awaiting_final |
 | BOS @ SAS | 05:00 | — | — | — | Scheduled | — | awaiting_final |
 | PHX @ UTA | 06:00 | — | — | — | Scheduled | — | awaiting_final |

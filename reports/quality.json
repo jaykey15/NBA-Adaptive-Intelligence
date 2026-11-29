@@ -3135,5 +3135,369 @@
       "/team_form/home/season/paint_points": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。",
       "/team_form/home/season/three_pct": "缺少可核实的同口径资料、完整历史或概率校准，保留未知。"
     }
+  },
+  {
+    "narrative_check": "canonical_lead_and_sections_match",
+    "prediction_id": "0022600305-v202-initial",
+    "research_quality": "incomplete",
+    "review": {
+      "checks": {
+        "game_identity": {
+          "classification": "official_fact",
+          "finding": "0022600305，热火11胜7负客场对骑士9胜10负，Rocket Arena。骑士正式预览明确原美东18:00改为15:30，11月29日20:30 UTC、北京时间11月30日04:30。以当场预览和当日伤病报告比赛条目对齐。",
+          "locator": "NBA比赛ID；CLE_PRE GAME INFORMATION",
+          "source_ids": [
+            "NBA",
+            "CLE_PRE"
+          ],
+          "status": "confirmed"
+        },
+        "injury_time": {
+          "classification": "official_fact",
+          "finding": "Mobley缺阵、Giannis等可打；以18:30 UTC联盟文件覆盖早期名单差异。",
+          "locator": "PDF第一页，MIA@CLE",
+          "source_ids": [
+            "INJ"
+          ],
+          "status": "confirmed"
+        },
+        "metric_definitions": {
+          "classification": "third_party",
+          "finding": "使用估算回合及同一窗口的四因素；赛季派生与窗口估算口径不同。",
+          "locator": "PACKET home/away.windows；BRIEF required_anchors",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ],
+          "status": "confirmed"
+        },
+        "narrative_consistency": {
+          "classification": "ai_estimate",
+          "finding": "四节加总117比113，总分230、分差+4；主胜概率标低信心未校准。",
+          "locator": "预测字段与同包独立试验对照",
+          "source_ids": [
+            "PACKET",
+            "QUANT",
+            "QREC"
+          ],
+          "status": "confirmed"
+        },
+        "player_affiliation": {
+          "classification": "official_fact",
+          "finding": "名单已核对；预估首发和分钟未获官方确认。",
+          "locator": "NBA两队名单；18:30 UTC PDF",
+          "source_ids": [
+            "CLE_ROSTER",
+            "MIA_ROSTER",
+            "INJ"
+          ],
+          "status": "partial"
+        },
+        "source_mapping": {
+          "classification": "third_party",
+          "finding": "比赛、名单、数据包、量化回执及历史赛例已定位。",
+          "locator": "source_references 映射和真实发布时间",
+          "source_ids": [
+            "NBA",
+            "PACKET",
+            "BRIEF",
+            "INJ",
+            "CLE_ROSTER",
+            "MIA_ROSTER",
+            "CLE_PRE",
+            "MIA_REC",
+            "CLE_LAST",
+            "MIA_LAST",
+            "CLE_PBP",
+            "MIA_PBP",
+            "CTX",
+            "QUANT",
+            "QREC"
+          ],
+          "status": "confirmed"
+        }
+      },
+      "reviewed_at_utc": "2026-11-29T18:43:46.000Z",
+      "reviewer": "ChatGPT赛前证据自审"
+    },
+    "review_scope": "URL/ID mapping and timing are machine-checked; semantic support is the named reviewer's assessment.",
+    "schema": "1.1",
+    "source_verification": "attributed_review",
+    "sources": {
+      "BRIEF": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "data_utilization"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-29T18:43:46.000Z",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/research_briefs/0022600305/39a81e8d2b3383ddca199bc804ebc5af7e51c05df89e524d44810bfe8962cf97.json"
+      },
+      "CLE_LAST": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "schedule_context"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-29T18:43:46.000Z",
+        "url": "https://www.nba.com/cavaliers/game/0022600057-cavaliers-vs-knicks-new-york-ny-11-25-2026/box-score"
+      },
+      "CLE_PBP": {
+        "covers": [
+          "research",
+          "evidence_trace"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-29T18:43:46.000Z",
+        "url": "https://statsdmz.nba.com/pdfs/20261125/20261125_CLENYK_book.pdf"
+      },
+      "CLE_PRE": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "media_intelligence",
+          "schedule_context"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-29T18:43:46.000Z",
+        "url": "https://www.nba.com/cavaliers/news/preview-miacle-261129"
+      },
+      "CLE_ROSTER": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "matchup_scope",
+          "projected_lineups"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-29T18:43:46.000Z",
+        "url": "https://www.nba.com/team/1610612739/cavaliers/roster"
+      },
+      "CTX": {
+        "covers": [
+          "research",
+          "evidence_trace"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-29T18:43:46.000Z",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json"
+      },
+      "INJ": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "injury_status",
+          "media_intelligence",
+          "role_transition",
+          "matchup_scope"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-29T18:43:46.000Z",
+        "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_01_30PM.pdf"
+      },
+      "MIA_LAST": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "schedule_context"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-29T18:43:46.000Z",
+        "url": "https://www.nba.com/heat/game/0022600064-heat-vs-knicks-new-york-ny-11-27-2026/box-score"
+      },
+      "MIA_PBP": {
+        "covers": [
+          "research",
+          "evidence_trace"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-29T18:43:46.000Z",
+        "url": "https://statsdmz.nba.com/pdfs/20261127/20261127_MIANYK_book.pdf"
+      },
+      "MIA_REC": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "media_intelligence",
+          "schedule_context"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-29T18:43:46.000Z",
+        "url": "https://www.nba.com/heat/news/coups-takeaways-clutch-win-knicks-brunson-towns-antetokounmpo-adebayo-nba-cup"
+      },
+      "MIA_ROSTER": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "matchup_scope",
+          "projected_lineups"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-29T18:43:46.000Z",
+        "url": "https://www.nba.com/team/1610612748/heat/roster"
+      },
+      "NBA": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "game_id",
+          "scheduled_tipoff_utc",
+          "venue",
+          "schedule_context"
+        ],
+        "grade": "official",
+        "retrieved": "2026-11-29T18:43:46.000Z",
+        "url": "https://www.nba.com/game/mia-vs-cle-0022600305"
+      },
+      "PACKET": {
+        "covers": [
+          "research",
+          "evidence_trace",
+          "team_form",
+          "schedule_context",
+          "role_transition"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-29T18:43:46.000Z",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/match_packets/0022600305/39a81e8d2b3383ddca199bc804ebc5af7e51c05df89e524d44810bfe8962cf97.json"
+      },
+      "QREC": {
+        "covers": [
+          "research",
+          "evidence_trace"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-29T18:43:46.000Z",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_receipts/0022600305/3379596ff07af6f8564e5cff1e2db42d2febe992e54b144274d500d2801052b8.json"
+      },
+      "QUANT": {
+        "covers": [
+          "research",
+          "evidence_trace"
+        ],
+        "grade": "single_source",
+        "retrieved": "2026-11-29T18:43:46.000Z",
+        "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_forecasts/0022600305/3379596ff07af6f8564e5cff1e2db42d2febe992e54b144274d500d2801052b8.json"
+      }
+    },
+    "structural_validation": "passed",
+    "unavailable_fields": {
+      "/blowout_analysis/distribution/margin_probabilities/away_ge10": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/blowout_analysis/distribution/margin_probabilities/away_ge20": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/blowout_analysis/distribution/margin_probabilities/home_ge10": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/blowout_analysis/distribution/margin_probabilities/home_ge20": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q1/cumulative": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q1/single": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q2/cumulative": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q2/single": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q3/cumulative": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q3/single": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q4/cumulative": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/blowout_analysis/distribution/quarter_margin_distributions/Q4/single": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/market_snapshot": "本场合格报价及有效截止未核实。",
+      "/research/candidate_rule_id": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/original_scenarios/B_favorite_cold/home_margin": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/original_scenarios/B_favorite_cold/home_probability": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/original_scenarios/C_favorite_paint/home_margin": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/original_scenarios/C_favorite_paint/home_probability": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/original_scenarios/D_star_limited/home_margin": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/original_scenarios/D_star_limited/home_probability": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/original_scenarios/E_role_breakout/home_margin": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/original_scenarios/E_role_breakout/home_probability": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/original_scenarios/F_pace/home_margin": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/original_scenarios/F_pace/home_probability": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/players/0/turnover_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/players/0/usage_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/players/1/turnover_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/players/1/usage_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/players/2/turnover_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/players/2/usage_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/players/3/turnover_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/players/3/usage_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/players/4/turnover_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/players/4/usage_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/players/5/turnover_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/players/5/usage_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/players/6/turnover_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/players/6/usage_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/players/7/turnover_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/players/7/usage_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/two_way_odds": "本场合格报价及有效截止未核实。",
+      "/research/windows/away/away/opponent_strength": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/away/away/rim_attempt_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/away/away/rim_fg_pct": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/away/away/second_chance_points": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/away/away/strength_definition": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/away/home/opponent_strength": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/away/home/rim_attempt_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/away/home/rim_fg_pct": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/away/home/second_chance_points": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/away/home/strength_definition": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/away/last10/opponent_strength": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/away/last10/rim_attempt_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/away/last10/rim_fg_pct": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/away/last10/second_chance_points": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/away/last10/strength_definition": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/away/last5/opponent_strength": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/away/last5/rim_attempt_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/away/last5/rim_fg_pct": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/away/last5/second_chance_points": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/away/last5/strength_definition": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/away/season/opponent_strength": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/away/season/rim_attempt_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/away/season/rim_fg_pct": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/away/season/second_chance_points": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/away/season/strength_definition": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/away/opponent_strength": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/away/rim_attempt_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/away/rim_fg_pct": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/away/second_chance_points": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/away/strength_definition": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/home/opponent_strength": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/home/rim_attempt_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/home/rim_fg_pct": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/home/second_chance_points": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/home/strength_definition": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/last10/opponent_strength": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/last10/rim_attempt_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/last10/rim_fg_pct": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/last10/second_chance_points": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/last10/strength_definition": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/last5/opponent_strength": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/last5/rim_attempt_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/last5/rim_fg_pct": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/last5/second_chance_points": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/last5/strength_definition": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/season/opponent_strength": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/season/rim_attempt_rate": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/season/rim_fg_pct": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/season/second_chance_points": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/research/windows/home/season/strength_definition": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/source_references/0/published_at_utc": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/source_references/1/published_at_utc": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/source_references/10/published_at_utc": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/source_references/11/published_at_utc": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/source_references/12/published_at_utc": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/source_references/14/published_at_utc": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/source_references/2/published_at_utc": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/source_references/4/published_at_utc": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/source_references/5/published_at_utc": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/source_references/8/published_at_utc": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/source_references/9/published_at_utc": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/team_form/away/last10/paint_points": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/team_form/away/last10/three_pct": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/team_form/away/last5/paint_points": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/team_form/away/last5/three_pct": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/team_form/away/season/paint_points": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/team_form/away/season/three_pct": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/team_form/home/last10/paint_points": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/team_form/home/last10/three_pct": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/team_form/home/last5/paint_points": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/team_form/home/last5/three_pct": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/team_form/home/season/paint_points": "同口径数据、可验证直接证据或正式校准缺失。",
+      "/team_form/home/season/three_pct": "同口径数据、可验证直接证据或正式校准缺失。"
+    }
   }
 ]
