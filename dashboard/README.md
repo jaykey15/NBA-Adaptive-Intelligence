@@ -20,7 +20,7 @@
 
 ## 2026-11-30 · 北京时间
 
-覆盖 published，赛程 10 场，已冻结 5 场，已复盘 0 场。
+覆盖 published，赛程 10 场，已冻结 6 场，已复盘 0 场。
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
@@ -29,7 +29,7 @@
 | [BOS @ SAS](../predictions/0022600303-v202-initial/report.md) | 05:00 | 53% | 107–106 | 72–71 | Q3 6:28 | — | awaiting_final |
 | [PHX @ UTA](../predictions/0022600304-v202-initial/report.md) | 06:00 | 42% | 110–113 | 29–27 | END Q1 | — | awaiting_final |
 | [ORL @ DET](../predictions/0022600306-v202-initial/report.md) | 07:00 | 54% | 110–109 | — | Scheduled | — | awaiting_final |
-| ATL @ NYK | 07:00 | — | — | — | Scheduled | — | awaiting_final |
+| [ATL @ NYK](../predictions/0022600307-v202-initial/report.md) | 07:00 | 57% | 109–107 | — | Scheduled | — | awaiting_final |
 | DEN @ TOR | 07:00 | — | — | — | Scheduled | — | awaiting_final |
 | NOP @ POR | 07:00 | — | — | — | Scheduled | — | awaiting_final |
 | LAC @ GSW | 09:30 | — | — | — | Scheduled | — | awaiting_final |
