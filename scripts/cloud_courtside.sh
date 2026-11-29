@@ -31,7 +31,19 @@ git config user.name 'NBA research operations'
 git config user.email 'github-actions[bot]@users.noreply.github.com'
 git commit -qm "Record NBA schedule and observation batch from run $GITHUB_RUN_ID"
 for attempt in 1 2 3; do
-  if git push -q origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then finish_archive; fi
+  if git push -q origin "HEAD:refs/heads/$GITHUB_REF_NAME"; then
+    # Read back the published baseline before dispatch; do not wait for the next scheduled tick.
+    git fetch -q origin "$GITHUB_REF_NAME"
+    python scripts/confirm_quantitative_receipts.py
+    if ! git diff --quiet || [ -n "$(git ls-files --others --exclude-standard warehouse/quant_receipts)" ]; then
+      git add -- warehouse/quant_receipts
+      if ! git diff --cached --quiet; then
+        git commit -qm "Confirm independently published quantitative baselines"
+        git push -q origin "HEAD:refs/heads/$GITHUB_REF_NAME" || echo "::warning::Quantitative receipt publication raced; next archive will retry."
+      fi
+    fi
+    finish_archive
+  fi
   git fetch -q origin "$GITHUB_REF_NAME"
   if ! git merge --no-commit --no-ff FETCH_HEAD; then
     while IFS= read -r -d '' file; do
