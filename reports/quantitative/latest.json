@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-11-29T22:50:07.682213Z",
+  "as_of_utc": "2026-11-30T00:42:11.738071Z",
   "free_source_status": {
     "configured_assets": 9,
     "permission_pending": 9,
@@ -24,10 +24,10 @@
     "Third-party approval required before recurring payload access."
   ],
   "mart_counts": {
-    "games": 10,
-    "periods": 40,
-    "player_games": 218,
-    "team_games": 20
+    "games": 14,
+    "periods": 56,
+    "player_games": 303,
+    "team_games": 28
   },
   "mode": "research_only",
   "operations": {
@@ -75,35 +75,35 @@
         "verified_predicted": 5
       },
       "2026-11-30": {
-        "covered": 4,
+        "covered": 8,
         "reviewed_within24h": 0,
-        "started": 4,
+        "started": 8,
         "status": "indexed",
-        "verified_predicted": 0
+        "verified_predicted": 4
       }
     },
     "note": "For games without admitted result uses scheduled tip, provisional; absent/stale days not silently counted as zero.",
-    "prediction_coverage": 0.3333333333333333,
-    "review_coverage_of_verified": 1.0,
+    "prediction_coverage": 0.391304347826087,
+    "review_coverage_of_verified": 0.7142857142857143,
     "totals": {
-      "covered": 14,
+      "covered": 18,
       "reviewed_within24h": 10,
-      "started": 42,
-      "verified_predicted": 10
+      "started": 46,
+      "verified_predicted": 14
     },
     "window_end": "2026-11-30",
     "window_start": "2026-11-17"
   },
   "prospective": {
     "counts": {
-      "archived": 20,
-      "awaiting_result": 10,
-      "scored_games": 2,
-      "unconfirmed": 8
+      "archived": 22,
+      "awaiting_result": 6,
+      "scored_games": 6,
+      "unconfirmed": 10
     },
     "models": {
       "efficiency": {
-        "brier": 0.22630957583708639,
+        "brier": 0.2697503376827302,
         "games": [
           {
             "brier": 0.10732378286511228,
@@ -118,12 +118,49 @@
             "log_loss": 0.8858061133288165,
             "margin_error": 7.878496654875434,
             "total_error": 2.533589007340538
+          },
+          {
+            "brier": 0.2985106531061351,
+            "game_id": "0022600302",
+            "log_loss": 0.7904541783890985,
+            "margin_error": 9.514153136175779,
+            "total_error": 31.032596465172333
+          },
+          {
+            "brier": 0.3553332743586093,
+            "game_id": "0022600304",
+            "log_loss": 0.9065839366386651,
+            "margin_error": 10.16239245207754,
+            "total_error": 7.146269564072952
+          },
+          {
+            "brier": 0.24228860927473378,
+            "game_id": "0022600305",
+            "log_loss": 0.6777231617313328,
+            "margin_error": 4.746731080150482,
+            "total_error": 8.52040803157064
           }
         ],
-        "log_loss": 0.6413562911894846,
-        "margin_error": 10.536728870977981,
-        "n": 2,
-        "total_error": 8.740707596592586
+        "log_loss": 0.7314947718276131,
+        "margin_error": 9.099346882071952,
+        "n": 5,
+        "total_error": 12.836137850800219
+      },
+      "elo": {
+        "brier": 0.1959729896022104,
+        "games": [
+          {
+            "brier": 0.1959729896022104,
+            "game_id": "0022600303",
+            "log_loss": 0.584630709400607,
+            "margin_error": null,
+            "total_error": null
+          }
+        ],
+        "log_loss": 0.584630709400607,
+        "margin_error": null,
+        "n": 1,
+        "total_error": null
       }
     },
     "note": "Remote readback before actual opening jump required. No preview or retroactive result scores."
@@ -139,200 +176,6 @@
     "status": "insufficient"
   },
   "upcoming_previews": {
-    "0022600306": {
-      "efficiency_status": "available_unvalidated",
-      "fixture": {
-        "away_team": "ORL",
-        "game_id": "0022600306",
-        "home_team": "DET",
-        "scheduled_tipoff_utc": "2026-11-29T23:00:00Z"
-      },
-      "history_result_ids": [
-        "0022600052",
-        "0022600053",
-        "0022600054",
-        "0022600062",
-        "0022600063",
-        "0022600297",
-        "0022600298",
-        "0022600299",
-        "0022600300",
-        "0022600301"
-      ],
-      "models": {
-        "clutch_publisher_benchmark": null,
-        "efficiency": {
-          "assumptions": "fixed SD=13 (unfitted); no injury or home bonus; descriptive contemporaneous packet baseline",
-          "away_games": 18,
-          "away_score": 106.38782604804639,
-          "home_games": 18,
-          "home_probability": 0.6396067790659973,
-          "home_score": 111.0341291230686,
-          "margin": 4.646303075022203,
-          "oldest_retrieval_utc": "2026-11-29T17:58:27.689177Z",
-          "pace": 99.32149665703761,
-          "packet_path": "match_packets/0022600306/af092b1f1cc9726fe68d9d5a350a7a7ab2517a77924a60019911ca7d3678e8da.json",
-          "packet_sha256": "af092b1f1cc9726fe68d9d5a350a7a7ab2517a77924a60019911ca7d3678e8da",
-          "total": 217.42195517111497
-        },
-        "elo": {
-          "away_games": 2,
-          "home_games": 1,
-          "home_probability": 0.6017580670993731,
-          "margin": null,
-          "ratings": [
-            1511.7099735734362,
-            1500.0
-          ],
-          "total": null
-        }
-      },
-      "packet": {
-        "generated_at_utc": "2026-11-29T17:58:36.965148Z",
-        "path": "match_packets/0022600306/af092b1f1cc9726fe68d9d5a350a7a7ab2517a77924a60019911ca7d3678e8da.json",
-        "sha256": "af092b1f1cc9726fe68d9d5a350a7a7ab2517a77924a60019911ca7d3678e8da",
-        "status": "partial"
-      },
-      "status": "unvalidated_preview"
-    },
-    "0022600307": {
-      "efficiency_status": "available_unvalidated",
-      "fixture": {
-        "away_team": "ATL",
-        "game_id": "0022600307",
-        "home_team": "NYK",
-        "scheduled_tipoff_utc": "2026-11-29T23:00:00Z"
-      },
-      "history_result_ids": [
-        "0022600052",
-        "0022600053",
-        "0022600054",
-        "0022600062",
-        "0022600063",
-        "0022600297",
-        "0022600298",
-        "0022600299",
-        "0022600300",
-        "0022600301"
-      ],
-      "models": {
-        "clutch_publisher_benchmark": null,
-        "efficiency": {
-          "assumptions": "fixed SD=13 (unfitted); no injury or home bonus; descriptive contemporaneous packet baseline",
-          "away_games": 18,
-          "away_score": 108.55175257218325,
-          "home_games": 19,
-          "home_probability": 0.5492644571442962,
-          "home_score": 110.16119437518806,
-          "margin": 1.6094418030048132,
-          "oldest_retrieval_utc": "2026-11-29T17:58:27.689177Z",
-          "pace": 101.19247307914813,
-          "packet_path": "match_packets/0022600307/a771fdb93a609d13f18c283ed6cae400873e9da8676e38518c4bdff4bed78653.json",
-          "packet_sha256": "a771fdb93a609d13f18c283ed6cae400873e9da8676e38518c4bdff4bed78653",
-          "total": 218.7129469473713
-        },
-        "elo": null
-      },
-      "packet": {
-        "generated_at_utc": "2026-11-29T17:58:36.965148Z",
-        "path": "match_packets/0022600307/a771fdb93a609d13f18c283ed6cae400873e9da8676e38518c4bdff4bed78653.json",
-        "sha256": "a771fdb93a609d13f18c283ed6cae400873e9da8676e38518c4bdff4bed78653",
-        "status": "partial"
-      },
-      "status": "unvalidated_preview"
-    },
-    "0022600308": {
-      "efficiency_status": "available_unvalidated",
-      "fixture": {
-        "away_team": "DEN",
-        "game_id": "0022600308",
-        "home_team": "TOR",
-        "scheduled_tipoff_utc": "2026-11-29T23:00:00Z"
-      },
-      "history_result_ids": [
-        "0022600052",
-        "0022600053",
-        "0022600054",
-        "0022600062",
-        "0022600063",
-        "0022600297",
-        "0022600298",
-        "0022600299",
-        "0022600300",
-        "0022600301"
-      ],
-      "models": {
-        "clutch_publisher_benchmark": null,
-        "efficiency": {
-          "assumptions": "fixed SD=13 (unfitted); no injury or home bonus; descriptive contemporaneous packet baseline",
-          "away_games": 17,
-          "away_score": 112.58751900152525,
-          "home_games": 18,
-          "home_probability": 0.5000721624129533,
-          "home_score": 112.58987049801884,
-          "margin": 0.0023514964935884564,
-          "oldest_retrieval_utc": "2026-11-29T17:58:27.689177Z",
-          "pace": 99.94823896549707,
-          "packet_path": "match_packets/0022600308/849c67b8f65e96956143e1831e81882fb1f171e7d1777b22f7a7d44661cb1ad8.json",
-          "packet_sha256": "849c67b8f65e96956143e1831e81882fb1f171e7d1777b22f7a7d44661cb1ad8",
-          "total": 225.1773894995441
-        },
-        "elo": null
-      },
-      "packet": {
-        "generated_at_utc": "2026-11-29T17:58:36.965148Z",
-        "path": "match_packets/0022600308/849c67b8f65e96956143e1831e81882fb1f171e7d1777b22f7a7d44661cb1ad8.json",
-        "sha256": "849c67b8f65e96956143e1831e81882fb1f171e7d1777b22f7a7d44661cb1ad8",
-        "status": "partial"
-      },
-      "status": "unvalidated_preview"
-    },
-    "0022600309": {
-      "efficiency_status": "available_unvalidated",
-      "fixture": {
-        "away_team": "NOP",
-        "game_id": "0022600309",
-        "home_team": "POR",
-        "scheduled_tipoff_utc": "2026-11-29T23:00:00Z"
-      },
-      "history_result_ids": [
-        "0022600052",
-        "0022600053",
-        "0022600054",
-        "0022600062",
-        "0022600063",
-        "0022600297",
-        "0022600298",
-        "0022600299",
-        "0022600300",
-        "0022600301"
-      ],
-      "models": {
-        "clutch_publisher_benchmark": null,
-        "efficiency": {
-          "assumptions": "fixed SD=13 (unfitted); no injury or home bonus; descriptive contemporaneous packet baseline",
-          "away_games": 20,
-          "away_score": 110.62271192176331,
-          "home_games": 19,
-          "home_probability": 0.712865314435386,
-          "home_score": 117.92578608575126,
-          "margin": 7.303074163987944,
-          "oldest_retrieval_utc": "2026-11-29T17:58:27.689177Z",
-          "pace": 102.30769065520944,
-          "packet_path": "match_packets/0022600309/4af3cd03d82faa940c1804c7060ecfcb030b6100cd82c7084fd55c64407270af.json",
-          "packet_sha256": "4af3cd03d82faa940c1804c7060ecfcb030b6100cd82c7084fd55c64407270af",
-          "total": 228.54849800751458
-        },
-        "elo": null
-      },
-      "packet": {
-        "generated_at_utc": "2026-11-29T17:58:36.965148Z",
-        "path": "match_packets/0022600309/4af3cd03d82faa940c1804c7060ecfcb030b6100cd82c7084fd55c64407270af.json",
-        "sha256": "4af3cd03d82faa940c1804c7060ecfcb030b6100cd82c7084fd55c64407270af",
-        "status": "partial"
-      },
-      "status": "unvalidated_preview"
-    },
     "0022600310": {
       "efficiency_status": "available_unvalidated",
       "fixture": {
@@ -351,7 +194,11 @@
         "0022600298",
         "0022600299",
         "0022600300",
-        "0022600301"
+        "0022600301",
+        "0022600305",
+        "0022600303",
+        "0022600302",
+        "0022600304"
       ],
       "models": {
         "clutch_publisher_benchmark": null,
@@ -397,7 +244,11 @@
         "0022600298",
         "0022600299",
         "0022600300",
-        "0022600301"
+        "0022600301",
+        "0022600305",
+        "0022600303",
+        "0022600302",
+        "0022600304"
       ],
       "models": {
         "clutch_publisher_benchmark": null,
@@ -443,7 +294,11 @@
         "0022600298",
         "0022600299",
         "0022600300",
-        "0022600301"
+        "0022600301",
+        "0022600305",
+        "0022600303",
+        "0022600302",
+        "0022600304"
       ],
       "models": {
         "clutch_publisher_benchmark": null,
@@ -499,7 +354,11 @@
         "0022600298",
         "0022600299",
         "0022600300",
-        "0022600301"
+        "0022600301",
+        "0022600305",
+        "0022600303",
+        "0022600302",
+        "0022600304"
       ],
       "models": {
         "clutch_publisher_benchmark": null,
@@ -555,7 +414,11 @@
         "0022600298",
         "0022600299",
         "0022600300",
-        "0022600301"
+        "0022600301",
+        "0022600305",
+        "0022600303",
+        "0022600302",
+        "0022600304"
       ],
       "models": {
         "clutch_publisher_benchmark": null,
@@ -611,12 +474,26 @@
         "0022600298",
         "0022600299",
         "0022600300",
-        "0022600301"
+        "0022600301",
+        "0022600305",
+        "0022600303",
+        "0022600302",
+        "0022600304"
       ],
       "models": {
         "clutch_publisher_benchmark": null,
         "efficiency": null,
-        "elo": null
+        "elo": {
+          "away_games": 1,
+          "home_games": 1,
+          "home_probability": 0.5807129893817876,
+          "margin": null,
+          "ratings": [
+            1508.2900264265638,
+            1511.7099735734362
+          ],
+          "total": null
+        }
       },
       "packet": {
         "generated_at_utc": "2026-11-29T17:58:36.965148Z",
@@ -644,19 +521,23 @@
         "0022600298",
         "0022600299",
         "0022600300",
-        "0022600301"
+        "0022600301",
+        "0022600305",
+        "0022600303",
+        "0022600302",
+        "0022600304"
       ],
       "models": {
         "clutch_publisher_benchmark": null,
         "efficiency": null,
         "elo": {
-          "away_games": 1,
+          "away_games": 2,
           "home_games": 1,
-          "home_probability": 0.5854986786718095,
+          "home_probability": 0.5978113901024653,
           "margin": null,
           "ratings": [
             1511.7099735734362,
-            1511.7099735734362
+            1502.856206248682
           ],
           "total": null
         }
@@ -687,19 +568,23 @@
         "0022600298",
         "0022600299",
         "0022600300",
-        "0022600301"
+        "0022600301",
+        "0022600305",
+        "0022600303",
+        "0022600302",
+        "0022600304"
       ],
       "models": {
         "clutch_publisher_benchmark": null,
         "efficiency": null,
         "elo": {
-          "away_games": 1,
+          "away_games": 2,
           "home_games": 1,
-          "home_probability": 0.6084568378350207,
+          "home_probability": 0.5962499207949955,
           "margin": null,
           "ratings": [
             1508.2900264265638,
-            1491.7099735734362
+            1500.5637408981904
           ],
           "total": null
         }
@@ -730,7 +615,11 @@
         "0022600298",
         "0022600299",
         "0022600300",
-        "0022600301"
+        "0022600301",
+        "0022600305",
+        "0022600303",
+        "0022600302",
+        "0022600304"
       ],
       "models": {
         "clutch_publisher_benchmark": null,
