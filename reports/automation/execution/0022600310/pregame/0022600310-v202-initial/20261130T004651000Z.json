@@ -1,0 +1,262 @@
+{
+  "version": "1.0",
+  "phase": "pregame",
+  "game_id": "0022600310",
+  "record_id": "0022600310-v202-initial",
+  "teams": [
+    "GSW",
+    "LAC"
+  ],
+  "checked_at_utc": "2026-11-30T00:46:51.000Z",
+  "stages": {
+    "01_data_audit": {
+      "status": "completed",
+      "finding": "两队最近比赛的原始日期已核对。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/data_utilization/source_freshness",
+          "source_ids": [
+            "PACKET",
+            "BRIEF",
+            "NBA"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "02_team_strength": {
+      "status": "completed",
+      "finding": "PACKET SHA-256 9d9f36d4b156e7013b2d132661372229762cc6aa4f70c69d22b3a0b75b4f7014，coverage_status partial。数据内容最近日期主队2026-11-27、客队2026-11-27，实际球队赛程交叉核对。GSW 派生赛季19场进攻111.97 / 防守113.17 / 节奏98.70；last15 15场净效率-0.20, last10 10场净效率-5.99, last5 5场净效率-10.51, home 9场净效率+14.03. LAC 派生赛季18场进攻109.80 / 防守117.06 / 节奏99.15；last15 15场净效率-9.10, last10 10场净效率-7.59, last5 5场净效率-10.65, away 9场净效率-14.00。赛季派生与估算窗口回合口径区分。GSW相应场地9场进/防 117.20/103.17，近十场净效 -5.99；LAC相应场地9场进/防 104.36/118.36，近十场净效 -7.59。主客场样本明显倾向勇士，但两队近十场效率均负。勇士历史主场进攻包含Curry，118分附近只是聚合中心且低置信度；不把所有阵容先验硬加到当下。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/team_strength",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "03_player_lineup": {
+      "status": "partial",
+      "finding": "Curry与Butler缺阵的真实上场样本仍用Green高位、Podziemski及Melton发起，Bassey近筐；Moody缺口由Payton、Richard或Williams分摊。快船Beal长期缺席已部分体现在窗口，Niederhäuser缺席后第二中锋预计Jackson，主要发起Garland/Ingram。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/personnel",
+          "source_ids": [
+            "INJ",
+            "GSWR",
+            "LACR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "04_tactical_matchup": {
+      "status": "partial",
+      "finding": "GSW 0022600074 Q2 9:06 Melton抢断后9:00助Bassey快攻，Q2 3:39 Podziemski助Bassey上篮，Q3 10:20 Green助Melton三分是不同路径。Q2 10:16 Bassey坏传被断，首节11–37，说明早段掉线可由组织失误与对手得分并存。LAC可Dunn/Jones压第一接球并让Lopez沉退；勇士备选Green高位与Lendeborg反切，Horford外弹牵制。LAC 0022600073 Q1 4:03 Garland给Niederhäuser空接（该中锋这场缺阵），Q4 1:02 Hachimura进攻板后助Garland三分，34.6秒Ingram突破。本场可用Lopez外弹、Jackson顺下或Ingram中距离替代；GSW可用Green短延误、弱侧协防回收防Garland。上场Garland 9助8失误，记录其真假双夹后出球，投篮失手、出手时间也能解释末段差距。暂无双方同口径P&R PPP。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/tactics",
+          "source_ids": [
+            "PACKET",
+            "INJ",
+            "GSWBOOK",
+            "LACBOOK"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "05_schedule_context": {
+      "status": "completed",
+      "finding": "双方快照均覆盖11月27日最新完赛，均隔一个自然日。勇士从波特兰回湾区，快船自洛杉矶客场出发；无量化旅途调整。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/schedule",
+          "source_ids": [
+            "NBA",
+            "GSWR",
+            "LACR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "06_media_intelligence": {
+      "status": "evidence_insufficient",
+      "finding": "两队各四时段实际核对，存在未取得的公开访谈。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/media_intelligence/teams/0/phase_checks/0/detail",
+          "source_ids": [
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "GSW",
+          "query_or_page": "Nov 27 Steve Kerr postgame Warriors Talk original, Lendeborg Podziemski player interview",
+          "checked_at_utc": "2026-11-30T00:46:51.000Z",
+          "outcome": "unavailable",
+          "detail": "打开日期赛前战报和Kerr原始赛后视频条目，视频没有可核发言稿。"
+        },
+        {
+          "team": "GSW",
+          "query_or_page": "Nov 29 Anthony Slater Steve Kerr Clippers Warriors shootaround",
+          "checked_at_utc": "2026-11-30T00:46:51.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "未核实到日期与本场匹配的可读原话。"
+        },
+        {
+          "team": "GSW",
+          "query_or_page": "https://www.nba.com/game/lac-vs-gsw-0022600310",
+          "checked_at_utc": "2026-11-30T00:46:51.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "读取日期对应原始赛程页面；未确认当场专访。"
+        },
+        {
+          "team": "GSW",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_07_00PM.pdf",
+          "checked_at_utc": "2026-11-30T00:46:51.000Z",
+          "outcome": "found",
+          "detail": "依照本次可核验的联盟伤病版本。"
+        },
+        {
+          "team": "LAC",
+          "query_or_page": "Nov 27 Clippers Ty Lue Darius Garland Brandon Ingram primary postgame interview",
+          "checked_at_utc": "2026-11-30T00:46:51.000Z",
+          "outcome": "unavailable",
+          "detail": "已读联盟官方上场比赛档案及对手队的赛后采访页面入口；未获得快船当日发言原文。"
+        },
+        {
+          "team": "LAC",
+          "query_or_page": "Nov 29 2026 Law Murray Ty Lue Clippers GSW shootaround or practice",
+          "checked_at_utc": "2026-11-30T00:46:51.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "未核实到日期与本场匹配的可读原话。"
+        },
+        {
+          "team": "LAC",
+          "query_or_page": "https://www.nba.com/game/lac-vs-gsw-0022600310",
+          "checked_at_utc": "2026-11-30T00:46:51.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "读取日期对应原始赛程页面；未确认当场专访。"
+        },
+        {
+          "team": "LAC",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_07_00PM.pdf",
+          "checked_at_utc": "2026-11-30T00:46:51.000Z",
+          "outcome": "found",
+          "detail": "依照本次可核验的联盟伤病版本。"
+        }
+      ]
+    },
+    "07_probability_model": {
+      "status": "partial",
+      "finding": "中值GSW 118–104 LAC，总分222，主队差+14，主胜66.0%，研究主观胜率未经校准。原中心118–104，主队分差由+14到+14。主客交叉估算100.50回合、主/客PPP 1.1778/1.0377。人工修正0分，缺阵已部分进入窗口，不重复计入。若快船能够反复压掉Green手递手接应，本场交叉效率中心会高估GSW；该对手效应没有可识别幅度，保持原估计。 1.8.0独立同包效率快照（输入截止2026-11-30T00:41:38.894916Z，远端核验2026-11-30T00:42:31.277111Z）主113.32客110.24，回合100.80，主客PPP 1.1242/1.0937，主胜59.4%，未拟合误差尺度。 V1.9.2.4未见本场符合条件的独立研究输出及计算回执。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/margin_accounting/final_margin",
+          "source_ids": [
+            "QUANT",
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "both",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_receipts/0022600310/d1aae2418536ed2d63eff0f463e3105e1a37e025368ab75767132c1f2e60c735.json",
+          "checked_at_utc": "2026-11-30T00:46:51.000Z",
+          "outcome": "found",
+          "detail": "实际读回同包1.8.0；V1.9.2.4无可核当场输出。"
+        }
+      ]
+    },
+    "08_blowout_analysis": {
+      "status": "completed",
+      "finding": "无Curry时勇士低点可能重现，领先要由次发起支撑。快船在Lopez下场后若篮板与外线都丢，勇士转换可扩大。分别比较两侧中锋离场和后场启动，不用全场正负分替代。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/blowout_analysis/scenarios/expanded/conditions",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "09_adversarial_review": {
+      "status": "completed",
+      "finding": "11月25日勇士缺外线的历史赛例三分45.45%，11月27日首节11分、全场94，两者并存。不可把主队的高主场进攻效率直接解释为缺阵后真实水准；Garland/Ingram在场的快船具备改变方向的中路路径。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/counterargument",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "10_final_synthesis": {
+      "status": "completed",
+      "finding": "明确胜负概率和可复验比分；正式对账后待远端入库。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/projected_total",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "knowledge_reuse": {
+      "status": "completed",
+      "finding": "正式条目 gsw-20261126-depleted-perimeter-bench-observation 及复盘0022600062-initial记录对SAC三分45.45%与17分主队得分低估，单场只作为替代投射、非Curry发起路径的对照。LAC未有匹配正式条目。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/items/12/finding",
+          "source_ids": [
+            "CTX"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "GSW",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json",
+          "checked_at_utc": "2026-11-30T00:46:51.000Z",
+          "outcome": "found",
+          "detail": "正式条目 gsw-20261126-depleted-perimeter-bench-observation 及复盘0022600062-initial记录对SAC三分45.45%与17分主队得分低估，单场只作为替代投射、非Curry发起路径的对照。LAC未有匹配正式条目。"
+        },
+        {
+          "team": "LAC",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json",
+          "checked_at_utc": "2026-11-30T00:46:51.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "正式条目 gsw-20261126-depleted-perimeter-bench-observation 及复盘0022600062-initial记录对SAC三分45.45%与17分主队得分低估，单场只作为替代投射、非Curry发起路径的对照。LAC未有匹配正式条目。"
+        }
+      ]
+    }
+  }
+}
