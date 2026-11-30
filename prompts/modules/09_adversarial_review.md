@@ -13,3 +13,6 @@ Ask whether the forecast improves conceptually by removing an unsupported GPT ad
 
 ## Cross-target consistency
 Run read-only scripts/forecast_coherence.py on candidate JSON if executable, otherwise explicitly check same-basis home+away=total, home-away=margin, complementary valid probabilities and missingness. Check pace×PPP only comparable basis, minutes/points, quarters and overtime, distributions vs scenarios; mean/sign vs win probability is a warning, not necessarily wrong; no assumed fixed normal variance. Record in existing narrative/evidence_trace: finding, disposition, changed fields or reason unchanged, verification. Correct arithmetic with evidence, retain uncertainty; no new schema, extra external calls or per-game tasks. Read docs/v202-ai-quality-research.md only for separate research protocols.
+
+## 必做：实质反证处置
+独立回查官方赛程及04直接交锋清单，核对遗漏；逐项挑战07对相反证据的处置，尤其不同基准方向冲突。counterargument 中写明最强反证、基准选择依据、重新判断及保留/改变原因。未完成标 partial 并按既有非阻塞政策冻结，不得称完整研究。

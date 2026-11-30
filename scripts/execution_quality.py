@@ -342,6 +342,24 @@ def build(root,ledger,books,observations,at):
             repairs.append({"game_id":gid,"phase":"pregame","status":"missed_or_unverified_freeze","action":"diagnose omission; no retrospective freeze"})
         for pid,p,when in versions:
             q=audit_record(root,"pregame",gid,pid,{"prediction":p},teams,at,min(actual,ts(when)),cache)
+            # Known archived direct meetings before the original freeze; not proof of full schedule coverage.
+            refs={x.get("source_id"):x for x in p.get("source_references",[])}
+            missing=[]
+            for prior_id,(prior,known) in ledger.rows["result"].items():
+                if prior_id==gid or prior_id[:5]!=gid[:5] or prior.get("synthetic"):continue
+                if {prior.get("home_team"),prior.get("away_team")}!=set(teams):continue
+                if ts(known)>ts(when) or ts(prior["final_at_utc"])>ts(when):continue
+                linked=any(prior_id in str(refs.get(sid,{}).get("url","")) and prior_id in str(item.get("finding",""))
+                    for item in p.get("evidence_trace",{}).get("items",[]) for sid in item.get("source_ids",[]))
+                if not linked:missing.append(prior_id)
+            if missing:
+                q["known_direct_meetings_missing"]=sorted(missing)
+                q["issues"]=q.get("issues",[])+["04_tactical_matchup: known direct meeting lacks linked evidence"]
+                q["stages"]["04_tactical_matchup"]="partial"
+                q["repair_stages"]=sorted(set(q.get("repair_stages",[]))|{"04_tactical_matchup"})
+                q["status"]="needs_correction"
+                q["evidence_complete"]=False
+                q["attempt_coverage"]=sum(v in ("completed","evidence_insufficient") for v in q["stages"].values())/len(q["stages"])
             row["pregame"].append({"prediction_id":pid,**q});add_quality("pregame",pid,q)
         # Only actual live AI receipts count; deterministic observations are not AI reviews.
         live=[]

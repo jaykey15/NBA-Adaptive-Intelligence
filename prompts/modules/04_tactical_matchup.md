@@ -12,3 +12,6 @@
 
 ## Event-level evidence boundary
 Only if access and use scope independently confirmed, link actual observed possessions to official game/event ID, period/clock, actors, source, observation time, and visible action. Page reachable, video playable, PBP matched, tactical observation distinct; no downloading, automatic collection, off-screen inference or claiming review from a link. Unknown if unavailable; existing research continues. See docs/v202-film-access-audit.md.
+
+## 必做：同赛季直接交锋优先
+先查官方双方赛程及已完赛档案，列出截止时点前全部同赛季直接交锋 game_id；逐场在 tactics/evidence_trace 记录 ID、实际来源、关键出缺阵与本场差异、战术证据及可迁移性、支持方向。无交锋须记录官方赛程查询来源与时点；档案缺失不等于无交锋。先做直接交锋，再选相似对手。来源 URL 和证据项均保留 game_id；不得只列比分。
