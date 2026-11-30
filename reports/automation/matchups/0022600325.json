@@ -1,0 +1,750 @@
+{
+  "as_of_utc": "2026-11-30T17:13:37.263913Z",
+  "game_lock": {
+    "away_team": "MIN",
+    "game_id": "0022600325",
+    "home_team": "POR",
+    "scheduled_tipoff_utc": "2026-12-02T04:00:00Z"
+  },
+  "match_packet": {
+    "generated_at_utc": "2026-11-30T17:13:21.730646Z",
+    "path": "match_packets/0022600325/36c6b116f7eb4fa8f6eb8a518540b6cd4cef0e4bc0123d63170662d5538d0aa4.json",
+    "sha256": "36c6b116f7eb4fa8f6eb8a518540b6cd4cef0e4bc0123d63170662d5538d0aa4",
+    "status": "repacked_existing_snapshot"
+  },
+  "note": "Only these two current teams. Historical opponents are labeled reference evidence, never current roster/strength. Verify official current roster and availability; cross-team research only by explicit question.",
+  "quantitative_shadow_current": [],
+  "research_brief": {
+    "freshness": {
+      "age_hours": 23.248,
+      "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
+      "oldest_input_utc": "2026-11-29T17:58:27.689177Z",
+      "status": "within_age_limit"
+    },
+    "full_packet_status": "within_age_limit",
+    "matchup_quality_issues": {},
+    "module_count": 9,
+    "packet": {
+      "generated_at_utc": "2026-11-30T17:13:21.730646Z",
+      "path": "match_packets/0022600325/36c6b116f7eb4fa8f6eb8a518540b6cd4cef0e4bc0123d63170662d5538d0aa4.json",
+      "sha256": "36c6b116f7eb4fa8f6eb8a518540b6cd4cef0e4bc0123d63170662d5538d0aa4",
+      "status": "repacked_existing_snapshot"
+    },
+    "path": "research_briefs/0022600325/36c6b116f7eb4fa8f6eb8a518540b6cd4cef0e4bc0123d63170662d5538d0aa4.json",
+    "populated_modules": 7,
+    "research_quality": "standard",
+    "sha256": "bb2414c27b1c4049e50986aa614eb681827e59098e111716c1fb3177c8c59ab1"
+  },
+  "team_contexts": {
+    "MIN": {
+      "knowledge": [],
+      "prior_media": [
+        {
+          "game_id": "0022600311",
+          "note": "Historical media only; verify current affiliation and role.",
+          "prediction_id": "0022600311-v202-initial",
+          "recorded_at_utc": "2026-11-30T14:53:51.473488Z",
+          "source_references": [
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:13.000Z",
+              "source_id": "MIN_PRESS",
+              "title": "MIN PRESS比赛报道",
+              "url": "https://www.reuters.com/sports/basketball/ayo-dosunmu-erupts-34-points-timberwolves-roll-over-kings--flm-2026-11-30/"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:13.000Z",
+              "source_id": "MIN_TEAM",
+              "title": "MIN TEAM球队赛后原页面",
+              "url": "https://www.nba.com/timberwolves/game/0022600311-timberwolves-vs-kings-sacramento-ca-11-29-2026/event-details"
+            }
+          ],
+          "subject_team": "MIN",
+          "teams": [
+            {
+              "checks": [
+                {
+                  "channel": "official_team",
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "森林狼原始赛事页及媒体入口。",
+                  "query_or_page": "https://www.nba.com/timberwolves/game/0022600311-timberwolves-vs-kings-sacramento-ca-11-29-2026/event-details",
+                  "status": "found"
+                },
+                {
+                  "channel": "beat_reporting",
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "Reuters确认Ayo 34分与终场比分，用作交叉来源。",
+                  "query_or_page": "https://www.reuters.com/sports/basketball/ayo-dosunmu-erupts-34-points-timberwolves-roll-over-kings--flm-2026-11-30/",
+                  "status": "found"
+                },
+                {
+                  "channel": "player_media",
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "按球队、对手与日期查阅，未取得可以归因并核对时点的本场正文。",
+                  "query_or_page": "MIN vs SAC November 29 2026 postgame player",
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "channel": "league_media",
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "核对官方联盟比赛聚合页，赛后采访讲话正文另行记录。",
+                  "query_or_page": "https://www.nba.com/game/min-vs-sac-0022600311",
+                  "status": "found"
+                }
+              ],
+              "items": [
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "MIN_TEAM",
+                  "interpretation": "以原文确认报道内容，回合判断由正式PBP核查。",
+                  "observed_at_utc": "2026-11-30T14:49:13.000Z",
+                  "role": "team",
+                  "source_ids": [
+                    "MIN_TEAM"
+                  ],
+                  "speaker": "MIN",
+                  "statement_summary": "森林狼原始赛事页及媒体入口。",
+                  "test_indicator": "与终场比分及关键回合对照。",
+                  "topic": "other"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "MIN_PRESS",
+                  "interpretation": "以原文确认报道内容，回合判断由正式PBP核查。",
+                  "observed_at_utc": "2026-11-30T14:49:13.000Z",
+                  "role": "reporter",
+                  "source_ids": [
+                    "MIN_PRESS"
+                  ],
+                  "speaker": "赛后报道者",
+                  "statement_summary": "Reuters确认Ayo 34分与终场比分，用作交叉来源。",
+                  "test_indicator": "与终场比分及关键回合对照。",
+                  "topic": "other"
+                }
+              ],
+              "phase_checks": [
+                {
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "按球队、对手与日期查阅，未取得可以归因并核对时点的本场正文。",
+                  "phase": "postgame_coach",
+                  "query_or_page": "MIN vs SAC November 29 2026 postgame coach",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "按球队、对手与日期查阅，未取得可以归因并核对时点的本场正文。",
+                  "phase": "postgame_player",
+                  "query_or_page": "MIN vs SAC November 29 2026 postgame player",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "森林狼原始赛事页及媒体入口。",
+                  "phase": "postgame_team_news",
+                  "query_or_page": "https://www.nba.com/timberwolves/game/0022600311-timberwolves-vs-kings-sacramento-ca-11-29-2026/event-details",
+                  "source_ids": [
+                    "MIN_TEAM"
+                  ],
+                  "status": "found"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "Reuters确认Ayo 34分与终场比分，用作交叉来源。",
+                  "phase": "independent_reporting",
+                  "query_or_page": "https://www.reuters.com/sports/basketball/ayo-dosunmu-erupts-34-points-timberwolves-roll-over-kings--flm-2026-11-30/",
+                  "source_ids": [
+                    "MIN_PRESS"
+                  ],
+                  "status": "found"
+                }
+              ],
+              "summary": "MIN 逐场核对球队页、联盟、赛后报道、教练及球员页面；明确来源时点与录音文本缺口。",
+              "team": "MIN"
+            }
+          ]
+        }
+      ],
+      "prior_role_index": [
+        {
+          "game_id": "0022600311",
+          "prediction_id": "0022600311-v202-initial",
+          "review_path": "reviews/0022600311-v202-initial/data.json",
+          "reviewed_at_utc": "2026-11-30T14:53:51.473488Z",
+          "role_ids": [
+            "MIN_ROLE_1",
+            "MIN_ROLE_2",
+            "MIN_ROLE_3",
+            "MIN_ROLE_4",
+            "MIN_ROLE_5",
+            "MIN_ROLE_6",
+            "MIN_ROLE_7"
+          ],
+          "subject_team": "MIN"
+        }
+      ],
+      "quantitative_shadow_prior_index": [],
+      "recent_results": [
+        {
+          "final_at_utc": "2026-11-30T04:58:50.490715Z",
+          "game_id": "0022600311",
+          "historical_opponent": "SAC",
+          "historical_side": "away",
+          "result_path": "results/0022600311/data.json",
+          "score_against": 98,
+          "score_for": 116,
+          "subject_team": "MIN",
+          "team_stats": {
+            "def_rating": null,
+            "free_throw_rate": 0.23333333333333334,
+            "net_rating": null,
+            "off_rating": null,
+            "pace": null,
+            "paint_points": null,
+            "rebound_rate": 0.5,
+            "three_pct": 0.3333333333333333,
+            "turnover_rate": null
+          }
+        }
+      ],
+      "recent_review_index": [
+        {
+          "correct": 1,
+          "final_at_utc": "2026-11-30T04:58:50.490715Z",
+          "freeze_utc": "2026-11-30T00:49:43.094923Z",
+          "game_id": "0022600311",
+          "historical_opponents": [
+            "SAC"
+          ],
+          "margin_error": 8,
+          "prediction_id": "0022600311-v202-initial",
+          "prediction_path": "predictions/0022600311-v202-initial/data.json",
+          "review_path": "reviews/0022600311-v202-initial/data.json",
+          "review_receipt_utc": "2026-11-30T14:53:51.473488Z",
+          "subject_team": "MIN",
+          "total_error": 10
+        }
+      ],
+      "side": "away"
+    },
+    "POR": {
+      "knowledge": [
+        {
+          "applicability": [
+            "仅用于POR或其对手下一场外线波动压力测试提示",
+            "必须在新截止时点重新核验人员、角色及三分出手质量",
+            "不直接改变胜率、分差或正式规则"
+          ],
+          "claim": "在0022600063中，POR以116:111击败SAS；正式结果记录POR三分命中率38.00%、SAS为27.78%，与冻结赛前压力测试中“热门方三分低于30%”路径一致。Wembanyama实际44分16板仍未阻止SAS落败，Avdija实际33分12板7助攻。该记录只支持本场压力路径被观察到，不证明三分差是唯一因果，也不构成长期规则。下一场须核验人员、角色与直接战术证据；不得自动调分。",
+          "entry_id": "por-20261126-perimeter-upset-observation",
+          "game_id": "0022600063",
+          "invalidation_triggers": [
+            "核心人员或教练体系变化",
+            "后续同类情景不重复该压力路径",
+            "逐回合或投篮质量证据否定外线差解释"
+          ],
+          "missing_data": {
+            "/source_references/0/published_at_utc": "NBA官方比赛页未提供可核验的精确UTC发布时间；不推定。",
+            "/source_references/1/published_at_utc": "仓库归档未单独声明来源发布时间；使用检索时间且不推定。",
+            "/source_references/2/published_at_utc": "冻结预测是内部时点证据，未单独声明发布时刻；不推定。",
+            "/source_references/3/published_at_utc": "正式复盘归档未单独声明来源发布时间；使用检索时间且不推定。"
+          },
+          "observed_metrics": [
+            "Final SAS 111-POR 116",
+            "POR three_pct=38.00%; SAS three_pct=27.78%",
+            "Wembanyama points=44 rebounds=16",
+            "Avdija points=33 rebounds=12 assists=7"
+          ],
+          "prediction_id": "0022600063-initial",
+          "recorded_at_utc": "2026-11-26T07:38:30Z",
+          "source_references": [
+            {
+              "applies_to": "0022600063",
+              "covers": [
+                "claim",
+                "observed_metrics"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-26T07:38:30Z",
+              "source_id": "BOX",
+              "title": "NBA official Final box score",
+              "url": "https://www.nba.com/game/sas-vs-por-0022600063/box-score"
+            },
+            {
+              "applies_to": "0022600063",
+              "covers": [
+                "claim",
+                "observed_metrics"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-26T07:38:30Z",
+              "source_id": "RESULT",
+              "title": "Admitted official result and actual timing archive",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/769ac794f769e72368e05be4d5d2f796eafd5868/results/0022600063/data.json"
+            },
+            {
+              "applies_to": "0022600063",
+              "covers": [
+                "claim"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-26T07:38:30Z",
+              "source_id": "FROZEN",
+              "title": "Original immutable pregame prediction",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/769ac794f769e72368e05be4d5d2f796eafd5868/predictions/0022600063-initial/data.json"
+            },
+            {
+              "applies_to": "0022600063",
+              "covers": [
+                "claim",
+                "observed_metrics"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-26T07:38:30Z",
+              "source_id": "REVIEW",
+              "title": "Formal postgame review with evidence review",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/769ac794f769e72368e05be4d5d2f796eafd5868/reviews/0022600063-initial/data.json"
+            }
+          ],
+          "status": "observation",
+          "subject": "POR",
+          "subject_type": "teams",
+          "synthetic": false,
+          "team": "POR",
+          "topic": "perimeter_and_secondary_creation_upset_path",
+          "valid_until_utc": "2026-12-10T07:38:30Z"
+        }
+      ],
+      "prior_media": [
+        {
+          "game_id": "0022600309",
+          "note": "Historical media only; verify current affiliation and role.",
+          "prediction_id": "0022600309-v202-initial",
+          "recorded_at_utc": "2026-11-30T14:51:37.188827Z",
+          "source_references": [
+            {
+              "applies_to": "0022600309",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:59.000Z",
+              "source_id": "POR_PRESS",
+              "title": "POR PRESS比赛报道",
+              "url": "https://www.greenwichtime.com/sports/article/avdija-departs-trail-blazers-game-against-the-22555749.php"
+            }
+          ],
+          "subject_team": "POR",
+          "teams": [
+            {
+              "checks": [
+                {
+                  "channel": "official_team",
+                  "checked_at_utc": "2026-11-30T14:49:59.000Z",
+                  "detail": "按球队、对手与日期查阅，未取得可以归因并核对时点的本场正文。",
+                  "query_or_page": "POR vs NOP November 29 2026 postgame team news",
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "channel": "beat_reporting",
+                  "checked_at_utc": "2026-11-30T14:49:59.000Z",
+                  "detail": "AP报道核对Avdija第二节离场和未回场，球队报告右大腿挫伤。结合#372、#374、#378。",
+                  "query_or_page": "https://www.greenwichtime.com/sports/article/avdija-departs-trail-blazers-game-against-the-22555749.php",
+                  "status": "found"
+                },
+                {
+                  "channel": "player_media",
+                  "checked_at_utc": "2026-11-30T14:49:59.000Z",
+                  "detail": "按球队、对手与日期查阅，未取得可以归因并核对时点的本场正文。",
+                  "query_or_page": "POR vs NOP November 29 2026 postgame player",
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "channel": "league_media",
+                  "checked_at_utc": "2026-11-30T14:49:59.000Z",
+                  "detail": "核对官方联盟比赛聚合页，赛后采访讲话正文另行记录。",
+                  "query_or_page": "https://www.nba.com/game/nop-vs-por-0022600309",
+                  "status": "found"
+                }
+              ],
+              "items": [
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "POR_PRESS",
+                  "interpretation": "以原文确认报道内容，回合判断由正式PBP核查。",
+                  "observed_at_utc": "2026-11-30T14:49:59.000Z",
+                  "role": "reporter",
+                  "source_ids": [
+                    "POR_PRESS"
+                  ],
+                  "speaker": "赛后报道者",
+                  "statement_summary": "AP报道核对Avdija第二节离场和未回场，球队报告右大腿挫伤。结合#372、#374、#378。",
+                  "test_indicator": "与终场比分及关键回合对照。",
+                  "topic": "other"
+                }
+              ],
+              "phase_checks": [
+                {
+                  "checked_at_utc": "2026-11-30T14:49:59.000Z",
+                  "detail": "Micha Nori官方赛后视频，未获得可读发言。",
+                  "phase": "postgame_coach",
+                  "query_or_page": "https://www.nba.com/blazers/videos/micha-nori-postgame-interview-portland-trail-blazers-112-new-orleans-pelicans-109-nov-29-2026",
+                  "source_ids": [],
+                  "status": "unavailable"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T14:49:59.000Z",
+                  "detail": "按球队、对手与日期查阅，未取得可以归因并核对时点的本场正文。",
+                  "phase": "postgame_player",
+                  "query_or_page": "POR vs NOP November 29 2026 postgame player",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T14:49:59.000Z",
+                  "detail": "按球队、对手与日期查阅，未取得可以归因并核对时点的本场正文。",
+                  "phase": "postgame_team_news",
+                  "query_or_page": "POR vs NOP November 29 2026 postgame team news",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T14:49:59.000Z",
+                  "detail": "AP报道核对Avdija第二节离场和未回场，球队报告右大腿挫伤。结合#372、#374、#378。",
+                  "phase": "independent_reporting",
+                  "query_or_page": "https://www.greenwichtime.com/sports/article/avdija-departs-trail-blazers-game-against-the-22555749.php",
+                  "source_ids": [
+                    "POR_PRESS"
+                  ],
+                  "status": "found"
+                }
+              ],
+              "summary": "POR 逐场核对球队页、联盟、赛后报道、教练及球员页面；明确来源时点与录音文本缺口。",
+              "team": "POR"
+            }
+          ]
+        },
+        {
+          "game_id": "0022600063",
+          "note": "Historical media only; verify current affiliation and role.",
+          "prediction_id": "0022600063-initial",
+          "recorded_at_utc": "2026-11-26T07:36:12.012451Z",
+          "source_references": [
+            {
+              "applies_to": "0022600063",
+              "covers": [
+                "assessment",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": "2026-11-26T00:00:00Z",
+              "retrieved_at_utc": "2026-11-26T07:29:23.494Z",
+              "source_id": "AP_RECAP",
+              "title": "Associated Press recap via CBS Sports",
+              "url": "https://www.cbssports.com/nba/gametracker/boxscore/NBA_20261125_SA%40POR/"
+            },
+            {
+              "applies_to": "0022600063",
+              "covers": [
+                "assessment",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-26T07:29:23.494Z",
+              "source_id": "NBA_SUMMARY",
+              "title": "NBA official game summary: POR 116, SAS 111",
+              "url": "https://www.nba.com/game/sas-vs-por-0022600063"
+            },
+            {
+              "applies_to": "0022600063",
+              "covers": [
+                "assessment",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-26T07:29:23.494Z",
+              "source_id": "POR_PLAYER",
+              "title": "Official Trail Blazers postgame video: Deni Avdija",
+              "url": "https://www.nba.com/blazers/videos/deni-avdija-postgame-interview-portland-trail-blazers-116-san-antonio-spurs-111-nov-25-2026"
+            }
+          ],
+          "subject_team": "POR",
+          "teams": [
+            {
+              "checks": [
+                {
+                  "channel": "official_team",
+                  "checked_at_utc": "2026-11-26T07:29:23.494Z",
+                  "detail": "Official Deni Avdija postgame video and NBA summary found.",
+                  "query_or_page": "Portland Trail Blazers Spurs 116 111 November 25 2026 postgame Deni Avdija coach",
+                  "status": "found"
+                },
+                {
+                  "channel": "league_media",
+                  "checked_at_utc": "2026-11-26T07:29:23.494Z",
+                  "detail": "NBA official summary found.",
+                  "query_or_page": "Portland Trail Blazers Spurs 116 111 November 25 2026 postgame Deni Avdija coach",
+                  "status": "found"
+                },
+                {
+                  "channel": "beat_reporting",
+                  "checked_at_utc": "2026-11-26T07:29:23.494Z",
+                  "detail": "AP recap found.",
+                  "query_or_page": "Portland Trail Blazers Spurs 116 111 November 25 2026 postgame Deni Avdija coach",
+                  "status": "found"
+                },
+                {
+                  "channel": "player_media",
+                  "checked_at_utc": "2026-11-26T07:29:23.494Z",
+                  "detail": "Official player postgame video found; transcript content was not used.",
+                  "query_or_page": "Portland Trail Blazers Spurs 116 111 November 25 2026 postgame Deni Avdija coach",
+                  "status": "found"
+                }
+              ],
+              "items": [
+                {
+                  "application": "context_only",
+                  "event_time_status": "confirmed",
+                  "evidence_type": "official_action",
+                  "id": "POR_POSTGAME_VIDEO",
+                  "interpretation": "Confirms publication of a player postgame item only; it does not establish a causal game explanation.",
+                  "observed_at_utc": "2026-11-26T07:29:23.494Z",
+                  "role": "player",
+                  "source_ids": [
+                    "POR_PLAYER"
+                  ],
+                  "speaker": "Deni Avdija",
+                  "statement_summary": "The official team published a 13-minute Deni Avdija postgame interview; the retrieved page did not expose a transcript, so no substantive quote is attributed.",
+                  "test_indicator": "A transcript or directly reviewed video content would be required for any attributable statement.",
+                  "topic": "other"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "confirmed",
+                  "evidence_type": "attributed_reporting",
+                  "id": "POR_AP_RECAP",
+                  "interpretation": "Confirms the published factual recap context; it is not treated as proof of a tactical cause.",
+                  "observed_at_utc": "2026-11-26T07:29:23.494Z",
+                  "role": "reporter",
+                  "source_ids": [
+                    "AP_RECAP"
+                  ],
+                  "speaker": "Associated Press",
+                  "statement_summary": "AP recap reports the 116-111 Final and leading player production, cross-checked to the official result.",
+                  "test_indicator": "Use official box/PBP for factual scoring and separate tracking/video for mechanism.",
+                  "topic": "other"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "confirmed",
+                  "evidence_type": "official_action",
+                  "id": "POR_NBA_SUMMARY",
+                  "interpretation": "Confirms the published factual recap context; it is not treated as proof of a tactical cause.",
+                  "observed_at_utc": "2026-11-26T07:29:23.494Z",
+                  "role": "team",
+                  "source_ids": [
+                    "NBA_SUMMARY"
+                  ],
+                  "speaker": "NBA",
+                  "statement_summary": "NBA official summary confirms the 116-111 Final.",
+                  "test_indicator": "Use official box/PBP for factual scoring and separate tracking/video for mechanism.",
+                  "topic": "other"
+                }
+              ],
+              "phase_checks": [
+                {
+                  "checked_at_utc": "2026-11-26T07:29:23.494Z",
+                  "detail": "No accessible direct postgame coach item located.",
+                  "phase": "postgame_coach",
+                  "query_or_page": "Trail Blazers Spurs postgame coach November 25 2026",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-26T07:29:23.494Z",
+                  "detail": "Official team published a player postgame video; page provided no transcript used here.",
+                  "phase": "postgame_player",
+                  "query_or_page": "https://www.nba.com/blazers/videos/deni-avdija-postgame-interview-portland-trail-blazers-116-san-antonio-spurs-111-nov-25-2026",
+                  "source_ids": [
+                    "POR_PLAYER"
+                  ],
+                  "status": "found"
+                },
+                {
+                  "checked_at_utc": "2026-11-26T07:29:23.494Z",
+                  "detail": "NBA official game summary found.",
+                  "phase": "postgame_team_news",
+                  "query_or_page": "https://www.nba.com/game/sas-vs-por-0022600063",
+                  "source_ids": [
+                    "NBA_SUMMARY"
+                  ],
+                  "status": "found"
+                },
+                {
+                  "checked_at_utc": "2026-11-26T07:29:23.494Z",
+                  "detail": "Postgame recap found; factual claims were cross-checked against the official result and not treated as causal proof.",
+                  "phase": "independent_reporting",
+                  "query_or_page": "https://www.cbssports.com/nba/gametracker/boxscore/NBA_20261125_SA%40POR/",
+                  "source_ids": [
+                    "AP_RECAP"
+                  ],
+                  "status": "found"
+                }
+              ],
+              "summary": "Official player interview exists, but no inaccessible content was invented; factual evaluation relies on the official result.",
+              "team": "POR"
+            }
+          ]
+        }
+      ],
+      "prior_role_index": [
+        {
+          "game_id": "0022600309",
+          "prediction_id": "0022600309-v202-initial",
+          "review_path": "reviews/0022600309-v202-initial/data.json",
+          "reviewed_at_utc": "2026-11-30T14:51:37.188827Z",
+          "role_ids": [
+            "POR_ROLE_1",
+            "POR_ROLE_2",
+            "POR_ROLE_3",
+            "POR_ROLE_4",
+            "POR_ROLE_5",
+            "POR_ROLE_6",
+            "POR_ROLE_7"
+          ],
+          "subject_team": "POR"
+        },
+        {
+          "game_id": "0022600063",
+          "prediction_id": "0022600063-initial",
+          "review_path": "reviews/0022600063-initial/data.json",
+          "reviewed_at_utc": "2026-11-26T07:36:12.012451Z",
+          "role_ids": [
+            "POR_ROLE_1",
+            "POR_ROLE_2",
+            "POR_ROLE_3",
+            "POR_ROLE_4",
+            "POR_ROLE_5",
+            "POR_ROLE_6",
+            "POR_ROLE_7"
+          ],
+          "subject_team": "POR"
+        }
+      ],
+      "quantitative_shadow_prior_index": [],
+      "recent_results": [
+        {
+          "final_at_utc": "2026-11-30T03:48:19.453227Z",
+          "game_id": "0022600309",
+          "historical_opponent": "NOP",
+          "historical_side": "home",
+          "result_path": "results/0022600309/data.json",
+          "score_against": 109,
+          "score_for": 112,
+          "subject_team": "POR",
+          "team_stats": {
+            "def_rating": null,
+            "free_throw_rate": 0.3953488372093023,
+            "net_rating": null,
+            "off_rating": null,
+            "pace": null,
+            "paint_points": null,
+            "rebound_rate": 0.532608695652174,
+            "three_pct": 0.26666666666666666,
+            "turnover_rate": null
+          }
+        },
+        {
+          "final_at_utc": "2026-11-26T07:24:14.838363Z",
+          "game_id": "0022600063",
+          "historical_opponent": "SAS",
+          "historical_side": "home",
+          "result_path": "results/0022600063/data.json",
+          "score_against": 111,
+          "score_for": 116,
+          "subject_team": "POR",
+          "team_stats": {
+            "def_rating": null,
+            "free_throw_rate": 0.32978723404255317,
+            "net_rating": null,
+            "off_rating": null,
+            "pace": null,
+            "paint_points": null,
+            "rebound_rate": 0.47619047619047616,
+            "three_pct": 0.38,
+            "turnover_rate": null
+          }
+        }
+      ],
+      "recent_review_index": [
+        {
+          "correct": 1,
+          "final_at_utc": "2026-11-30T03:48:19.453227Z",
+          "freeze_utc": "2026-11-29T22:49:56.637291Z",
+          "game_id": "0022600309",
+          "historical_opponents": [
+            "NOP"
+          ],
+          "margin_error": 7,
+          "prediction_id": "0022600309-v202-initial",
+          "prediction_path": "predictions/0022600309-v202-initial/data.json",
+          "review_path": "reviews/0022600309-v202-initial/data.json",
+          "review_receipt_utc": "2026-11-30T14:51:37.188827Z",
+          "subject_team": "POR",
+          "total_error": 7
+        },
+        {
+          "correct": 0,
+          "final_at_utc": "2026-11-26T07:24:14.838363Z",
+          "freeze_utc": "2026-11-26T02:29:26.784970Z",
+          "game_id": "0022600063",
+          "historical_opponents": [
+            "SAS"
+          ],
+          "margin_error": -11,
+          "prediction_id": "0022600063-initial",
+          "prediction_path": "predictions/0022600063-initial/data.json",
+          "review_path": "reviews/0022600063-initial/data.json",
+          "review_receipt_utc": "2026-11-26T07:36:12.012451Z",
+          "subject_team": "POR",
+          "total_error": 3
+        }
+      ],
+      "side": "home"
+    }
+  }
+}
