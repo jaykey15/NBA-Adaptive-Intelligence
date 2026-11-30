@@ -2,7 +2,7 @@
 
 比分均按主队在前。静态快照并非实时比分；读取时必须另行核验当前比赛钟与源端时间。
 
-正式完赛样本 14 场 · 胜负准确率 0.35714285714285715 · Brier 0.2948487857142857。
+正式完赛样本 19 场 · 胜负准确率 0.42105263157894735 · Brier 0.274157。
 
 [累计成绩](../reports/latest.md) · [赛中独立评价](../live/evaluation/latest.json) · [最新采集时间与异常](../reports/automation/latest.json)
 
@@ -24,16 +24,16 @@
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
-| [MIA @ CLE](../predictions/0022600305-v202-initial/report.md) | 04:30 | 59% | 117–113 | 119–124 | Final | — | waiting_media |
-| [LAL @ MEM](../predictions/0022600302-v202-initial/report.md) | 05:00 | 52% | 114–113 | 95–103 | Final | — | waiting_media |
-| [BOS @ SAS](../predictions/0022600303-v202-initial/report.md) | 05:00 | 53% | 107–106 | 126–105 | Final | — | waiting_media |
-| [PHX @ UTA](../predictions/0022600304-v202-initial/report.md) | 06:00 | 42% | 110–113 | 112–105 | Final | — | waiting_media |
-| [ORL @ DET](../predictions/0022600306-v202-initial/report.md) | 07:00 | 54% | 110–109 | 67–63 | Q3 4:20 | — | awaiting_final |
-| [ATL @ NYK](../predictions/0022600307-v202-initial/report.md) | 07:00 | 57% | 109–107 | 74–91 | Q3 4:04 | — | awaiting_final |
-| [DEN @ TOR](../predictions/0022600308-v202-initial/report.md) | 07:00 | 51% | 111–110 | 75–85 | Q3 4:24 | — | awaiting_final |
-| [NOP @ POR](../predictions/0022600309-v202-initial/report.md) | 07:00 | 67% | 119–109 | 54–56 | Q3 9:54 | — | awaiting_final |
-| [LAC @ GSW](../predictions/0022600310-v202-initial/report.md) | 09:30 | 66% | 118–104 | — | Scheduled | — | awaiting_final |
-| [MIN @ SAC](../predictions/0022600311-v202-initial/report.md) | 10:00 | 34% | 107–117 | — | Scheduled | — | awaiting_final |
+| [MIA @ CLE](../predictions/0022600305-v202-initial/report.md) | 04:30 | 59% | 117–113 | 119–124 | Final | — | due |
+| [LAL @ MEM](../predictions/0022600302-v202-initial/report.md) | 05:00 | 52% | 114–113 | 95–103 | Final | — | due |
+| [BOS @ SAS](../predictions/0022600303-v202-initial/report.md) | 05:00 | 53% | 107–106 | 126–105 | Final | — | due |
+| [PHX @ UTA](../predictions/0022600304-v202-initial/report.md) | 06:00 | 42% | 110–113 | 112–105 | Final | — | due |
+| [ORL @ DET](../predictions/0022600306-v202-initial/report.md) | 07:00 | 54% | 110–109 | 101–108 | Final | — | waiting_media |
+| [ATL @ NYK](../predictions/0022600307-v202-initial/report.md) | 07:00 | 57% | 109–107 | 108–132 | Final | — | waiting_media |
+| [DEN @ TOR](../predictions/0022600308-v202-initial/report.md) | 07:00 | 51% | 111–110 | 118–105 | Final | — | waiting_media |
+| [NOP @ POR](../predictions/0022600309-v202-initial/report.md) | 07:00 | 67% | 119–109 | 112–109 | Final | — | waiting_media |
+| [LAC @ GSW](../predictions/0022600310-v202-initial/report.md) | 09:30 | 66% | 118–104 | 105–103 | Final | — | waiting_media |
+| [MIN @ SAC](../predictions/0022600311-v202-initial/report.md) | 10:00 | 34% | 107–117 | 62–79 | Q3 2:55 | 3% | awaiting_final |
 
 ## 2026-12-01 · 北京时间
 
