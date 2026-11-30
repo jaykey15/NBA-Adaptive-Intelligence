@@ -2,7 +2,7 @@
 
 比分均按主队在前。静态快照并非实时比分；读取时必须另行核验当前比赛钟与源端时间。
 
-正式完赛样本 19 场 · 胜负准确率 0.42105263157894735 · Brier 0.274157。
+正式完赛样本 20 场 · 胜负准确率 0.45 · Brier 0.26622915。
 
 [累计成绩](../reports/latest.md) · [赛中独立评价](../live/evaluation/latest.json) · [最新采集时间与异常](../reports/automation/latest.json)
 
@@ -33,7 +33,7 @@
 | [DEN @ TOR](../predictions/0022600308-v202-initial/report.md) | 07:00 | 51% | 111–110 | 118–105 | Final | — | waiting_media |
 | [NOP @ POR](../predictions/0022600309-v202-initial/report.md) | 07:00 | 67% | 119–109 | 112–109 | Final | — | waiting_media |
 | [LAC @ GSW](../predictions/0022600310-v202-initial/report.md) | 09:30 | 66% | 118–104 | 105–103 | Final | — | waiting_media |
-| [MIN @ SAC](../predictions/0022600311-v202-initial/report.md) | 10:00 | 34% | 107–117 | 62–79 | Q3 2:55 | — | awaiting_final |
+| [MIN @ SAC](../predictions/0022600311-v202-initial/report.md) | 10:00 | 34% | 107–117 | 98–116 | Final | — | waiting_media |
 
 ## 2026-12-01 · 北京时间
 
