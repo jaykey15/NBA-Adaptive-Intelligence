@@ -33,7 +33,7 @@
 | [DEN @ TOR](../predictions/0022600308-v202-initial/report.md) | 07:00 | 51% | 111–110 | 118–105 | Final | — | waiting_media |
 | [NOP @ POR](../predictions/0022600309-v202-initial/report.md) | 07:00 | 67% | 119–109 | 112–109 | Final | — | waiting_media |
 | [LAC @ GSW](../predictions/0022600310-v202-initial/report.md) | 09:30 | 66% | 118–104 | 105–103 | Final | — | waiting_media |
-| [MIN @ SAC](../predictions/0022600311-v202-initial/report.md) | 10:00 | 34% | 107–117 | 62–79 | Q3 2:55 | 3% | awaiting_final |
+| [MIN @ SAC](../predictions/0022600311-v202-initial/report.md) | 10:00 | 34% | 107–117 | 62–79 | Q3 2:55 | — | awaiting_final |
 
 ## 2026-12-01 · 北京时间
 
