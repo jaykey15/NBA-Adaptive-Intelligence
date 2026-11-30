@@ -18,3 +18,6 @@ A frozen official prediction, same-cutoff eligible quantitative reference and an
 
 ### V1.4.1 证据—判断追踪（每场必填）
 在 data_utilization 与 media_intelligence 后填 evidence_trace。逐条稳定 id，modules、anchor_paths 指向实际审计字段；source_ids 覆盖全部来源（包括只作背景而未改变判断的来源），media_item_ids 覆盖每条采访，说明 finding、interpretation、target、impact、limitation、verification。每个九类模块至少一条（缺失如实说明）；有数据的模块必须引用实际 anchor。把未经证实/上下文采访只作假设或不调整。区分定量调整与定性影响，不强迫给每条证据分配分值。若预计分差已知，margin_accounting 给基础分差、计算方法及来源、最终分差；有独立依据的调整写 signed margin_delta（主队减客队），之和严格对账，避免重复计入；无法量化时不虚构分差调整。对可直接由 result schema 检验的假说，赛前冻结 numeric_test（result_path、ge/le、threshold），其他说明可检验指标。每条说明如何证伪；不把单场赛果等同机制证明。保持原规则、时点、所有冻结记录。
+
+## 必做：冲突决策
+在 prediction 段明确列出每个可用基准的方向、分差、口径及选择理由；对相反方向的近期状态、人员、直接交锋、战术证据逐项写明采纳、已计入、拒绝或仅影响不确定性的具体理由。若基准方向冲突，必须重新比较双方胜负路径并说明为何最终方向更可信；不强迫数值调整，不虚构校准。保留原始基准和最终结果，不能以零修正代替冲突审查。
