@@ -5,7 +5,7 @@ import hashlib
 from collections import Counter
 from datetime import timedelta
 from pathlib import Path
-from records import read,encode,utc,now
+from records import read,encode,utc,now,KEYS,path_for
 from providers import instant
 
 # Delay only deep AI review, never verified result admission or arithmetic.
@@ -32,7 +32,16 @@ def receipt_state(root):
             rp=root/"reports/imports"/p.name;r=read(rp) if rp.exists() else {}
             digest=hashlib.sha256(p.read_bytes()).hexdigest()
             state=r.get("status") if r.get("digest")==digest else "pending"
-            out[p.name]={"kind":kind,"id":id,"game_id":q.get("game_id"),"state":state,"attempt_count":r.get("attempt_count",1) if r.get("digest")==digest else 0,"classification":classify(r.get("error")) if state=="failed" else None,"error":r.get("error") if state=="failed" else None}
+            resolution=None
+            if state=="failed":
+                bundle=root/path_for(kind,q)
+                if (bundle/"data.json").is_file() and (bundle/"receipt.json").is_file():
+                    formal=read(bundle/"data.json"); receipt=read(bundle/"receipt.json")
+                    if receipt.get("kind")==kind and receipt.get("data_sha256")==hashlib.sha256(encode(formal)).hexdigest():
+                        exact=encode(formal)==encode(q)
+                        mapping_fixed=(kind=="review" and r.get("error")=="Missing source mapping for assessment" and any("assessment" in s.get("covers",[]) for s in formal.get("source_references",[])))
+                        resolution={"status":"resolved_exact" if exact else "mapping_defect_resolved" if mapping_fixed else "formal_exists_needs_reconciliation","bundle":bundle.relative_to(root).as_posix(),"receipt":receipt}
+            out[p.name]={"kind":kind,"id":id,"game_id":q.get("game_id"),"state":state,"attempt_count":r.get("attempt_count",1) if r.get("digest")==digest else 0,"resolution":resolution,"classification":classify(r.get("error")) if state=="failed" else None,"error":r.get("error") if state=="failed" else None}
         except (ValueError,KeyError,TypeError,OSError):continue
     return out
 

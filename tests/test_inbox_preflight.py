@@ -4,7 +4,8 @@ import unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
-from preflight_inbox import check
+from preflight_inbox import check, existing_record
+from types import SimpleNamespace
 
 class InboxPreflightTests(unittest.TestCase):
     def test_actual_review_mapping_regression(self):
@@ -19,3 +20,12 @@ class InboxPreflightTests(unittest.TestCase):
             if source["source_id"] in ("FROZEN","RESULT"):
                 source["covers"].remove("assessment")
         self.assertEqual(original,repaired)
+
+    def test_duplicate_and_conflict(self):
+        request={"kind":"review","data":{"prediction_id":"p","assessment":"a"}}
+        ledger=SimpleNamespace(rows={"review":{}})
+        self.assertEqual(existing_record(request,ledger),"new")
+        ledger.rows["review"]["p"]=(dict(request["data"]),"stamp")
+        self.assertEqual(existing_record(request,ledger),"already_archived")
+        request["data"]["assessment"]="b"
+        self.assertEqual(existing_record(request,ledger),"conflict")
