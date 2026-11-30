@@ -1,0 +1,262 @@
+{
+  "version": "1.0",
+  "phase": "pregame",
+  "game_id": "0022600311",
+  "record_id": "0022600311-v202-initial",
+  "teams": [
+    "SAC",
+    "MIN"
+  ],
+  "checked_at_utc": "2026-11-30T00:49:07.000Z",
+  "stages": {
+    "01_data_audit": {
+      "status": "completed",
+      "finding": "两队最近比赛的原始日期已核对。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/data_utilization/source_freshness",
+          "source_ids": [
+            "PACKET",
+            "BRIEF",
+            "NBA"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "02_team_strength": {
+      "status": "completed",
+      "finding": "PACKET SHA-256 adfc9c3f47d469f2d7622d12ffdf3dba0bdabfc7fbd04d95b60123be94140b60，coverage_status partial。数据内容最近日期主队2026-11-25、客队2026-11-27，实际球队赛程交叉核对。SAC 派生赛季18场进攻107.12 / 防守119.56 / 节奏100.08；last15 15场净效率-12.36, last10 10场净效率-12.03, last5 5场净效率-11.54, home 11场净效率-11.80. MIN 派生赛季20场进攻114.70 / 防守105.25 / 节奏100.43；last15 15场净效率+8.52, last10 10场净效率+8.42, last5 5场净效率+6.82, away 7场净效率+8.00。赛季派生与估算窗口回合口径区分。SAC相应场地11场进/防 105.68/117.48，近十场净效 -12.03；MIN相应场地7场进/防 114.00/106.01，近十场净效 8.42。MIN客场防守和SAC主场防守口径方向一致，但MIN聚合含缺席Ball和Edwards的强阵，Gobert状态使结构尾部变宽。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/team_strength",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "03_player_lineup": {
+      "status": "partial",
+      "finding": "上场SAC Sabonis 27分10板6助，Acuff 22分9助5失误；LaVine缺阵后仍可用Sharp定点与Monk主攻。MIN Dosunmu 27分8助、Kuminga19分，Gobert上场13分6助；若Gobert缺阵，Beringer顶第一轮、Lyles或小体型群组顶第二轮，Sabonis将有对抗优势。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/personnel",
+          "source_ids": [
+            "INJ",
+            "SACR",
+            "MINR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "04_tactical_matchup": {
+      "status": "partial",
+      "finding": "SAC 0022600062官方比赛册首节4:10 Acuff助Sabonis勾手，2:56和2:39 Acuff不同活球/传球被偷；第三节11:45 Sabonis助Hunter上篮、10:30 Acuff助Sabonis三分、6:57 Sabonis补篮。首攻Acuff–Sabonis互换角色，备用Monk突破或Murray弱侧，防开局崩盘。MIN可让McDaniels提前接Acuff，若Gobert缺阵减少过度夹击以保护禁区。MIN 0022600069第三节11:32 Dosunmu给Shannon、9:35 Gobert抢断及9:32回合助攻Dosunmu、9:06 Gobert补扣、8:41 Dosunmu给McDaniels外线，是不同机制。SAC可用Sabonis守中路并让Hunter拆Kuminga切入；MIN若替补缺空间依赖Hyland远投和Kuminga罚球。防守覆盖的记述为待验，三分和裁判奖励是其他竞争解释，缺同口径战术PPP。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/tactics",
+          "source_ids": [
+            "PACKET",
+            "INJ",
+            "SACBOOK",
+            "MINBOOK"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "05_schedule_context": {
+      "status": "completed",
+      "finding": "快照SAC内容截止11月25日、MIN截止11月27日，独立近期赛程和具体比赛核对相符。SAC三天间隔、MIN一天，都非背靠背，未给休息差固定加分。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/schedule",
+          "source_ids": [
+            "NBA",
+            "SACR",
+            "MINR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "06_media_intelligence": {
+      "status": "evidence_insufficient",
+      "finding": "两队各四时段实际核对，存在未取得的公开访谈。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/media_intelligence/teams/0/phase_checks/0/detail",
+          "source_ids": [
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "SAC",
+          "query_or_page": "Nov 25 Kings Doug Christie official postgame 129 110 Sabonis Acuff",
+          "checked_at_utc": "2026-11-30T00:49:07.000Z",
+          "outcome": "unavailable",
+          "detail": "已读正式比分、事件和Doug Christie原始赛后视频页，未取得可核逐字发言。"
+        },
+        {
+          "team": "SAC",
+          "query_or_page": "Nov 29 Kings Timberwolves Jason Anderson Doug Christie practice shootaround",
+          "checked_at_utc": "2026-11-30T00:49:07.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "未核实到日期与本场匹配的可读原话。"
+        },
+        {
+          "team": "SAC",
+          "query_or_page": "https://www.nba.com/game/min-vs-sac-0022600311",
+          "checked_at_utc": "2026-11-30T00:49:07.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "读取日期对应原始赛程页面；未确认当场专访。"
+        },
+        {
+          "team": "SAC",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_07_00PM.pdf",
+          "checked_at_utc": "2026-11-30T00:49:07.000Z",
+          "outcome": "found",
+          "detail": "依照本次可核验的联盟伤病版本。"
+        },
+        {
+          "team": "MIN",
+          "query_or_page": "Nov 27 Ayo Dosunmu Jonathan Kuminga Minnesota Memphis player interview",
+          "checked_at_utc": "2026-11-30T00:49:07.000Z",
+          "outcome": "unavailable",
+          "detail": "打开日期对应聚合页、比赛册与联盟战报，未取得可读原话支持赛前战术修正。"
+        },
+        {
+          "team": "MIN",
+          "query_or_page": "Nov 29 Minnesota Sacramento Jon Krawczynski Chris Finch Rudy Gobert shootaround",
+          "checked_at_utc": "2026-11-30T00:49:07.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "未核实到日期与本场匹配的可读原话。"
+        },
+        {
+          "team": "MIN",
+          "query_or_page": "https://www.nba.com/game/min-vs-sac-0022600311",
+          "checked_at_utc": "2026-11-30T00:49:07.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "读取日期对应原始赛程页面；未确认当场专访。"
+        },
+        {
+          "team": "MIN",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_07_00PM.pdf",
+          "checked_at_utc": "2026-11-30T00:49:07.000Z",
+          "outcome": "found",
+          "detail": "依照本次可核验的联盟伤病版本。"
+        }
+      ]
+    },
+    "07_probability_model": {
+      "status": "partial",
+      "finding": "中值SAC 107–117 MIN，总分224，主队差-10，主胜34.0%，研究主观胜率未经校准。原中心107–117，主队分差由-10到-10。主客交叉估算101.51回合、主/客PPP 1.0584/1.1574。人工修正0分，缺阵已部分进入窗口，不重复计入。若Gobert不打，则MIN保护禁区与前板可能降低；若国王不再出现连续活球失误，则可缩小客场预测优势。证据无法赋予独立分值，保留交叉中心。 1.8.0独立同包效率快照（输入截止2026-11-30T00:41:38.894916Z，远端核验2026-11-30T00:42:31.279508Z）主106.33客117.58，回合102.17，主客PPP 1.0407/1.1508，主胜19.3%，未拟合误差尺度。 V1.9.2.4未见本场符合条件的独立研究输出及计算回执。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/margin_accounting/final_margin",
+          "source_ids": [
+            "QUANT",
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "both",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_receipts/0022600311/9d59e3dfbeba6902a3c5f6ebe3b69b19abdc049080bd9cc4fc8140b39eb141c2.json",
+          "checked_at_utc": "2026-11-30T00:49:07.000Z",
+          "outcome": "found",
+          "detail": "实际读回同包1.8.0；V1.9.2.4无可核当场输出。"
+        }
+      ]
+    },
+    "08_blowout_analysis": {
+      "status": "completed",
+      "finding": "SAC若Acuff在高压下再次给对手多次活球反击会扩大差距；MIN若Gobert缺且Beringer很快犯规，Sabonis前板、罚球和第二传可形成反向压力。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/blowout_analysis/scenarios/expanded/conditions",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "09_adversarial_review": {
+      "status": "completed",
+      "finding": "国王的主场及休整有潜在优势，森林狼两名核心后卫确定缺阵且戈贝尔仍存疑。MIN的稳定胜势需要Dosunmu与次阵容不掉线，近十场净效不保证这点。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/counterargument",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "10_final_synthesis": {
+      "status": "completed",
+      "finding": "明确胜负概率和可复验比分；正式对账后待远端入库。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/projected_total",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "knowledge_reuse": {
+      "status": "completed",
+      "finding": "查正式复盘0022600062-initial与GSW短缺用人观察，记录SAC三分35%对GSW 45.45%及失分，目的是检验证据链中的外线防守，不将投射方差当根因。MIN索引无匹配已审案例。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/items/12/finding",
+          "source_ids": [
+            "CTX"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "SAC",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json",
+          "checked_at_utc": "2026-11-30T00:49:07.000Z",
+          "outcome": "found",
+          "detail": "查正式复盘0022600062-initial与GSW短缺用人观察，记录SAC三分35%对GSW 45.45%及失分，目的是检验证据链中的外线防守，不将投射方差当根因。MIN索引无匹配已审案例。"
+        },
+        {
+          "team": "MIN",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json",
+          "checked_at_utc": "2026-11-30T00:49:07.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "查正式复盘0022600062-initial与GSW短缺用人观察，记录SAC三分35%对GSW 45.45%及失分，目的是检验证据链中的外线防守，不将投射方差当根因。MIN索引无匹配已审案例。"
+        }
+      ]
+    }
+  }
+}
