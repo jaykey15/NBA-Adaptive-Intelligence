@@ -1,0 +1,636 @@
+{
+  "record_id": "0022600300-v202-initial",
+  "game_id": "0022600300",
+  "submitted_at_utc": "2026-11-30T05:05:47.000Z",
+  "main_sha": "56644891e845490b8d4763f7265cd6c001da3bf8",
+  "source_snapshot_sha": "c1ca5e930c26e5fafc36cd5b51fce64cde45681f",
+  "dispatch_key": "0022600300-v202-initial:repair",
+  "attempt": 2,
+  "original_receipt_path": "reports/automation/execution/0022600300/postgame/0022600300-v202-initial/2026-11-29T09-03-10.896Z.json",
+  "unresolved_reason": "五项已追加实质证据。暂无独立首审，保留OPEN。原复盘压力阶段用 /assessment/pressure/finding 作执行锚点，现行 scripts/execution_quality.py 不接受该字段用于该阶段；本文件已提供逐项有效证据定位。哈滕施泰因文字归属仍差一分，采用NBA官方全场值。",
+  "sources": {
+    "BOX": "https://statsdmz.nba.com/pdfs/20261128/20261128_OKCMIL.pdf",
+    "NBA_SUMMARY": "https://www.nba.com/game/okc-vs-mil-0022600300",
+    "MIL_HUB": "https://www.nba.com/bucks/game/0022600300-thunder-vs-bucks-milwaukee-wi-11-28-2026/box-score",
+    "JENKINS": "https://www.nba.com/bucks/videos/taylor-jenkins-postgame-presser-11-28-26",
+    "OKC_HUB": "https://www.nba.com/thunder/game/0022600300-thunder-vs-bucks-milwaukee-wi-11-28-2026/event-details",
+    "INJURY": "https://www.reuters.com/sports/basketball/kelel-ware-bucks-add-thunders-losing-streak--flm-2026-11-29/",
+    "OFFICIAL_SCHEDULE": "https://www.nba.com/bucks/schedule",
+    "PRESEASON": "https://statsdmz.nba.com/pdfs/20261007/20261007_MILOKC.pdf",
+    "FROZEN": "predictions/0022600300-v202-initial/data.json",
+    "FORMAL_REVIEW": "reviews/0022600300-v202-initial/data.json",
+    "ORIGINAL_RECEIPT": "reports/automation/execution/0022600300/postgame/0022600300-v202-initial/2026-11-29T09-03-10.896Z.json",
+    "KNOWLEDGE": "knowledge/tactics/MIL-multiple-creators-without-herro/K-0022600300-multiple-creators-without-herro/data.json"
+  },
+  "stages": {
+    "home_tactics_coach_lineup": {
+      "finding": "第三节开局特纳仍在，雄鹿从58–64到66–69，该段8–5且罗林斯在8:57助攻特纳三分。8:32暂停后韦尔替特纳、迪昂替阿门特，雷霆也换下哈滕施泰因和斯特茨。至6:32韦尔补篮后雄鹿72–71，随后加罚才到73–71。自特纳离场到节末，雄鹿26–13。韦尔第三节在场即8:32至结束，全场30:50，官方正负值+24。按全场换人重放，韦尔在场雄鹿91–67，不在场28–44，与官方+24一致。特纳14:54在场27–38，离场后全场含先前休息段92–73；仅把Q3最后一次离场作为伤退前后分界，实际终止轮转由逐回合核对，右膝扭伤为赛后报道。双中锋各时段分开，不能用两人全场篮板相加证明共同在场优势。多名球员同时换下/换上、迪昂转移球及双队投射波动共同变化，无法把26–13全归给伤退或单人调整。球队原始页面有主帅赛后视频，未读取到正文或音轨，换人效果只作观察。",
+      "evidence_locator": {
+        "source_ids": [
+          "BOX",
+          "MIL_HUB",
+          "JENKINS",
+          "INJURY"
+        ],
+        "events": [
+          {
+            "event_id": "0022600300:329",
+            "revision": "0077e388564ecb19c59431e0",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT12M00.00S",
+            "description": "Start of 3rd Period (9:17 PM EST)"
+          },
+          {
+            "event_id": "0022600300:360",
+            "revision": "e1c7142e830a9957c103fadd",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT08M57.00S",
+            "description": "Turner 28' 3PT Jump Shot (8 PTS) (Rollins 4 AST)"
+          },
+          {
+            "event_id": "0022600300:368",
+            "revision": "1fd56aadfceb3fc26c5a186b",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT08M32.00S",
+            "description": "BUCKS Timeout: Regular (Full 3 Short 0)"
+          },
+          {
+            "event_id": "0022600300:373",
+            "revision": "c4d4e65ba6f86ae9b749fb22",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT08M32.00S",
+            "description": "SUB: Ware FOR Turner"
+          },
+          {
+            "event_id": "0022600300:376",
+            "revision": "cb2379bc8d54b29871a5f40a",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT08M32.00S",
+            "description": "SUB: Williams FOR Hartenstein"
+          },
+          {
+            "event_id": "0022600300:397",
+            "revision": "76a4149f4dc97d017398ef39",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT07M05.00S",
+            "description": "Ware 2' Running Dunk (12 PTS) (Dieng 4 AST)"
+          },
+          {
+            "event_id": "0022600300:401",
+            "revision": "164023bc92f577caf3f97cfd",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT06M33.00S",
+            "description": "Ware REBOUND (Off:3 Def:7)"
+          },
+          {
+            "event_id": "0022600300:402",
+            "revision": "181599c85c169fcfefcb9fa4",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT06M32.00S",
+            "description": "Ware Tip Layup Shot (14 PTS)"
+          },
+          {
+            "event_id": "0022600300:405",
+            "revision": "125e3d6f7f1d37feefb576d2",
+            "path": "live/events/2026-11-29T02-59-23.213387Z-7fea19312a1d76cd6c634fe3.jsonl",
+            "period": 3,
+            "clock": "PT06M32.00S",
+            "description": "SUB in: I. Hartenstein"
+          },
+          {
+            "event_id": "0022600300:409",
+            "revision": "a9c3fc32e74762cb298a4b2d",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT06M32.00S",
+            "description": "Ware Free Throw 1 of 1 (15 PTS)"
+          },
+          {
+            "event_id": "0022600300:498",
+            "revision": "cba1089894932ac88015d57b",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT00M00.00S",
+            "description": "End of 3rd Period (9:42 PM EST)"
+          },
+          {
+            "event_id": "0022600300:508",
+            "revision": "597b2d797a7dbc2e56af2b91",
+            "path": "live/events/2026-11-29T02-59-23.213387Z-7fea19312a1d76cd6c634fe3.jsonl",
+            "period": 4,
+            "clock": "PT12M00.00S",
+            "description": "SUB out: K. Ware"
+          },
+          {
+            "event_id": "0022600300:546",
+            "revision": "a66a7518902015761abd01e5",
+            "path": "live/events/2026-11-29T02-59-23.213387Z-7fea19312a1d76cd6c634fe3.jsonl",
+            "period": 4,
+            "clock": "PT09M44.00S",
+            "description": "SUB in: K. Ware"
+          }
+        ]
+      },
+      "original_receipt_path": "reports/automation/execution/0022600300/postgame/0022600300-v202-initial/2026-11-29T09-03-10.896Z.json",
+      "unresolved_reason": "双队同换、比赛状态及不同轮换重叠，缺逐回合防守标签和同条件对照；未证实主教练口头指令。"
+    },
+    "away_tactics_coach_lineup": {
+      "finding": "哈滕施泰因第三节8:32下场，肯里奇·威廉姆斯接替，OKC从69–66领先到韦尔补篮后的71–72，该两分钟进攻2分失6分，6:32回场后的加罚另记。回场后到第三节终场OKC 11–20，第四节哈滕施泰因离场时开局OKC 12–9，6:44回场到1:12换下则OKC 14–13。三段方向不同。官方全场31:30与PBP重放31:30.2交叉一致，官方在场正负值−18，依据全场净负8可推离场+10。文字逐回合按事件序逐分分配末段死球和加罚所得为在场−19、离场+11；存档回看及同钟替换的归属相差1分，未唯一定位差额，以官方全场值为准，分段另标事件边界。第三节10:54由SGA助哈滕施泰因抛投，显示首侧合作仍能得分；4:35麦凯恩替米切尔后，3:54卡鲁索和3:37麦凯恩外线均失手。未找到可逐段复核的客队教练赛后原话，无法辨认为沉退、夹击或特定对位导致。",
+      "evidence_locator": {
+        "source_ids": [
+          "BOX",
+          "OKC_HUB"
+        ],
+        "events": [
+          {
+            "event_id": "0022600300:336",
+            "revision": "a7ca285fc6d90391b1723baf",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT10M54.00S",
+            "description": "Hartenstein 6' Driving Floating Jump Shot (2 PTS) (Gilgeous-Alexander 6 AST)"
+          },
+          {
+            "event_id": "0022600300:376",
+            "revision": "cb2379bc8d54b29871a5f40a",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT08M32.00S",
+            "description": "SUB: Williams FOR Hartenstein"
+          },
+          {
+            "event_id": "0022600300:405",
+            "revision": "125e3d6f7f1d37feefb576d2",
+            "path": "live/events/2026-11-29T02-59-23.213387Z-7fea19312a1d76cd6c634fe3.jsonl",
+            "period": 3,
+            "clock": "PT06M32.00S",
+            "description": "SUB in: I. Hartenstein"
+          },
+          {
+            "event_id": "0022600300:407",
+            "revision": "1517510c2eb1f0c8a2653181",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT06M32.00S",
+            "description": "SUB: Hartenstein FOR Williams"
+          },
+          {
+            "event_id": "0022600300:435",
+            "revision": "04b8b49e83eaba02c3ceae5e",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT04M35.00S",
+            "description": "Thunder Timeout: Regular (Reg.3 Short 0)"
+          },
+          {
+            "event_id": "0022600300:437",
+            "revision": "644e2dba8d0bca8a28955cb4",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT04M35.00S",
+            "description": "SUB: McCain FOR Mitchell"
+          },
+          {
+            "event_id": "0022600300:446",
+            "revision": "a579c7f3ff3dc31bcada98ea",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT03M54.00S",
+            "description": "MISS Caruso 26' 3PT Jump Shot"
+          },
+          {
+            "event_id": "0022600300:448",
+            "revision": "6cb00197490ebff5695c4a8b",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT03M37.00S",
+            "description": "MISS McCain 24' 3PT Jump Shot"
+          },
+          {
+            "event_id": "0022600300:503",
+            "revision": "d0673d8297799df82ecee7c5",
+            "path": "live/events/2026-11-29T02-59-23.213387Z-7fea19312a1d76cd6c634fe3.jsonl",
+            "period": 4,
+            "clock": "PT12M00.00S",
+            "description": "SUB out: I. Hartenstein"
+          },
+          {
+            "event_id": "0022600300:581",
+            "revision": "dc7684413297d9edfa78885f",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 4,
+            "clock": "PT06M44.00S",
+            "description": "SUB: Hartenstein FOR Mitchell"
+          },
+          {
+            "event_id": "0022600300:648",
+            "revision": "eb4711d9acf62bc1e6cf85b6",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 4,
+            "clock": "PT01M12.00S",
+            "description": "SUB: Williams FOR Hartenstein"
+          },
+          {
+            "event_id": "0022600300:663",
+            "revision": "6418b09c1709803dbbf517e4",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 4,
+            "clock": "PT00M33.00S",
+            "description": "Instant Replay4th Period (10:14 PM EST)"
+          },
+          {
+            "event_id": "0022600300:665",
+            "revision": "e5501619e60f4fe41c73fdb1",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 4,
+            "clock": "PT00M34.10S",
+            "description": "SUB: Hartenstein FOR Williams"
+          },
+          {
+            "event_id": "0022600300:684",
+            "revision": "911b87fc0221439cdd749f10",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 4,
+            "clock": "PT00M23.90S",
+            "description": "SUB: Dix FOR Hartenstein"
+          }
+        ]
+      },
+      "original_receipt_path": "reports/automation/execution/0022600300/postgame/0022600300-v202-initial/2026-11-29T09-03-10.896Z.json",
+      "unresolved_reason": "在场净分受同场队友、对手轮换和比分影响，缺统一可复算的死球归属、对位与防守覆盖数据。"
+    },
+    "home_role_and_fallback": {
+      "finding": "原预测的勒韦尔备用发起本场未兑现，官方列DNP。可见替代有三个不同动作：布里斯4:20抢断后找到南斯快攻扣篮，用于转换发起核验；格林3:28自行持球命中28英尺三分，用于外线自创备用；迪昂2:25接布里斯传球命中三分，确认本回合的外线接应而非首发起人。末节2:44韦尔抢前板后的补篮支持二次进攻。官方雄鹿二次得分22对18、禁区得分42–42、快攻10–10，排除单靠全场禁区或快攻产量领先的简单推断。与既有知识 K-0022600300-multiple-creators-without-herro 的边界一致，仅在希罗缺阵且这些人仍在轮换时回用；下一场标记第一过球与再发起，检验布里斯、迪昂和南斯是否在外线不准时仍能接续，避免拿全场助攻证明战术频率。",
+      "evidence_locator": {
+        "source_ids": [
+          "BOX",
+          "KNOWLEDGE",
+          "MIL_HUB"
+        ],
+        "events": [
+          {
+            "event_id": "0022600300:438",
+            "revision": "0e61be2c0e919751ac1c465d",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT04M25.00S",
+            "description": "Burries STEAL (1 STL)"
+          },
+          {
+            "event_id": "0022600300:440",
+            "revision": "711de65030d8d5281cb7a841",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT04M20.00S",
+            "description": "Nance 3' Running Dunk (9 PTS) (Burries 3 AST)"
+          },
+          {
+            "event_id": "0022600300:450",
+            "revision": "a4892ce665325c7b8b5f3ee6",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT03M28.00S",
+            "description": "Green 28' 3PT Pullup Jump Shot (5 PTS)"
+          },
+          {
+            "event_id": "0022600300:459",
+            "revision": "62012bc2ecbec12fe2ee8c1e",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT02M25.00S",
+            "description": "Dieng 26' 3PT Jump Shot (5 PTS) (Burries 4 AST)"
+          },
+          {
+            "event_id": "0022600300:627",
+            "revision": "634f70de4b8bdc3ff4af7e62",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 4,
+            "clock": "PT02M47.00S",
+            "description": "Ware REBOUND (Off:4 Def:8)"
+          },
+          {
+            "event_id": "0022600300:628",
+            "revision": "3132641a2676d75cc5b49577",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 4,
+            "clock": "PT02M44.00S",
+            "description": "Ware Tip Layup Shot (25 PTS)"
+          }
+        ]
+      },
+      "original_receipt_path": "reports/automation/execution/0022600300/postgame/0022600300-v202-initial/2026-11-29T09-03-10.896Z.json",
+      "unresolved_reason": "未取得完整半场首触球/挡拆分类，无法把助攻与所有回合的组织职责等同。"
+    },
+    "away_role_and_fallback": {
+      "finding": "当哈滕施泰因不在，Q3 7:46 SGA分给米切尔中距离，确有次侧终结，但同窗有米切尔踩线与克利福德掉球出界，不能视为稳定接替。哈滕施泰因回场后，5:52 SGA找到克利福德早攻扣篮，另一条路线；3:05哈滕施泰因抢前板后分给SGA三分，证明二次进攻可以外转。可见真实失败反例包括7:12 SGA篮下不中、补抢后遭迪昂封盖，且0:45.4哈滕施泰因抢前板后罚球两罚皆失。正式球员行为SGA 35:09、31分8助攻、罚球1/2；哈滕施泰因6个进攻篮板4助攻，不能把其前板直接算作终结。下一次分开统计转移后第一拍与二次进攻的回合结局，同时记录对手协防，而不依据一次外转投射替换全年基准。",
+      "evidence_locator": {
+        "source_ids": [
+          "BOX",
+          "OKC_HUB"
+        ],
+        "events": [
+          {
+            "event_id": "0022600300:380",
+            "revision": "8ff86c9cccec49796b50c385",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT08M14.00S",
+            "description": "Mitchell Step Out of Bounds Turnover (P2.T4)"
+          },
+          {
+            "event_id": "0022600300:386",
+            "revision": "8065b1eff08bd7cc707d79ae",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT07M46.00S",
+            "description": "Mitchell 12' Pullup Jump Shot (13 PTS) (Gilgeous-Alexander 7 AST)"
+          },
+          {
+            "event_id": "0022600300:393",
+            "revision": "e813f7bb87c0cb58132bc1ab",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT07M12.00S",
+            "description": "MISS Gilgeous-Alexander 3' Driving Layup"
+          },
+          {
+            "event_id": "0022600300:394",
+            "revision": "79cb76b882ed9edd69c57f84",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT07M12.00S",
+            "description": "Peavy REBOUND (Off:3 Def:5)"
+          },
+          {
+            "event_id": "0022600300:395",
+            "revision": "c91fca4aa12212101d36cdba",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT07M10.00S",
+            "description": "Dieng BLOCK (1 BLK)"
+          },
+          {
+            "event_id": "0022600300:399",
+            "revision": "d7624179e7cdd5093ae9a13f",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT06M49.00S",
+            "description": "Clifford Out of Bounds Lost Ball Turnover (P1.T5)"
+          },
+          {
+            "event_id": "0022600300:418",
+            "revision": "faec0dea2fe49f91a1febaa4",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT05M52.00S",
+            "description": "Clifford 1' Running Dunk (7 PTS) (Gilgeous-Alexander 8 AST)"
+          },
+          {
+            "event_id": "0022600300:452",
+            "revision": "0da0b6a99d36e5145b1683c8",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT03M11.00S",
+            "description": "Hartenstein REBOUND (Off:3 Def:3)"
+          },
+          {
+            "event_id": "0022600300:453",
+            "revision": "06d4299861e2c4908a747a8e",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT03M05.00S",
+            "description": "Gilgeous-Alexander 24' 3PT Jump Shot (28 PTS) (Hartenstein 2 AST)"
+          },
+          {
+            "event_id": "0022600300:485",
+            "revision": "32d466f5164a175727dbde12",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT00M45.40S",
+            "description": "Hartenstein REBOUND (Off:5 Def:4)"
+          },
+          {
+            "event_id": "0022600300:486",
+            "revision": "97f6ae6fe246aa0f8b698253",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT00M45.40S",
+            "description": "Ware S.FOUL (P1.T2) (N.Buchert)"
+          },
+          {
+            "event_id": "0022600300:488",
+            "revision": "e45db226fcdd24800915a71d",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT00M45.40S",
+            "description": "MISS Hartenstein Free Throw 1 of 2"
+          },
+          {
+            "event_id": "0022600300:490",
+            "revision": "5cc04718c00b0e03305b0671",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT00M45.40S",
+            "description": "MISS Hartenstein Free Throw 2 of 2"
+          }
+        ]
+      },
+      "original_receipt_path": "reports/automation/execution/0022600300/postgame/0022600300-v202-initial/2026-11-29T09-03-10.896Z.json",
+      "unresolved_reason": "回合文字未标注掩护及夹击频次，不能判定原短顺下职责失效或据此估计效率。"
+    },
+    "pressure_and_evidence_review": {
+      "finding": "A常态的OKC罚球优势被反驳：官方OKC 5/9、MIL 19/27，FTA/FGA 9.18%与31.03%（官方球队统计分母分别98、87）。雄鹿罚球净胜14，全场两分各52、三分48比54、罚球19比5，合计净胜8；二次进攻不能重复加总。Q3罚球MIL 5/6对OKC 1/4，该节净胜16中4分来自罚球净差，另12分来自运动战净差。前三节MIL已13/17对OKC 3/7，末节最后45.3秒MIL罚进5/6扩大最终分差，不能把全场14分罚球差全归为延时犯规。B冷手未触发：OKC 18/43=41.86%。C哈滕施泰因未明显限时，赛前所称对位受限缺视频。D SGA出场35:09，夹击频率未知、2次罚球仅支持造罚球产出低。E布里斯20分未到24，MIL前板15对13、二次得分22比18；第三节伤退后双塔并存条件不成立，观察转为韦尔单中锋窗口。F用0.44技术统计估计回合约97.42，未落到95以下或107以上；无官方统一回合数，不当正式阈值验收。季前直接交锋0012600032赛前已存在，雄鹿128–126。官方记录韦尔首发、特纳与韦尔同列首发、SGA仅18:07、哈滕施泰因缺阵，和本场的中锋人选/负荷不一致。核验该日前的雄鹿官方赛程未发现更早同赛季常规赛对阵；冻结来源未引用季前同对手，是直接交锋漏检，不将季前结果当常规赛方向证据。冻结场地预览MIL−5，人工MIL得分−9、OKC得分−2变为MIL−12；实际MIL+8，两组分差误差绝对值13与20，同包预览方向相同而误差小7。人员与背靠背是否已计入窗口未被排除，幅度无校准样本。主分支未见当场V1.9.2.4独立冻结文件，反事实仅比较原预览与原调整，留原冻结分数及概率。",
+      "evidence_locator": {
+        "source_ids": [
+          "BOX",
+          "NBA_SUMMARY",
+          "OFFICIAL_SCHEDULE",
+          "PRESEASON",
+          "FROZEN",
+          "FORMAL_REVIEW",
+          "ORIGINAL_RECEIPT"
+        ],
+        "events": [
+          {
+            "event_id": "0022600300:348",
+            "revision": "47697d57affa8c560980f77a",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT09M53.00S",
+            "description": "Mitchell Free Throw 1 of 2 (11 PTS)"
+          },
+          {
+            "event_id": "0022600300:349",
+            "revision": "9478ae473159cfe648b71413",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT09M53.00S",
+            "description": "MISS Mitchell Free Throw 2 of 2"
+          },
+          {
+            "event_id": "0022600300:384",
+            "revision": "5a2c991d6610d2613c0d2e9e",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT07M58.00S",
+            "description": "MISS Burries Free Throw 1 of 1"
+          },
+          {
+            "event_id": "0022600300:409",
+            "revision": "a9c3fc32e74762cb298a4b2d",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT06M32.00S",
+            "description": "Ware Free Throw 1 of 1 (15 PTS)"
+          },
+          {
+            "event_id": "0022600300:422",
+            "revision": "b259e548e53b9c823263b4fc",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT05M32.00S",
+            "description": "Burries Free Throw 1 of 2 (11 PTS)"
+          },
+          {
+            "event_id": "0022600300:423",
+            "revision": "d2e720a11afe211e65d10fc0",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT05M32.00S",
+            "description": "Burries Free Throw 2 of 2 (12 PTS)"
+          },
+          {
+            "event_id": "0022600300:465",
+            "revision": "07f6c16581d6514389cef1fa",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT02M01.00S",
+            "description": "Gilgeous-Alexander S.FOUL (P2.T4) (N.Buchert)"
+          },
+          {
+            "event_id": "0022600300:467",
+            "revision": "8e7e75c57a2c46559b21b7d5",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT02M01.00S",
+            "description": "Burries Free Throw 1 of 2 (16 PTS)"
+          },
+          {
+            "event_id": "0022600300:468",
+            "revision": "3fc5ca7efc93f93a432262df",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT02M01.00S",
+            "description": "Burries Free Throw 2 of 2 (17 PTS)"
+          },
+          {
+            "event_id": "0022600300:488",
+            "revision": "e45db226fcdd24800915a71d",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT00M45.40S",
+            "description": "MISS Hartenstein Free Throw 1 of 2"
+          },
+          {
+            "event_id": "0022600300:490",
+            "revision": "5cc04718c00b0e03305b0671",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT00M45.40S",
+            "description": "MISS Hartenstein Free Throw 2 of 2"
+          },
+          {
+            "event_id": "0022600300:498",
+            "revision": "cba1089894932ac88015d57b",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 3,
+            "clock": "PT00M00.00S",
+            "description": "End of 3rd Period (9:42 PM EST)"
+          },
+          {
+            "event_id": "0022600300:644",
+            "revision": "ba42872ccb4f37568ae2f3b8",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 4,
+            "clock": "PT01M12.00S",
+            "description": "Mitchell S.FOUL (P2.PN) (M.Kogut)"
+          },
+          {
+            "event_id": "0022600300:646",
+            "revision": "ef5131c2a2b2ab8e76938cce",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 4,
+            "clock": "PT01M12.00S",
+            "description": "MISS Ware Free Throw 1 of 1"
+          },
+          {
+            "event_id": "0022600300:653",
+            "revision": "ba60afab4b0a140454efec1d",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 4,
+            "clock": "PT00M45.30S",
+            "description": "Williams S.FOUL (P5.PN) (N.Buchert)"
+          },
+          {
+            "event_id": "0022600300:655",
+            "revision": "e1d1f10980c67f24f7aada2e",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 4,
+            "clock": "PT00M45.30S",
+            "description": "MISS Ware Free Throw 1 of 2"
+          },
+          {
+            "event_id": "0022600300:657",
+            "revision": "c575907c697ac594c493f608",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 4,
+            "clock": "PT00M45.30S",
+            "description": "Ware Free Throw 2 of 2 (28 PTS)"
+          },
+          {
+            "event_id": "0022600300:668",
+            "revision": "7141a3432308e6f54ee5b866",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 4,
+            "clock": "PT00M33.40S",
+            "description": "Burries Free Throw 1 of 2 (19 PTS)"
+          },
+          {
+            "event_id": "0022600300:669",
+            "revision": "8c9e2fb0d231627afbd93248",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 4,
+            "clock": "PT00M33.40S",
+            "description": "Burries Free Throw 2 of 2 (20 PTS)"
+          },
+          {
+            "event_id": "0022600300:674",
+            "revision": "d95ff4d41d553ec8960842e3",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 4,
+            "clock": "PT00M23.90S",
+            "description": "Ware Free Throw 1 of 2 (29 PTS)"
+          },
+          {
+            "event_id": "0022600300:675",
+            "revision": "796a6e464faf5de23f1f7bdd",
+            "path": "live/events/2026-11-29T04-19-48.049757Z-c4e0c10e65de9693a168f537.jsonl",
+            "period": 4,
+            "clock": "PT00M23.90S",
+            "description": "Ware Free Throw 2 of 2 (30 PTS)"
+          }
+        ]
+      },
+      "original_receipt_path": "reports/automation/execution/0022600300/postgame/0022600300-v202-initial/2026-11-29T09-03-10.896Z.json",
+      "unresolved_reason": "仅为真实技术统计和原冻结的赛后补证。缺冻结V1.9.2.4、官方同口径回合和夹击追踪；原预测没有记录交锋，不能回填。"
+    }
+  }
+}
