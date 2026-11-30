@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-11-30T14:50:49.276172Z",
+  "as_of_utc": "2026-11-30T14:52:02.224135Z",
   "game_lock": {
     "away_team": "NOP",
     "game_id": "0022600318",
@@ -16,7 +16,7 @@
   "quantitative_shadow_current": [],
   "research_brief": {
     "freshness": {
-      "age_hours": 20.873,
+      "age_hours": 20.893,
       "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
       "oldest_input_utc": "2026-11-29T17:58:27.689177Z",
       "status": "within_age_limit"
@@ -38,8 +38,173 @@
   "team_contexts": {
     "NOP": {
       "knowledge": [],
-      "prior_media": [],
-      "prior_role_index": [],
+      "prior_media": [
+        {
+          "game_id": "0022600309",
+          "note": "Historical media only; verify current affiliation and role.",
+          "prediction_id": "0022600309-v202-initial",
+          "recorded_at_utc": "2026-11-30T14:51:37.188827Z",
+          "source_references": [
+            {
+              "applies_to": "0022600309",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:59.000Z",
+              "source_id": "NOP_PRESS",
+              "title": "NOP PRESS比赛报道",
+              "url": "https://www.greenwichtime.com/sports/article/avdija-departs-trail-blazers-game-against-the-22555749.php"
+            },
+            {
+              "applies_to": "0022600309",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:59.000Z",
+              "source_id": "NOP_TEAM",
+              "title": "NOP TEAM球队赛后原页面",
+              "url": "https://www.nba.com/pelicans/news/trail-blazers-112-pelicans-109-trey-murphy-30-points-postgame-wrap"
+            }
+          ],
+          "subject_team": "NOP",
+          "teams": [
+            {
+              "checks": [
+                {
+                  "channel": "official_team",
+                  "checked_at_utc": "2026-11-30T14:49:59.000Z",
+                  "detail": "Jim Eichenhofer记Murphy 30、Morant末节接管。",
+                  "query_or_page": "https://www.nba.com/pelicans/news/trail-blazers-112-pelicans-109-trey-murphy-30-points-postgame-wrap",
+                  "status": "found"
+                },
+                {
+                  "channel": "beat_reporting",
+                  "checked_at_utc": "2026-11-30T14:49:59.000Z",
+                  "detail": "AP报道核对Avdija第二节离场和未回场，球队报告右大腿挫伤。结合#372、#374、#378。",
+                  "query_or_page": "https://www.greenwichtime.com/sports/article/avdija-departs-trail-blazers-game-against-the-22555749.php",
+                  "status": "found"
+                },
+                {
+                  "channel": "player_media",
+                  "checked_at_utc": "2026-11-30T14:49:59.000Z",
+                  "detail": "按球队、对手与日期查阅，未取得可以归因并核对时点的本场正文。",
+                  "query_or_page": "NOP vs POR November 29 2026 postgame player",
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "channel": "league_media",
+                  "checked_at_utc": "2026-11-30T14:49:59.000Z",
+                  "detail": "核对官方联盟比赛聚合页，赛后采访讲话正文另行记录。",
+                  "query_or_page": "https://www.nba.com/game/nop-vs-por-0022600309",
+                  "status": "found"
+                }
+              ],
+              "items": [
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "NOP_TEAM",
+                  "interpretation": "以原文确认报道内容，回合判断由正式PBP核查。",
+                  "observed_at_utc": "2026-11-30T14:49:59.000Z",
+                  "role": "team",
+                  "source_ids": [
+                    "NOP_TEAM"
+                  ],
+                  "speaker": "NOP",
+                  "statement_summary": "Jim Eichenhofer记Murphy 30、Morant末节接管。",
+                  "test_indicator": "与终场比分及关键回合对照。",
+                  "topic": "other"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "NOP_PRESS",
+                  "interpretation": "以原文确认报道内容，回合判断由正式PBP核查。",
+                  "observed_at_utc": "2026-11-30T14:49:59.000Z",
+                  "role": "reporter",
+                  "source_ids": [
+                    "NOP_PRESS"
+                  ],
+                  "speaker": "赛后报道者",
+                  "statement_summary": "AP报道核对Avdija第二节离场和未回场，球队报告右大腿挫伤。结合#372、#374、#378。",
+                  "test_indicator": "与终场比分及关键回合对照。",
+                  "topic": "other"
+                }
+              ],
+              "phase_checks": [
+                {
+                  "checked_at_utc": "2026-11-30T14:49:59.000Z",
+                  "detail": "Jamahl Mosley的原话由球队记者刊出，指出篮板、沟通和出手选择的细节；发布时间02:04 UTC早于保守终场上界，语境使用。",
+                  "phase": "postgame_coach",
+                  "query_or_page": "https://www.nba.com/pelicans/news/trail-blazers-112-pelicans-109-trey-murphy-30-points-postgame-wrap",
+                  "source_ids": [],
+                  "status": "unavailable"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T14:49:59.000Z",
+                  "detail": "按球队、对手与日期查阅，未取得可以归因并核对时点的本场正文。",
+                  "phase": "postgame_player",
+                  "query_or_page": "NOP vs POR November 29 2026 postgame player",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T14:49:59.000Z",
+                  "detail": "Jim Eichenhofer记Murphy 30、Morant末节接管。",
+                  "phase": "postgame_team_news",
+                  "query_or_page": "https://www.nba.com/pelicans/news/trail-blazers-112-pelicans-109-trey-murphy-30-points-postgame-wrap",
+                  "source_ids": [
+                    "NOP_TEAM"
+                  ],
+                  "status": "found"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T14:49:59.000Z",
+                  "detail": "AP报道核对Avdija第二节离场和未回场，球队报告右大腿挫伤。结合#372、#374、#378。",
+                  "phase": "independent_reporting",
+                  "query_or_page": "https://www.greenwichtime.com/sports/article/avdija-departs-trail-blazers-game-against-the-22555749.php",
+                  "source_ids": [
+                    "NOP_PRESS"
+                  ],
+                  "status": "found"
+                }
+              ],
+              "summary": "NOP 逐场核对球队页、联盟、赛后报道、教练及球员页面；明确来源时点与录音文本缺口。",
+              "team": "NOP"
+            }
+          ]
+        }
+      ],
+      "prior_role_index": [
+        {
+          "game_id": "0022600309",
+          "prediction_id": "0022600309-v202-initial",
+          "review_path": "reviews/0022600309-v202-initial/data.json",
+          "reviewed_at_utc": "2026-11-30T14:51:37.188827Z",
+          "role_ids": [
+            "NOP_ROLE_1",
+            "NOP_ROLE_2",
+            "NOP_ROLE_3",
+            "NOP_ROLE_4",
+            "NOP_ROLE_5",
+            "NOP_ROLE_6",
+            "NOP_ROLE_7"
+          ],
+          "subject_team": "NOP"
+        }
+      ],
       "quantitative_shadow_prior_index": [],
       "recent_results": [
         {
@@ -64,7 +229,24 @@
           }
         }
       ],
-      "recent_review_index": [],
+      "recent_review_index": [
+        {
+          "correct": 1,
+          "final_at_utc": "2026-11-30T03:48:19.453227Z",
+          "freeze_utc": "2026-11-29T22:49:56.637291Z",
+          "game_id": "0022600309",
+          "historical_opponents": [
+            "POR"
+          ],
+          "margin_error": 7,
+          "prediction_id": "0022600309-v202-initial",
+          "prediction_path": "predictions/0022600309-v202-initial/data.json",
+          "review_path": "reviews/0022600309-v202-initial/data.json",
+          "review_receipt_utc": "2026-11-30T14:51:37.188827Z",
+          "subject_team": "NOP",
+          "total_error": 7
+        }
+      ],
       "side": "away"
     },
     "SAC": {
