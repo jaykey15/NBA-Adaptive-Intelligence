@@ -23,16 +23,16 @@
     }
   },
   "execution_quality": {
-    "as_of_utc": "2026-11-30T14:53:13.757699Z",
+    "as_of_utc": "2026-11-30T14:54:09.360977Z",
     "counts": {
       "confirmed_started": 15,
-      "review_admitted_games": 14,
+      "review_admitted_games": 15,
       "review_due_games": 15,
       "unsupported_completion_claims": 23,
       "verified_results": 15,
       "with_freeze": 15
     },
-    "eligible_review_admission_coverage": 0.9333333333333333,
+    "eligible_review_admission_coverage": 1.0,
     "games": [
       {
         "formal_freeze": true,
@@ -1218,9 +1218,36 @@
         },
         "postgame": [
           {
-            "due_utc": "2026-11-30T06:58:50.490715Z",
+            "attempt_coverage": 0.6923076923076923,
+            "evidence_complete": false,
+            "issues": [],
             "prediction_id": "0022600311-v202-initial",
-            "status": "due_missing_review"
+            "prior_unsupported_completion_claims": 0,
+            "receipt_attempts": 1,
+            "receipt_path": "reports/automation/execution/0022600311/postgame/0022600311-v202-initial/2026-11-30T14-49-13-000Z.json",
+            "repair_stages": [
+              "home_tactics_coach_lineup",
+              "away_tactics_coach_lineup",
+              "home_role_and_fallback",
+              "away_role_and_fallback"
+            ],
+            "stages": {
+              "away_key_plays": "completed",
+              "away_media": "evidence_insufficient",
+              "away_role_and_fallback": "partial",
+              "away_tactics_coach_lineup": "partial",
+              "error_attribution": "completed",
+              "home_key_plays": "completed",
+              "home_media": "evidence_insufficient",
+              "home_role_and_fallback": "partial",
+              "home_tactics_coach_lineup": "partial",
+              "knowledge_and_next_test": "completed",
+              "players_and_quarters": "completed",
+              "pressure_and_evidence_review": "completed",
+              "result_and_numeric": "completed"
+            },
+            "status": "needs_correction",
+            "unsupported_completion_claims": 0
           }
         ],
         "pregame": [
@@ -1935,21 +1962,27 @@
         "status": "missing_ai_receipt"
       },
       {
-        "action": "existing result-backed review queue; no additional schedule",
+        "action": "correct current work before delivery; later append evidence-linked supplemental observation, never backdate or overwrite frozen records",
         "game_id": "0022600311",
         "phase": "postgame",
         "record_id": "0022600311-v202-initial",
-        "status": "due_missing_review"
+        "stages": [
+          "home_tactics_coach_lineup",
+          "away_tactics_coach_lineup",
+          "home_role_and_fallback",
+          "away_role_and_fallback"
+        ],
+        "status": "needs_correction"
       }
     ],
     "schedule_coverage_gaps": [],
     "scheduled_slots_past_tip": 15,
-    "stage_attempt_coverage": 0.5785714285714286,
+    "stage_attempt_coverage": 0.6,
     "stage_status_counts": {
-      "completed": 193,
-      "evidence_insufficient": 50,
-      "not_executed": 86,
-      "partial": 91
+      "completed": 200,
+      "evidence_insufficient": 52,
+      "not_executed": 73,
+      "partial": 95
     },
     "start_utc": "2026-11-28T16:00:00Z",
     "status": "collecting",
@@ -1962,12 +1995,24 @@
     },
     "version": "1.0"
   },
-  "generated_at_utc": "2026-11-30T14:53:13.757699Z",
+  "generated_at_utc": "2026-11-30T14:54:09.360977Z",
   "learning_coverage": {
     "archive_case_count": 21,
     "eligible_finished_versions": 21,
     "note": "Full counts use all eligible games; recent index capped at ten unique games. Complete reviews/knowledge remain in the immutable ledger; use targeted context or explicit historical research.",
     "recent_case_index": [
+      {
+        "correct": 1,
+        "game_id": "0022600311",
+        "margin_error": 8,
+        "prediction_id": "0022600311-v202-initial",
+        "review_path": "reviews/0022600311-v202-initial/data.json",
+        "teams": [
+          "SAC",
+          "MIN"
+        ],
+        "total_error": 10
+      },
       {
         "correct": 1,
         "game_id": "0022600310",
@@ -2075,24 +2120,12 @@
           "MIA"
         ],
         "total_error": -13
-      },
-      {
-        "correct": 1,
-        "game_id": "0022600301",
-        "margin_error": -26,
-        "prediction_id": "0022600301-v202-initial",
-        "review_path": "reviews/0022600301-v202-initial/data.json",
-        "teams": [
-          "HOU",
-          "PHI"
-        ],
-        "total_error": -2
       }
     ],
-    "review_coverage": 0.9523809523809523,
-    "reviewed_versions": 20,
+    "review_coverage": 1.0,
+    "reviewed_versions": 21,
     "reviewed_versions_with_explicit_knowledge": 11,
-    "reviewed_winner_correct": 9,
+    "reviewed_winner_correct": 10,
     "reviewed_winner_incorrect": 11,
     "unique_finished_games": 20
   },
@@ -9709,7 +9742,7 @@
       "versions": [
         {
           "eligible": true,
-          "formal_review_present": false,
+          "formal_review_present": true,
           "knowledge_readback": [],
           "knowledge_records_exist": false,
           "missing_regulation_checkpoints": [
@@ -10011,7 +10044,7 @@
       "reason": "Requires separately frozen same-cutoff same-estimand independent comparator; formal full-game AI and regulation-equivalent shadow are not interchangeable.",
       "status": "not_established"
     },
-    "as_of_utc": "2026-11-30T14:53:13.757699Z",
+    "as_of_utc": "2026-11-30T14:54:09.360977Z",
     "coverage": {
       "confirmed_coverage_lower_bound": 1.0,
       "confirmed_eligible_finished_games": 15,
@@ -10041,8 +10074,8 @@
         "E06": 2,
         "E10": 1,
         "E13": 3,
-        "E14": 17,
-        "E15": 18
+        "E14": 18,
+        "E15": 19
       },
       "games": 20,
       "knowledge_linked_games": 11,
@@ -10055,7 +10088,7 @@
         "1000": false,
         "30": false
       },
-      "reviewed_latest_games": 19,
+      "reviewed_latest_games": 20,
       "total_mae": {
         "n": 20,
         "value": 14.3
@@ -10192,7 +10225,7 @@
   },
   "pregame_contexts": {
     "0022600312": {
-      "as_of_utc": "2026-11-30T14:53:13.757699Z",
+      "as_of_utc": "2026-11-30T14:54:09.360977Z",
       "game_lock": {
         "away_team": "WAS",
         "game_id": "0022600312",
@@ -12678,7 +12711,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 20.913,
+          "age_hours": 20.928,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-29T17:58:27.689177Z",
           "status": "within_age_limit"
@@ -13093,7 +13126,7 @@
       ]
     },
     "0022600313": {
-      "as_of_utc": "2026-11-30T14:53:13.757699Z",
+      "as_of_utc": "2026-11-30T14:54:09.360977Z",
       "game_lock": {
         "away_team": "DEN",
         "game_id": "0022600313",
@@ -16212,7 +16245,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 20.913,
+          "age_hours": 20.928,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-29T17:58:27.689177Z",
           "status": "within_age_limit"
@@ -16630,7 +16663,7 @@
       ]
     },
     "0022600314": {
-      "as_of_utc": "2026-11-30T14:53:13.757699Z",
+      "as_of_utc": "2026-11-30T14:54:09.360977Z",
       "game_lock": {
         "away_team": "OKC",
         "game_id": "0022600314",
@@ -18717,7 +18750,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 20.913,
+          "age_hours": 20.928,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-29T17:58:27.689177Z",
           "status": "within_age_limit"
@@ -18940,7 +18973,7 @@
       ]
     },
     "0022600315": {
-      "as_of_utc": "2026-11-30T14:53:13.757699Z",
+      "as_of_utc": "2026-11-30T14:54:09.360977Z",
       "game_lock": {
         "away_team": "LAL",
         "game_id": "0022600315",
@@ -21239,7 +21272,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 20.913,
+          "age_hours": 20.928,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-29T17:58:27.689177Z",
           "status": "within_age_limit"
@@ -21464,7 +21497,7 @@
       ]
     },
     "0022600316": {
-      "as_of_utc": "2026-11-30T14:53:13.757699Z",
+      "as_of_utc": "2026-11-30T14:54:09.360977Z",
       "game_lock": {
         "away_team": "BOS",
         "game_id": "0022600316",
@@ -23474,7 +23507,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 20.913,
+          "age_hours": 20.928,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-29T17:58:27.689177Z",
           "status": "within_age_limit"
@@ -23942,7 +23975,7 @@
       ]
     },
     "0022600317": {
-      "as_of_utc": "2026-11-30T14:53:13.757699Z",
+      "as_of_utc": "2026-11-30T14:54:09.360977Z",
       "game_lock": {
         "away_team": "SAS",
         "game_id": "0022600317",
@@ -27071,7 +27104,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 20.913,
+          "age_hours": 20.928,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-29T17:58:27.689177Z",
           "status": "within_age_limit"
@@ -27408,7 +27441,7 @@
       ]
     },
     "0022600318": {
-      "as_of_utc": "2026-11-30T14:53:13.757699Z",
+      "as_of_utc": "2026-11-30T14:54:09.360977Z",
       "game_lock": {
         "away_team": "NOP",
         "game_id": "0022600318",
@@ -27427,6 +27460,152 @@
       },
       "note": "Recheck current roster/injuries; past observations are not universal rules.",
       "prior_media_intelligence": [
+        {
+          "game_id": "0022600311",
+          "note": "Historical attributed observations only; verify current roles, availability and tactics. Do not infer stable chemistry.",
+          "prediction_id": "0022600311-v202-initial",
+          "recorded_at_utc": "2026-11-30T14:53:51.473488Z",
+          "source_references": [
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:13.000Z",
+              "source_id": "SAC_PRESS",
+              "title": "SAC PRESS比赛报道",
+              "url": "https://www.reuters.com/sports/basketball/ayo-dosunmu-erupts-34-points-timberwolves-roll-over-kings--flm-2026-11-30/"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:13.000Z",
+              "source_id": "SAC_TEAM",
+              "title": "SAC TEAM球队赛后原页面",
+              "url": "https://www.nba.com/kings/game/0022600311-timberwolves-vs-kings-sacramento-ca-11-29-2026"
+            }
+          ],
+          "teams": [
+            {
+              "checks": [
+                {
+                  "channel": "official_team",
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "国王赛事页核对终场。",
+                  "query_or_page": "https://www.nba.com/kings/game/0022600311-timberwolves-vs-kings-sacramento-ca-11-29-2026",
+                  "status": "found"
+                },
+                {
+                  "channel": "beat_reporting",
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "Reuters确认Ayo 34分与终场比分，用作交叉来源。",
+                  "query_or_page": "https://www.reuters.com/sports/basketball/ayo-dosunmu-erupts-34-points-timberwolves-roll-over-kings--flm-2026-11-30/",
+                  "status": "found"
+                },
+                {
+                  "channel": "player_media",
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "按球队、对手与日期查阅，未取得可以归因并核对时点的本场正文。",
+                  "query_or_page": "SAC vs MIN November 29 2026 postgame player",
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "channel": "league_media",
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "核对官方联盟比赛聚合页，赛后采访讲话正文另行记录。",
+                  "query_or_page": "https://www.nba.com/game/min-vs-sac-0022600311",
+                  "status": "found"
+                }
+              ],
+              "items": [
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "SAC_TEAM",
+                  "interpretation": "以原文确认报道内容，回合判断由正式PBP核查。",
+                  "observed_at_utc": "2026-11-30T14:49:13.000Z",
+                  "role": "team",
+                  "source_ids": [
+                    "SAC_TEAM"
+                  ],
+                  "speaker": "SAC",
+                  "statement_summary": "国王赛事页核对终场。",
+                  "test_indicator": "与终场比分及关键回合对照。",
+                  "topic": "other"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "SAC_PRESS",
+                  "interpretation": "以原文确认报道内容，回合判断由正式PBP核查。",
+                  "observed_at_utc": "2026-11-30T14:49:13.000Z",
+                  "role": "reporter",
+                  "source_ids": [
+                    "SAC_PRESS"
+                  ],
+                  "speaker": "赛后报道者",
+                  "statement_summary": "Reuters确认Ayo 34分与终场比分，用作交叉来源。",
+                  "test_indicator": "与终场比分及关键回合对照。",
+                  "topic": "other"
+                }
+              ],
+              "phase_checks": [
+                {
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "Doug Christie本场原始赛后视频，未读到发言正文。",
+                  "phase": "postgame_coach",
+                  "query_or_page": "https://www.nba.com/watch/video/coach-christie-11-29-26-vs-timberwolves",
+                  "source_ids": [],
+                  "status": "unavailable"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "按球队、对手与日期查阅，未取得可以归因并核对时点的本场正文。",
+                  "phase": "postgame_player",
+                  "query_or_page": "SAC vs MIN November 29 2026 postgame player",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "国王赛事页核对终场。",
+                  "phase": "postgame_team_news",
+                  "query_or_page": "https://www.nba.com/kings/game/0022600311-timberwolves-vs-kings-sacramento-ca-11-29-2026",
+                  "source_ids": [
+                    "SAC_TEAM"
+                  ],
+                  "status": "found"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "Reuters确认Ayo 34分与终场比分，用作交叉来源。",
+                  "phase": "independent_reporting",
+                  "query_or_page": "https://www.reuters.com/sports/basketball/ayo-dosunmu-erupts-34-points-timberwolves-roll-over-kings--flm-2026-11-30/",
+                  "source_ids": [
+                    "SAC_PRESS"
+                  ],
+                  "status": "found"
+                }
+              ],
+              "summary": "SAC 逐场核对球队页、联盟、赛后报道、教练及球员页面；明确来源时点与录音文本缺口。",
+              "team": "SAC"
+            }
+          ]
+        },
         {
           "game_id": "0022600309",
           "note": "Historical attributed observations only; verify current roles, availability and tactics. Do not infer stable chemistry.",
@@ -27686,6 +27865,942 @@
         }
       ],
       "prior_role_transitions": [
+        {
+          "checks": [
+            {
+              "actual_players": [
+                "Darius Acuff Jr."
+              ],
+              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。 对手轮换和比分状态在两窗可不同。",
+              "basis": "box_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_SAC_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "冻结要核查 首节多数持球。Darius Acuff Jr. 5 assists。0022600311:217 Q2 PT09M05.00S Sabonis 3' Layup (4 PTS) (Acuff Jr. 3 AST) （客33主33）；0022600311:671 Q4 PT03M25.00S Sharp 24' 3PT Running Jump Shot (8 PTS) (Acuff Jr. 5 AST) （客105主91）。限制 首拍顺序未逐项追踪。",
+              "lesson": "首节多数持球",
+              "measurements": [
+                {
+                  "method": "box_proxy",
+                  "metric": "Darius Acuff Jr. assists",
+                  "sample_definition": "正式球员行的箱分代理，与冻结角色定义分开。",
+                  "source_ids": [
+                    "RESULT"
+                  ],
+                  "unit": "assists",
+                  "value": 5,
+                  "window": "官方全场统计"
+                }
+              ],
+              "media_item_ids": [],
+              "role_id": "SAC_ROLE_1",
+              "source_ids": [
+                "RESULT",
+                "PBP0"
+              ]
+            },
+            {
+              "actual_players": [
+                "Malik Monk"
+              ],
+              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。 对手轮换和比分状态在两窗可不同。",
+              "basis": "box_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_SAC_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "冻结要核查 区分Monk与Sabonis首拍。Malik Monk 1 assists。限制 助攻不能识别是否第二次发起。",
+              "lesson": "区分Monk与Sabonis首拍",
+              "measurements": [
+                {
+                  "method": "box_proxy",
+                  "metric": "Malik Monk assists",
+                  "sample_definition": "正式球员行的箱分代理，与冻结角色定义分开。",
+                  "source_ids": [
+                    "RESULT"
+                  ],
+                  "unit": "assists",
+                  "value": 1,
+                  "window": "官方全场统计"
+                }
+              ],
+              "media_item_ids": [],
+              "role_id": "SAC_ROLE_2",
+              "source_ids": [
+                "RESULT"
+              ]
+            },
+            {
+              "actual_players": [
+                "Darius Acuff Jr."
+              ],
+              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。 对手轮换和比分状态在两窗可不同。",
+              "basis": "box_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_SAC_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "冻结要核查 观察手递手与外弹区别。Darius Acuff Jr. 5 assists。限制 无挡拆标签与覆盖类型分母。",
+              "lesson": "观察手递手与外弹区别",
+              "measurements": [
+                {
+                  "method": "box_proxy",
+                  "metric": "Darius Acuff Jr. assists",
+                  "sample_definition": "正式球员行的箱分代理，与冻结角色定义分开。",
+                  "source_ids": [
+                    "RESULT"
+                  ],
+                  "unit": "assists",
+                  "value": 5,
+                  "window": "官方全场统计"
+                }
+              ],
+              "media_item_ids": [],
+              "role_id": "SAC_ROLE_3",
+              "source_ids": [
+                "RESULT"
+              ]
+            },
+            {
+              "actual_players": [
+                "Domantas Sabonis"
+              ],
+              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。 对手轮换和比分状态在两窗可不同。",
+              "basis": "box_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_SAC_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "冻结要核查 上场两段前板与低位。Domantas Sabonis 14 points。0022600311:20 Q1 PT10M35.00S Acuff Jr. 13' Pullup Jump Shot (5 PTS) (Sabonis 1 AST) （客2主5）；0022600311:604 Q4 PT07M13.00S Sharp 25' 3PT Jump Shot (5 PTS) (Sabonis 2 AST) （客99主78）。限制 终结需与空切、补篮或转换分开。",
+              "lesson": "上场两段前板与低位",
+              "measurements": [
+                {
+                  "method": "box_proxy",
+                  "metric": "Domantas Sabonis points",
+                  "sample_definition": "正式球员行的箱分代理，与冻结角色定义分开。",
+                  "source_ids": [
+                    "RESULT"
+                  ],
+                  "unit": "points",
+                  "value": 14,
+                  "window": "官方全场统计"
+                }
+              ],
+              "media_item_ids": [],
+              "role_id": "SAC_ROLE_4",
+              "source_ids": [
+                "RESULT",
+                "PBP0"
+              ]
+            },
+            {
+              "actual_players": [
+                "Emanuel Sharp"
+              ],
+              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。 对手轮换和比分状态在两窗可不同。",
+              "basis": "box_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_SAC_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "冻结要核查 识别切入/定点。Emanuel Sharp 9 points。限制 仅明确文字的接应与空切可定位。",
+              "lesson": "识别切入/定点",
+              "measurements": [
+                {
+                  "method": "box_proxy",
+                  "metric": "Emanuel Sharp points",
+                  "sample_definition": "正式球员行的箱分代理，与冻结角色定义分开。",
+                  "source_ids": [
+                    "RESULT"
+                  ],
+                  "unit": "points",
+                  "value": 9,
+                  "window": "官方全场统计"
+                }
+              ],
+              "media_item_ids": [],
+              "role_id": "SAC_ROLE_5",
+              "source_ids": [
+                "RESULT"
+              ]
+            },
+            {
+              "actual_players": [
+                "De'Andre Hunter"
+              ],
+              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。 对手轮换和比分状态在两窗可不同。",
+              "basis": "box_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_SAC_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "冻结要核查 记录实际换防。De'Andre Hunter 3 rebounds。限制 篮板不等于直接防守对位。",
+              "lesson": "记录实际换防",
+              "measurements": [
+                {
+                  "method": "box_proxy",
+                  "metric": "De'Andre Hunter rebounds",
+                  "sample_definition": "正式球员行的箱分代理，与冻结角色定义分开。",
+                  "source_ids": [
+                    "RESULT"
+                  ],
+                  "unit": "rebounds",
+                  "value": 3,
+                  "window": "官方全场统计"
+                }
+              ],
+              "media_item_ids": [],
+              "role_id": "SAC_ROLE_6",
+              "source_ids": [
+                "RESULT"
+              ]
+            },
+            {
+              "actual_players": [
+                "Darius Acuff Jr."
+              ],
+              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。 对手轮换和比分状态在两窗可不同。",
+              "basis": "box_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_SAC_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "冻结要核查 关键时段失误与出球。Darius Acuff Jr. 38.45 minutes。限制 分钟只表实际轮换暴露。",
+              "lesson": "关键时段失误与出球",
+              "measurements": [
+                {
+                  "method": "box_proxy",
+                  "metric": "Darius Acuff Jr. minutes",
+                  "sample_definition": "正式球员行的箱分代理，与冻结角色定义分开。",
+                  "source_ids": [
+                    "RESULT"
+                  ],
+                  "unit": "minutes",
+                  "value": 38.45,
+                  "window": "官方全场统计"
+                }
+              ],
+              "media_item_ids": [],
+              "role_id": "SAC_ROLE_7",
+              "source_ids": [
+                "RESULT"
+              ]
+            }
+          ],
+          "game_id": "0022600311",
+          "note": "Historical role observations; recheck current roster, coach and context. No automatic causal or forecast weight.",
+          "postgame_sources": [
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:13.000Z",
+              "source_id": "PBP0",
+              "title": "官方回合档案分片",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/4d516175cd22cfb69e5d615209f17e6810f5fada/live/events/2026-11-30T04-58-58.873405Z-51084a36d311dfac5e65ff5b.jsonl"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:13.000Z",
+              "source_id": "PBP1",
+              "title": "官方回合档案分片",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/4d516175cd22cfb69e5d615209f17e6810f5fada/live/events/2026-11-30T14-37-33.611790Z-70bb291ebfd81144746e5315.jsonl"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:13.000Z",
+              "source_id": "NBA",
+              "title": "NBA官方比赛状态及当场数据",
+              "url": "https://www.nba.com/game/min-vs-sac-0022600311"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:13.000Z",
+              "source_id": "RESULT",
+              "title": "正式结果与官方终场归档",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/4d516175cd22cfb69e5d615209f17e6810f5fada/results/0022600311/data.json"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "corroborated",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:13.000Z",
+              "source_id": "FROZEN",
+              "title": "赛前冻结版本 2026-11-30T00:49:07.000Z",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/4d516175cd22cfb69e5d615209f17e6810f5fada/predictions/0022600311-v202-initial/data.json"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "corroborated",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:13.000Z",
+              "source_id": "QUANT",
+              "title": "V1.8.0赛前量化文件，独立版本",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/4d516175cd22cfb69e5d615209f17e6810f5fada/warehouse/quant_forecasts/0022600311/9d59e3dfbeba6902a3c5f6ebe3b69b19abdc049080bd9cc4fc8140b39eb141c2.json"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "corroborated",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:13.000Z",
+              "source_id": "QUANT_RC",
+              "title": "量化摘要与远端回执",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/4d516175cd22cfb69e5d615209f17e6810f5fada/warehouse/quant_forecasts/0022600311/9d59e3dfbeba6902a3c5f6ebe3b69b19abdc049080bd9cc4fc8140b39eb141c2.json"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "corroborated",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:13.000Z",
+              "source_id": "SCHEDULE",
+              "title": "主队2026–27官方赛程",
+              "url": "https://www.nba.com/team/1610612758/schedule"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "corroborated",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:13.000Z",
+              "source_id": "INDEX",
+              "title": "正式球队知识与历史复盘索引",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/4d516175cd22cfb69e5d615209f17e6810f5fada/reports/context_index.json"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "corroborated",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:13.000Z",
+              "source_id": "PRE_RC",
+              "title": "原赛前执行回执，保留历史缺项",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/4d516175cd22cfb69e5d615209f17e6810f5fada/reports/automation/execution/0022600311/pregame/0022600311-v202-initial/20261130T004907000Z.json"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "corroborated",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:13.000Z",
+              "source_id": "MARKET",
+              "title": "赛前实际公开市场归档，两平台无有效时点价格",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/4d516175cd22cfb69e5d615209f17e6810f5fada/reports/automation/0022600311-market-web-pregame-20261130T004907000Z-05c2910b.md"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:13.000Z",
+              "source_id": "SAC_TEAM",
+              "title": "SAC TEAM球队赛后原页面",
+              "url": "https://www.nba.com/kings/game/0022600311-timberwolves-vs-kings-sacramento-ca-11-29-2026"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:13.000Z",
+              "source_id": "SAC_PRESS",
+              "title": "SAC PRESS比赛报道",
+              "url": "https://www.reuters.com/sports/basketball/ayo-dosunmu-erupts-34-points-timberwolves-roll-over-kings--flm-2026-11-30/"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:13.000Z",
+              "source_id": "SAC_COACH_PAGE",
+              "title": "Doug Christie本场原始赛后视频，未读到发言正文。",
+              "url": "https://www.nba.com/watch/video/coach-christie-11-29-26-vs-timberwolves"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:13.000Z",
+              "source_id": "MIN_TEAM",
+              "title": "MIN TEAM球队赛后原页面",
+              "url": "https://www.nba.com/timberwolves/game/0022600311-timberwolves-vs-kings-sacramento-ca-11-29-2026/event-details"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:13.000Z",
+              "source_id": "MIN_PRESS",
+              "title": "MIN PRESS比赛报道",
+              "url": "https://www.reuters.com/sports/basketball/ayo-dosunmu-erupts-34-points-timberwolves-roll-over-kings--flm-2026-11-30/"
+            }
+          ],
+          "prediction_id": "0022600311-v202-initial",
+          "pregame_sources": [
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "game_id",
+                "scheduled_tipoff_utc",
+                "venue",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T00:49:07.000Z",
+              "source_id": "NBA",
+              "title": "NBA比赛页",
+              "url": "https://www.nba.com/game/min-vs-sac-0022600311"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "team_form",
+                "schedule_context",
+                "role_transition"
+              ],
+              "grade": "single_source",
+              "published_at_utc": "2026-11-29T17:58:36.965148Z",
+              "retrieved_at_utc": "2026-11-30T00:49:07.000Z",
+              "source_id": "PACKET",
+              "title": "不可变比赛数据包",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/match_packets/0022600311/adfc9c3f47d469f2d7622d12ffdf3dba0bdabfc7fbd04d95b60123be94140b60.json"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "data_utilization"
+              ],
+              "grade": "single_source",
+              "published_at_utc": "2026-11-29T17:58:36.965148Z",
+              "retrieved_at_utc": "2026-11-30T00:49:07.000Z",
+              "source_id": "BRIEF",
+              "title": "不可变研究锚点",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/research_briefs/0022600311/adfc9c3f47d469f2d7622d12ffdf3dba0bdabfc7fbd04d95b60123be94140b60.json"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "injury_status",
+                "media_intelligence",
+                "role_transition",
+                "matchup_scope"
+              ],
+              "grade": "official",
+              "published_at_utc": "2026-11-30T00:00:00Z",
+              "retrieved_at_utc": "2026-11-30T00:49:07.000Z",
+              "source_id": "INJ",
+              "title": "赛前NBA正式伤停PDF",
+              "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_07_00PM.pdf"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "research",
+                "evidence_trace"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T00:49:07.000Z",
+              "source_id": "CTX",
+              "title": "两队单场上下文",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "research",
+                "evidence_trace"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T00:49:07.000Z",
+              "source_id": "QUANT",
+              "title": "同比赛统计量化预览",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_forecasts/0022600311/9d59e3dfbeba6902a3c5f6ebe3b69b19abdc049080bd9cc4fc8140b39eb141c2.json"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "research",
+                "evidence_trace"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T00:49:07.000Z",
+              "source_id": "QREC",
+              "title": "同比赛量化远端回执",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_receipts/0022600311/9d59e3dfbeba6902a3c5f6ebe3b69b19abdc049080bd9cc4fc8140b39eb141c2.json"
+            },
+            {
+              "applies_to": "SAC",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "matchup_scope",
+                "projected_lineups",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T00:49:07.000Z",
+              "source_id": "SACR",
+              "title": "SAC 官方名单和最近赛程",
+              "url": "https://www.nba.com/team/1610612758/kings/roster"
+            },
+            {
+              "applies_to": "MIN",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "matchup_scope",
+                "projected_lineups",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T00:49:07.000Z",
+              "source_id": "MINR",
+              "title": "MIN 官方名单和最近赛程",
+              "url": "https://www.nba.com/team/1610612750/timberwolves/roster"
+            },
+            {
+              "applies_to": "SAC",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T00:49:07.000Z",
+              "source_id": "CASE1",
+              "title": "国王上一场正式复盘",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reviews/0022600062-initial/data.json"
+            },
+            {
+              "applies_to": "SAC",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T00:49:07.000Z",
+              "source_id": "SACREC",
+              "title": "SAC上一场官方战报",
+              "url": "https://www.nba.com/game/sac-vs-gsw-0022600062"
+            },
+            {
+              "applies_to": "SAC",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T00:49:07.000Z",
+              "source_id": "SACBOOK",
+              "title": "SAC上一场原始技术档案",
+              "url": "https://statsdmz.nba.com/pdfs/20261125/20261125_SACGSW_book.pdf"
+            },
+            {
+              "applies_to": "SAC",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T00:49:07.000Z",
+              "source_id": "SACPRE",
+              "title": "SAC赛前官方比赛聚合",
+              "url": "https://www.nba.com/kings/schedule"
+            },
+            {
+              "applies_to": "MIN",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T00:49:07.000Z",
+              "source_id": "MINREC",
+              "title": "MIN上一场官方战报",
+              "url": "https://www.nba.com/game/mem-vs-min-0022600069"
+            },
+            {
+              "applies_to": "MIN",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T00:49:07.000Z",
+              "source_id": "MINBOOK",
+              "title": "MIN上一场原始技术档案",
+              "url": "https://statsdmz.nba.com/pdfs/20261127/20261127_MEMMIN_book.pdf"
+            },
+            {
+              "applies_to": "MIN",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T00:49:07.000Z",
+              "source_id": "MINPRE",
+              "title": "MIN赛前官方比赛聚合",
+              "url": "https://www.nba.com/timberwolves"
+            }
+          ],
+          "reviewed_at_utc": "2026-11-30T14:53:51.473488Z",
+          "roles": [
+            {
+              "roles": [
+                {
+                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+                  "baseline_players": [
+                    "Darius Acuff Jr."
+                  ],
+                  "baseline_window": "赛季及双方最新已结束比赛",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_SAC_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "SAC_ROLE_1",
+                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+                  "measurements": [],
+                  "mechanism": "Acuff先发起与中路攻",
+                  "media_item_ids": [
+                    "SAC_INJ"
+                  ],
+                  "role": "primary_initiator",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "首节多数持球"
+                },
+                {
+                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+                  "baseline_players": [
+                    "Malik Monk"
+                  ],
+                  "baseline_window": "赛季及双方最新已结束比赛",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_SAC_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "SAC_ROLE_2",
+                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+                  "measurements": [],
+                  "mechanism": "Monk在主控休息时破夹击",
+                  "media_item_ids": [
+                    "SAC_INJ"
+                  ],
+                  "role": "secondary_initiator",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "区分Monk与Sabonis首拍"
+                },
+                {
+                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+                  "baseline_players": [
+                    "Darius Acuff Jr."
+                  ],
+                  "baseline_window": "赛季及双方最新已结束比赛",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_SAC_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "SAC_ROLE_3",
+                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+                  "measurements": [],
+                  "mechanism": "Acuff和Sabonis进行挡拆",
+                  "media_item_ids": [
+                    "SAC_INJ"
+                  ],
+                  "role": "pick_roll_handler",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "观察手递手与外弹区别"
+                },
+                {
+                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+                  "baseline_players": [
+                    "Domantas Sabonis"
+                  ],
+                  "baseline_window": "赛季及双方最新已结束比赛",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_SAC_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "SAC_ROLE_4",
+                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+                  "measurements": [],
+                  "mechanism": "Sabonis争二次进攻并造罚球",
+                  "media_item_ids": [
+                    "SAC_INJ"
+                  ],
+                  "role": "primary_finisher",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "上场两段前板与低位"
+                },
+                {
+                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+                  "baseline_players": [
+                    "Emanuel Sharp"
+                  ],
+                  "baseline_window": "赛季及双方最新已结束比赛",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_SAC_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "SAC_ROLE_5",
+                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+                  "measurements": [],
+                  "mechanism": "Sharp外线补缺",
+                  "media_item_ids": [
+                    "SAC_INJ"
+                  ],
+                  "role": "off_ball",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "识别切入/定点"
+                },
+                {
+                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+                  "baseline_players": [
+                    "De'Andre Hunter"
+                  ],
+                  "baseline_window": "赛季及双方最新已结束比赛",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_SAC_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "SAC_ROLE_6",
+                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+                  "measurements": [],
+                  "mechanism": "Hunter首轮对Kuminga",
+                  "media_item_ids": [
+                    "SAC_INJ"
+                  ],
+                  "role": "defensive_assignment",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "记录实际换防"
+                },
+                {
+                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+                  "baseline_players": [
+                    "Darius Acuff Jr."
+                  ],
+                  "baseline_window": "赛季及双方最新已结束比赛",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_SAC_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "SAC_ROLE_7",
+                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+                  "measurements": [],
+                  "mechanism": "Acuff再接手末段节奏",
+                  "media_item_ids": [
+                    "SAC_INJ"
+                  ],
+                  "role": "development_priority",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "关键时段失误与出球"
+                }
+              ],
+              "summary": "跟踪Darius Acuff Jr.首发起和替代职责，以实际轮换与回合判断。",
+              "team": "SAC"
+            }
+          ]
+        },
         {
           "checks": [
             {
@@ -29656,7 +30771,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 20.913,
+          "age_hours": 20.928,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-29T17:58:27.689177Z",
           "status": "within_age_limit"
@@ -29676,6 +30791,67 @@
         "sha256": "f0399e231ab64b9f128ba1c7a22d82b1575645fc4f3fd552977c0da5cfdffd53"
       },
       "review_learning_cases": [
+        {
+          "game_id": "0022600311",
+          "latest_reviewed_version": {
+            "correct": 1,
+            "dimension_verdicts": {
+              "injuries": "mixed",
+              "margin": "missed",
+              "players": "mixed",
+              "pressure": "mixed",
+              "quarters": "mixed",
+              "score": "missed",
+              "tactics": "mixed",
+              "total": "missed",
+              "winner": "supported"
+            },
+            "error_codes": [
+              "E14",
+              "E15"
+            ],
+            "evidence_verdict_counts": {
+              "mixed": 13,
+              "unknown": 1
+            },
+            "final_at_utc": "2026-11-30T04:58:50.490715Z",
+            "freeze_utc": "2026-11-30T00:49:43.094923Z",
+            "game_id": "0022600311",
+            "hypothesis_verdicts": {
+              "H1": "mixed",
+              "H2": "mixed"
+            },
+            "knowledge_entry_ids": [],
+            "margin_error": 8,
+            "prediction_id": "0022600311-v202-initial",
+            "prediction_path": "predictions/0022600311-v202-initial/data.json",
+            "result_path": "results/0022600311/data.json",
+            "result_receipt_utc": "2026-11-30T04:59:17.134546Z",
+            "review_path": "reviews/0022600311-v202-initial/data.json",
+            "review_receipt_utc": "2026-11-30T14:53:51.473488Z",
+            "status": "reviewed",
+            "status_note": "Single-game review, not a validated causal rule.",
+            "supported_findings": {
+              "winner": "SAC主胜 34.00%；实际胜方 MIN；主胜Brier 0.1156。"
+            },
+            "teams": [
+              "SAC",
+              "MIN"
+            ],
+            "total_error": 10,
+            "unresolved_or_failed_findings": {
+              "injuries": "Gobert从存疑转为实际约25:51出场，15分11板，故赛前设的缺阵分支不成立。MIN Edwards和LaMelo没有出场行；Sabonis约30:52，14分19板，Acuff31分。",
+              "margin": "冻结 -10，实际 -18，有符号误差 +8。",
+              "players": "Darius Acuff Jr. 分钟 38.45（原区间31–40，内），分 31（原区间13–29，外），板 6（原区间2–8，内），助 5（原区间4–11，内）；Domantas Sabonis 分钟 30.867（原区间31–40，外），分 14（原区间16–31，外），板 19（原区间8–16，外），助 3（原区间3–10，内）；Malik Monk 分钟 26.967（原区间22–34，内），分 15（原区间9–24，内），板 3（原区间1–7，内），助 1（原区间2–8，外）；Ayo Dosunmu 分钟 37.5（原区间30–41，内），分 34（原区间17–33，外），板 6（原区间2–9，内），助 6（原区间4–11，内）；Jonathan Kuminga 分钟 32.383（原区间28–40，内），分 14（原区间11–28，内），板 5（原区间3–11，内），助 3（原区间1–7，内）；Joan Beringer 分钟 22.15（原区间12–34，内），分 4（原区间3–16，内），板 6（原区间3–12，内），助 2（原区间0–4，内）",
+              "pressure": "MIN胜，方向中；SAC主分差−18相对预测−10。；MIN三分33.33%，未触发。；Gobert实际出场，缺阵触发未发生。；Sabonis30.867分钟，未低于30。；Monk 15分，未到18。；未获得正式108回合阈值分母。 终场主减客 -18；预定扩张、常态及爆冷条件依冻结判沿，未知项不补概率。历史市场 Polymarket未核报价时点，Predict.fun 未找到同场可验证市场；均无可用于回算的比赛时点价格。",
+              "quarters": "Q1 冻结27–29，核验Gobert和Sabonis对位及两侧首攻，实际主客 27–25；Q2 冻结27–29，比较Beringer和国王替补内线，实际主客 20–36；Q3 冻结27–29，看Minnesota传切能否复用，实际主客 23–26；Q4 冻结26–30，罚球线和前板决定末段，实际主客 28–29",
+              "score": "SAC、MIN 冻结 107–117，实际 98–116；预测减实际 +9、+1。实际开球 2026-11-30T02:10:14.432Z，官方终场 2026-11-30T04:58:50.490715Z（归档保守上界），加时 0。",
+              "tactics": "SAC Acuff开局接Sabonis中距离，次节也助Sabonis终结（#217）。第四节Sabonis找到Sharp三分，随后连续补篮（#657/#683），SAC末节2:58追到93–105；3:50先由Sabonis给Achiuwa中距离（#666），多条替代实现局部追赶。第三节8:02 Sabonis退出时SAC落后17，第四节8:39才回到落后22；这段同时有对手优势及换人，不可直接当作Sabonis净效。\nMIN 首个Dosunmu休息Q1 3:17至0:10.7，MIN从17–16到25–27（8–11），Shannon抛投是喘息手段。第二节6:19至3:48不在段MIN 5–8，差距缩窄，Hyland有替补出球并在Dosunmu回场后找到他。Dosunmu与Shannon实际双向，Q2 10:39和Q4 5:21、4:18均有Shannon助攻，Dosunmu转给Kuminga和Gobert保住领先。Gobert在场支持全场护筐竞争解释，不能用新后场一项包办。\n按双方、当前人员与替补发起在知识索引查阅，未取得足以直接迁移的正式知情条目。 本场前在SAC官方赛季赛程查MIN，未发现本季更早常规赛；11月29日为已定位同季本场。无样本外推同对手的旧篮板净值。 国王前板机会与阵地起手存在，第二节20–36和真实替代低产限制回追。下次单列Gobert健康与缺阵，分别记录Dosunmu休息窗和Sabonis在场时的前板后得分。",
+              "total": "冻结 224，实际 214，误差 +10。"
+            }
+          },
+          "other_reviewed_versions": []
+        },
         {
           "game_id": "0022600309",
           "latest_reviewed_version": {
@@ -29810,6 +30986,39 @@
           "errors": [
             {
               "code": "E14",
+              "finding": "国王前板机会与阵地起手存在，第二节20–36和真实替代低产限制回追。下次单列Gobert健康与缺阵，分别记录Dosunmu休息窗和Sabonis在场时的前板后得分。",
+              "kind": "systematic_candidate",
+              "source_ids": [
+                "FROZEN",
+                "RESULT",
+                "PBP0"
+              ]
+            },
+            {
+              "code": "E15",
+              "finding": "核验V1.8.0赛前量化文件，计算 2026-11-30T00:41:38.894916Z，输入截止 2026-11-30T00:41:38.894916Z，回执 2026-11-30T00:42:31.279508Z，摘要 9d59e3dfbeba6902a3c5f6ebe3b69b19abdc049080bd9cc4fc8140b39eb141c2。同版本效率输出Pace 102.17、主/客PPP 1.0407/1.1508、比分 106.33/117.58、主胜 19.34%、主减客 -11.25；量化分差绝对误差 6.75。冻结AI 107/117，主胜 34.00%。冻结原有说明 主客交叉估算101.51回合、主/客PPP 1.0584/1.1574。人工修正0分，缺阵已部分进入窗口，不重复计入。若Gobert不打，则MIN保护禁区与前板可能降低；若国王不再出现连续活球失误，则可缩小客场预测优势。证据无法赋予独立分值，保留交叉中心。 人工基于同口径预览修正0，无法量化潜在同信息重复，且0分不能证明反证已处理。当前目录只有V1.8.0条目，未获V1.9.2.4当场配对，禁止用文件或赛后重算替代。 本场前在SAC官方赛季赛程查MIN，未发现本季更早常规赛；11月29日为已定位同季本场。无样本外推同对手的旧篮板净值。",
+              "kind": "uncertain",
+              "source_ids": [
+                "RESULT",
+                "QUANT",
+                "QUANT_RC",
+                "SCHEDULE"
+              ]
+            }
+          ],
+          "game_id": "0022600311",
+          "prediction": "predictions/0022600311-v202-initial",
+          "prediction_id": "0022600311-v202-initial",
+          "review": "reviews/0022600311-v202-initial",
+          "tactics": {
+            "finding": "SAC Acuff开局接Sabonis中距离，次节也助Sabonis终结（#217）。第四节Sabonis找到Sharp三分，随后连续补篮（#657/#683），SAC末节2:58追到93–105；3:50先由Sabonis给Achiuwa中距离（#666），多条替代实现局部追赶。第三节8:02 Sabonis退出时SAC落后17，第四节8:39才回到落后22；这段同时有对手优势及换人，不可直接当作Sabonis净效。\nMIN 首个Dosunmu休息Q1 3:17至0:10.7，MIN从17–16到25–27（8–11），Shannon抛投是喘息手段。第二节6:19至3:48不在段MIN 5–8，差距缩窄，Hyland有替补出球并在Dosunmu回场后找到他。Dosunmu与Shannon实际双向，Q2 10:39和Q4 5:21、4:18均有Shannon助攻，Dosunmu转给Kuminga和Gobert保住领先。Gobert在场支持全场护筐竞争解释，不能用新后场一项包办。\n按双方、当前人员与替补发起在知识索引查阅，未取得足以直接迁移的正式知情条目。 本场前在SAC官方赛季赛程查MIN，未发现本季更早常规赛；11月29日为已定位同季本场。无样本外推同对手的旧篮板净值。 国王前板机会与阵地起手存在，第二节20–36和真实替代低产限制回追。下次单列Gobert健康与缺阵，分别记录Dosunmu休息窗和Sabonis在场时的前板后得分。",
+            "verdict": "mixed"
+          }
+        },
+        {
+          "errors": [
+            {
+              "code": "E14",
               "finding": "下次把Morant与Holiday同场、小阵容板和Clingan返回分开做；对鹈鹕把Poole造犯规、Queen强侧、Murphy终结区分成独立备份，记录失败反例。 把短暂坐板凳与第二节意外伤退分层，末节Morant与Holiday有效不足以推断第三节薄弱窗口。",
               "kind": "systematic_candidate",
               "source_ids": [
@@ -29887,7 +31096,7 @@
     }
   },
   "quantitative_shadow": {
-    "as_of_utc": "2026-11-30T14:53:13.757699Z",
+    "as_of_utc": "2026-11-30T14:54:09.360977Z",
     "fixture_scope": [
       "0022600064"
     ],
@@ -29945,7 +31154,7 @@
   },
   "research_repair": {
     "counts": {
-      "OPEN": 41,
+      "OPEN": 45,
       "SUBMITTED": 20
     },
     "items": [
@@ -30598,14 +31807,54 @@
         "source": "reports/automation/execution/0022600310/postgame/0022600310-v202-initial/2026-11-30T14-49-13-000Z.json",
         "stage": "away_role_and_fallback",
         "status": "OPEN"
+      },
+      {
+        "game_id": "0022600311",
+        "id": "0022600311-v202-initial:home_tactics_coach_lineup",
+        "origin": "execution_quality",
+        "record_id": "0022600311-v202-initial",
+        "requires_independent_verification": true,
+        "source": "reports/automation/execution/0022600311/postgame/0022600311-v202-initial/2026-11-30T14-49-13-000Z.json",
+        "stage": "home_tactics_coach_lineup",
+        "status": "OPEN"
+      },
+      {
+        "game_id": "0022600311",
+        "id": "0022600311-v202-initial:away_tactics_coach_lineup",
+        "origin": "execution_quality",
+        "record_id": "0022600311-v202-initial",
+        "requires_independent_verification": true,
+        "source": "reports/automation/execution/0022600311/postgame/0022600311-v202-initial/2026-11-30T14-49-13-000Z.json",
+        "stage": "away_tactics_coach_lineup",
+        "status": "OPEN"
+      },
+      {
+        "game_id": "0022600311",
+        "id": "0022600311-v202-initial:home_role_and_fallback",
+        "origin": "execution_quality",
+        "record_id": "0022600311-v202-initial",
+        "requires_independent_verification": true,
+        "source": "reports/automation/execution/0022600311/postgame/0022600311-v202-initial/2026-11-30T14-49-13-000Z.json",
+        "stage": "home_role_and_fallback",
+        "status": "OPEN"
+      },
+      {
+        "game_id": "0022600311",
+        "id": "0022600311-v202-initial:away_role_and_fallback",
+        "origin": "execution_quality",
+        "record_id": "0022600311-v202-initial",
+        "requires_independent_verification": true,
+        "source": "reports/automation/execution/0022600311/postgame/0022600311-v202-initial/2026-11-30T14-49-13-000Z.json",
+        "stage": "away_role_and_fallback",
+        "status": "OPEN"
       }
     ],
     "note": "Submitted evidence is not verification; expired claims reopen unless evidence exists.",
-    "open_count": 61,
+    "open_count": 65,
     "status": "verification_projection"
   },
   "supervision": {
-    "as_of_utc": "2026-11-30T14:53:13.757699Z",
+    "as_of_utc": "2026-11-30T14:54:09.360977Z",
     "items": [
       {
         "game_id": "0022600297",
@@ -30780,6 +32029,12 @@
         "phase": "pregame",
         "record_id": "0022600311-v202-initial",
         "status": "unreviewed"
+      },
+      {
+        "game_id": "0022600311",
+        "phase": "postgame",
+        "record_id": "0022600311-v202-initial",
+        "status": "unreviewed"
       }
     ],
     "limitations": [
@@ -30790,12 +32045,12 @@
     ],
     "phases": {
       "postgame": {
-        "eligible_versions": 14,
+        "eligible_versions": 15,
         "first_pass_defect_rate_per_examined_stage": null,
         "independent_audit_coverage": 0.0,
         "independent_resolution_rate": null,
         "timely_coverage": null,
-        "unreviewed_versions": 14
+        "unreviewed_versions": 15
       },
       "pregame": {
         "eligible_versions": 15,
@@ -31581,14 +32836,14 @@
     "0022600311-review": {
       "due_utc": "2026-11-30T06:58:50.490715Z",
       "game_id": "0022600311",
-      "last_change_utc": "2026-11-30T14:36:56.052142Z",
+      "last_change_utc": "2026-11-30T14:54:08.775292Z",
       "phase": "review",
       "prediction_ids": [
         "0022600311-v202-initial"
       ],
       "reason": null,
       "result_available": true,
-      "state": "due",
+      "state": "complete",
       "tipoff_utc": "2026-11-30T02:00:00Z"
     },
     "0022600312-initial": {

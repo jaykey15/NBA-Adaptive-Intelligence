@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-11-30T14:53:13.757699Z",
+  "as_of_utc": "2026-11-30T14:54:09.360977Z",
   "game_lock": {
     "away_team": "NOP",
     "game_id": "0022600318",
@@ -16,7 +16,7 @@
   "quantitative_shadow_current": [],
   "research_brief": {
     "freshness": {
-      "age_hours": 20.913,
+      "age_hours": 20.928,
       "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
       "oldest_input_utc": "2026-11-29T17:58:27.689177Z",
       "status": "within_age_limit"
@@ -253,6 +253,153 @@
       "knowledge": [],
       "prior_media": [
         {
+          "game_id": "0022600311",
+          "note": "Historical media only; verify current affiliation and role.",
+          "prediction_id": "0022600311-v202-initial",
+          "recorded_at_utc": "2026-11-30T14:53:51.473488Z",
+          "source_references": [
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:13.000Z",
+              "source_id": "SAC_PRESS",
+              "title": "SAC PRESS比赛报道",
+              "url": "https://www.reuters.com/sports/basketball/ayo-dosunmu-erupts-34-points-timberwolves-roll-over-kings--flm-2026-11-30/"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:13.000Z",
+              "source_id": "SAC_TEAM",
+              "title": "SAC TEAM球队赛后原页面",
+              "url": "https://www.nba.com/kings/game/0022600311-timberwolves-vs-kings-sacramento-ca-11-29-2026"
+            }
+          ],
+          "subject_team": "SAC",
+          "teams": [
+            {
+              "checks": [
+                {
+                  "channel": "official_team",
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "国王赛事页核对终场。",
+                  "query_or_page": "https://www.nba.com/kings/game/0022600311-timberwolves-vs-kings-sacramento-ca-11-29-2026",
+                  "status": "found"
+                },
+                {
+                  "channel": "beat_reporting",
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "Reuters确认Ayo 34分与终场比分，用作交叉来源。",
+                  "query_or_page": "https://www.reuters.com/sports/basketball/ayo-dosunmu-erupts-34-points-timberwolves-roll-over-kings--flm-2026-11-30/",
+                  "status": "found"
+                },
+                {
+                  "channel": "player_media",
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "按球队、对手与日期查阅，未取得可以归因并核对时点的本场正文。",
+                  "query_or_page": "SAC vs MIN November 29 2026 postgame player",
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "channel": "league_media",
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "核对官方联盟比赛聚合页，赛后采访讲话正文另行记录。",
+                  "query_or_page": "https://www.nba.com/game/min-vs-sac-0022600311",
+                  "status": "found"
+                }
+              ],
+              "items": [
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "SAC_TEAM",
+                  "interpretation": "以原文确认报道内容，回合判断由正式PBP核查。",
+                  "observed_at_utc": "2026-11-30T14:49:13.000Z",
+                  "role": "team",
+                  "source_ids": [
+                    "SAC_TEAM"
+                  ],
+                  "speaker": "SAC",
+                  "statement_summary": "国王赛事页核对终场。",
+                  "test_indicator": "与终场比分及关键回合对照。",
+                  "topic": "other"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "SAC_PRESS",
+                  "interpretation": "以原文确认报道内容，回合判断由正式PBP核查。",
+                  "observed_at_utc": "2026-11-30T14:49:13.000Z",
+                  "role": "reporter",
+                  "source_ids": [
+                    "SAC_PRESS"
+                  ],
+                  "speaker": "赛后报道者",
+                  "statement_summary": "Reuters确认Ayo 34分与终场比分，用作交叉来源。",
+                  "test_indicator": "与终场比分及关键回合对照。",
+                  "topic": "other"
+                }
+              ],
+              "phase_checks": [
+                {
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "Doug Christie本场原始赛后视频，未读到发言正文。",
+                  "phase": "postgame_coach",
+                  "query_or_page": "https://www.nba.com/watch/video/coach-christie-11-29-26-vs-timberwolves",
+                  "source_ids": [],
+                  "status": "unavailable"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "按球队、对手与日期查阅，未取得可以归因并核对时点的本场正文。",
+                  "phase": "postgame_player",
+                  "query_or_page": "SAC vs MIN November 29 2026 postgame player",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "国王赛事页核对终场。",
+                  "phase": "postgame_team_news",
+                  "query_or_page": "https://www.nba.com/kings/game/0022600311-timberwolves-vs-kings-sacramento-ca-11-29-2026",
+                  "source_ids": [
+                    "SAC_TEAM"
+                  ],
+                  "status": "found"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "Reuters确认Ayo 34分与终场比分，用作交叉来源。",
+                  "phase": "independent_reporting",
+                  "query_or_page": "https://www.reuters.com/sports/basketball/ayo-dosunmu-erupts-34-points-timberwolves-roll-over-kings--flm-2026-11-30/",
+                  "source_ids": [
+                    "SAC_PRESS"
+                  ],
+                  "status": "found"
+                }
+              ],
+              "summary": "SAC 逐场核对球队页、联盟、赛后报道、教练及球员页面；明确来源时点与录音文本缺口。",
+              "team": "SAC"
+            }
+          ]
+        },
+        {
           "game_id": "0022600062",
           "note": "Historical media only; verify current affiliation and role.",
           "prediction_id": "0022600062-initial",
@@ -367,6 +514,22 @@
       ],
       "prior_role_index": [
         {
+          "game_id": "0022600311",
+          "prediction_id": "0022600311-v202-initial",
+          "review_path": "reviews/0022600311-v202-initial/data.json",
+          "reviewed_at_utc": "2026-11-30T14:53:51.473488Z",
+          "role_ids": [
+            "SAC_ROLE_1",
+            "SAC_ROLE_2",
+            "SAC_ROLE_3",
+            "SAC_ROLE_4",
+            "SAC_ROLE_5",
+            "SAC_ROLE_6",
+            "SAC_ROLE_7"
+          ],
+          "subject_team": "SAC"
+        },
+        {
           "game_id": "0022600062",
           "prediction_id": "0022600062-initial",
           "review_path": "reviews/0022600062-initial/data.json",
@@ -429,6 +592,22 @@
         }
       ],
       "recent_review_index": [
+        {
+          "correct": 1,
+          "final_at_utc": "2026-11-30T04:58:50.490715Z",
+          "freeze_utc": "2026-11-30T00:49:43.094923Z",
+          "game_id": "0022600311",
+          "historical_opponents": [
+            "MIN"
+          ],
+          "margin_error": 8,
+          "prediction_id": "0022600311-v202-initial",
+          "prediction_path": "predictions/0022600311-v202-initial/data.json",
+          "review_path": "reviews/0022600311-v202-initial/data.json",
+          "review_receipt_utc": "2026-11-30T14:53:51.473488Z",
+          "subject_team": "SAC",
+          "total_error": 10
+        },
         {
           "correct": 1,
           "final_at_utc": "2026-11-26T07:24:14.710089Z",
