@@ -20,7 +20,7 @@
 
 ## 2026-11-30 · 北京时间
 
-覆盖 published，赛程 10 场，已冻结 10 场，已复盘 4 场。
+覆盖 published，赛程 10 场，已冻结 10 场，已复盘 5 场。
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
@@ -28,7 +28,7 @@
 | [LAL @ MEM](../predictions/0022600302-v202-initial/report.md) | 05:00 | 52% | 114–113 | 95–103 | Final | — | complete |
 | [BOS @ SAS](../predictions/0022600303-v202-initial/report.md) | 05:00 | 53% | 107–106 | 126–105 | Final | — | complete |
 | [PHX @ UTA](../predictions/0022600304-v202-initial/report.md) | 06:00 | 42% | 110–113 | 112–105 | Final | — | complete |
-| [ORL @ DET](../predictions/0022600306-v202-initial/report.md) | 07:00 | 54% | 110–109 | 101–108 | Final | — | due |
+| [ORL @ DET](../predictions/0022600306-v202-initial/report.md) | 07:00 | 54% | 110–109 | 101–108 | Final | — | complete |
 | [ATL @ NYK](../predictions/0022600307-v202-initial/report.md) | 07:00 | 57% | 109–107 | 108–132 | Final | — | due |
 | [DEN @ TOR](../predictions/0022600308-v202-initial/report.md) | 07:00 | 51% | 111–110 | 118–105 | Final | — | due |
 | [NOP @ POR](../predictions/0022600309-v202-initial/report.md) | 07:00 | 67% | 119–109 | 112–109 | Final | — | due |
