@@ -3,11 +3,19 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from records import KEYS, common, now, require, read
+from records import KEYS, Ledger, encode, common, now, require, read
 
 def check(request, stamp=None):
     require(isinstance(request, dict) and set(request)=={"kind","data"} and request["kind"] in KEYS, "Invalid request envelope")
     common(request["kind"], request["data"], stamp or now(), False)
+
+def existing_record(request, ledger):
+    kind=request["kind"]
+    key=request["data"][KEYS[kind]]
+    old=ledger.rows[kind].get(key)
+    if old is None:
+        return "new"
+    return "already_archived" if encode(old[0])==encode(request["data"]) else "conflict"
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -16,7 +24,15 @@ def main():
     failed=False
     for path in args.files:
         try:
-            check(read(path))
+            request=read(path)
+            ledger=Ledger()
+            ledger.load()
+            state=existing_record(request,ledger)
+            require(state!="conflict","Frozen ID conflict: existing formal record differs; reconcile before submission")
+            if state=="already_archived":
+                print(json.dumps({"file":str(path),"status":state,"action":"do not submit"}))
+                continue
+            check(request)
             row={"file":str(path),"status":"passed","scope":"common validation only; not a freeze or import receipt"}
         except (ValueError, KeyError, TypeError, OSError) as exc:
             failed=True
