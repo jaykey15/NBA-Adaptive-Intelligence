@@ -104,7 +104,7 @@ def build(root,ledger,execution,at):
                         if latest is not first and b[s]["verdict"] in ("verified","documented_gap"):
                             counters["independently_resolved"]+=1
                 pending=[{"stage":s,"verdict":v["verdict"],"finding":v["finding"],"repair":v.get("repair")} for s,v in b.items() if v["verdict"] in DEFECTS or v["verdict"]=="not_examined"]
-                items.append({"game_id":gid,"phase":phase,"record_id":pid,"first_audit":first["_path"],"latest_audit":latest["_path"],"status":"open" if pending else "reviewed_no_open_defect","first_defects":f,"latest_defects":l})
+                items.append({"game_id":gid,"phase":phase,"record_id":pid,"first_audit":first["_path"],"latest_audit":latest["_path"],"status":"open" if pending else "reviewed_no_open_defect","first_defects":f,"latest_defects":l,"latest_unexamined":sum(v["verdict"]=="not_examined" for v in b.values())})
                 if pending:
                     queue.append({"game_id":gid,"phase":phase,"record_id":pid,"audit_path":latest["_path"],"items":pending,"action":"record missed pregame work; no backfill" if phase=="pregame" else "targeted supplemental research at existing postgame opportunity; no overwrite"})
     for p,c in byphase.items():counts.update(c)
@@ -119,3 +119,14 @@ def build(root,ledger,execution,at):
         "scope":"same first 30 scheduled slots as execution_quality; versions distinct, games not duplicated",
         "phases":summaries,"items":items,"repair_queue":queue,
         "limitations":["Separate automation configured; self-attributed identity metadata and artifact binding do not prove actual independent reasoning. Verify task run history and source samples.","Unexamined stages and missing formal records are not passes. Report denominator and missing slots in execution_quality.","Before/after independent correction is descriptive, not a causal comparison with single-agent operation.","Existing research task must actually complete supplemental work; no automatic extra dispatch or pregame wait."]}
+
+
+def review_quality(gid,record_ids,items):
+    """Separate archive delivery from independently accepted research, fail closed."""
+    if not record_ids:return "not_archived"
+    by_id={x["record_id"]:x for x in items if x.get("game_id")==gid and x.get("phase")=="postgame"}
+    rows=[by_id.get(pid,{}) for pid in record_ids]
+    if any(x.get("latest_defects",0)>0 for x in rows):return "needs_correction"
+    if any(x.get("status") in (None,"unreviewed") for x in rows):return "pending_audit"
+    if any(x.get("status")!="reviewed_no_open_defect" or x.get("latest_unexamined")!=0 for x in rows):return "audit_incomplete"
+    return "accepted"

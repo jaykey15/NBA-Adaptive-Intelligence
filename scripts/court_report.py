@@ -54,6 +54,10 @@ def publish(root,books,ledger,latest,forecasts):
     scored=evaluate(forecasts,ledger.rows["result"],obs,ledger.rows["prediction"])
     save(root/"live/evaluation/latest.json",scored)
     performance=summarize(ledger,STAMP())
+    from operational_handoff import build_handoff
+    handoff=build_handoff(root,books,ledger,obs,forecasts,report_at)
+    from supervision import review_quality
+    audit_items=handoff.get("supervision",{}).get("items",[])
     pages=[]
     def display(value):
         return "—" if value is None else str(value).replace("|","／").replace("\n"," ")
@@ -85,6 +89,7 @@ def publish(root,books,ledger,latest,forecasts):
                                             "minutes":stats.get("minutes"),"pregame_points":projected[p["name"]]["points"]}
             q={phase:queue.get(gid+"-"+phase,{}).get("state") for phase in ("initial","injury","lineup","review")}
             summary.append({"game_id":gid,"teams":g["away_team"]+" @ "+g["home_team"],"tip":g["beijing_time"],
+                            "review_quality":review_quality(gid,[p["prediction_id"] for p,t in ps if p["prediction_id"] in ledger.rows["review"]],audit_items),
                             "schedule_status":g.get("disposition") or g["status_text"],"jobs":q,
                             "prediction_ids":[p["prediction_id"] for p,t in ps],"home_win_probability":d.get("home_win_probability"),
                             "pregame_home_away":[d.get("projected_home_score"),d.get("projected_away_score")],
@@ -95,10 +100,12 @@ def publish(root,books,ledger,latest,forecasts):
         info={"report_generated_at_utc":report_at,"research_date":day,"coverage":"retained_stale" if b.get("coverage_stale") else ("published" if "source_url" in b else "unknown"),
               "scheduled_count":len(summary) if "source_url" in b else None,
               "with_frozen_prediction":sum(bool(s["prediction_ids"]) for s in summary),
-              "completed_reviews":sum(s["jobs"]["review"]=="complete" for s in summary),"games":summary}
+              "completed_reviews":sum(s["review_quality"]!="not_archived" for s in summary),
+              "quality_accepted_reviews":sum(s["review_quality"]=="accepted" for s in summary),
+              "independently_audited_reviews":sum(s["review_quality"] in ("accepted","needs_correction","audit_incomplete") for s in summary),"games":summary}
         save(root/"daily"/(day+".json"),info)
-        pages.append(f"<h2>{day} · 北京时间</h2><p>官方赛程 {cell(info['scheduled_count'])} 场，已冻结 {info['with_frozen_prediction']} 场，已复盘 {info['completed_reviews']} 场。</p>")
-        md.extend(["",f"## {day} · 北京时间","",f"覆盖 {info['coverage']}，赛程 {display(info['scheduled_count'])} 场，已冻结 {info['with_frozen_prediction']} 场，已复盘 {info['completed_reviews']} 场。",
+        pages.append(f"<h2>{day} · 北京时间</h2><p>官方赛程 {cell(info['scheduled_count'])} 场，已冻结 {info['with_frozen_prediction']} 场，复盘已入库 {info['completed_reviews']} 场，质量合格 {info['quality_accepted_reviews']} 场。</p>")
+        md.extend(["",f"## {day} · 北京时间","",f"覆盖 {info['coverage']}，赛程 {display(info['scheduled_count'])} 场，已冻结 {info['with_frozen_prediction']} 场，复盘已入库 {info['completed_reviews']} 场，质量合格 {info['quality_accepted_reviews']} 场。",
                    "", "| 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |",
                    "|---|---|---:|---|---|---|---:|---|"])
         for s in summary:
@@ -108,13 +115,13 @@ def publish(root,books,ledger,latest,forecasts):
             def pct(p): return f"{p:.0%}" if p is not None else "—"
             md.append("| "+" | ".join([match,s["tip"][11:16],pct(s["home_win_probability"]),pair(s["pregame_home_away"]),
                         pair(s["score_home_away"]),display(s["status"] or s["schedule_status"]),
-                        pct((s["latest_live_forecast"] or {}).get("current_home_probability")) if s["checkpoint_is_current_at_report"] else "—",display(s["jobs"]["review"])])+" |")
+                        pct((s["latest_live_forecast"] or {}).get("current_home_probability")) if s["checkpoint_is_current_at_report"] else "—",display(s["review_quality"])])+" |")
             def score(pair):
                 return " / ".join(cell(n) for n in pair)
             pages.append(f"<details open><summary>{cell(s['teams'])} · {cell(s['tip'][11:16])} · {cell(s['status'] or s['schedule_status'])}</summary>"
                          f"<p>主 / 客赛前 {score(s['pregame_home_away'])}　观测 {score(s['score_home_away'])}　节次 {cell(s['period'])}　计时 {cell(s['clock'])}</p>")
             values={"数据取得 UTC":s["retrieved"],"抓取时事件延迟（秒）":s["event_lag_seconds_at_retrieval"],
-                    "质量提示":s["quality"],"研究任务":s["jobs"],"重点球员":s["players"],"最近异常及证据":s["alerts"],"报告生成时的时效状态":s["live_readiness_at_report"],"历史赛中预测检查点（非当前概率）":s["latest_live_forecast"]}
+                    "质量提示":s["quality"],"复盘质量":s["review_quality"],"研究任务":s["jobs"],"重点球员":s["players"],"最近异常及证据":s["alerts"],"报告生成时的时效状态":s["live_readiness_at_report"],"历史赛中预测检查点（非当前概率）":s["latest_live_forecast"]}
             import json
             pages.append("<dl>"+"".join("<dt>"+cell(k)+"</dt><dd><pre>"+cell(json.dumps(v,ensure_ascii=False,indent=2) if isinstance(v,(list,dict)) else v)+"</pre></dd>" for k,v in values.items())+"</dl></details>")
     body="<!doctype html><html lang='zh'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>NBA 每日研究</title><style>body{max-width:60rem;margin:2rem auto;padding:0 1rem;font:16px/1.55 system-ui;color:#152536}summary,h1{font-weight:700}details{border-top:1px solid #bbc6d0;padding:.6rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}dt{color:#37637a}dd{margin-left:1rem}</style><h1>NBA 每日研究</h1>"
@@ -127,8 +134,7 @@ def publish(root,books,ledger,latest,forecasts):
     catalog(root,ledger,books,STAMP())
     from research_brief import build_index
     build_index(root,STAMP())
-    from operational_handoff import build_handoff
-    handoff=build_handoff(root,books,ledger,obs,forecasts,STAMP())
+
     from matchup_scope import publish as publish_matchups
     publish_matchups(root,handoff)
     save(root/"reports/automation/handoff.json",handoff)

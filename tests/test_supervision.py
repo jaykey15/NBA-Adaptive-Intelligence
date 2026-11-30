@@ -36,3 +36,15 @@ class SupervisionTests(unittest.TestCase):
             self.assertEqual(build(root,led,ex,AT)["phases"]["postgame"]["independent_resolution_rate"],0)
             put(root,cp,{"game_id":G,"phase":"postgame","record_id":P,"audit_path":first,"submitted_at_utc":"2026-11-29T03:30:00Z","repairs":{s:{"finding":"located","evidence_locator":"event id"}}})
             self.assertEqual(build(root,led,ex,AT)["phases"]["postgame"]["independent_resolution_rate"],1)
+
+    def test_review_quality_separates_archive_and_acceptance(self):
+        from supervision import review_quality
+        self.assertEqual(review_quality(G,[],[]),"not_archived")
+        self.assertEqual(review_quality(G,[P],[]),"pending_audit")
+        a={"game_id":G,"phase":"postgame","record_id":P,"status":"open","latest_defects":1,"latest_unexamined":0}
+        self.assertEqual(review_quality(G,[P],[a]),"needs_correction")
+        a.update(latest_defects=0,latest_unexamined=1)
+        self.assertEqual(review_quality(G,[P],[a]),"audit_incomplete")
+        a.update(status="reviewed_no_open_defect",latest_unexamined=0)
+        self.assertEqual(review_quality(G,[P],[a]),"accepted")
+        self.assertEqual(review_quality(G,[P,"other"],[a]),"pending_audit")
