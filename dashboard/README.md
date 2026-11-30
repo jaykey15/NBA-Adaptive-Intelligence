@@ -28,12 +28,12 @@
 | [LAL @ MEM](../predictions/0022600302-v202-initial/report.md) | 05:00 | 52% | 114–113 | 95–103 | Final | — | complete |
 | [BOS @ SAS](../predictions/0022600303-v202-initial/report.md) | 05:00 | 53% | 107–106 | 126–105 | Final | — | complete |
 | [PHX @ UTA](../predictions/0022600304-v202-initial/report.md) | 06:00 | 42% | 110–113 | 112–105 | Final | — | complete |
-| [ORL @ DET](../predictions/0022600306-v202-initial/report.md) | 07:00 | 54% | 110–109 | 101–108 | Final | — | waiting_media |
-| [ATL @ NYK](../predictions/0022600307-v202-initial/report.md) | 07:00 | 57% | 109–107 | 108–132 | Final | — | waiting_media |
-| [DEN @ TOR](../predictions/0022600308-v202-initial/report.md) | 07:00 | 51% | 111–110 | 118–105 | Final | — | waiting_media |
-| [NOP @ POR](../predictions/0022600309-v202-initial/report.md) | 07:00 | 67% | 119–109 | 112–109 | Final | — | waiting_media |
-| [LAC @ GSW](../predictions/0022600310-v202-initial/report.md) | 09:30 | 66% | 118–104 | 105–103 | Final | — | waiting_media |
-| [MIN @ SAC](../predictions/0022600311-v202-initial/report.md) | 10:00 | 34% | 107–117 | 98–116 | Final | — | waiting_media |
+| [ORL @ DET](../predictions/0022600306-v202-initial/report.md) | 07:00 | 54% | 110–109 | 101–108 | Final | — | due |
+| [ATL @ NYK](../predictions/0022600307-v202-initial/report.md) | 07:00 | 57% | 109–107 | 108–132 | Final | — | due |
+| [DEN @ TOR](../predictions/0022600308-v202-initial/report.md) | 07:00 | 51% | 111–110 | 118–105 | Final | — | due |
+| [NOP @ POR](../predictions/0022600309-v202-initial/report.md) | 07:00 | 67% | 119–109 | 112–109 | Final | — | due |
+| [LAC @ GSW](../predictions/0022600310-v202-initial/report.md) | 09:30 | 66% | 118–104 | 105–103 | Final | — | due |
+| [MIN @ SAC](../predictions/0022600311-v202-initial/report.md) | 10:00 | 34% | 107–117 | 98–116 | Final | — | due |
 
 ## 2026-12-01 · 北京时间
 
