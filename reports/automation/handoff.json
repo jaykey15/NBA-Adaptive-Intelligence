@@ -23,16 +23,16 @@
     }
   },
   "execution_quality": {
-    "as_of_utc": "2026-11-30T04:06:10.859642Z",
+    "as_of_utc": "2026-11-30T04:07:23.943581Z",
     "counts": {
       "confirmed_started": 15,
-      "review_admitted_games": 8,
+      "review_admitted_games": 9,
       "review_due_games": 9,
-      "unsupported_completion_claims": 22,
+      "unsupported_completion_claims": 23,
       "verified_results": 14,
       "with_freeze": 15
     },
-    "eligible_review_admission_coverage": 0.8888888888888888,
+    "eligible_review_admission_coverage": 1.0,
     "games": [
       {
         "formal_freeze": true,
@@ -729,9 +729,39 @@
         },
         "postgame": [
           {
-            "due_utc": "2026-11-30T02:22:44.887000Z",
+            "attempt_coverage": 0.6153846153846154,
+            "evidence_complete": false,
+            "issues": [
+              "pressure_and_evidence_review: unsupported completed"
+            ],
             "prediction_id": "0022600304-v202-initial",
-            "status": "due_missing_review"
+            "prior_unsupported_completion_claims": 0,
+            "receipt_attempts": 1,
+            "receipt_path": "reports/automation/execution/0022600304/postgame/0022600304-v202-initial/2026-11-30T04-03-22-000Z.json",
+            "repair_stages": [
+              "home_tactics_coach_lineup",
+              "away_tactics_coach_lineup",
+              "home_role_and_fallback",
+              "away_role_and_fallback",
+              "pressure_and_evidence_review"
+            ],
+            "stages": {
+              "away_key_plays": "completed",
+              "away_media": "evidence_insufficient",
+              "away_role_and_fallback": "partial",
+              "away_tactics_coach_lineup": "partial",
+              "error_attribution": "completed",
+              "home_key_plays": "completed",
+              "home_media": "completed",
+              "home_role_and_fallback": "partial",
+              "home_tactics_coach_lineup": "partial",
+              "knowledge_and_next_test": "completed",
+              "players_and_quarters": "completed",
+              "pressure_and_evidence_review": "partial",
+              "result_and_numeric": "completed"
+            },
+            "status": "needs_correction",
+            "unsupported_completion_claims": 1
           }
         ],
         "pregame": [
@@ -1570,11 +1600,18 @@
         "status": "missing_ai_receipt"
       },
       {
-        "action": "existing result-backed review queue; no additional schedule",
+        "action": "correct current work before delivery; later append evidence-linked supplemental observation, never backdate or overwrite frozen records",
         "game_id": "0022600304",
         "phase": "postgame",
         "record_id": "0022600304-v202-initial",
-        "status": "due_missing_review"
+        "stages": [
+          "home_tactics_coach_lineup",
+          "away_tactics_coach_lineup",
+          "home_role_and_fallback",
+          "away_role_and_fallback",
+          "pressure_and_evidence_review"
+        ],
+        "status": "needs_correction"
       },
       {
         "action": "correct current work before delivery; later append evidence-linked supplemental observation, never backdate or overwrite frozen records",
@@ -1693,12 +1730,12 @@
     ],
     "schedule_coverage_gaps": [],
     "scheduled_slots_past_tip": 15,
-    "stage_attempt_coverage": 0.543859649122807,
+    "stage_attempt_coverage": 0.5672514619883041,
     "stage_status_counts": {
-      "completed": 147,
-      "evidence_insufficient": 39,
-      "not_executed": 86,
-      "partial": 70
+      "completed": 154,
+      "evidence_insufficient": 40,
+      "not_executed": 73,
+      "partial": 75
     },
     "start_utc": "2026-11-28T16:00:00Z",
     "status": "collecting",
@@ -1711,12 +1748,24 @@
     },
     "version": "1.0"
   },
-  "generated_at_utc": "2026-11-30T04:06:10.859642Z",
+  "generated_at_utc": "2026-11-30T04:07:23.943581Z",
   "learning_coverage": {
     "archive_case_count": 20,
     "eligible_finished_versions": 20,
     "note": "Full counts use all eligible games; recent index capped at ten unique games. Complete reviews/knowledge remain in the immutable ledger; use targeted context or explicit historical research.",
     "recent_case_index": [
+      {
+        "correct": 0,
+        "game_id": "0022600304",
+        "margin_error": -10,
+        "prediction_id": "0022600304-v202-initial",
+        "review_path": "reviews/0022600304-v202-initial/data.json",
+        "teams": [
+          "UTA",
+          "PHX"
+        ],
+        "total_error": 6
+      },
       {
         "correct": 1,
         "game_id": "0022600303",
@@ -1824,25 +1873,13 @@
           "SAS"
         ],
         "total_error": 3
-      },
-      {
-        "correct": 1,
-        "game_id": "0022600062",
-        "margin_error": -8,
-        "prediction_id": "0022600062-initial",
-        "review_path": "reviews/0022600062-initial/data.json",
-        "teams": [
-          "GSW",
-          "SAC"
-        ],
-        "total_error": -26
       }
     ],
-    "review_coverage": 0.7,
-    "reviewed_versions": 14,
+    "review_coverage": 0.75,
+    "reviewed_versions": 15,
     "reviewed_versions_with_explicit_knowledge": 10,
     "reviewed_winner_correct": 6,
-    "reviewed_winner_incorrect": 8,
+    "reviewed_winner_incorrect": 9,
     "unique_finished_games": 19
   },
   "limitations": [
@@ -6663,7 +6700,7 @@
       "versions": [
         {
           "eligible": true,
-          "formal_review_present": false,
+          "formal_review_present": true,
           "knowledge_readback": [],
           "knowledge_records_exist": false,
           "missing_regulation_checkpoints": [
@@ -9331,7 +9368,7 @@
       "reason": "Requires separately frozen same-cutoff same-estimand independent comparator; formal full-game AI and regulation-equivalent shadow are not interchangeable.",
       "status": "not_established"
     },
-    "as_of_utc": "2026-11-30T04:06:10.859642Z",
+    "as_of_utc": "2026-11-30T04:07:23.943581Z",
     "coverage": {
       "confirmed_coverage_lower_bound": 0.9333333333333333,
       "confirmed_eligible_finished_games": 14,
@@ -9361,8 +9398,8 @@
         "E06": 2,
         "E10": 1,
         "E13": 3,
-        "E14": 11,
-        "E15": 12
+        "E14": 12,
+        "E15": 13
       },
       "games": 19,
       "knowledge_linked_games": 10,
@@ -9375,7 +9412,7 @@
         "1000": false,
         "30": false
       },
-      "reviewed_latest_games": 13,
+      "reviewed_latest_games": 14,
       "total_mae": {
         "n": 19,
         "value": 14.526315789473685
@@ -9512,7 +9549,7 @@
   },
   "pregame_contexts": {
     "0022600312": {
-      "as_of_utc": "2026-11-30T04:06:10.859642Z",
+      "as_of_utc": "2026-11-30T04:07:23.943581Z",
       "game_lock": {
         "away_team": "WAS",
         "game_id": "0022600312",
@@ -11998,7 +12035,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 10.129,
+          "age_hours": 10.149,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-29T17:58:27.689177Z",
           "status": "within_age_limit"
@@ -12413,7 +12450,7 @@
       ]
     },
     "0022600313": {
-      "as_of_utc": "2026-11-30T04:06:10.859642Z",
+      "as_of_utc": "2026-11-30T04:07:23.943581Z",
       "game_lock": {
         "away_team": "DEN",
         "game_id": "0022600313",
@@ -13349,7 +13386,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 10.129,
+          "age_hours": 10.149,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-29T17:58:27.689177Z",
           "status": "within_age_limit"
@@ -13645,7 +13682,7 @@
       ]
     },
     "0022600314": {
-      "as_of_utc": "2026-11-30T04:06:10.859642Z",
+      "as_of_utc": "2026-11-30T04:07:23.943581Z",
       "game_lock": {
         "away_team": "OKC",
         "game_id": "0022600314",
@@ -15732,7 +15769,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 10.129,
+          "age_hours": 10.149,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-29T17:58:27.689177Z",
           "status": "within_age_limit"
@@ -15955,7 +15992,7 @@
       ]
     },
     "0022600315": {
-      "as_of_utc": "2026-11-30T04:06:10.859642Z",
+      "as_of_utc": "2026-11-30T04:07:23.943581Z",
       "game_lock": {
         "away_team": "LAL",
         "game_id": "0022600315",
@@ -18254,7 +18291,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 10.129,
+          "age_hours": 10.149,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-29T17:58:27.689177Z",
           "status": "within_age_limit"
@@ -18479,7 +18516,7 @@
       ]
     },
     "0022600316": {
-      "as_of_utc": "2026-11-30T04:06:10.859642Z",
+      "as_of_utc": "2026-11-30T04:07:23.943581Z",
       "game_lock": {
         "away_team": "BOS",
         "game_id": "0022600316",
@@ -20489,7 +20526,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 10.129,
+          "age_hours": 10.149,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-29T17:58:27.689177Z",
           "status": "within_age_limit"
@@ -20957,7 +20994,7 @@
       ]
     },
     "0022600317": {
-      "as_of_utc": "2026-11-30T04:06:10.859642Z",
+      "as_of_utc": "2026-11-30T04:07:23.943581Z",
       "game_lock": {
         "away_team": "SAS",
         "game_id": "0022600317",
@@ -24086,7 +24123,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 10.129,
+          "age_hours": 10.149,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-29T17:58:27.689177Z",
           "status": "within_age_limit"
@@ -24423,7 +24460,7 @@
       ]
     },
     "0022600318": {
-      "as_of_utc": "2026-11-30T04:06:10.859642Z",
+      "as_of_utc": "2026-11-30T04:07:23.943581Z",
       "game_lock": {
         "away_team": "NOP",
         "game_id": "0022600318",
@@ -25471,7 +25508,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 10.129,
+          "age_hours": 10.149,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-29T17:58:27.689177Z",
           "status": "within_age_limit"
@@ -25608,7 +25645,7 @@
     }
   },
   "quantitative_shadow": {
-    "as_of_utc": "2026-11-30T04:06:10.859642Z",
+    "as_of_utc": "2026-11-30T04:07:23.943581Z",
     "fixture_scope": [
       "0022600064"
     ],
@@ -25666,7 +25703,7 @@
   },
   "research_repair": {
     "counts": {
-      "OPEN": 20,
+      "OPEN": 25,
       "SUBMITTED": 20
     },
     "items": [
@@ -26109,14 +26146,64 @@
         "source": "reports/automation/execution/0022600303/postgame/0022600303-v202-initial/2026-11-30T04-03-22-000Z.json",
         "stage": "pressure_and_evidence_review",
         "status": "OPEN"
+      },
+      {
+        "game_id": "0022600304",
+        "id": "0022600304-v202-initial:home_tactics_coach_lineup",
+        "origin": "execution_quality",
+        "record_id": "0022600304-v202-initial",
+        "requires_independent_verification": true,
+        "source": "reports/automation/execution/0022600304/postgame/0022600304-v202-initial/2026-11-30T04-03-22-000Z.json",
+        "stage": "home_tactics_coach_lineup",
+        "status": "OPEN"
+      },
+      {
+        "game_id": "0022600304",
+        "id": "0022600304-v202-initial:away_tactics_coach_lineup",
+        "origin": "execution_quality",
+        "record_id": "0022600304-v202-initial",
+        "requires_independent_verification": true,
+        "source": "reports/automation/execution/0022600304/postgame/0022600304-v202-initial/2026-11-30T04-03-22-000Z.json",
+        "stage": "away_tactics_coach_lineup",
+        "status": "OPEN"
+      },
+      {
+        "game_id": "0022600304",
+        "id": "0022600304-v202-initial:home_role_and_fallback",
+        "origin": "execution_quality",
+        "record_id": "0022600304-v202-initial",
+        "requires_independent_verification": true,
+        "source": "reports/automation/execution/0022600304/postgame/0022600304-v202-initial/2026-11-30T04-03-22-000Z.json",
+        "stage": "home_role_and_fallback",
+        "status": "OPEN"
+      },
+      {
+        "game_id": "0022600304",
+        "id": "0022600304-v202-initial:away_role_and_fallback",
+        "origin": "execution_quality",
+        "record_id": "0022600304-v202-initial",
+        "requires_independent_verification": true,
+        "source": "reports/automation/execution/0022600304/postgame/0022600304-v202-initial/2026-11-30T04-03-22-000Z.json",
+        "stage": "away_role_and_fallback",
+        "status": "OPEN"
+      },
+      {
+        "game_id": "0022600304",
+        "id": "0022600304-v202-initial:pressure_and_evidence_review",
+        "origin": "execution_quality",
+        "record_id": "0022600304-v202-initial",
+        "requires_independent_verification": true,
+        "source": "reports/automation/execution/0022600304/postgame/0022600304-v202-initial/2026-11-30T04-03-22-000Z.json",
+        "stage": "pressure_and_evidence_review",
+        "status": "OPEN"
       }
     ],
     "note": "Submitted evidence is not verification; expired claims reopen unless evidence exists.",
-    "open_count": 40,
+    "open_count": 45,
     "status": "verification_projection"
   },
   "supervision": {
-    "as_of_utc": "2026-11-30T04:06:10.859642Z",
+    "as_of_utc": "2026-11-30T04:07:23.943581Z",
     "items": [
       {
         "game_id": "0022600297",
@@ -26221,6 +26308,12 @@
         "status": "unreviewed"
       },
       {
+        "game_id": "0022600304",
+        "phase": "postgame",
+        "record_id": "0022600304-v202-initial",
+        "status": "unreviewed"
+      },
+      {
         "game_id": "0022600306",
         "phase": "pregame",
         "record_id": "0022600306-v202-initial",
@@ -26265,12 +26358,12 @@
     ],
     "phases": {
       "postgame": {
-        "eligible_versions": 8,
+        "eligible_versions": 9,
         "first_pass_defect_rate_per_examined_stage": null,
         "independent_audit_coverage": 0.0,
         "independent_resolution_rate": null,
         "timely_coverage": null,
-        "unreviewed_versions": 8
+        "unreviewed_versions": 9
       },
       "pregame": {
         "eligible_versions": 15,
@@ -26692,14 +26785,14 @@
     "0022600304-review": {
       "due_utc": "2026-11-30T02:22:44.887000Z",
       "game_id": "0022600304",
-      "last_change_utc": "2026-11-30T03:47:52.940009Z",
+      "last_change_utc": "2026-11-30T04:07:23.122443Z",
       "phase": "review",
       "prediction_ids": [
         "0022600304-v202-initial"
       ],
       "reason": null,
       "result_available": true,
-      "state": "due",
+      "state": "complete",
       "tipoff_utc": "2026-11-29T22:00:00Z"
     },
     "0022600305-initial": {
