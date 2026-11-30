@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-11-30T04:05:01.975357Z",
+  "as_of_utc": "2026-11-30T04:06:10.859642Z",
   "game_lock": {
     "away_team": "SAS",
     "game_id": "0022600317",
@@ -16,7 +16,7 @@
   "quantitative_shadow_current": [],
   "research_brief": {
     "freshness": {
-      "age_hours": 10.11,
+      "age_hours": 10.129,
       "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
       "oldest_input_utc": "2026-11-29T17:58:27.689177Z",
       "status": "within_age_limit"
@@ -310,6 +310,150 @@
       "knowledge": [],
       "prior_media": [
         {
+          "game_id": "0022600303",
+          "note": "Historical media only; verify current affiliation and role.",
+          "prediction_id": "0022600303-v202-initial",
+          "recorded_at_utc": "2026-11-30T04:05:47.743533Z",
+          "source_references": [
+            {
+              "applies_to": "0022600303",
+              "covers": [
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence",
+                "assessment"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
+              "source_id": "NBA",
+              "title": "NBA比赛终场和官方比赛聚合页",
+              "url": "https://www.nba.com/game/bos-vs-sas-0022600303"
+            },
+            {
+              "applies_to": "0022600303",
+              "covers": [
+                "media_intelligence",
+                "evidence_review",
+                "role_transition_review"
+              ],
+              "grade": "single_source",
+              "published_at_utc": "2026-11-29T23:44:41Z",
+              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
+              "source_id": "SAS_REPORT",
+              "title": "Reuters 对应本场的原始页面或署名报道",
+              "url": "https://www.reuters.com/sports/basketball/victor-wembanyama-scores-40-pts-spurs-win-over-celtics--flm-2026-11-29/"
+            }
+          ],
+          "subject_team": "SAS",
+          "teams": [
+            {
+              "checks": [
+                {
+                  "channel": "official_team",
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "按日期与双方定向检索，未读到该类别可另行指认的本场正文。",
+                  "query_or_page": "San Antonio Spurs Boston Celtics November 29 2026 official team recap",
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "channel": "beat_reporting",
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "文班亚马40分10篮板7封盖，比赛到剩余6:48时已进入比赛末期的阵容转换。",
+                  "query_or_page": "https://www.reuters.com/sports/basketball/victor-wembanyama-scores-40-pts-spurs-win-over-celtics--flm-2026-11-29/",
+                  "status": "found"
+                },
+                {
+                  "channel": "player_media",
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "球队比赛页列Wembanyama赛后视频；仅标题，未读取话语。",
+                  "query_or_page": "https://www.nba.com/spurs/game/0022600303-celtics-vs-spurs-san-antonio-tx-11-29-2026/box-score",
+                  "status": "unavailable"
+                },
+                {
+                  "channel": "league_media",
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "核对NBA本场终场、独立球队新闻和联盟转引的边界。",
+                  "query_or_page": "https://www.nba.com/game/bos-vs-sas-0022600303",
+                  "status": "found"
+                }
+              ],
+              "items": [
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "SAS_REPORT",
+                  "interpretation": "原文提供已归因的说明或事实线索；战术独立验证依赖实际回合。",
+                  "observed_at_utc": "2026-11-30T04:01:00.000Z",
+                  "role": "reporter",
+                  "source_ids": [
+                    "SAS_REPORT"
+                  ],
+                  "speaker": "Reuters",
+                  "statement_summary": "文班亚马40分10篮板7封盖，比赛到剩余6:48时已进入比赛末期的阵容转换。",
+                  "test_indicator": "对照正式NBA档案的相应比分、回合与实际轮换。",
+                  "topic": "other"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "official_action",
+                  "id": "SAS_NBA_FINAL",
+                  "interpretation": "原文提供已归因的说明或事实线索；战术独立验证依赖实际回合。",
+                  "observed_at_utc": "2026-11-30T04:01:00.000Z",
+                  "role": "team",
+                  "source_ids": [
+                    "NBA"
+                  ],
+                  "speaker": "NBA",
+                  "statement_summary": "正式终场 BOS 105，SAS 126",
+                  "test_indicator": "对照正式NBA档案的相应比分、回合与实际轮换。",
+                  "topic": "other"
+                }
+              ],
+              "phase_checks": [
+                {
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "找到Mitch Johnson赛后原始视频，但无法逐段核查；没有当场教练意图证据。",
+                  "phase": "postgame_coach",
+                  "query_or_page": "https://www.nba.com/spurs/videos/mitch-johnson-post-game-vs-boston-celtics-11-29-26",
+                  "source_ids": [],
+                  "status": "unavailable"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "球队比赛页列Wembanyama赛后视频；仅标题，未读取话语。",
+                  "phase": "postgame_player",
+                  "query_or_page": "https://www.nba.com/spurs/game/0022600303-celtics-vs-spurs-san-antonio-tx-11-29-2026/box-score",
+                  "source_ids": [],
+                  "status": "unavailable"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "按日期与双方定向检索，未读到该类别可另行指认的本场正文。",
+                  "phase": "postgame_team_news",
+                  "query_or_page": "San Antonio Spurs Boston Celtics November 29 2026 official team recap",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "文班亚马40分10篮板7封盖，比赛到剩余6:48时已进入比赛末期的阵容转换。",
+                  "phase": "independent_reporting",
+                  "query_or_page": "https://www.reuters.com/sports/basketball/victor-wembanyama-scores-40-pts-spurs-win-over-celtics--flm-2026-11-29/",
+                  "source_ids": [
+                    "SAS_REPORT"
+                  ],
+                  "status": "found"
+                }
+              ],
+              "summary": "SAS 按比赛日期及双方核查教练、球员、球队及独立报道；有真实回合的结论另对照逐回合。",
+              "team": "SAS"
+            }
+          ]
+        },
+        {
           "game_id": "0022600063",
           "note": "Historical media only; verify current affiliation and role.",
           "prediction_id": "0022600063-initial",
@@ -455,6 +599,22 @@
       ],
       "prior_role_index": [
         {
+          "game_id": "0022600303",
+          "prediction_id": "0022600303-v202-initial",
+          "review_path": "reviews/0022600303-v202-initial/data.json",
+          "reviewed_at_utc": "2026-11-30T04:05:47.743533Z",
+          "role_ids": [
+            "SAS_ROLE_1",
+            "SAS_ROLE_2",
+            "SAS_ROLE_3",
+            "SAS_ROLE_4",
+            "SAS_ROLE_5",
+            "SAS_ROLE_6",
+            "SAS_ROLE_7"
+          ],
+          "subject_team": "SAS"
+        },
+        {
           "game_id": "0022600063",
           "prediction_id": "0022600063-initial",
           "review_path": "reviews/0022600063-initial/data.json",
@@ -517,6 +677,22 @@
         }
       ],
       "recent_review_index": [
+        {
+          "correct": 1,
+          "final_at_utc": "2026-11-30T00:41:21.383551Z",
+          "freeze_utc": "2026-11-29T20:09:58.220252Z",
+          "game_id": "0022600303",
+          "historical_opponents": [
+            "BOS"
+          ],
+          "margin_error": -20,
+          "prediction_id": "0022600303-v202-initial",
+          "prediction_path": "predictions/0022600303-v202-initial/data.json",
+          "review_path": "reviews/0022600303-v202-initial/data.json",
+          "review_receipt_utc": "2026-11-30T04:05:47.743533Z",
+          "subject_team": "SAS",
+          "total_error": -18
+        },
         {
           "correct": 0,
           "final_at_utc": "2026-11-26T07:24:14.838363Z",
