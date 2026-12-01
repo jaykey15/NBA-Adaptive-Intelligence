@@ -29,13 +29,13 @@
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
-| WAS @ CHA | 08:00 | — | — | — | Scheduled | — | not_archived |
-| DEN @ DET | 08:00 | — | — | — | Scheduled | — | not_archived |
-| OKC @ BKN | 08:30 | — | — | — | Scheduled | — | not_archived |
-| LAL @ HOU | 08:30 | — | — | — | Scheduled | — | not_archived |
-| BOS @ DAL | 09:00 | — | — | — | Scheduled | — | not_archived |
-| SAS @ MIL | 09:00 | — | — | — | Scheduled | — | not_archived |
-| NOP @ SAC | 11:00 | — | — | — | Scheduled | — | not_archived |
+| WAS @ CHA | 08:00 | — | — | 115–103 | Final | — | not_archived |
+| DEN @ DET | 08:00 | — | — | 112–99 | Final | — | not_archived |
+| OKC @ BKN | 08:30 | — | — | 101–109 | Final | — | not_archived |
+| LAL @ HOU | 08:30 | — | — | 110–105 | Final | — | not_archived |
+| BOS @ DAL | 09:00 | — | — | 101–125 | Final | — | not_archived |
+| SAS @ MIL | 09:00 | — | — | 132–125 | Final | — | not_archived |
+| NOP @ SAC | 11:00 | — | — | 105–113 | Final | — | not_archived |
 
 ## 2026-12-02 · 北京时间
 
