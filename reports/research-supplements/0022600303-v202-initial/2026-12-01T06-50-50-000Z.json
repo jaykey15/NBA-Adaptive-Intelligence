@@ -1,0 +1,462 @@
+{
+  "record_id": "0022600303-v202-initial",
+  "game_id": "0022600303",
+  "submitted_at_utc": "2026-12-01T06:50:50.000Z",
+  "dispatch_head_sha": "08d84fbac9d368a9d8e92fdd80b38ddb345edc8d",
+  "dispatch_key": "0022600303-v202-initial:repair",
+  "attempt": 1,
+  "main_sha": "6e1f1a33f22ba5c717c81ebd2d762af0333d1f21",
+  "source_snapshot_sha": "88ab38c0fd872347432c1e96e1933dba6cfa2870",
+  "original_receipt_path": "reports/automation/execution/0022600303/postgame/0022600303-v202-initial/2026-11-30T04-08-08-000Z.json",
+  "unresolved_reason": "现有原始执行回执的四项OPEN缺项仍待独立首审；本文件仅追加研究证据。教练原话及未标记的战术覆盖仍待核实。",
+  "sources": {
+    "BOOK": "https://statsdmz.nba.com/pdfs/20261129/20261129_BOSSAS_book.pdf",
+    "PBP": "https://www.nba.com/game/bos-vs-sas-0022600303/play-by-play",
+    "BOS_RECAP": "https://www.nba.com/celtics/news/gamerecap-keys-20261129-bossas",
+    "SAS_MEDIA": "https://www.nba.com/spurs/game/0022600303-celtics-vs-spurs-san-antonio-tx-11-29-2026/box-score",
+    "MJP": "https://www.nba.com/watch/video/mitch-johnson-presser-full-70",
+    "FROZEN": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/88ab38c0fd872347432c1e96e1933dba6cfa2870/predictions/0022600303-v202-initial/data.json",
+    "BOS_KNOWLEDGE": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/88ab38c0fd872347432c1e96e1933dba6cfa2870/knowledge/teams/BOS/bos-20261125-robinson-out-rebound-risk-observation/data.json",
+    "SAS_SCHEDULE": "https://www.nba.com/team/1610612759/schedule",
+    "BOS_SCHEDULE": "https://www.nba.com/team/1610612738/schedule",
+    "QUANT": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/88ab38c0fd872347432c1e96e1933dba6cfa2870/warehouse/quant_forecasts/0022600303/3774ee3a6c00aea85c045525648685ef313ea5d6ec4c536a0504987c520b1d94.json",
+    "ORIGINAL_REVIEW": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/88ab38c0fd872347432c1e96e1933dba6cfa2870/reviews/0022600303-v202-initial/receipt.json",
+    "ORIGINAL_EXECUTION": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/88ab38c0fd872347432c1e96e1933dba6cfa2870/reports/automation/execution/0022600303/postgame/0022600303-v202-initial/2026-11-30T04-08-08-000Z.json"
+  },
+  "stages": [
+    {
+      "stage": "home_tactics_coach_lineup",
+      "item_id": "0022600303-v202-initial:home_tactics_coach_lineup",
+      "finding": [
+        "第四节由凯尔登·约翰逊、卡特·布莱恩特、文班亚马、卡斯尔和尚帕尼开场。94–88开节，文班亚马两记运动战进球及两罚将比分推至100–90；10:17同一罚球序列里迪伦·哈珀换下布莱恩特。",
+        "9:37加尔扎领到第四犯后，科塔换入，比分仍为100–90。科塔回场后至6:48波士顿五人换下前，马刺仍打出11–2。第四节开场至该换人点为17–4（111–92），6:19哈珀反击上篮的两分发生于波士顿换阵后，文班亚马于6:03退场。",
+        "马刺扩大优势的主体发生在波士顿整体换阵前，也延续到科塔回场后。给文班亚马的个人终结、罚球和轮换变化提供了可定位证据；科塔离场和对手换替补均无法单独解释这一波。"
+      ],
+      "evidence_locator": {
+        "source_ids": [
+          "BOOK",
+          "PBP",
+          "BOS_RECAP",
+          "SAS_MEDIA",
+          "MJP"
+        ],
+        "events": [
+          {
+            "event_id": "0022600303:521",
+            "revision": "5ed3ce3d4497191492a583f2",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT11M42.00S",
+            "description": "Wembanyama 10' Driving Floating Jump Shot (32 PTS)"
+          },
+          {
+            "event_id": "0022600303:528",
+            "revision": "eaacaf55514f3e3fbcd6cdbf",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT10M54.00S",
+            "description": "Wembanyama 19' Turnaround Fadeaway (34 PTS)"
+          },
+          {
+            "event_id": "0022600303:532",
+            "revision": "940a36b4f9715416553efcd6",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT10M17.00S",
+            "description": "Wembanyama Free Throw 1 of 2 (35 PTS)"
+          },
+          {
+            "event_id": "0022600303:535",
+            "revision": "8d8e0feee7d02fe9d2e01320",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT10M17.00S",
+            "description": "SUB: Harper FOR Bryant"
+          },
+          {
+            "event_id": "0022600303:543",
+            "revision": "09a64fd9161b9de63b30fa7d",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT09M37.00S",
+            "description": "Garza L.B.FOUL (P4.T2) (A.Moyer-Gleich)"
+          },
+          {
+            "event_id": "0022600303:546",
+            "revision": "4f7b64077b109b9510c70ed8",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT09M37.00S",
+            "description": "SUB: Queta FOR Garza"
+          },
+          {
+            "event_id": "0022600303:575",
+            "revision": "90d58038df0d1415af168461",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT06M48.00S",
+            "description": "Champagnie Tip Layup Shot (10 PTS)"
+          },
+          {
+            "event_id": "0022600303:579",
+            "revision": "edf00bd730e16a5e35c008de",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT06M48.00S",
+            "description": "SUB: Vassell FOR Castle"
+          },
+          {
+            "event_id": "0022600303:585",
+            "revision": "3b67a0a1aad171e0cfc633ed",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT06M48.00S",
+            "description": "SUB: Harper Jr. FOR White"
+          },
+          {
+            "event_id": "0022600303:586",
+            "revision": "3203612fede5e8e5c46a0cfb",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT06M48.00S",
+            "description": "SUB: Scheierman FOR Pritchard"
+          },
+          {
+            "event_id": "0022600303:587",
+            "revision": "527c78d1cca5666866f00a83",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT06M48.00S",
+            "description": "SUB: Cenac Jr. FOR George"
+          },
+          {
+            "event_id": "0022600303:588",
+            "revision": "ff1de3778ef71097bab948c0",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT06M48.00S",
+            "description": "SUB: Conley FOR Hauser"
+          },
+          {
+            "event_id": "0022600303:589",
+            "revision": "f01e7d13089b7221b453b722",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT06M48.00S",
+            "description": "SUB: Gonzalez FOR Queta"
+          },
+          {
+            "event_id": "0022600303:592",
+            "revision": "2faa4ab446181d5ce6cfea81",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT06M19.00S",
+            "description": "Harper 1' Running Finger Roll Layup (21 PTS)"
+          },
+          {
+            "event_id": "0022600303:598",
+            "revision": "fc236af05f1c8f39698ff502",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT06M03.00S",
+            "description": "SUB: Bryant FOR Wembanyama"
+          }
+        ]
+      },
+      "original_receipt_path": "reports/automation/execution/0022600303/postgame/0022600303-v202-initial/2026-11-30T04-08-08-000Z.json",
+      "unresolved_reason": "已定位本场马刺教练赛后原始视频；没有可核验逐字稿或音频内容。官方事件也不标记挡拆防守指令，教练意图与逐回合覆盖方式仍待核实。"
+    },
+    {
+      "stage": "away_tactics_coach_lineup",
+      "item_id": "0022600303-v202-initial:away_tactics_coach_lineup",
+      "finding": [
+        "塔图姆第四节未上场。对波士顿开节五人及科塔回场后的组合，前5:12只有乔治抛投及两罚得到4分。11:20普里查德出手被文班亚马封盖，怀特抢到进攻篮板后补攻未中，同一回合以全队24秒违例告终。9:39豪瑟三分未中；8:59怀特传球失误被文班亚马抢断，两者是不同回合。",
+        "第二节塔图姆也曾到7:21才回场；在该段结束前凯尔特人从28–24领先到37–39落后，得分断层远小于第四节的17–4，不能把第四节失分全部归于他缺席。投篮波动、终结受干扰及回合失误都有直接事件支持，尚无可用样本拆分贡献。"
+      ],
+      "evidence_locator": {
+        "source_ids": [
+          "BOOK",
+          "PBP",
+          "BOS_RECAP"
+        ],
+        "events": [
+          {
+            "event_id": "0022600303:246",
+            "revision": "8462d0440ada030b13781a94",
+            "path": "live/events/2026-11-29T22-39-13.146195Z-5172a4a12f728ad3635abdb0.jsonl",
+            "period": 2,
+            "clock": "PT07M21.00S",
+            "description": "SUB in: J. Tatum"
+          },
+          {
+            "event_id": "0022600303:247",
+            "revision": "0cdb9522646ea6c5a1ef3895",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 2,
+            "clock": "PT07M21.00S",
+            "description": "SUB: Tatum FOR Harper Jr."
+          },
+          {
+            "event_id": "0022600303:522",
+            "revision": "8a1f5bab01dec858f6d92057",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT11M20.00S",
+            "description": "Wembanyama BLOCK (7 BLK)"
+          },
+          {
+            "event_id": "0022600303:525",
+            "revision": "81bde0be0b503fba80a8473f",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT11M17.00S",
+            "description": "MISS White 7' Fadeaway Jumper"
+          },
+          {
+            "event_id": "0022600303:527",
+            "revision": "b21335da78f7aa40f186c1cf",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT11M17.00S",
+            "description": "Celtics Turnover: Shot Clock (T#13)"
+          },
+          {
+            "event_id": "0022600303:529",
+            "revision": "c5b50edcd7cb44433e6b8d7b",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT10M31.00S",
+            "description": "George 6' Driving Floating Jump Shot (10 PTS)"
+          },
+          {
+            "event_id": "0022600303:541",
+            "revision": "0ca02e534c89f4e12b895877",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT09M39.00S",
+            "description": "MISS Hauser 24' 3PT Jump Shot"
+          },
+          {
+            "event_id": "0022600303:549",
+            "revision": "b3c821aeabcdbbdd87ffadfb",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT08M59.00S",
+            "description": "Wembanyama STEAL (2 STL)"
+          },
+          {
+            "event_id": "0022600303:555",
+            "revision": "7db6a6444566dcb2f0361f52",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT08M31.00S",
+            "description": "George Free Throw 1 of 2 (11 PTS)"
+          },
+          {
+            "event_id": "0022600303:556",
+            "revision": "d280957f96225fb9c3159255",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT08M31.00S",
+            "description": "George Free Throw 2 of 2 (12 PTS)"
+          }
+        ]
+      },
+      "original_receipt_path": "reports/automation/execution/0022600303/postgame/0022600303-v202-initial/2026-11-30T04-08-08-000Z.json",
+      "unresolved_reason": "未核实马祖拉赛后原话、塔图姆未打第四节的教练理由或限时指示；无镜头或覆盖标签可证明每次外线失手均由马刺布防导致。"
+    },
+    {
+      "stage": "home_role_and_fallback",
+      "item_id": "0022600303-v202-initial:home_role_and_fallback",
+      "finding": [
+        "福克斯仅2分、3助攻，但第三节1:24及0:43.5两次助攻文班亚马空接，仍提供纵向传球。第四节哈珀先助攻凯尔登·约翰逊三分，再助攻文班亚马空切扣篮；卡斯尔助攻文班亚马打板。哈珀7:58自己攻筐未中是该路径的失败例。第二节卡斯尔助攻哈珀中投，显示哈珀兼有持球与接球终结职责。",
+        "终场文班亚马40分、7盖帽、15罚13中。分差21由两分球54–48（+6）、三分球51–45（+6）、罚球21–12（+9）构成。全队三分17/41（41.5%），冻结的低于30%冷手条件未触发；罚球和切入是实际得分来源，但无法据此证明外线失准时仍可补足。快攻17–14与二次得分18–15是交叉指标，未重复计入分差。"
+      ],
+      "evidence_locator": {
+        "source_ids": [
+          "BOOK",
+          "PBP",
+          "SAS_MEDIA",
+          "FROZEN"
+        ],
+        "events": [
+          {
+            "event_id": "0022600303:230",
+            "revision": "35abd4a5cff5cd5873d37497",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 2,
+            "clock": "PT08M32.00S",
+            "description": "Harper 10' Pullup Jump Shot (7 PTS) (Castle 5 AST)"
+          },
+          {
+            "event_id": "0022600303:489",
+            "revision": "77c63fbc404bf44221bd8d2e",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 3,
+            "clock": "PT01M24.00S",
+            "description": "Wembanyama 1' Alley Oop Dunk (25 PTS) (Fox 2 AST)"
+          },
+          {
+            "event_id": "0022600303:495",
+            "revision": "c02814ab0d3b619d7a31cedf",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 3,
+            "clock": "PT00M43.50S",
+            "description": "Wembanyama Alley Oop Dunk (28 PTS) (Fox 3 AST)"
+          },
+          {
+            "event_id": "0022600303:547",
+            "revision": "59b63778ae3d28b7279b89f8",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT09M21.00S",
+            "description": "Johnson 25' 3PT Jump Shot (7 PTS) (Harper 5 AST)"
+          },
+          {
+            "event_id": "0022600303:551",
+            "revision": "548af0af7eef285d8ec35c54",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT08M48.00S",
+            "description": "Wembanyama 5' Driving Floating Bank Jump Shot (38 PTS) (Castle 9 AST)"
+          },
+          {
+            "event_id": "0022600303:562",
+            "revision": "b82ba35c6548ebc267e918d0",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT07M58.00S",
+            "description": "MISS Harper 3' Driving Layup"
+          },
+          {
+            "event_id": "0022600303:569",
+            "revision": "4960a660395f8a17c36014b1",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT07M09.00S",
+            "description": "Wembanyama 1' Cutting Dunk Shot (40 PTS) (Harper 6 AST)"
+          }
+        ]
+      },
+      "original_receipt_path": "reports/automation/execution/0022600303/postgame/0022600303-v202-initial/2026-11-30T04-08-08-000Z.json",
+      "unresolved_reason": "样本为单场及若干可定位回合。缺席无法从本场反事实估计，未取得可核验的持球战术标签或分阵容回合效率。"
+    },
+    {
+      "stage": "away_role_and_fallback",
+      "item_id": "0022600303-v202-initial:away_role_and_fallback",
+      "finding": [
+        "第二节塔图姆不在场期间，普里查德助攻怀特三分、自己投进急停三分并助攻科塔空接；乔治另有传给罗恩·哈珀二世的空切助攻。加尔扎首节也接怀特传球命中三分。上述回合支持备用的外线持球、顺下和替补中锋外弹。第四节7:25普里查德中距离不中，不能把第二节的成功外推为关键窗口的稳定得分。",
+        "科塔首节10:25由加尔扎换下至7:14回场，按官方计分簿同钟点罚球顺序马刺该段6–12；首节1:28下场至次节9:00回场，马刺该段12–11。科塔21:08得12分6篮板、4次犯规、在场−23，且加尔扎14:54在场+6。这些窗口对手组合不同，结果方向也不同，不能把科塔的在场值直接解释为护筐效果。",
+        "正式知识条目0022600053记录的是波士顿对奇才、米切尔·罗宾逊缺席且对手进攻篮板率达29.79%的单场观察。它仅提示分开核对替代中锋和二次进攻；对手及内线情境不同，没有用来归因本场。"
+      ],
+      "evidence_locator": {
+        "source_ids": [
+          "BOOK",
+          "PBP",
+          "BOS_KNOWLEDGE"
+        ],
+        "events": [
+          {
+            "event_id": "0022600303:24",
+            "revision": "130be314b4863baaed5fc8be",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 1,
+            "clock": "PT10M25.00S",
+            "description": "SUB: Garza FOR Queta"
+          },
+          {
+            "event_id": "0022600303:47",
+            "revision": "860ebb0c48c323f7dd74d45c",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 1,
+            "clock": "PT08M25.00S",
+            "description": "Garza 3PT Jump Shot (3 PTS) (White 2 AST)"
+          },
+          {
+            "event_id": "0022600303:74",
+            "revision": "e4057411519ef44830cee599",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 1,
+            "clock": "PT07M14.00S",
+            "description": "SUB: Queta FOR Garza"
+          },
+          {
+            "event_id": "0022600303:152",
+            "revision": "7032bbca54dd6f1c41abd377",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 1,
+            "clock": "PT01M28.00S",
+            "description": "SUB: Garza FOR Queta"
+          },
+          {
+            "event_id": "0022600303:187",
+            "revision": "22be21dbb6ce365accdc1ff0",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 2,
+            "clock": "PT11M40.00S",
+            "description": "White 26' 3PT Jump Shot (5 PTS) (Pritchard 5 AST)"
+          },
+          {
+            "event_id": "0022600303:203",
+            "revision": "4645762eb6e5492c5e8b6e1d",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 2,
+            "clock": "PT09M56.00S",
+            "description": "Harper Jr. 1' Cutting Layup Shot (2 PTS) (George 2 AST)"
+          },
+          {
+            "event_id": "0022600303:227",
+            "revision": "498c8bc655e51131b5ffe2ee",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 2,
+            "clock": "PT09M00.00S",
+            "description": "SUB: Queta FOR Garza"
+          },
+          {
+            "event_id": "0022600303:235",
+            "revision": "516b7ab388e491c5af838221",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 2,
+            "clock": "PT08M14.00S",
+            "description": "Pritchard 25' 3PT Pullup Jump Shot (6 PTS)"
+          },
+          {
+            "event_id": "0022600303:240",
+            "revision": "2976da9d6f41aaf658577d59",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 2,
+            "clock": "PT07M33.00S",
+            "description": "Queta Alley Oop Dunk (6 PTS) (Pritchard 6 AST)"
+          },
+          {
+            "event_id": "0022600303:567",
+            "revision": "ebea96dd2dcd9e20a10e2035",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "period": 4,
+            "clock": "PT07M25.00S",
+            "description": "MISS Pritchard 20' Jump Shot"
+          }
+        ]
+      },
+      "original_receipt_path": "reports/automation/execution/0022600303/postgame/0022600303-v202-initial/2026-11-30T04-08-08-000Z.json",
+      "unresolved_reason": "缺少按五人阵容的护筐回合分母、对位及掩护标签，无法估计替代中锋净效应；历史观察没有本场因果外推资格。"
+    }
+  ],
+  "context_checks": {
+    "head_to_head": {
+      "finding": "检查两队官方赛程，所核范围内未定位本场之前可核实的2026–27赛季直接交锋。",
+      "evidence_locator": [
+        "SAS_SCHEDULE",
+        "BOS_SCHEDULE"
+      ]
+    },
+    "quantitative_reference": {
+      "finding": "原冻结研究记录马刺107–106及53%胜率，官方马刺126–105，低估马刺分差20分。当场仓库仅定位到V1.8.0研究用Elo输出55.73%，双方样本各1，效率为空、无分差与总分，因此没有V1.9.2.4合格配对证据。",
+      "evidence_locator": [
+        "FROZEN",
+        "QUANT",
+        "BOOK"
+      ]
+    }
+  }
+}
