@@ -1,5 +1,23 @@
 {
-  "batch": [],
+  "batch": [
+    {
+      "attempt": 1,
+      "away_team": "MIN",
+      "dispatch_key": "0022600325:postgame",
+      "game_id": "0022600325",
+      "home_team": "POR",
+      "outcome_path": "jobs/dispatch-outcomes/8ca1fc3e985714a4f1b40106.json",
+      "phase": "postgame",
+      "result_receipt_utc": "2026-12-02T07:36:52.086265Z",
+      "review_not_before_utc": "2026-12-02T09:36:35.481943Z",
+      "review_prediction_ids": [
+        "0022600325-v202-initial"
+      ],
+      "scheduled_tipoff_utc": "2026-12-02T04:00:00Z",
+      "shadow_feedback_stages": [],
+      "task_id": "0022600325-review"
+    }
+  ],
   "capacity": {
     "dense_slate": false,
     "initial_window_minutes": 60,
@@ -480,6 +498,16 @@
       "prediction_ids": [],
       "task_id": "0022600317-initial"
     },
+    "0022600325:postgame": {
+      "attempt": 1,
+      "dispatched_at_utc": "2026-12-02T20:01:17.959073Z",
+      "game_id": "0022600325",
+      "history": [],
+      "outcome_path": "jobs/dispatch-outcomes/8ca1fc3e985714a4f1b40106.json",
+      "phase": "postgame",
+      "prediction_ids": [],
+      "task_id": "0022600325-review"
+    },
     "0022600325:pregame:2026-12-02T04:00:00Z": {
       "attempt": 1,
       "dispatched_at_utc": "2026-12-02T03:43:17.450959Z",
@@ -491,17 +519,11 @@
       "task_id": "0022600325-initial"
     }
   },
-  "generated_at_utc": "2026-12-02T08:00:58.119770Z",
-  "kind": "repair_only",
-  "main_sha": "3cd77e23816a31b4dfd0ed8f67a460aeace5e44b",
+  "generated_at_utc": "2026-12-02T20:01:17.959073Z",
+  "kind": "due_games",
+  "main_sha": "d82ac19ab6a4034d15f4ae341ac918a84642aca7",
   "reconciliation": {
     "daily": {
-      "2026-12-01": {
-        "frozen": 0,
-        "missed": 7,
-        "not_frozen_yet": 0,
-        "scheduled": 7
-      },
       "2026-12-02": {
         "frozen": 1,
         "missed": 7,
@@ -513,6 +535,12 @@
         "missed": 0,
         "not_frozen_yet": 11,
         "scheduled": 11
+      },
+      "2026-12-04": {
+        "frozen": 0,
+        "missed": 0,
+        "not_frozen_yet": 3,
+        "scheduled": 3
       }
     },
     "fresh_schedule_books": 3,
@@ -617,76 +645,6 @@
         "phase": "postgame",
         "status": "reviewed"
       },
-      "0022600312:pregame": {
-        "game_id": "0022600312",
-        "phase": "pregame",
-        "status": "missed"
-      },
-      "0022600312:pretip": {
-        "game_id": "0022600312",
-        "phase": "pretip",
-        "status": "not_applicable_no_initial"
-      },
-      "0022600313:pregame": {
-        "game_id": "0022600313",
-        "phase": "pregame",
-        "status": "missed"
-      },
-      "0022600313:pretip": {
-        "game_id": "0022600313",
-        "phase": "pretip",
-        "status": "not_applicable_no_initial"
-      },
-      "0022600314:pregame": {
-        "game_id": "0022600314",
-        "phase": "pregame",
-        "status": "missed"
-      },
-      "0022600314:pretip": {
-        "game_id": "0022600314",
-        "phase": "pretip",
-        "status": "not_applicable_no_initial"
-      },
-      "0022600315:pregame": {
-        "game_id": "0022600315",
-        "phase": "pregame",
-        "status": "missed"
-      },
-      "0022600315:pretip": {
-        "game_id": "0022600315",
-        "phase": "pretip",
-        "status": "not_applicable_no_initial"
-      },
-      "0022600316:pregame": {
-        "game_id": "0022600316",
-        "phase": "pregame",
-        "status": "missed"
-      },
-      "0022600316:pretip": {
-        "game_id": "0022600316",
-        "phase": "pretip",
-        "status": "not_applicable_no_initial"
-      },
-      "0022600317:pregame": {
-        "game_id": "0022600317",
-        "phase": "pregame",
-        "status": "missed"
-      },
-      "0022600317:pretip": {
-        "game_id": "0022600317",
-        "phase": "pretip",
-        "status": "not_applicable_no_initial"
-      },
-      "0022600318:pregame": {
-        "game_id": "0022600318",
-        "phase": "pregame",
-        "status": "missed"
-      },
-      "0022600318:pretip": {
-        "game_id": "0022600318",
-        "phase": "pretip",
-        "status": "not_applicable_no_initial"
-      },
       "0022600319:pregame": {
         "game_id": "0022600319",
         "phase": "pregame",
@@ -748,10 +706,10 @@
         "status": "not_applicable_no_initial"
       },
       "0022600325:postgame": {
+        "attempt": 1,
         "game_id": "0022600325",
         "phase": "postgame",
-        "review_not_before_utc": "2026-12-02T09:36:35.481943Z",
-        "status": "waiting_media"
+        "status": "dispatch_due"
       },
       "0022600325:pregame": {
         "game_id": "0022600325",
@@ -826,63 +784,28 @@
         "phase": "pregame",
         "status": "scheduled"
       },
+      "0022600337:pregame": {
+        "game_id": "0022600337",
+        "phase": "pregame",
+        "status": "scheduled"
+      },
+      "0022600338:pregame": {
+        "game_id": "0022600338",
+        "phase": "pregame",
+        "status": "scheduled"
+      },
       "0022600339:pregame": {
         "game_id": "0022600339",
+        "phase": "pregame",
+        "status": "scheduled"
+      },
+      "0022600340:pregame": {
+        "game_id": "0022600340",
         "phase": "pregame",
         "status": "scheduled"
       }
     }
   },
-  "repair_batch": [
-    {
-      "attempt": 1,
-      "dispatch_key": "0022600305-v202-initial:repair",
-      "game_id": "0022600305",
-      "items": [
-        {
-          "game_id": "0022600305",
-          "id": "0022600305-v202-initial:home_tactics_coach_lineup",
-          "origin": "execution_quality",
-          "record_id": "0022600305-v202-initial",
-          "requires_independent_verification": true,
-          "source": "reports/automation/execution/0022600305/postgame/0022600305-v202-initial/2026-11-30T04-08-08-000Z.json",
-          "stage": "home_tactics_coach_lineup",
-          "status": "OPEN"
-        },
-        {
-          "game_id": "0022600305",
-          "id": "0022600305-v202-initial:away_tactics_coach_lineup",
-          "origin": "execution_quality",
-          "record_id": "0022600305-v202-initial",
-          "requires_independent_verification": true,
-          "source": "reports/automation/execution/0022600305/postgame/0022600305-v202-initial/2026-11-30T04-08-08-000Z.json",
-          "stage": "away_tactics_coach_lineup",
-          "status": "OPEN"
-        },
-        {
-          "game_id": "0022600305",
-          "id": "0022600305-v202-initial:home_role_and_fallback",
-          "origin": "execution_quality",
-          "record_id": "0022600305-v202-initial",
-          "requires_independent_verification": true,
-          "source": "reports/automation/execution/0022600305/postgame/0022600305-v202-initial/2026-11-30T04-08-08-000Z.json",
-          "stage": "home_role_and_fallback",
-          "status": "OPEN"
-        },
-        {
-          "game_id": "0022600305",
-          "id": "0022600305-v202-initial:away_role_and_fallback",
-          "origin": "execution_quality",
-          "record_id": "0022600305-v202-initial",
-          "requires_independent_verification": true,
-          "source": "reports/automation/execution/0022600305/postgame/0022600305-v202-initial/2026-11-30T04-08-08-000Z.json",
-          "stage": "away_role_and_fallback",
-          "status": "OPEN"
-        }
-      ],
-      "record_id": "0022600305-v202-initial",
-      "task_id": "0022600305-v202-initial-repair"
-    }
-  ],
+  "repair_batch": [],
   "version": 1
 }
