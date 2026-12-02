@@ -1,0 +1,577 @@
+{
+  "record_id": "0022600304-v202-initial",
+  "game_id": "0022600304",
+  "submitted_at_utc": "2026-12-02T07:41:11.000Z",
+  "main_sha": "95e257c58a4ae180956e7b73d25041dfb6bb75f0",
+  "source_snapshot_sha": "621852b5d24786d1204f6f333a99b2728c1a9474",
+  "dispatch_head_sha": "7b4b67b0add4f4abc06c98f50bc95af0f6891f0f",
+  "dispatch_key": "0022600304-v202-initial:repair",
+  "attempt": 1,
+  "original_receipt_path": "reports/automation/execution/0022600304/postgame/0022600304-v202-initial/2026-11-30T04-08-08-000Z.json",
+  "unresolved_reason": "四项仍待独立首审。太阳教练原话、分阵容因果和逐回合防守覆盖无法证实。",
+  "sources": {
+    "BOOK": "https://statsdmz.nba.com/pdfs/20261129/20261129_PHXUTA_book.pdf",
+    "PLAY": "https://www.nba.com/game/phx-vs-uta-0022600304/play-by-play",
+    "JAZZ": "https://www.nba.com/jazz/news/utah-jazz-112-phoenix-suns-105-key-takeaways",
+    "SUNS": "https://www.nba.com/suns/game/0022600304-suns-vs-jazz-salt-lake-city-ut-11-29-2026/event-details",
+    "NBA": "https://www.nba.com/game/phx-vs-uta-0022600304",
+    "H2H": "https://www.nba.com/game/0022600049",
+    "KNOW": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/621852b5d24786d1204f6f333a99b2728c1a9474/knowledge/teams/UTA/uta-20261129-nurkic-cutting-hub/data.json",
+    "REVIEW": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/621852b5d24786d1204f6f333a99b2728c1a9474/reviews/0022600304-v202-initial/receipt.json",
+    "RESULT": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/621852b5d24786d1204f6f333a99b2728c1a9474/results/0022600304/data.json",
+    "ORIGIN": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/621852b5d24786d1204f6f333a99b2728c1a9474/reports/automation/execution/0022600304/postgame/0022600304-v202-initial/2026-11-30T04-08-08-000Z.json",
+    "FROZEN": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/621852b5d24786d1204f6f333a99b2728c1a9474/predictions/0022600304-v202-initial/data.json",
+    "Q": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/621852b5d24786d1204f6f333a99b2728c1a9474/warehouse/quant_forecasts/0022600304/14c44888683d121cc497ad1ccd8e9b7f7546075c4d57e11a20c22b9ae6ceb66a.json",
+    "QR": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/621852b5d24786d1204f6f333a99b2728c1a9474/warehouse/quant_receipts/0022600304/14c44888683d121cc497ad1ccd8e9b7f7546075c4d57e11a20c22b9ae6ceb66a.json"
+  },
+  "stages": [
+    {
+      "stage": "home_tactics_coach_lineup",
+      "item_id": "0022600304-v202-initial:home_tactics_coach_lineup",
+      "finding": [
+        "官方计分簿P14列出爵士第四节开场五人：Hayes、Sensabaugh、Filipowski、George、Okogie。82–82开节，到7:43 Nurkić换Hayes时为87–85，爵士先赢5–3。期间Filipowski助George外线，Hayes助George抛投；George在7:48已被Peterson换下，说明7:43的中锋回换也不是把首发整套搬回。",
+        "7:43爵士同时换上Josh Green、Bailey，随后Sensabaugh接Nurkić传球投进首球。回场后至终场爵士再赢25–20，但中间还有Booker、Ighodaro及George回场，不能把整个净胜归给Nurkić。",
+        "Hardy赛后关于无球移动与Nurkić带动的说法有球队日期战报原文，段落58–61；这支持球队意图，具体掩护角度和太阳每次协防没有逐回合标记。"
+      ],
+      "original_receipt_path": "reports/automation/execution/0022600304/postgame/0022600304-v202-initial/2026-11-30T04-08-08-000Z.json",
+      "evidence_locator": {
+        "source_ids": [
+          "BOOK",
+          "PLAY",
+          "JAZZ"
+        ],
+        "events": [
+          {
+            "event_id": "0022600304:496",
+            "revision": "6d9659e640b874cafe55b927",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT12M00.00S",
+            "description": "Start of 4th Period (6:48 PM EST)"
+          },
+          {
+            "event_id": "0022600304:519",
+            "revision": "1c5ad008f906e227cd0d9546",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT10M44.00S",
+            "description": "George 24' 3PT Jump Shot (21 PTS) (Filipowski 2 AST)"
+          },
+          {
+            "event_id": "0022600304:540",
+            "revision": "40a230847783e4940d1ea67b",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT08M55.00S",
+            "description": "George 9' Driving Floating Jump Shot (23 PTS) (Hayes 2 AST)"
+          },
+          {
+            "event_id": "0022600304:553",
+            "revision": "a09bfffb4d472ea8e04164fe",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT07M48.00S",
+            "description": "SUB: Peterson FOR George"
+          },
+          {
+            "event_id": "0022600304:560",
+            "revision": "23fa7cc2097a2d3183bf1e9e",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT07M43.00S",
+            "description": "JAZZ Timeout: Regular (Full 4 Short 0)"
+          },
+          {
+            "event_id": "0022600304:564",
+            "revision": "ee85b76d51951a964e95f1d7",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT07M43.00S",
+            "description": "SUB: Nurkic FOR Hayes"
+          },
+          {
+            "event_id": "0022600304:565",
+            "revision": "f4c7ec76c4da62a27fe2223f",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT07M43.00S",
+            "description": "SUB: Green FOR Filipowski"
+          },
+          {
+            "event_id": "0022600304:566",
+            "revision": "b2517d90f1f8b14fea5b4ed5",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT07M43.00S",
+            "description": "SUB: Bailey FOR Okogie"
+          },
+          {
+            "event_id": "0022600304:567",
+            "revision": "906cb93293f22d14df0db186",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT07M29.00S",
+            "description": "Sensabaugh 25' 3PT Jump Shot (12 PTS) (Nurkic 10 AST)"
+          },
+          {
+            "event_id": "0022600304:687",
+            "revision": "a5bd59fe2deef6b6a649c1f4",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT00M00.00S",
+            "description": "End of 4th Period (7:23 PM EST)"
+          }
+        ]
+      },
+      "unresolved_reason": "五人同时变动、对手轮换和投篮波动共存；无法分离战术造成的净变化。"
+    },
+    {
+      "stage": "away_tactics_coach_lineup",
+      "item_id": "0022600304-v202-initial:away_tactics_coach_lineup",
+      "finding": [
+        "第二节开场Booker不在场，太阳以Jalen Green、Goodwin、Brooks和Ighodaro等启动。至9:03爵士暂停，太阳从27–29落后变为40–35领先，净赢13–6：Green助Goodwin后自己拔进三分，Ighodaro与Goodwin分别助Brooks外线。到Booker在5:31回场仍以46–43领先，此段太阳19–14。",
+        "第四节Booker同样从板凳开段，阵容改为Green、Kennard、Maluach、Goodwin、Dunn。至Booker与Ighodaro 7:15回场前，太阳从82平变为85–90落后；同钟点Brooks罚中后86–90。两段不同构成与结果，对‘只要拿掉Booker就不进攻’构成反例。",
+        "太阳球队比赛页核对了正式比分、球员领导数据和复看入口；日期限定检索未取得可核实的Jordan Ott或Booker赛后原话。"
+      ],
+      "original_receipt_path": "reports/automation/execution/0022600304/postgame/0022600304-v202-initial/2026-11-30T04-08-08-000Z.json",
+      "evidence_locator": {
+        "source_ids": [
+          "BOOK",
+          "PLAY",
+          "SUNS"
+        ],
+        "events": [
+          {
+            "event_id": "0022600304:173",
+            "revision": "838d7e46bfb120ef7b3cb40b",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 2,
+            "clock": "PT12M00.00S",
+            "description": "Start of 2nd Period (5:40 PM EST)"
+          },
+          {
+            "event_id": "0022600304:182",
+            "revision": "636beb06d6eaee71664ed838",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 2,
+            "clock": "PT11M44.00S",
+            "description": "Goodwin 6' Pullup Jump Shot (2 PTS) (Green 1 AST)"
+          },
+          {
+            "event_id": "0022600304:186",
+            "revision": "6bafc04c377509629442d20c",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 2,
+            "clock": "PT11M14.00S",
+            "description": "Green 27' 3PT Pullup Jump Shot (7 PTS)"
+          },
+          {
+            "event_id": "0022600304:189",
+            "revision": "56936397c2193e09ab9ac63a",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 2,
+            "clock": "PT10M44.00S",
+            "description": "Brooks 26' 3PT Step Back Jump Shot (5 PTS) (Ighodaro 2 AST)"
+          },
+          {
+            "event_id": "0022600304:191",
+            "revision": "11b9a513754a4e8cac9b6c81",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 2,
+            "clock": "PT10M26.00S",
+            "description": "Goodwin STEAL (2 STL)"
+          },
+          {
+            "event_id": "0022600304:193",
+            "revision": "178741f6db6949b24147ae3d",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 2,
+            "clock": "PT10M18.00S",
+            "description": "Brooks 25' 3PT Jump Shot (8 PTS) (Goodwin 3 AST)"
+          },
+          {
+            "event_id": "0022600304:198",
+            "revision": "cc2a92b0fec2b422b6b49357",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 2,
+            "clock": "PT09M39.00S",
+            "description": "Green 18' Step Back Jump Shot (9 PTS)"
+          },
+          {
+            "event_id": "0022600304:205",
+            "revision": "bd979df06bdd3ccb4861051b",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 2,
+            "clock": "PT09M03.00S",
+            "description": "JAZZ Timeout: Regular (Full 2 Short 0)"
+          },
+          {
+            "event_id": "0022600304:261",
+            "revision": "836918aebaea8a1c02e5f3a9",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 2,
+            "clock": "PT05M31.00S",
+            "description": "SUB: Booker FOR Kennard"
+          },
+          {
+            "event_id": "0022600304:501",
+            "revision": "173cac6999ea91e7f274bf43",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT11M34.00S",
+            "description": "MISS Goodwin 24' 3PT Running Jump Shot"
+          },
+          {
+            "event_id": "0022600304:509",
+            "revision": "8d28f015af71aa958d8b113a",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT11M11.00S",
+            "description": "MISS Green Free Throw 1 of 2"
+          },
+          {
+            "event_id": "0022600304:511",
+            "revision": "f52113bdeab44447f3754dda",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT11M11.00S",
+            "description": "MISS Green Free Throw 2 of 2"
+          },
+          {
+            "event_id": "0022600304:521",
+            "revision": "4ff9073a58a61c999c73d0f4",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT10M18.00S",
+            "description": "MISS Goodwin 25' 3PT Pullup Jump Shot"
+          },
+          {
+            "event_id": "0022600304:528",
+            "revision": "c5356d2ce427aea50fceea7e",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT09M58.00S",
+            "description": "SUB: Brooks FOR Kennard"
+          },
+          {
+            "event_id": "0022600304:537",
+            "revision": "0e368139112180f80919dce5",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT09M27.00S",
+            "description": "SUB: Gillespie FOR Goodwin"
+          },
+          {
+            "event_id": "0022600304:578",
+            "revision": "a009750f601d5a90fe6bc851",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT07M15.00S",
+            "description": "Brooks Free Throw 2 of 2 (11 PTS)"
+          },
+          {
+            "event_id": "0022600304:581",
+            "revision": "9a4418c24ae86bf27d8acc0a",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT07M15.00S",
+            "description": "SUB: Ighodaro FOR Green"
+          },
+          {
+            "event_id": "0022600304:582",
+            "revision": "85813b71141bace106e0cb55",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT07M15.00S",
+            "description": "SUB: Booker FOR Maluach"
+          }
+        ]
+      },
+      "unresolved_reason": "没有逐回合掩护方案或教练明确归因。不同对手阵容与罚球波动并存，不能将两次替补窗差异归给单个换人。"
+    },
+    {
+      "stage": "home_role_and_fallback",
+      "item_id": "0022600304-v202-initial:home_role_and_fallback",
+      "finding": [
+        "第三节8:14换下Nurkić到3:08换下George，爵士由64–63到77–73，以13–10度过该完整窗口。除原复盘已写的自主投篮外，4:13 Hayes助Bailey三分、3:10 Bailey助George外线是两条不同的得分链，期间5:58 Hayes的切入终结未进，不能把替补打法一概写成有效。",
+        "末段103平后，1:09 Bailey助George三分以前有Josh Green前场篮板，0:38.5 George反过来助Bailey中投。官方计分簿给出爵士三分19/35、太阳13/35，单是三分多18分；两分得分46–52（−6）、罚球9–14（−5），合计+7。二次进攻和投射是可观察解释，不能从这场推断换下Nurkić会掉多少分。",
+        "UTA知识条目uta-20261129-nurkic-cutting-hub源于本场既有复盘，仅用作核对适用条件。新增的无Nurkić完整窗口与第四节末段互传来自官方事件，未把知识条目重新当作独立证据。"
+      ],
+      "original_receipt_path": "reports/automation/execution/0022600304/postgame/0022600304-v202-initial/2026-11-30T04-08-08-000Z.json",
+      "evidence_locator": {
+        "source_ids": [
+          "BOOK",
+          "PLAY",
+          "KNOW"
+        ],
+        "events": [
+          {
+            "event_id": "0022600304:369",
+            "revision": "cff68785a2d6e51ecf01fc01",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 3,
+            "clock": "PT08M42.00S",
+            "description": "Nurkic 25' 3PT Jump Shot (8 PTS) (Green 2 AST)"
+          },
+          {
+            "event_id": "0022600304:376",
+            "revision": "05f283211ff80eddfe036022",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 3,
+            "clock": "PT08M14.00S",
+            "description": "SUB: Hayes FOR Nurkic"
+          },
+          {
+            "event_id": "0022600304:403",
+            "revision": "a03b7fd4a7a22743f59869c9",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 3,
+            "clock": "PT05M58.00S",
+            "description": "MISS Hayes 6' Cutting Layup Shot"
+          },
+          {
+            "event_id": "0022600304:427",
+            "revision": "ac594df1856aff408af72b60",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 3,
+            "clock": "PT04M13.00S",
+            "description": "Bailey 24' 3PT Jump Shot (13 PTS) (Hayes 1 AST)"
+          },
+          {
+            "event_id": "0022600304:436",
+            "revision": "b2183ba790873ce06d3aa625",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 3,
+            "clock": "PT03M10.00S",
+            "description": "George 26' 3PT Pullup Jump Shot (18 PTS) (Bailey 1 AST)"
+          },
+          {
+            "event_id": "0022600304:441",
+            "revision": "7fe7785da393e72d2a1043a4",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 3,
+            "clock": "PT03M08.00S",
+            "description": "SUB: Filipowski FOR George"
+          },
+          {
+            "event_id": "0022600304:645",
+            "revision": "d12d78dfa9faae657a2807f5",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT01M15.00S",
+            "description": "MISS Nurkic 24' 3PT Jump Shot"
+          },
+          {
+            "event_id": "0022600304:646",
+            "revision": "c69416417d5812b7b66f19b4",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT01M15.00S",
+            "description": "Green REBOUND (Off:1 Def:2)"
+          },
+          {
+            "event_id": "0022600304:647",
+            "revision": "d2e661af940547c1e8221702",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT01M09.00S",
+            "description": "George 26' 3PT Jump Shot (29 PTS) (Bailey 2 AST)"
+          },
+          {
+            "event_id": "0022600304:651",
+            "revision": "6ce4c64e2f6c1390e2f274d3",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT00M38.50S",
+            "description": "Bailey 11' Pullup Jump Shot (18 PTS) (George 5 AST)"
+          }
+        ]
+      },
+      "unresolved_reason": "窗口含多次对手换人且无动作级效率分母；爵士三分低于30%的反事实本场未发生。"
+    },
+    {
+      "stage": "away_role_and_fallback",
+      "item_id": "0022600304-v202-initial:away_role_and_fallback",
+      "finding": [
+        "第四节第二发起有可分辨的两条路径：5:56 Gillespie助Bridges持球切入，5:06 Bridges补进前板；2:21 Gillespie再助Booker打成2+1追到103平。此前Q2 4:32 Ighodaro传Gillespie反手上篮，说明两人的发起和接应可以互换。替补中锋Maluach全场3封盖，Q4 7:53有实际封盖；护筐并不自动转化为进攻。",
+        "追平之后，太阳在终场前10.8秒才由Gillespie助Ighodaro扣进本队最后两分；中间Brooks转身投篮、Booker后仰三分、Ighodaro切入、Gillespie远投分别失手。末段替代路径并非完全缺失，但一次切入和一次远距离持球投失分别是可核验的失败，不能都写成夹击导致。"
+      ],
+      "original_receipt_path": "reports/automation/execution/0022600304/postgame/0022600304-v202-initial/2026-11-30T04-08-08-000Z.json",
+      "evidence_locator": {
+        "source_ids": [
+          "BOOK",
+          "PLAY",
+          "SUNS",
+          "RESULT"
+        ],
+        "events": [
+          {
+            "event_id": "0022600304:272",
+            "revision": "9f098ff8611c97eb4e5a8764",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 2,
+            "clock": "PT04M32.00S",
+            "description": "Gillespie 2' Reverse Layup (7 PTS) (Ighodaro 3 AST)"
+          },
+          {
+            "event_id": "0022600304:547",
+            "revision": "7e29b879daa7bab10093e5b8",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT07M53.00S",
+            "description": "Maluach BLOCK (3 BLK)"
+          },
+          {
+            "event_id": "0022600304:598",
+            "revision": "a1b5db522d6ce8be88d2ea08",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT05M56.00S",
+            "description": "Bridges 6' Driving Layup (9 PTS) (Gillespie 2 AST)"
+          },
+          {
+            "event_id": "0022600304:611",
+            "revision": "db7d6b636f017e9db710032a",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT05M09.00S",
+            "description": "Bridges REBOUND (Off:3 Def:3)"
+          },
+          {
+            "event_id": "0022600304:613",
+            "revision": "aeae81bf0cdd196e44da8d2c",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT05M06.00S",
+            "description": "Bridges Putback Layup (11 PTS)"
+          },
+          {
+            "event_id": "0022600304:632",
+            "revision": "82537a6762e2769f8b4ee805",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT02M21.00S",
+            "description": "Booker 9' Driving Floating Bank Jump Shot (23 PTS) (Gillespie 4 AST)"
+          },
+          {
+            "event_id": "0022600304:635",
+            "revision": "aaedd63d554f6eb9f75ea5bf",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT02M21.00S",
+            "description": "Booker Free Throw 1 of 1 (23 PTS)"
+          },
+          {
+            "event_id": "0022600304:639",
+            "revision": "4441978f9e8851a9f0c07ff2",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT01M41.00S",
+            "description": "MISS Brooks 14' Turnaround Jump Shot"
+          },
+          {
+            "event_id": "0022600304:649",
+            "revision": "07ef40328934437ba1707941",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT00M59.80S",
+            "description": "MISS Booker 25' 3PT Fadeaway Jumper"
+          },
+          {
+            "event_id": "0022600304:656",
+            "revision": "519fd699969733f3bb510a7f",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT00M32.20S",
+            "description": "MISS Ighodaro 3' Cutting Layup Shot"
+          },
+          {
+            "event_id": "0022600304:665",
+            "revision": "59eed05c845a87d1e32359e5",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT00M20.20S",
+            "description": "MISS Gillespie 29' 3PT Pullup Jump Shot"
+          },
+          {
+            "event_id": "0022600304:669",
+            "revision": "807f1d7493dffa69e2a3249d",
+            "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT00M10.80S",
+            "description": "Ighodaro 3' Dunk (10 PTS) (Gillespie 5 AST)"
+          }
+        ]
+      },
+      "unresolved_reason": "无防守对位和夹击标签；无足够证据判定射手选择、执行与防守各自的责任。"
+    }
+  ],
+  "context_checks": {
+    "season_direct_matchup": {
+      "finding": "同赛季11月20日直接交锋0022600049，太阳111–101取胜，当时Nurkić、Markkanen、Jaren Jackson Jr.均缺阵。该场只能检验无Nurkić环境与对手同档，不能孤立归因这次17分净分差反转。",
+      "source_ids": [
+        "H2H",
+        "BOOK"
+      ]
+    },
+    "quantitative": {
+      "finding": "原冻结主110–113客、爵士胜率42%，人工增量0、预计主差−3，实际+7而低估10分。同包独立远端V1.8.0预览为110.49–113.65、101.12回合、爵士胜率40.39%，用未拟合固定SD；同一误差方向不能证明伤病或轮换有固定幅度。V1.9.2.4无合格当场配对。",
+      "source_ids": [
+        "FROZEN",
+        "Q",
+        "QR",
+        "RESULT"
+      ]
+    }
+  }
+}
