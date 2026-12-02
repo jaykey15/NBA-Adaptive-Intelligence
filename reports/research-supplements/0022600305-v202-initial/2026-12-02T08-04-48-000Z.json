@@ -1,0 +1,573 @@
+{
+  "record_id": "0022600305-v202-initial",
+  "game_id": "0022600305",
+  "submitted_at_utc": "2026-12-02T08:04:48.000Z",
+  "main_sha": "d392a3c362099a7017e95e3b32f3c65c166d1c87",
+  "source_snapshot_sha": "3cd77e23816a31b4dfd0ed8f67a460aeace5e44b",
+  "dispatch_head_sha": "2619f705e843704fade251115e73e03aefed4f12",
+  "dispatch_key": "0022600305-v202-initial:repair",
+  "attempt": 1,
+  "original_receipt_path": "reports/automation/execution/0022600305/postgame/0022600305-v202-initial/2026-11-30T04-08-08-000Z.json",
+  "unresolved_reason": "本场四项仍等待独立首审。球队报道的节次冲突按官方计分簿处理；采访音轨、阵容因果和具体防守覆盖仍有缺口。",
+  "sources": {
+    "BOOK": "https://statsdmz.nba.com/pdfs/20261129/20261129_MIACLE_book.pdf",
+    "PLAY": "https://www.nba.com/game/mia-vs-cle-0022600305/play-by-play",
+    "NBA": "https://www.nba.com/game/mia-vs-cle-0022600305",
+    "CLECOACH": "https://www.nba.com/cavaliers/videos/cavs-vs-heat-kenny-atkinson-media-availability-11-29-2026",
+    "CLEMEDIA": "https://cavaliersnation.com/2026/11/29/why-kenny-atkinson-played-meleek-thomas-the-entire-fourth-quarter/",
+    "MIATEAM": "https://www.nba.com/heat/news/coups-takeaways-clutch-win-cavaliers-mitchell-harden-antetokounmpo-thompson",
+    "H2H": "https://www.nba.com/game/0022600036",
+    "ORIGINAL": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/3cd77e23816a31b4dfd0ed8f67a460aeace5e44b/reports/automation/execution/0022600305/postgame/0022600305-v202-initial/2026-11-30T04-08-08-000Z.json",
+    "REVIEW": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/3cd77e23816a31b4dfd0ed8f67a460aeace5e44b/reviews/0022600305-v202-initial/receipt.json",
+    "RESULT": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/3cd77e23816a31b4dfd0ed8f67a460aeace5e44b/results/0022600305/data.json",
+    "FROZEN": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/3cd77e23816a31b4dfd0ed8f67a460aeace5e44b/predictions/0022600305-v202-initial/data.json",
+    "QUANT": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/3cd77e23816a31b4dfd0ed8f67a460aeace5e44b/warehouse/quant_forecasts/0022600305/3379596ff07af6f8564e5cff1e2db42d2febe992e54b144274d500d2801052b8.json",
+    "QUANT_RECEIPT": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/3cd77e23816a31b4dfd0ed8f67a460aeace5e44b/warehouse/quant_receipts/0022600305/3379596ff07af6f8564e5cff1e2db42d2febe992e54b144274d500d2801052b8.json"
+  },
+  "stages": [
+    {
+      "stage": "home_tactics_coach_lineup",
+      "item_id": "0022600305-v202-initial:home_tactics_coach_lineup",
+      "finding": [
+        "官方计分簿第四节列明骑士开场五人为Thomas、Tyson、Proctor、Allen和Donovan Mitchell。8:51 Harden才换Proctor，因此是双年轻后卫先并用、再切换，并非一开始由Thomas单独替下Proctor；Thomas在第四节未被换下。官方赛后入口已读，未核到可听原声或逐字稿。具名随队报道归于Atkinson的解释是第三节重视Proctor的身体对抗，第四节需要另一持球点，应按可归属转述使用。",
+        "第三节4:01 Allen与Watson同一停表下场，3:43 Donovan接替Harden；到第三节结束骑士以7–6略赢该窗口（71–82至78–88），比整节20–32更能定位防线崩盘时点：当节主要失分已在换下Allen前。第四节9:41 Donovan助Allen打成2+1，8:51 Allen罚球让骑士首次把第四节劣势翻为95–94；7:54 Allen下场至5:03重新换入，是另一段阵容变化。"
+      ],
+      "original_receipt_path": "reports/automation/execution/0022600305/postgame/0022600305-v202-initial/2026-11-30T04-08-08-000Z.json",
+      "evidence_locator": {
+        "source_ids": [
+          "BOOK",
+          "PLAY",
+          "CLECOACH",
+          "CLEMEDIA"
+        ],
+        "events": [
+          {
+            "event_id": "0022600305:464",
+            "revision": "edf5ffc2d6500843499a0ac1",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 3,
+            "clock": "PT04M01.00S",
+            "description": "SUB: Bryant FOR Watson"
+          },
+          {
+            "event_id": "0022600305:465",
+            "revision": "fe226fcf8dfe1d0e559dfb8d",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 3,
+            "clock": "PT04M01.00S",
+            "description": "SUB: Hezonja FOR Allen"
+          },
+          {
+            "event_id": "0022600305:471",
+            "revision": "7f455630aecf621d964b7f3e",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 3,
+            "clock": "PT03M43.00S",
+            "description": "SUB: Mitchell FOR Harden"
+          },
+          {
+            "event_id": "0022600305:543",
+            "revision": "8ac2db4f5a4ef95ab0e918f5",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 3,
+            "clock": "PT00M00.00S",
+            "description": "End of 3rd Period (5:24 PM EST)"
+          },
+          {
+            "event_id": "0022600305:550",
+            "revision": "24da5bc19561b9a0d98179f8",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT12M00.00S",
+            "description": "Start of 4th Period (5:27 PM EST)"
+          },
+          {
+            "event_id": "0022600305:571",
+            "revision": "ba615472692f9fcd161a9ca0",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT09M41.00S",
+            "description": "Allen 1' Driving Layup (16 PTS) (Mitchell 8 AST)"
+          },
+          {
+            "event_id": "0022600305:575",
+            "revision": "95f3b0f6ba5943afa2048968",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT09M41.00S",
+            "description": "Allen Free Throw 1 of 1 (17 PTS)"
+          },
+          {
+            "event_id": "0022600305:594",
+            "revision": "c77c7a1f702e00ff0f916dd7",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT08M51.00S",
+            "description": "Allen Free Throw 2 of 2 (19 PTS)"
+          },
+          {
+            "event_id": "0022600305:596",
+            "revision": "1351a85a951f2563477e1930",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT08M51.00S",
+            "description": "SUB: Harden FOR Proctor"
+          },
+          {
+            "event_id": "0022600305:608",
+            "revision": "3fbb5821c0ebbe9350a4dd37",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT07M54.00S",
+            "description": "SUB: Hezonja FOR Allen"
+          },
+          {
+            "event_id": "0022600305:650",
+            "revision": "8836bb4978a737ef67f142b2",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT05M03.00S",
+            "description": "SUB: Allen FOR Hezonja"
+          }
+        ]
+      },
+      "unresolved_reason": "已核对用人事实与可归属报道。原始采访音轨未独立核验，逐回合无法标记对手联防和骑士挡拆细节。"
+    },
+    {
+      "stage": "away_tactics_coach_lineup",
+      "item_id": "0022600305-v202-initial:away_tactics_coach_lineup",
+      "finding": [
+        "热火第三节开局58–56落后，8:13变为75–65领先。这个19–7中，字母哥两次攻筐外加一罚，曾助Larsson投进三分；Larsson两次助Adebayo外线，另有Thompson接Davion Mitchell三分。热火的逆转同时出现中路压力和外线终结，不宜用单一对位解释。球队战报另在首节、次节描述Spoelstra穿插联防，但它把第四节开头的一段误写成第三节，节次按联盟计分簿和分节记录确定。",
+        "第四节开场至6:29，字母哥休息且MIA以13–25输掉该段，从88–78领先变为101–103落后；停表后他与Larsson、Thompson同时回场，6:16先被吹进攻犯规，5:43接Davion助攻扳平，5:16再突破反超。MIA以4–0赢下他的回场至Harden开始罚球前，骑士这段还有小阵容、进攻干扰球失误等共同变化。末段37.2秒的三分、挑战改判与加罚是单独的结局序列。"
+      ],
+      "original_receipt_path": "reports/automation/execution/0022600305/postgame/0022600305-v202-initial/2026-11-30T04-08-08-000Z.json",
+      "evidence_locator": {
+        "source_ids": [
+          "BOOK",
+          "PLAY",
+          "MIATEAM"
+        ],
+        "events": [
+          {
+            "event_id": "0022600305:371",
+            "revision": "4fbdf48c71c8769a8475c789",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 3,
+            "clock": "PT12M00.00S",
+            "description": "Start of 3rd Period (4:57 PM EST)"
+          },
+          {
+            "event_id": "0022600305:372",
+            "revision": "b5166984964228c01feaf51d",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 3,
+            "clock": "PT11M41.00S",
+            "description": "Antetokounmpo 1' Driving Layup (19 PTS)"
+          },
+          {
+            "event_id": "0022600305:375",
+            "revision": "007d446524f78ea79b077ffc",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 3,
+            "clock": "PT11M12.00S",
+            "description": "Antetokounmpo Driving Dunk (21 PTS)"
+          },
+          {
+            "event_id": "0022600305:379",
+            "revision": "4a7ed87fdc1cbefaa0d18e29",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 3,
+            "clock": "PT10M31.00S",
+            "description": "Larsson 24' 3PT Jump Shot (9 PTS) (Antetokounmpo 4 AST)"
+          },
+          {
+            "event_id": "0022600305:388",
+            "revision": "af961ce98d2aca23ff9fe003",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 3,
+            "clock": "PT09M32.00S",
+            "description": "Adebayo 3PT Jump Shot (7 PTS) (Larsson 2 AST)"
+          },
+          {
+            "event_id": "0022600305:395",
+            "revision": "a7e62c79c232c85c984d72b7",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 3,
+            "clock": "PT08M42.00S",
+            "description": "Adebayo 24' 3PT Jump Shot (10 PTS) (Larsson 3 AST)"
+          },
+          {
+            "event_id": "0022600305:400",
+            "revision": "a985506e25f23047405ef5f1",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 3,
+            "clock": "PT08M42.00S",
+            "description": "Antetokounmpo Free Throw 1 of 1 (22 PTS)"
+          },
+          {
+            "event_id": "0022600305:405",
+            "revision": "09e619722406fb6ab22630f6",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 3,
+            "clock": "PT08M13.00S",
+            "description": "Thompson 25' 3PT Running Jump Shot (9 PTS) (Mitchell 3 AST)"
+          },
+          {
+            "event_id": "0022600305:624",
+            "revision": "18fe1d6e2d37da50586a6781",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT06M29.00S",
+            "description": "SUB: Antetokounmpo FOR Gardner"
+          },
+          {
+            "event_id": "0022600305:625",
+            "revision": "635d6dae9cefb857b51426f2",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT06M29.00S",
+            "description": "SUB: Larsson FOR Conwell"
+          },
+          {
+            "event_id": "0022600305:626",
+            "revision": "d3e9b0921d9b34d3cc624fee",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT06M29.00S",
+            "description": "SUB: Thompson FOR Wiggins"
+          },
+          {
+            "event_id": "0022600305:629",
+            "revision": "7a1ef2af9ee7678160f8bcc1",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT06M16.00S",
+            "description": "Antetokounmpo Offensive Foul Turnover (P3.T18)"
+          },
+          {
+            "event_id": "0022600305:636",
+            "revision": "df77e37e27070ecff4e20095",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT05M43.00S",
+            "description": "Antetokounmpo 2' Layup (31 PTS) (Mitchell 6 AST)"
+          },
+          {
+            "event_id": "0022600305:640",
+            "revision": "72c155383cd3e7cd7ee8de0d",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT05M31.00S",
+            "description": "Hezonja Offensive Goaltending Turnover (P2.T15)"
+          },
+          {
+            "event_id": "0022600305:643",
+            "revision": "a694b5e3e13b840283846396",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT05M16.00S",
+            "description": "Antetokounmpo 1' Driving Layup (33 PTS)"
+          },
+          {
+            "event_id": "0022600305:701",
+            "revision": "234ce81772dc6b8dba52fe1b",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT00M37.20S",
+            "description": "Mitchell 3PT Pullup Jump Shot (14 PTS)"
+          },
+          {
+            "event_id": "0022600305:702",
+            "revision": "3b5dd08807b076d6ae373ba5",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT00M37.20S",
+            "description": "Instant Replay4th Period (6:00 PM EST)"
+          },
+          {
+            "event_id": "0022600305:704",
+            "revision": "6f36c1be835ba7795aa0cd54",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT00M37.20S",
+            "description": "Instant Replay4th Period (6:00 PM EST)"
+          },
+          {
+            "event_id": "0022600305:706",
+            "revision": "99869cee8f1cffcae14b75d4",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT00M37.20S",
+            "description": "Antetokounmpo Free Throw 1 of 1 (36 PTS)"
+          }
+        ]
+      },
+      "unresolved_reason": "联防只获球队战报的段落级支持；无逐回合覆盖标签，短时同时换人不能分离某一球员效果。"
+    },
+    {
+      "stage": "home_role_and_fallback",
+      "item_id": "0022600305-v202-initial:home_role_and_fallback",
+      "finding": [
+        "骑士第四节的备用进攻有具体分工。Tyson在10:49找到Thomas投进三分，10:20又助Proctor攻筐打成2+1。7:54 Allen离场之后，7:39和7:02 Harden分别助Thomas投进三分及突破抛投，6:29 Merrill再助Hezonja外线。这个窗口支持Allen休息时用第二控球和空间保留得分手段；8:51 Thomas也有一次近筐终结失败，效率不可直接外推。",
+        "Thomas末节还有4:02送Donovan转换终结、2:07回传给Allen篮下两次助攻；前者在球队建立111–105领先时，后者把比分改为116–114。两者说明他既完成接球，也曾承担第二次分配。最后37.2秒热火换Wiggins进场后骑士发边线五秒违例，随后10.2秒Donovan远投未中。把回合发起失败与投篮未进分别记，保留原始归因限制。"
+      ],
+      "original_receipt_path": "reports/automation/execution/0022600305/postgame/0022600305-v202-initial/2026-11-30T04-08-08-000Z.json",
+      "evidence_locator": {
+        "source_ids": [
+          "BOOK",
+          "PLAY",
+          "CLEMEDIA"
+        ],
+        "events": [
+          {
+            "event_id": "0022600305:560",
+            "revision": "9abddd7cc3ffcd98ff3e6501",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT10M49.00S",
+            "description": "Thomas 26' 3PT Jump Shot (10 PTS) (Tyson 2 AST)"
+          },
+          {
+            "event_id": "0022600305:564",
+            "revision": "58a3fbcad09246df4ce030d4",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT10M20.00S",
+            "description": "Proctor 1' Layup (10 PTS) (Tyson 3 AST)"
+          },
+          {
+            "event_id": "0022600305:568",
+            "revision": "ee4581a45f2835f2e3acfe6d",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT10M20.00S",
+            "description": "Proctor Free Throw 1 of 1 (10 PTS)"
+          },
+          {
+            "event_id": "0022600305:589",
+            "revision": "2771b1e264eed6f00a40a0e0",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT08M51.00S",
+            "description": "MISS Thomas 1' Running Layup"
+          },
+          {
+            "event_id": "0022600305:609",
+            "revision": "4ac97537c465668e498d9d00",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT07M39.00S",
+            "description": "Thomas 24' 3PT Jump Shot (13 PTS) (Harden 8 AST)"
+          },
+          {
+            "event_id": "0022600305:613",
+            "revision": "39b1713921d1e9308ebfe82e",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT07M02.00S",
+            "description": "Thomas 7' Driving Floating Jump Shot (15 PTS) (Harden 9 AST)"
+          },
+          {
+            "event_id": "0022600305:616",
+            "revision": "7b714fd47535df84cfbb44ae",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT06M29.00S",
+            "description": "Hezonja 3PT Jump Shot (3 PTS) (Merrill 2 AST)"
+          },
+          {
+            "event_id": "0022600305:662",
+            "revision": "8a56ac6d9fa6a40c450b96d4",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT04M02.00S",
+            "description": "Mitchell 2' Running Finger Roll Layup (27 PTS) (Thomas 1 AST)"
+          },
+          {
+            "event_id": "0022600305:680",
+            "revision": "24be6bd345fce8e462ddbdb7",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT02M07.00S",
+            "description": "Allen 1' Layup (21 PTS) (Thomas 2 AST)"
+          },
+          {
+            "event_id": "0022600305:710",
+            "revision": "35e36e7a8ad4568c11518b34",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT00M37.20S",
+            "description": "SUB: Wiggins FOR Thompson"
+          },
+          {
+            "event_id": "0022600305:711",
+            "revision": "3404732d04bb2e9f280315f3",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT00M37.20S",
+            "description": "CAVALIERS Turnover: 5 Second Violation (T#16)"
+          },
+          {
+            "event_id": "0022600305:716",
+            "revision": "609c26465d26ee51b76a89db",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT00M10.20S",
+            "description": "MISS Mitchell 25' 3PT Pullup Jump Shot"
+          }
+        ]
+      },
+      "unresolved_reason": "没有不重叠的大样本、触球追踪和具体协防覆盖。本场的两次成功传导不能推断下场同阵容的稳定表现。"
+    },
+    {
+      "stage": "away_role_and_fallback",
+      "item_id": "0022600305-v202-initial:away_role_and_fallback",
+      "finding": [
+        "热火末节落后105–111后的回应来自不同人和不同方式：3:50 Thompson被犯规三罚全中，3:05 Davion传Larsson命中三分追平；2:23 Davion助Thompson再次追平，1:49再助Adebayo中距离追成116–116。Davion的接应组织和Adebayo中投、Thompson罚球均可独立定位，不能把这些得分统一归给字母哥突破。",
+        "整场两队三分同为31次，MIA比CLE多进2球（三分+6），两分得分56–62（−6），罚球得分26–21（+5），合计净胜5。MIA三分14/31，冻结的外线偏冷条件未出现，因此有替代终结例证，仍缺少这些手段在全队外线失准时能否保底的直接证据。"
+      ],
+      "original_receipt_path": "reports/automation/execution/0022600305/postgame/0022600305-v202-initial/2026-11-30T04-08-08-000Z.json",
+      "evidence_locator": {
+        "source_ids": [
+          "BOOK",
+          "PLAY",
+          "RESULT"
+        ],
+        "events": [
+          {
+            "event_id": "0022600305:664",
+            "revision": "1106f0dcb8e4888d387460be",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT03M50.00S",
+            "description": "Thomas S.FOUL (P3.T4) (T.Ford)"
+          },
+          {
+            "event_id": "0022600305:666",
+            "revision": "edf693bd7e359ca7abb3f27f",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT03M50.00S",
+            "description": "Thompson Free Throw 1 of 3 (10 PTS)"
+          },
+          {
+            "event_id": "0022600305:667",
+            "revision": "f974b4eabcd74052fc9f68c3",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT03M50.00S",
+            "description": "Thompson Free Throw 2 of 3 (11 PTS)"
+          },
+          {
+            "event_id": "0022600305:668",
+            "revision": "a2be5e610426912862e61c1c",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT03M50.00S",
+            "description": "Thompson Free Throw 3 of 3 (12 PTS)"
+          },
+          {
+            "event_id": "0022600305:672",
+            "revision": "3bb1e46e1c252b2de3a551cc",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT03M05.00S",
+            "description": "Larsson 25' 3PT Pullup Jump Shot (12 PTS) (Mitchell 7 AST)"
+          },
+          {
+            "event_id": "0022600305:678",
+            "revision": "4b663b88185cc183a736cc4c",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT02M23.00S",
+            "description": "Thompson 25' 3PT Jump Shot (15 PTS) (Mitchell 8 AST)"
+          },
+          {
+            "event_id": "0022600305:686",
+            "revision": "9ff0a10cc4ed84a5b411186b",
+            "path": "live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl",
+            "pointer": "/action/description",
+            "period": 4,
+            "clock": "PT01M49.00S",
+            "description": "Adebayo 14' Jump Shot (19 PTS) (Mitchell 9 AST)"
+          }
+        ]
+      },
+      "unresolved_reason": "计分来源可核，但单场得分分项及关键回合无法量化战术的独立增益，也未检验冷手时的出手质量。"
+    }
+  ],
+  "context_checks": {
+    "previous_head_to_head": {
+      "finding": "11月13日同赛季直接交锋0022600036，热火主场133–121，Adebayo与Antetokounmpo均37分。两场骑士均未用Mobley，第二场Antetokounmpo自板凳出场，主客场也不同；只复用热火能从多个前场点起手的实证，不迁移分差。",
+      "source_ids": [
+        "H2H",
+        "BOOK",
+        "MIATEAM"
+      ]
+    },
+    "prior_knowledge": {
+      "finding": "正式索引两队皆无匹配的独立知识条目，仅定位本场正式复盘。直接交锋用于边界检验；未强行迁移其他球队知识。",
+      "source_ids": [
+        "H2H",
+        "REVIEW"
+      ]
+    },
+    "quantitative": {
+      "finding": "同不可变数据包1.8.0效率快照主117.1132客117.3664，102.8515回合，主胜49.22%，主差−0.2533；18:32:47.794Z作输入截点，18:33:14.769Z远端回执。正式冻结使用主客场交叉约102.79回合和1.1344/1.0969 PPP，主117–113、59%、主差+4，人工修正0分；方向差来自窗口口径与主观判断，未获量化因果依据。实际主差−5，正式预测绝对分差误差9，同包预览约4.75；单场不能证明模型增益，无合格V1.9.2.4配对。",
+      "source_ids": [
+        "FROZEN",
+        "QUANT",
+        "QUANT_RECEIPT",
+        "RESULT"
+      ]
+    }
+  }
+}
