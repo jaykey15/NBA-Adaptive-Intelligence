@@ -30,10 +30,10 @@
 | MEM @ PHI | 08:00 | — | — | 103–97 | Final | — | not_archived |
 | ATL @ MIA | 08:30 | — | — | 105–100 | Final | — | not_archived |
 | NYK @ CHI | 09:00 | — | — | 123–117 | Final | — | not_archived |
-| TOR @ HOU | 09:30 | — | — | 104–100 | Q4 4:56 | — | not_archived |
-| LAC @ PHX | 10:00 | — | — | 64–73 | Q3 4:35 | — | not_archived |
-| UTA @ GSW | 11:00 | — | — | 39–22 | Q2 9:14 | — | not_archived |
-| [MIN @ POR](../predictions/0022600325-v202-initial/report.md) | 12:00 | 46% | 111–112 | — | Scheduled | — | not_archived |
+| TOR @ HOU | 09:30 | — | — | 119–114 | Final | — | not_archived |
+| LAC @ PHX | 10:00 | — | — | 94–104 | Final | — | not_archived |
+| UTA @ GSW | 11:00 | — | — | 67–65 | Q3 4:58 | — | not_archived |
+| [MIN @ POR](../predictions/0022600325-v202-initial/report.md) | 12:00 | 46% | 111–112 | 29–21 | Q2 12:00 | 70% | not_archived |
 
 ## 2026-12-03 · 北京时间
 
