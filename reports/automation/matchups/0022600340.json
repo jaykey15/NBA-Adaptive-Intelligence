@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-12-02T20:00:38.525149Z",
+  "as_of_utc": "2026-12-02T20:14:28.131538Z",
   "game_lock": {
     "away_team": "UTA",
     "game_id": "0022600340",
@@ -16,7 +16,7 @@
   "quantitative_shadow_current": [],
   "research_brief": {
     "freshness": {
-      "age_hours": 45.286,
+      "age_hours": 45.296,
       "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
       "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
       "status": "blocked_stale_sources"
@@ -129,6 +129,161 @@
         }
       ],
       "prior_media": [
+        {
+          "game_id": "0022600325",
+          "note": "Historical media only; verify current affiliation and role.",
+          "prediction_id": "0022600325-v202-initial",
+          "recorded_at_utc": "2026-12-02T20:13:48.719596Z",
+          "source_references": [
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "corroborated",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "AP",
+              "title": "AP独立战报与赛事箱分",
+              "url": "https://www.cbssports.com/nba/gametracker/recap/NBA_20261201_MIN@POR/"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "POR_TEAM",
+              "title": "开拓者比赛、集锦、访谈聚合",
+              "url": "https://www.nba.com/blazers/"
+            }
+          ],
+          "subject_team": "POR",
+          "teams": [
+            {
+              "checks": [
+                {
+                  "channel": "official_team",
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "球队首页列出本场104–113、Camara投中6记三分集锦及赛后访谈入口。",
+                  "query_or_page": "https://www.nba.com/blazers/",
+                  "status": "found"
+                },
+                {
+                  "channel": "league_media",
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "实读联盟分节、替补得分、禁区得分和AP转载赛后战报。",
+                  "query_or_page": "https://www.nba.com/game/0022600325?watchLive=",
+                  "status": "found"
+                },
+                {
+                  "channel": "beat_reporting",
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "该独立战报为AP。按比赛日、比分、球员及Oregonian/Blazers Edge检索，无跟队同场可读采访。",
+                  "query_or_page": "https://www.cbssports.com/nba/gametracker/recap/NBA_20261201_MIN@POR/",
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "channel": "player_media",
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "球队比赛栏目查到Camara赛事集锦，无可读本场球员原话。",
+                  "query_or_page": "https://www.nba.com/blazers/",
+                  "status": "searched_no_relevant"
+                }
+              ],
+              "items": [
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "POR_TEAM",
+                  "interpretation": "比赛或战报的可读内容，具体发表秒点未核，战术判断以比赛事件为准。",
+                  "observed_at_utc": "2026-12-02T20:09:46.760Z",
+                  "role": "team",
+                  "source_ids": [
+                    "POR_TEAM"
+                  ],
+                  "speaker": "Portland Trail Blazers",
+                  "statement_summary": "球队首页列出本场104–113、Camara投中6记三分集锦及赛后访谈入口。",
+                  "test_indicator": "和比赛数据、分节及回合核对。",
+                  "topic": "other"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "POR_AP",
+                  "interpretation": "比赛或战报的可读内容，具体发表秒点未核，战术判断以比赛事件为准。",
+                  "observed_at_utc": "2026-12-02T20:09:46.760Z",
+                  "role": "reporter",
+                  "source_ids": [
+                    "AP"
+                  ],
+                  "speaker": "Associated Press",
+                  "statement_summary": "报道Avdija20分15板7助、Camara26分及球队8/38三分。",
+                  "test_indicator": "与官档对应球员及回合核查。",
+                  "topic": "other"
+                }
+              ],
+              "phase_checks": [
+                {
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "原发布页定位Micah Nori，只有标题和8:10时长，实际说话内容及发布时间不可核实。",
+                  "phase": "postgame_coach",
+                  "query_or_page": "https://www.nba.com/blazers/videos/micah-nori-postgame-interview-portland-trail-blazers-104-minnesota-timberwolves-113-dec-1-2026",
+                  "source_ids": [],
+                  "status": "unavailable"
+                },
+                {
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "确认Camara集锦入口；未找到可核本场球员采访文字。",
+                  "phase": "postgame_player",
+                  "query_or_page": "https://www.nba.com/blazers/",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "球队首页列出本场104–113、Camara投中6记三分集锦及赛后访谈入口。",
+                  "phase": "postgame_team_news",
+                  "query_or_page": "https://www.nba.com/blazers/",
+                  "source_ids": [
+                    "POR_TEAM"
+                  ],
+                  "status": "found"
+                },
+                {
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "读完AP本场独立战报，与联盟箱分核实；NBA页面的转载不另计独立来源。",
+                  "phase": "independent_reporting",
+                  "query_or_page": "https://www.cbssports.com/nba/gametracker/recap/NBA_20261201_MIN@POR/",
+                  "source_ids": [
+                    "AP"
+                  ],
+                  "status": "found"
+                }
+              ],
+              "summary": "在球队比赛页及联盟比赛页核对本场。原始 Micah Nori 视频为8:10，页面只展示标题/时长，无法实核发言或段落。球队可读素材是比赛及 Camara 集锦，未取得本场球员原话。AP完整战报有赛果和外线数据，检索当地跟队渠道未找到本场可读原话。",
+              "team": "POR"
+            }
+          ]
+        },
         {
           "game_id": "0022600309",
           "note": "Historical media only; verify current affiliation and role.",
@@ -420,6 +575,22 @@
       ],
       "prior_role_index": [
         {
+          "game_id": "0022600325",
+          "prediction_id": "0022600325-v202-initial",
+          "review_path": "reviews/0022600325-v202-initial/data.json",
+          "reviewed_at_utc": "2026-12-02T20:13:48.719596Z",
+          "role_ids": [
+            "POR_ROLE_1",
+            "POR_ROLE_2",
+            "POR_ROLE_3",
+            "POR_ROLE_4",
+            "POR_ROLE_5",
+            "POR_ROLE_6",
+            "POR_ROLE_7"
+          ],
+          "subject_team": "POR"
+        },
+        {
           "game_id": "0022600309",
           "prediction_id": "0022600309-v202-initial",
           "review_path": "reviews/0022600309-v202-initial/data.json",
@@ -521,6 +692,22 @@
       "recent_review_index": [
         {
           "correct": 1,
+          "final_at_utc": "2026-12-02T07:36:35.481943Z",
+          "freeze_utc": "2026-12-02T03:52:38.981302Z",
+          "game_id": "0022600325",
+          "historical_opponents": [
+            "MIN"
+          ],
+          "margin_error": 8,
+          "prediction_id": "0022600325-v202-initial",
+          "prediction_path": "predictions/0022600325-v202-initial/data.json",
+          "review_path": "reviews/0022600325-v202-initial/data.json",
+          "review_receipt_utc": "2026-12-02T20:13:48.719596Z",
+          "subject_team": "POR",
+          "total_error": 6
+        },
+        {
+          "correct": 1,
           "final_at_utc": "2026-11-30T03:48:19.453227Z",
           "freeze_utc": "2026-11-29T22:49:56.637291Z",
           "game_id": "0022600309",
@@ -534,22 +721,6 @@
           "review_receipt_utc": "2026-11-30T14:51:37.188827Z",
           "subject_team": "POR",
           "total_error": 7
-        },
-        {
-          "correct": 0,
-          "final_at_utc": "2026-11-26T07:24:14.838363Z",
-          "freeze_utc": "2026-11-26T02:29:26.784970Z",
-          "game_id": "0022600063",
-          "historical_opponents": [
-            "SAS"
-          ],
-          "margin_error": -11,
-          "prediction_id": "0022600063-initial",
-          "prediction_path": "predictions/0022600063-initial/data.json",
-          "review_path": "reviews/0022600063-initial/data.json",
-          "review_receipt_utc": "2026-11-26T07:36:12.012451Z",
-          "subject_team": "POR",
-          "total_error": 3
         }
       ],
       "side": "home"

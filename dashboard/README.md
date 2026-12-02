@@ -8,7 +8,7 @@
 
 ## 2026-12-02 · 北京时间
 
-覆盖 published，赛程 8 场，已冻结 1 场，复盘已入库 0 场，质量合格 0 场。
+覆盖 published，赛程 8 场，已冻结 1 场，复盘已入库 1 场，质量合格 0 场。
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
@@ -19,7 +19,7 @@
 | TOR @ HOU | 09:30 | — | — | 119–114 | Final | — | not_archived |
 | LAC @ PHX | 10:00 | — | — | 94–104 | Final | — | not_archived |
 | UTA @ GSW | 11:00 | — | — | 110–114 | Final | — | not_archived |
-| [MIN @ POR](../predictions/0022600325-v202-initial/report.md) | 12:00 | 46% | 111–112 | 104–113 | Final | — | not_archived |
+| [MIN @ POR](../predictions/0022600325-v202-initial/report.md) | 12:00 | 46% | 111–112 | 104–113 | Final | — | pending_audit |
 
 ## 2026-12-03 · 北京时间
 

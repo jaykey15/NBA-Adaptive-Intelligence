@@ -24,17 +24,17 @@
     }
   },
   "execution_quality": {
-    "as_of_utc": "2026-12-02T20:00:38.525149Z",
+    "as_of_utc": "2026-12-02T20:14:28.131538Z",
     "counts": {
       "confirmed_started": 30,
       "no_freeze": 14,
-      "review_admitted_games": 15,
+      "review_admitted_games": 16,
       "review_due_games": 16,
       "unsupported_completion_claims": 24,
       "verified_results": 16,
       "with_freeze": 16
     },
-    "eligible_review_admission_coverage": 0.9375,
+    "eligible_review_admission_coverage": 1.0,
     "games": [
       {
         "formal_freeze": true,
@@ -1555,9 +1555,37 @@
         },
         "postgame": [
           {
-            "due_utc": "2026-12-02T09:36:35.481943Z",
+            "attempt_coverage": 0.6153846153846154,
+            "evidence_complete": false,
+            "issues": [],
             "prediction_id": "0022600325-v202-initial",
-            "status": "due_missing_review"
+            "prior_unsupported_completion_claims": 0,
+            "receipt_attempts": 1,
+            "receipt_path": "reports/automation/execution/0022600325/postgame/0022600325-v202-initial/2026-12-02T20-09-46-760Z.json",
+            "repair_stages": [
+              "home_tactics_coach_lineup",
+              "away_tactics_coach_lineup",
+              "home_role_and_fallback",
+              "away_role_and_fallback",
+              "pressure_and_evidence_review"
+            ],
+            "stages": {
+              "away_key_plays": "completed",
+              "away_media": "evidence_insufficient",
+              "away_role_and_fallback": "partial",
+              "away_tactics_coach_lineup": "partial",
+              "error_attribution": "completed",
+              "home_key_plays": "completed",
+              "home_media": "evidence_insufficient",
+              "home_role_and_fallback": "partial",
+              "home_tactics_coach_lineup": "partial",
+              "knowledge_and_next_test": "completed",
+              "players_and_quarters": "completed",
+              "pressure_and_evidence_review": "partial",
+              "result_and_numeric": "completed"
+            },
+            "status": "needs_correction",
+            "unsupported_completion_claims": 0
           }
         ],
         "pregame": [
@@ -2490,21 +2518,28 @@
         "status": "missing_ai_receipt"
       },
       {
-        "action": "existing result-backed review queue; no additional schedule",
+        "action": "correct current work before delivery; later append evidence-linked supplemental observation, never backdate or overwrite frozen records",
         "game_id": "0022600325",
         "phase": "postgame",
         "record_id": "0022600325-v202-initial",
-        "status": "due_missing_review"
+        "stages": [
+          "home_tactics_coach_lineup",
+          "away_tactics_coach_lineup",
+          "home_role_and_fallback",
+          "away_role_and_fallback",
+          "pressure_and_evidence_review"
+        ],
+        "status": "needs_correction"
       }
     ],
     "schedule_coverage_gaps": [],
     "scheduled_slots_past_tip": 30,
-    "stage_attempt_coverage": 0.39361702127659576,
+    "stage_attempt_coverage": 0.40577507598784196,
     "stage_status_counts": {
-      "completed": 206,
-      "evidence_insufficient": 53,
-      "not_executed": 301,
-      "partial": 98
+      "completed": 212,
+      "evidence_insufficient": 55,
+      "not_executed": 288,
+      "partial": 103
     },
     "start_utc": "2026-11-28T16:00:00Z",
     "status": "cohort_reached_pending_acceptance",
@@ -2517,12 +2552,24 @@
     },
     "version": "1.0"
   },
-  "generated_at_utc": "2026-12-02T20:00:38.525149Z",
+  "generated_at_utc": "2026-12-02T20:14:28.131538Z",
   "learning_coverage": {
     "archive_case_count": 22,
     "eligible_finished_versions": 22,
     "note": "Full counts use all eligible games; recent index capped at ten unique games. Complete reviews/knowledge remain in the immutable ledger; use targeted context or explicit historical research.",
     "recent_case_index": [
+      {
+        "correct": 1,
+        "game_id": "0022600325",
+        "margin_error": 8,
+        "prediction_id": "0022600325-v202-initial",
+        "review_path": "reviews/0022600325-v202-initial/data.json",
+        "teams": [
+          "POR",
+          "MIN"
+        ],
+        "total_error": 6
+      },
       {
         "correct": 1,
         "game_id": "0022600311",
@@ -2630,24 +2677,12 @@
           "LAL"
         ],
         "total_error": 29
-      },
-      {
-        "correct": 0,
-        "game_id": "0022600305",
-        "margin_error": 9,
-        "prediction_id": "0022600305-v202-initial",
-        "review_path": "reviews/0022600305-v202-initial/data.json",
-        "teams": [
-          "CLE",
-          "MIA"
-        ],
-        "total_error": -13
       }
     ],
-    "review_coverage": 0.9545454545454546,
-    "reviewed_versions": 21,
+    "review_coverage": 1.0,
+    "reviewed_versions": 22,
     "reviewed_versions_with_explicit_knowledge": 11,
-    "reviewed_winner_correct": 10,
+    "reviewed_winner_correct": 11,
     "reviewed_winner_incorrect": 11,
     "unique_finished_games": 21
   },
@@ -10651,7 +10686,7 @@
       "versions": [
         {
           "eligible": true,
-          "formal_review_present": false,
+          "formal_review_present": true,
           "knowledge_readback": [],
           "knowledge_records_exist": false,
           "missing_regulation_checkpoints": [
@@ -10953,7 +10988,7 @@
       "reason": "Requires separately frozen same-cutoff same-estimand independent comparator; formal full-game AI and regulation-equivalent shadow are not interchangeable.",
       "status": "not_established"
     },
-    "as_of_utc": "2026-12-02T20:00:38.525149Z",
+    "as_of_utc": "2026-12-02T20:14:28.131538Z",
     "coverage": {
       "confirmed_coverage_lower_bound": 0.125,
       "confirmed_eligible_finished_games": 1,
@@ -10983,8 +11018,8 @@
         "E06": 2,
         "E10": 1,
         "E13": 3,
-        "E14": 18,
-        "E15": 19
+        "E14": 19,
+        "E15": 20
       },
       "games": 21,
       "knowledge_linked_games": 11,
@@ -10997,7 +11032,7 @@
         "1000": false,
         "30": false
       },
-      "reviewed_latest_games": 20,
+      "reviewed_latest_games": 21,
       "total_mae": {
         "n": 21,
         "value": 13.904761904761905
@@ -11134,7 +11169,7 @@
   },
   "pregame_contexts": {
     "0022600327": {
-      "as_of_utc": "2026-12-02T20:00:38.525149Z",
+      "as_of_utc": "2026-12-02T20:14:28.131538Z",
       "game_lock": {
         "away_team": "MEM",
         "game_id": "0022600327",
@@ -13757,7 +13792,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 45.286,
+          "age_hours": 45.296,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "blocked_stale_sources"
@@ -14096,7 +14131,7 @@
       ]
     },
     "0022600328": {
-      "as_of_utc": "2026-12-02T20:00:38.525149Z",
+      "as_of_utc": "2026-12-02T20:14:28.131538Z",
       "game_lock": {
         "away_team": "DEN",
         "game_id": "0022600328",
@@ -16828,7 +16863,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 45.286,
+          "age_hours": 45.296,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "blocked_stale_sources"
@@ -17192,7 +17227,7 @@
       ]
     },
     "0022600329": {
-      "as_of_utc": "2026-12-02T20:00:38.525149Z",
+      "as_of_utc": "2026-12-02T20:14:28.131538Z",
       "game_lock": {
         "away_team": "CHA",
         "game_id": "0022600329",
@@ -19763,7 +19798,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 45.286,
+          "age_hours": 45.296,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "blocked_stale_sources"
@@ -20180,7 +20215,7 @@
       ]
     },
     "0022600330": {
-      "as_of_utc": "2026-12-02T20:00:38.525149Z",
+      "as_of_utc": "2026-12-02T20:14:28.131538Z",
       "game_lock": {
         "away_team": "ORL",
         "game_id": "0022600330",
@@ -23297,7 +23332,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 45.286,
+          "age_hours": 45.296,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "blocked_stale_sources"
@@ -23724,7 +23759,7 @@
       ]
     },
     "0022600331": {
-      "as_of_utc": "2026-12-02T20:00:38.525149Z",
+      "as_of_utc": "2026-12-02T20:14:28.131538Z",
       "game_lock": {
         "away_team": "NYK",
         "game_id": "0022600331",
@@ -25942,7 +25977,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 45.286,
+          "age_hours": 45.296,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "blocked_stale_sources"
@@ -26166,7 +26201,7 @@
       ]
     },
     "0022600332": {
-      "as_of_utc": "2026-12-02T20:00:38.525149Z",
+      "as_of_utc": "2026-12-02T20:14:28.131538Z",
       "game_lock": {
         "away_team": "LAL",
         "game_id": "0022600332",
@@ -28519,7 +28554,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 45.286,
+          "age_hours": 45.296,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "blocked_stale_sources"
@@ -28737,7 +28772,7 @@
       ]
     },
     "0022600333": {
-      "as_of_utc": "2026-12-02T20:00:38.525149Z",
+      "as_of_utc": "2026-12-02T20:14:28.131538Z",
       "game_lock": {
         "away_team": "BKN",
         "game_id": "0022600333",
@@ -30824,7 +30859,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 45.286,
+          "age_hours": 45.296,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "blocked_stale_sources"
@@ -31047,7 +31082,7 @@
       ]
     },
     "0022600334": {
-      "as_of_utc": "2026-12-02T20:00:38.525149Z",
+      "as_of_utc": "2026-12-02T20:14:28.131538Z",
       "game_lock": {
         "away_team": "SAC",
         "game_id": "0022600334",
@@ -34342,7 +34377,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 45.286,
+          "age_hours": 45.296,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "blocked_stale_sources"
@@ -34668,7 +34703,7 @@
       ]
     },
     "0022600335": {
-      "as_of_utc": "2026-12-02T20:00:38.525149Z",
+      "as_of_utc": "2026-12-02T20:14:28.131538Z",
       "game_lock": {
         "away_team": "MIN",
         "game_id": "0022600335",
@@ -34687,6 +34722,160 @@
       },
       "note": "Recheck current roster/injuries; past observations are not universal rules.",
       "prior_media_intelligence": [
+        {
+          "game_id": "0022600325",
+          "note": "Historical attributed observations only; verify current roles, availability and tactics. Do not infer stable chemistry.",
+          "prediction_id": "0022600325-v202-initial",
+          "recorded_at_utc": "2026-12-02T20:13:48.719596Z",
+          "source_references": [
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "corroborated",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "AP",
+              "title": "AP独立战报与赛事箱分",
+              "url": "https://www.cbssports.com/nba/gametracker/recap/NBA_20261201_MIN@POR/"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "NBA",
+              "title": "NBA比赛战报及分节、团队统计",
+              "url": "https://www.nba.com/game/0022600325?watchLive="
+            }
+          ],
+          "teams": [
+            {
+              "checks": [
+                {
+                  "channel": "official_team",
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "从球队入口定位已验证官方YouTube频道的Hyland视频标题，并核对联盟本场官方战报。",
+                  "query_or_page": "https://www.nba.com/game/min-vs-por-0022600325?teamName=timberwolves",
+                  "status": "found"
+                },
+                {
+                  "channel": "league_media",
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "实读联盟分节、替补得分、禁区得分和AP转载赛后战报。",
+                  "query_or_page": "https://www.nba.com/game/0022600325?watchLive=",
+                  "status": "found"
+                },
+                {
+                  "channel": "beat_reporting",
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "该独立战报为AP。按比赛日、比分、球员及Star Tribune/Canis Hoopus检索，无跟队同场可读采访。",
+                  "query_or_page": "https://www.cbssports.com/nba/gametracker/recap/NBA_20261201_MIN@POR/",
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "channel": "player_media",
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "已读到原球队频道发布项标题，视频网页正文/字幕不可读取。",
+                  "query_or_page": "https://www.youtube.com/watch?v=uTwfaE07jug",
+                  "status": "unavailable"
+                }
+              ],
+              "items": [
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "MIN_TEAM",
+                  "interpretation": "比赛或战报的可读内容，具体发表秒点未核，战术判断以比赛事件为准。",
+                  "observed_at_utc": "2026-12-02T20:09:46.760Z",
+                  "role": "team",
+                  "source_ids": [
+                    "NBA"
+                  ],
+                  "speaker": "NBA比赛战报",
+                  "statement_summary": "联盟本场战报及官方集锦确认客场获胜、第三节末领先和40分替补贡献。",
+                  "test_indicator": "和比赛数据、分节及回合核对。",
+                  "topic": "other"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "MIN_AP",
+                  "interpretation": "比赛或战报的可读内容，具体发表秒点未核，战术判断以比赛事件为准。",
+                  "observed_at_utc": "2026-12-02T20:09:46.760Z",
+                  "role": "reporter",
+                  "source_ids": [
+                    "AP"
+                  ],
+                  "speaker": "Associated Press",
+                  "statement_summary": "报道Kuminga20分、Gobert13分12篮板、Hyland替补16分和Shannon第三节超前抛投。",
+                  "test_indicator": "与官档对应球员及回合核查。",
+                  "topic": "other"
+                }
+              ],
+              "phase_checks": [
+                {
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "实际按球队、对手、比赛日及Chris Finch检索；未找到含可核时点的本场教练原话。",
+                  "phase": "postgame_coach",
+                  "query_or_page": "https://www.nba.com/timberwolves/",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "官方频道定位Bones Hyland，视频内容未取得，无可确认引语段。",
+                  "phase": "postgame_player",
+                  "query_or_page": "https://www.youtube.com/watch?v=uTwfaE07jug",
+                  "source_ids": [],
+                  "status": "unavailable"
+                },
+                {
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "联盟本场战报及官方集锦确认客场获胜、第三节末领先和40分替补贡献。",
+                  "phase": "postgame_team_news",
+                  "query_or_page": "https://www.nba.com/game/0022600325?watchLive=",
+                  "source_ids": [
+                    "NBA"
+                  ],
+                  "status": "found"
+                },
+                {
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "读完AP本场独立战报，与联盟箱分核实；NBA页面的转载不另计独立来源。",
+                  "phase": "independent_reporting",
+                  "query_or_page": "https://www.cbssports.com/nba/gametracker/recap/NBA_20261201_MIN@POR/",
+                  "source_ids": [
+                    "AP"
+                  ],
+                  "status": "found"
+                }
+              ],
+              "summary": "从球队媒体入口和已验证球队频道找到 Hyland 本场采访，视频原页读取失败，仅可见频道及标题；未取得可核原话、时码。赛后联盟页和AP战报提供比赛事实；同场教练采访原话及明州跟队采访未找到。",
+              "team": "MIN"
+            }
+          ]
+        },
         {
           "game_id": "0022600311",
           "note": "Historical attributed observations only; verify current roles, availability and tactics. Do not infer stable chemistry.",
@@ -34948,6 +35137,1225 @@
         }
       ],
       "prior_role_transitions": [
+        {
+          "checks": [
+            {
+              "actual_players": [
+                "Ayo Dosunmu"
+              ],
+              "alternative_explanation": "Hyland打出8助，0助不是所有早期传球或持球数据。",
+              "basis": "playbyplay_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_MIN_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "36:31出场，6分0助，Q1、Q2下场#77/#219，第四节起已回#529。",
+              "lesson": "比较领先与落后下的首次突破及二传。",
+              "measurements": [
+                {
+                  "method": "box_proxy",
+                  "metric": "Ayo Dosunmu助攻",
+                  "sample_definition": "全场官方球员行的一项统计，角色执行频率需要录像或跟踪。",
+                  "source_ids": [
+                    "RESULT"
+                  ],
+                  "unit": "次",
+                  "value": 0,
+                  "window": "本场全场技术统计"
+                }
+              ],
+              "media_item_ids": [],
+              "role_id": "MIN_ROLE_1",
+              "source_ids": [
+                "PBP",
+                "RESULT",
+                "BOX",
+                "AP"
+              ]
+            },
+            {
+              "actual_players": [
+                "Bones Hyland",
+                "Jonathan Kuminga",
+                "Zyon Pullin"
+              ],
+              "alternative_explanation": "多替补和对手中锋换人一起发生。",
+              "basis": "playbyplay_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_MIN_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "Q2 #222 Kuminga投外线、#246/#249自攻，#262/#266由Pullin出第二传；Q3 #468/#483 Hyland独立后撤步。",
+              "lesson": "给三类替代职责分配独立回合标签。",
+              "measurements": [],
+              "media_item_ids": [],
+              "role_id": "MIN_ROLE_2",
+              "source_ids": [
+                "PBP",
+                "RESULT",
+                "BOX",
+                "AP"
+              ]
+            },
+            {
+              "actual_players": [
+                "Bones Hyland",
+                "Rudy Gobert"
+              ],
+              "alternative_explanation": "空接只核得分动作与助攻，未知起手是否是高挡拆。",
+              "basis": "playbyplay_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_MIN_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "Q4 #565可确认Hyland喂Gobert空接，原Dosunmu—Gobert掩护组合缺同口径样本。",
+              "lesson": "同时对比首发2人及Hyland与Gobert的挡拆实测。",
+              "measurements": [],
+              "media_item_ids": [],
+              "role_id": "MIN_ROLE_3",
+              "source_ids": [
+                "PBP",
+                "RESULT",
+                "BOX",
+                "AP"
+              ]
+            },
+            {
+              "actual_players": [
+                "Rudy Gobert",
+                "Joan Beringer"
+              ],
+              "alternative_explanation": "两人面对不同对手组合，补篮不代表等价护筐。",
+              "basis": "playbyplay_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_MIN_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "Beringer第二节#230/#260补进两球，Gobert末节#608补篮；Gobert 6进攻板。",
+              "lesson": "同步记录进攻与防守二次回合。",
+              "measurements": [
+                {
+                  "method": "box_proxy",
+                  "metric": "Rudy Gobert进攻篮板",
+                  "sample_definition": "全场官方球员行的一项统计，角色执行频率需要录像或跟踪。",
+                  "source_ids": [
+                    "BOX"
+                  ],
+                  "unit": "次",
+                  "value": 6,
+                  "window": "本场全场技术统计"
+                }
+              ],
+              "media_item_ids": [],
+              "role_id": "MIN_ROLE_4",
+              "source_ids": [
+                "PBP",
+                "RESULT",
+                "BOX",
+                "AP"
+              ]
+            },
+            {
+              "actual_players": [
+                "Jaden McDaniels"
+              ],
+              "alternative_explanation": "转换与阵地空切机会不可合并为同种效率。",
+              "basis": "playbyplay_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_MIN_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "第一节#95接Hyland转换上篮，第二节#262接Pullin传球跳投；两类和上一场末段空切不同。",
+              "lesson": "分场景记录无球接应起点。",
+              "measurements": [],
+              "media_item_ids": [],
+              "role_id": "MIN_ROLE_5",
+              "source_ids": [
+                "PBP",
+                "RESULT",
+                "BOX",
+                "AP"
+              ]
+            },
+            {
+              "actual_players": [
+                "Jaden McDaniels",
+                "Rudy Gobert"
+              ],
+              "alternative_explanation": "开拓者仍打出60禁区分，对位分工需跟踪或录像。",
+              "basis": "playbyplay_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_MIN_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "Gobert第四节#567封盖有明确场记；Morant全场12分，尚不能验证McDaniels是其每段首防。",
+              "lesson": "登记掩护碰撞、第一防守与协防。",
+              "measurements": [],
+              "media_item_ids": [],
+              "role_id": "MIN_ROLE_6",
+              "source_ids": [
+                "PBP",
+                "RESULT",
+                "BOX",
+                "AP"
+              ]
+            },
+            {
+              "actual_players": [
+                "Terrence Shannon Jr",
+                "Zyon Pullin"
+              ],
+              "alternative_explanation": "单次二波与球员发展角色无长期因果，且无自然实验。",
+              "basis": "playbyplay_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_MIN_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "Shannon Q3 #502突破打成84–82，Pullin #511接Hyland长三分；MIN进第三节末领先。",
+              "lesson": "下次对齐主控休息段、活球丢失及第二次发起。",
+              "measurements": [],
+              "media_item_ids": [],
+              "role_id": "MIN_ROLE_7",
+              "source_ids": [
+                "PBP",
+                "RESULT",
+                "BOX",
+                "AP"
+              ]
+            }
+          ],
+          "game_id": "0022600325",
+          "note": "Historical role observations; recheck current roster, coach and context. No automatic causal or forecast weight.",
+          "postgame_sources": [
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "FROZEN",
+              "title": "冻结原始预测与条件",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/d82ac19ab6a4034d15f4ae341ac918a84642aca7/predictions/0022600325-v202-initial/data.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "RESULT",
+              "title": "正式终场及个人和分节数据",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/d82ac19ab6a4034d15f4ae341ac918a84642aca7/results/0022600325/data.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "RESULT_RC",
+              "title": "终场结果正式入库回执",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/d82ac19ab6a4034d15f4ae341ac918a84642aca7/results/0022600325/receipt.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "PBP",
+              "title": "NBA全场逐回合归档和换人",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/d82ac19ab6a4034d15f4ae341ac918a84642aca7/live/events/2026-12-02T07-36-37.911707Z-f39edba6e927a6041fa3aa07.jsonl"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "NBA",
+              "title": "NBA比赛战报及分节、团队统计",
+              "url": "https://www.nba.com/game/0022600325?watchLive="
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "BOX",
+              "title": "官方球队赛后技术统计",
+              "url": "https://www.nba.com/blazers/game/0022600325-timberwolves-vs-blazers-portland-or-12-01-2026/box-score"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "corroborated",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "AP",
+              "title": "AP独立战报与赛事箱分",
+              "url": "https://www.cbssports.com/nba/gametracker/recap/NBA_20261201_MIN@POR/"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "POR_TEAM",
+              "title": "开拓者比赛、集锦、访谈聚合",
+              "url": "https://www.nba.com/blazers/"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "QUANT",
+              "title": "同包赛前V1.8.0量化输出",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/d82ac19ab6a4034d15f4ae341ac918a84642aca7/warehouse/quant_forecasts/0022600325/ccdc3a2a4e210a32206dd1ea5e98d01d05e1333c0c453ffd1670ecc876726e53.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "QUANT_RC",
+              "title": "同包V1.8.0赛前计算回执",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/d82ac19ab6a4034d15f4ae341ac918a84642aca7/warehouse/quant_receipts/0022600325/ccdc3a2a4e210a32206dd1ea5e98d01d05e1333c0c453ffd1670ecc876726e53.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "H2H1",
+              "title": "11月16日同季交锋",
+              "url": "https://www.nba.com/game/por-vs-min-0022600250"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "H2H2",
+              "title": "11月17日同季交锋",
+              "url": "https://www.nba.com/game/por-vs-min-0022600254"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "INDEX",
+              "title": "正式知识索引",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/d82ac19ab6a4034d15f4ae341ac918a84642aca7/reports/context_index.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "POR_K",
+              "title": "POR已纳入知识记录",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/d82ac19ab6a4034d15f4ae341ac918a84642aca7/knowledge/teams/POR/por-20261126-perimeter-upset-observation/data.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "POR_309",
+              "title": "POR历史复盘0022600309",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/d82ac19ab6a4034d15f4ae341ac918a84642aca7/reviews/0022600309-v202-initial/data.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "MIN_311",
+              "title": "MIN历史复盘0022600311",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/d82ac19ab6a4034d15f4ae341ac918a84642aca7/reviews/0022600311-v202-initial/data.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "INITIAL_EXEC",
+              "title": "原冻结执行回执",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/d82ac19ab6a4034d15f4ae341ac918a84642aca7/reports/automation/execution/0022600325/pregame/0022600325-v202-initial/2026-12-02T03-51-27-000Z.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "COACH_POR",
+              "title": "NBA教练协会 Nori 任职页",
+              "url": "https://nbacoaches.com/micah-nori/"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "COACH_POR_GAME",
+              "title": "开拓者官方本场Nori赛后采访页面（无可核文字）",
+              "url": "https://www.nba.com/blazers/videos/micah-nori-postgame-interview-portland-trail-blazers-104-minnesota-timberwolves-113-dec-1-2026"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "COACH_MIN",
+              "title": "对阵首发名单转录中的本场教练列示",
+              "url": "https://moptt.tw/p/NBA.M.1796182204.A.62F"
+            }
+          ],
+          "prediction_id": "0022600325-v202-initial",
+          "pregame_sources": [
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "game_id",
+                "scheduled_tipoff_utc",
+                "venue",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "NBA",
+              "title": "NBA比赛页",
+              "url": "https://www.nba.com/game/min-vs-por-0022600325"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "team_form",
+                "schedule_context",
+                "role_transition"
+              ],
+              "grade": "single_source",
+              "published_at_utc": "2026-11-30T22:43:06.442323Z",
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "PACKET",
+              "title": "不可变比赛数据包",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/match_packets/0022600325/6c0dca25fba6b0b61ba6296a7486db32605a6f6da96beab89167255d7f222333.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "data_utilization"
+              ],
+              "grade": "single_source",
+              "published_at_utc": "2026-11-30T22:43:06.442323Z",
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "BRIEF",
+              "title": "不可变研究锚点",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/research_briefs/0022600325/6c0dca25fba6b0b61ba6296a7486db32605a6f6da96beab89167255d7f222333.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "injury_status",
+                "media_intelligence",
+                "role_transition",
+                "matchup_scope"
+              ],
+              "grade": "official",
+              "published_at_utc": "2026-12-02T00:30:00Z",
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "INJ",
+              "title": "赛前NBA正式伤停PDF",
+              "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_07_30PM.pdf"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "research",
+                "evidence_trace"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "CTX",
+              "title": "两队单场上下文",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "research",
+                "evidence_trace"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "QUANT",
+              "title": "同比赛统计量化预览",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_forecasts/0022600325/ccdc3a2a4e210a32206dd1ea5e98d01d05e1333c0c453ffd1670ecc876726e53.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "research",
+                "evidence_trace"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "QREC",
+              "title": "同比赛量化远端回执",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_receipts/0022600325/ccdc3a2a4e210a32206dd1ea5e98d01d05e1333c0c453ffd1670ecc876726e53.json"
+            },
+            {
+              "applies_to": "POR",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "matchup_scope",
+                "projected_lineups",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "PORR",
+              "title": "POR 官方名单和最近赛程",
+              "url": "https://www.nba.com/team/1610612757/roster"
+            },
+            {
+              "applies_to": "MIN",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "matchup_scope",
+                "projected_lineups",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "MINR",
+              "title": "MIN 官方名单和最近赛程",
+              "url": "https://www.nba.com/team/1610612750/roster"
+            },
+            {
+              "applies_to": "0022600250",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "H2HA",
+              "title": "11月16日官方直接交锋",
+              "url": "https://www.nba.com/game/por-vs-min-0022600250"
+            },
+            {
+              "applies_to": "0022600254",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "H2HB",
+              "title": "11月17日官方直接交锋",
+              "url": "https://www.nba.com/game/0022600254"
+            },
+            {
+              "applies_to": "0022600250",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "H2HAB",
+              "title": "11月16日直接交锋比赛册",
+              "url": "https://statsdmz.nba.com/pdfs/20261116/20261116_PORMIN_book.pdf"
+            },
+            {
+              "applies_to": "0022600254",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "H2HBB",
+              "title": "11月17日直接交锋比赛册",
+              "url": "https://statsdmz.nba.com/pdfs/20261117/20261117_PORMIN_book.pdf"
+            },
+            {
+              "applies_to": "POR",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "KNOW",
+              "title": "波特兰正式知识条目",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/knowledge/teams/POR/por-20261126-perimeter-upset-observation/data.json"
+            },
+            {
+              "applies_to": "POR",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "CASE1",
+              "title": "波特兰最近正式复盘",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reviews/0022600309-v202-initial/data.json"
+            },
+            {
+              "applies_to": "MIN",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "CASE2",
+              "title": "明尼苏达最近正式复盘",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reviews/0022600311-v202-initial/data.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "LINE",
+              "title": "本场预计首发，发布日期精确时刻无",
+              "url": "https://www.fsroundup.com/nba/game/minnesota-timberwolves-at-portland-trail-blazers-2026-12-01"
+            },
+            {
+              "applies_to": "MIN",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "MINS",
+              "title": "明尼苏达官方赛程",
+              "url": "https://www.nba.com/timberwolves/schedule"
+            },
+            {
+              "applies_to": "POR",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "PORS",
+              "title": "波特兰官方赛程入口",
+              "url": "https://www.nba.com/team/1610612757/blazers/schedule"
+            },
+            {
+              "applies_to": "POR",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "PORBOOK",
+              "title": "上场比赛官方计分簿",
+              "url": "https://statsdmz.nba.com/pdfs/20261129/20261129_NOPPOR_book.pdf"
+            },
+            {
+              "applies_to": "POR",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "PORREC",
+              "title": "上场日期战报正文",
+              "url": "https://www.nba.com/game/0022600309"
+            },
+            {
+              "applies_to": "POR",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "PORCLIP",
+              "title": "上场赛后采访入口",
+              "url": "https://www.nba.com/blazers/videos/ja-morant-postgame-interview-portland-trail-blazers-112-new-orleans-pelicans-109-nov-29-2026"
+            },
+            {
+              "applies_to": "POR",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "PORNEWS",
+              "title": "球队原始新闻页",
+              "url": "https://www.nba.com/blazers/news"
+            },
+            {
+              "applies_to": "MIN",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "MINBOOK",
+              "title": "上场比赛官方计分簿",
+              "url": "https://statsdmz.nba.com/pdfs/20261129/20261129_MINSAC_book.pdf"
+            },
+            {
+              "applies_to": "MIN",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "MINREC",
+              "title": "上场日期战报正文",
+              "url": "https://www.nba.com/game/MIN-vs-SAC-0022600311"
+            },
+            {
+              "applies_to": "MIN",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "MINCLIP",
+              "title": "上场赛后采访入口",
+              "url": "https://www.youtube.com/watch?v=RBjqfrg7bC8"
+            },
+            {
+              "applies_to": "MIN",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "MINNEWS",
+              "title": "球队原始新闻页",
+              "url": "https://www.nba.com/timberwolves/news"
+            },
+            {
+              "applies_to": "POR",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "AVD",
+              "title": "NBA球员页RotoWire更新，精确时间缺失",
+              "url": "https://www.nba.com/player/1630166/deni-avdija"
+            }
+          ],
+          "reviewed_at_utc": "2026-12-02T20:13:48.719596Z",
+          "roles": [
+            {
+              "roles": [
+                {
+                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+                  "baseline_players": [
+                    "Ayo Dosunmu"
+                  ],
+                  "baseline_window": "赛季及双方最新已结束比赛",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_MIN_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "MIN_ROLE_1",
+                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+                  "measurements": [],
+                  "mechanism": "Ball和Edwards均缺席，Dosunmu承接第一次进攻选择。",
+                  "media_item_ids": [
+                    "MIN_INJ"
+                  ],
+                  "role": "primary_initiator",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "每个换人窗口的持球终结和助攻"
+                },
+                {
+                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+                  "baseline_players": [
+                    "Terrence Shannon Jr",
+                    "Bones Hyland",
+                    "Jonathan Kuminga"
+                  ],
+                  "baseline_window": "赛季及双方最新已结束比赛",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_MIN_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "MIN_ROLE_2",
+                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+                  "measurements": [],
+                  "mechanism": "Shannon冲筐，Hyland补组织，Kuminga接弱侧攻击；替代职责不同。",
+                  "media_item_ids": [
+                    "MIN_INJ"
+                  ],
+                  "role": "secondary_initiator",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "比较Dosunmu离场的第一传及活球失误"
+                },
+                {
+                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+                  "baseline_players": [
+                    "Ayo Dosunmu",
+                    "Rudy Gobert"
+                  ],
+                  "baseline_window": "赛季及双方最新已结束比赛",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_MIN_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "MIN_ROLE_3",
+                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+                  "measurements": [],
+                  "mechanism": "高位掩护后中距离或顺下给Gobert。",
+                  "media_item_ids": [
+                    "MIN_INJ"
+                  ],
+                  "role": "pick_roll_handler",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "Clingan沉退深度和滚筐喂球"
+                },
+                {
+                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+                  "baseline_players": [
+                    "Rudy Gobert",
+                    "Joan Beringer"
+                  ],
+                  "baseline_window": "赛季及双方最新已结束比赛",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_MIN_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "MIN_ROLE_4",
+                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+                  "measurements": [],
+                  "mechanism": "挡拆顺下和前场板；Beringer接Gobert分钟但护筐强度未经同量验证。",
+                  "media_item_ids": [
+                    "MIN_INJ"
+                  ],
+                  "role": "primary_finisher",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "篮板落点、接球完成和犯规"
+                },
+                {
+                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+                  "baseline_players": [
+                    "Jaden McDaniels"
+                  ],
+                  "baseline_window": "赛季及双方最新已结束比赛",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_MIN_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "MIN_ROLE_5",
+                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+                  "measurements": [],
+                  "mechanism": "底线空切与二传；上次直接交锋末回合切入终结。",
+                  "media_item_ids": [
+                    "MIN_INJ"
+                  ],
+                  "role": "off_ball",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "切入次数、空位三分及失误来源"
+                },
+                {
+                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+                  "baseline_players": [
+                    "Jaden McDaniels",
+                    "Rudy Gobert"
+                  ],
+                  "baseline_window": "赛季及双方最新已结束比赛",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_MIN_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "MIN_ROLE_6",
+                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+                  "measurements": [],
+                  "mechanism": "McDaniels给Morant持球压力，Gobert守框；超前逼抢和侧翼失位需比赛验。",
+                  "media_item_ids": [
+                    "MIN_INJ"
+                  ],
+                  "role": "defensive_assignment",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "观察主防归属与Morant内线出手"
+                },
+                {
+                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+                  "baseline_players": [
+                    "Terrence Shannon Jr"
+                  ],
+                  "baseline_window": "赛季及双方最新已结束比赛",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_MIN_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "MIN_ROLE_7",
+                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+                  "measurements": [],
+                  "mechanism": "新阵容第二波转换与主控离场控失误。",
+                  "media_item_ids": [
+                    "MIN_INJ"
+                  ],
+                  "role": "development_priority",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "有/无Dosunmu时的发起与失误"
+                }
+              ],
+              "summary": "替换双主力持球任务，备用组织与内线职责分别验证。",
+              "team": "MIN"
+            }
+          ]
+        },
         {
           "checks": [
             {
@@ -37203,7 +38611,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 45.286,
+          "age_hours": 45.296,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "blocked_stale_sources"
@@ -37223,6 +38631,68 @@
         "sha256": "5ee26a97ed96a8428a19a1a2e304db4cfb1bee17d279c73c23ce72e1e8ec85ac"
       },
       "review_learning_cases": [
+        {
+          "game_id": "0022600325",
+          "latest_reviewed_version": {
+            "correct": 1,
+            "dimension_verdicts": {
+              "injuries": "mixed",
+              "margin": "missed",
+              "players": "mixed",
+              "pressure": "mixed",
+              "quarters": "mixed",
+              "score": "mixed",
+              "tactics": "mixed",
+              "total": "mixed",
+              "winner": "supported"
+            },
+            "error_codes": [
+              "E14",
+              "E15"
+            ],
+            "evidence_verdict_counts": {
+              "mixed": 11,
+              "supported": 2,
+              "unknown": 1
+            },
+            "final_at_utc": "2026-12-02T07:36:35.481943Z",
+            "freeze_utc": "2026-12-02T03:52:38.981302Z",
+            "game_id": "0022600325",
+            "hypothesis_verdicts": {
+              "H1": "mixed",
+              "H2": "mixed"
+            },
+            "knowledge_entry_ids": [],
+            "margin_error": 8,
+            "prediction_id": "0022600325-v202-initial",
+            "prediction_path": "predictions/0022600325-v202-initial/data.json",
+            "result_path": "results/0022600325/data.json",
+            "result_receipt_utc": "2026-12-02T07:36:52.086265Z",
+            "review_path": "reviews/0022600325-v202-initial/data.json",
+            "review_receipt_utc": "2026-12-02T20:13:48.719596Z",
+            "status": "reviewed",
+            "status_note": "Single-game review, not a validated causal rule.",
+            "supported_findings": {
+              "winner": "赛前森林狼客胜54%，实际胜。取主队胜为事件，Brier=(0.46−0)²=0.2116；此场仅一条计分记录。"
+            },
+            "teams": [
+              "POR",
+              "MIN"
+            ],
+            "total_error": 6,
+            "unresolved_or_failed_findings": {
+              "injuries": "Avdija从冻结时的存疑进入实际出场，34:40，20分15板7助，较条件中心28分钟多6:40；#54 首节投进、#130助Clingan。本次未核到正式升级发布时点，不据赛后首发反写冻结。Lillard缺席。MIN的Ball、Edwards、DiVincenzo无出场，Beringer 17:32。",
+              "margin": "主减客冻结 −1、实际 −9，预测偏向主队8分。V1.8.0同包效率中心主减客−1.49，绝对误差7.51；AI为8.00，本场差0.49分，不外推模型优劣。",
+              "players": "17/24个球员区间命中。Ja Morant 分钟28.517（26–34，内）、分12（18–28，外）、板4（3–6，内）、助3（7–12，外）；Scoot Henderson 分钟28.183（28–35，内）、分11（12–23，外）、板3（2–6，内）、助2（3–8，外）；Donovan Clingan 分钟35.217（30–38，内）、分17（8–15，外）、板13（8–15，内）、助3（1–4，内）；Ayo Dosunmu 分钟36.517（32–39，内）、分6（16–30，外）、板4（3–7，内）、助0（4–9，外）；Rudy Gobert 分钟29.467（26–35，内）、分13（9–18，内）、板12（8–15，内）、助3（0–3，内）；Jonathan Kuminga 分钟34.517（28–36，内）、分20（11–22，内）、板7（4–9，内）、助4（1–5，内）",
+              "pressure": "三分 MIN 15/33（45.45%）对 POR 8/38（21.05%），净多21分。两分 MIN 28中、POR 31中，罚球命中12–18，各抵消6分，合计胜9分。Camara 6/10，其余POR合计2/28。PBP及公开箱分不足以分离空位质量、换防和命中波动。 开拓者开场领先，末节连失多种出手，明州赢9分。原临场核验留档中无此版本追加，未知可用状态精确释放时间，未回写。 备用路径分别记录：POR禁区60分（#590切入），Avdija 13罚10中，Clingan 4个前板、3帽（#392），Holiday 8助并在末节拆外压，真正教练意图未知。MIN禁区50分（#565空接），Kuminga 6罚4中，Beringer #230/#260补篮、3帽，Gobert #567护筐，Hyland第4节前3:08带出9分，未建立教练具体战术指令。二次进攻动作包含在两分/三分账内。 冻结市场字段未提供两平台可验证的比赛时点报价，本场不补算。",
+              "quarters": "同序主/客，第一节预测27–28、实际29–21（误差−2/+7）；第二节27–28、30–38（−3/−10）；第三节28–28、27–28（+1/0）；第四节29–28、18–26（+11/+2）。半场59平；第三节结束POR 86–87 MIN。最大单队单节误差是高估POR末节11分。",
+              "score": "冻结 POR 111–112 MIN，正式 POR 104–113 MIN，预测减实际 +7/−1。实际开球 2026-12-02T04:13:11.393Z，官方终场归档保守上界 2026-12-02T07:36:35.481943Z，无加时。回读唯一合格冻结 0022600325-v202-initial。",
+              "tactics": "公开箱分标注POR首发Morant、Cissoko、Avdija、Camara、Clingan。Micah Nori为球队主教练且球队本场发布他的采访，具体更换指令无法核实。 开拓者用三组传球进入纵深。第一节 #9 Morant给Clingan切入、#17早传给Camara转换三分；Gobert首休回场后，#123 Henderson、#130 Avdija仍分别喂Clingan空接。第三节 #392 Clingan封盖后，#396 Avdija助Clingan追平。两位中锋都在6:38换下（#410/#412），到4:34 POR由65–66至73–68，中间是Henderson助Camara三分#431和Avdija助其切入#439等。换人重叠、没有完整对位跟踪，不能把这段得分归因于任何一人缺席。\n公开箱分标注MIN首发Dosunmu、Shannon、McDaniels、Kuminga、Gobert。Chris Finch为列示主教练，未取得足以逐条归因其本场调整的采访或指令。 森林狼Dosunmu第一节5:26–2:09离场，MIN 5–6，Hyland先有坏传#88，再助McDaniels反击#95；第二节7:36–3:58同类离场却打出16–10，Beringer两次补篮#230/#260，Kuminga自攻加罚#246/#249，Pullin助队友两次#262/#266。第三节4:34 Dosunmu与Kuminga下，Hyland投传、Beringer补篮促反超；第四节起步Dosunmu已返场#529，不能将9–0全算为其离场效应。\nPOR末节从86–87打到86–96；外线不中#531/#546、压到24秒#551，攻筐和跟进补篮#561/#563也失手，Gobert #567封盖。Avdija 9:28替Holiday上场#574，8:51 Camara、Holiday换下Clingan和Potter #588/#589。8:32 Holiday助Henderson突破打破3:28得分荒#590，之后#605/#640帮助Avdija和Camara，#656 Avdija反助Camara。禁区60–50领先仍不足弥补外线差。\n第四节开始MIN 87–86领先，至8:52变96–86。Hyland三次助攻直接产生7分（#533 Lyles三分、#565 Gobert空接、#583 Lyles快下），另有自己前板后的补篮#579/#580。全场16分8助，Lyles 11分9板，替补40–25；Gobert #608补篮及#677接Kuminga空切抵消追分。外线领先和二次机会同时存在。",
+              "total": "冻结总分223，实际217，有符号误差+6。V1.8.0同包效率223.29，误差+6.29。"
+            }
+          },
+          "other_reviewed_versions": []
+        },
         {
           "game_id": "0022600311",
           "latest_reviewed_version": {
@@ -37351,6 +38821,42 @@
           "errors": [
             {
               "code": "E14",
+              "finding": "弱化了替补第一传的应变。Dosunmu 0助而Hyland 8助。历史MIN复盘的替补失分模式有真实证据，但本场第二节与末节反例显示角色组合和同时换人改变效果。",
+              "kind": "systematic_candidate",
+              "source_ids": [
+                "MIN_311",
+                "FROZEN",
+                "RESULT",
+                "PBP"
+              ]
+            },
+            {
+              "code": "E15",
+              "finding": "POR末节被高估11分。NBA/AP确认三分净影响21分，但单场无法分离防守迫使出手与自然命中起伏。V1.8.0同包也低估客胜幅度，V1.9.2.4独立配对仍缺。",
+              "kind": "uncertain",
+              "source_ids": [
+                "FROZEN",
+                "QUANT",
+                "QUANT_RC",
+                "AP",
+                "RESULT",
+                "PBP"
+              ]
+            }
+          ],
+          "game_id": "0022600325",
+          "prediction": "predictions/0022600325-v202-initial",
+          "prediction_id": "0022600325-v202-initial",
+          "review": "reviews/0022600325-v202-initial",
+          "tactics": {
+            "finding": "公开箱分标注POR首发Morant、Cissoko、Avdija、Camara、Clingan。Micah Nori为球队主教练且球队本场发布他的采访，具体更换指令无法核实。 开拓者用三组传球进入纵深。第一节 #9 Morant给Clingan切入、#17早传给Camara转换三分；Gobert首休回场后，#123 Henderson、#130 Avdija仍分别喂Clingan空接。第三节 #392 Clingan封盖后，#396 Avdija助Clingan追平。两位中锋都在6:38换下（#410/#412），到4:34 POR由65–66至73–68，中间是Henderson助Camara三分#431和Avdija助其切入#439等。换人重叠、没有完整对位跟踪，不能把这段得分归因于任何一人缺席。\n公开箱分标注MIN首发Dosunmu、Shannon、McDaniels、Kuminga、Gobert。Chris Finch为列示主教练，未取得足以逐条归因其本场调整的采访或指令。 森林狼Dosunmu第一节5:26–2:09离场，MIN 5–6，Hyland先有坏传#88，再助McDaniels反击#95；第二节7:36–3:58同类离场却打出16–10，Beringer两次补篮#230/#260，Kuminga自攻加罚#246/#249，Pullin助队友两次#262/#266。第三节4:34 Dosunmu与Kuminga下，Hyland投传、Beringer补篮促反超；第四节起步Dosunmu已返场#529，不能将9–0全算为其离场效应。\nPOR末节从86–87打到86–96；外线不中#531/#546、压到24秒#551，攻筐和跟进补篮#561/#563也失手，Gobert #567封盖。Avdija 9:28替Holiday上场#574，8:51 Camara、Holiday换下Clingan和Potter #588/#589。8:32 Holiday助Henderson突破打破3:28得分荒#590，之后#605/#640帮助Avdija和Camara，#656 Avdija反助Camara。禁区60–50领先仍不足弥补外线差。\n第四节开始MIN 87–86领先，至8:52变96–86。Hyland三次助攻直接产生7分（#533 Lyles三分、#565 Gobert空接、#583 Lyles快下），另有自己前板后的补篮#579/#580。全场16分8助，Lyles 11分9板，替补40–25；Gobert #608补篮及#677接Kuminga空切抵消追分。外线领先和二次机会同时存在。",
+            "verdict": "mixed"
+          }
+        },
+        {
+          "errors": [
+            {
+              "code": "E14",
               "finding": "国王前板机会与阵地起手存在，第二节20–36和真实替代低产限制回追。下次单列Gobert健康与缺阵，分别记录Dosunmu休息窗和Sabonis在场时的前板后得分。",
               "kind": "systematic_candidate",
               "source_ids": [
@@ -37421,7 +38927,7 @@
       ]
     },
     "0022600336": {
-      "as_of_utc": "2026-12-02T20:00:38.525149Z",
+      "as_of_utc": "2026-12-02T20:14:28.131538Z",
       "game_lock": {
         "away_team": "IND",
         "game_id": "0022600336",
@@ -39512,7 +41018,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 45.286,
+          "age_hours": 45.296,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "blocked_stale_sources"
@@ -39731,7 +41237,7 @@
       ]
     },
     "0022600337": {
-      "as_of_utc": "2026-12-02T20:00:38.525149Z",
+      "as_of_utc": "2026-12-02T20:14:28.131538Z",
       "game_lock": {
         "away_team": "WAS",
         "game_id": "0022600337",
@@ -42402,7 +43908,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 45.286,
+          "age_hours": 45.296,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "blocked_stale_sources"
@@ -42814,7 +44320,7 @@
       ]
     },
     "0022600338": {
-      "as_of_utc": "2026-12-02T20:00:38.525149Z",
+      "as_of_utc": "2026-12-02T20:14:28.131538Z",
       "game_lock": {
         "away_team": "CLE",
         "game_id": "0022600338",
@@ -44981,7 +46487,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 45.286,
+          "age_hours": 45.296,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "blocked_stale_sources"
@@ -45201,7 +46707,7 @@
       ]
     },
     "0022600339": {
-      "as_of_utc": "2026-12-02T20:00:38.525149Z",
+      "as_of_utc": "2026-12-02T20:14:28.131538Z",
       "game_lock": {
         "away_team": "TOR",
         "game_id": "0022600339",
@@ -48432,7 +49938,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 45.286,
+          "age_hours": 45.296,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "blocked_stale_sources"
@@ -48763,7 +50269,7 @@
       ]
     },
     "0022600340": {
-      "as_of_utc": "2026-12-02T20:00:38.525149Z",
+      "as_of_utc": "2026-12-02T20:14:28.131538Z",
       "game_lock": {
         "away_team": "UTA",
         "game_id": "0022600340",
@@ -48944,6 +50450,160 @@
       },
       "note": "Recheck current roster/injuries; past observations are not universal rules.",
       "prior_media_intelligence": [
+        {
+          "game_id": "0022600325",
+          "note": "Historical attributed observations only; verify current roles, availability and tactics. Do not infer stable chemistry.",
+          "prediction_id": "0022600325-v202-initial",
+          "recorded_at_utc": "2026-12-02T20:13:48.719596Z",
+          "source_references": [
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "corroborated",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "AP",
+              "title": "AP独立战报与赛事箱分",
+              "url": "https://www.cbssports.com/nba/gametracker/recap/NBA_20261201_MIN@POR/"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "POR_TEAM",
+              "title": "开拓者比赛、集锦、访谈聚合",
+              "url": "https://www.nba.com/blazers/"
+            }
+          ],
+          "teams": [
+            {
+              "checks": [
+                {
+                  "channel": "official_team",
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "球队首页列出本场104–113、Camara投中6记三分集锦及赛后访谈入口。",
+                  "query_or_page": "https://www.nba.com/blazers/",
+                  "status": "found"
+                },
+                {
+                  "channel": "league_media",
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "实读联盟分节、替补得分、禁区得分和AP转载赛后战报。",
+                  "query_or_page": "https://www.nba.com/game/0022600325?watchLive=",
+                  "status": "found"
+                },
+                {
+                  "channel": "beat_reporting",
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "该独立战报为AP。按比赛日、比分、球员及Oregonian/Blazers Edge检索，无跟队同场可读采访。",
+                  "query_or_page": "https://www.cbssports.com/nba/gametracker/recap/NBA_20261201_MIN@POR/",
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "channel": "player_media",
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "球队比赛栏目查到Camara赛事集锦，无可读本场球员原话。",
+                  "query_or_page": "https://www.nba.com/blazers/",
+                  "status": "searched_no_relevant"
+                }
+              ],
+              "items": [
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "POR_TEAM",
+                  "interpretation": "比赛或战报的可读内容，具体发表秒点未核，战术判断以比赛事件为准。",
+                  "observed_at_utc": "2026-12-02T20:09:46.760Z",
+                  "role": "team",
+                  "source_ids": [
+                    "POR_TEAM"
+                  ],
+                  "speaker": "Portland Trail Blazers",
+                  "statement_summary": "球队首页列出本场104–113、Camara投中6记三分集锦及赛后访谈入口。",
+                  "test_indicator": "和比赛数据、分节及回合核对。",
+                  "topic": "other"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "POR_AP",
+                  "interpretation": "比赛或战报的可读内容，具体发表秒点未核，战术判断以比赛事件为准。",
+                  "observed_at_utc": "2026-12-02T20:09:46.760Z",
+                  "role": "reporter",
+                  "source_ids": [
+                    "AP"
+                  ],
+                  "speaker": "Associated Press",
+                  "statement_summary": "报道Avdija20分15板7助、Camara26分及球队8/38三分。",
+                  "test_indicator": "与官档对应球员及回合核查。",
+                  "topic": "other"
+                }
+              ],
+              "phase_checks": [
+                {
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "原发布页定位Micah Nori，只有标题和8:10时长，实际说话内容及发布时间不可核实。",
+                  "phase": "postgame_coach",
+                  "query_or_page": "https://www.nba.com/blazers/videos/micah-nori-postgame-interview-portland-trail-blazers-104-minnesota-timberwolves-113-dec-1-2026",
+                  "source_ids": [],
+                  "status": "unavailable"
+                },
+                {
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "确认Camara集锦入口；未找到可核本场球员采访文字。",
+                  "phase": "postgame_player",
+                  "query_or_page": "https://www.nba.com/blazers/",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "球队首页列出本场104–113、Camara投中6记三分集锦及赛后访谈入口。",
+                  "phase": "postgame_team_news",
+                  "query_or_page": "https://www.nba.com/blazers/",
+                  "source_ids": [
+                    "POR_TEAM"
+                  ],
+                  "status": "found"
+                },
+                {
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "读完AP本场独立战报，与联盟箱分核实；NBA页面的转载不另计独立来源。",
+                  "phase": "independent_reporting",
+                  "query_or_page": "https://www.cbssports.com/nba/gametracker/recap/NBA_20261201_MIN@POR/",
+                  "source_ids": [
+                    "AP"
+                  ],
+                  "status": "found"
+                }
+              ],
+              "summary": "在球队比赛页及联盟比赛页核对本场。原始 Micah Nori 视频为8:10，页面只展示标题/时长，无法实核发言或段落。球队可读素材是比赛及 Camara 集锦，未取得本场球员原话。AP完整战报有赛果和外线数据，检索当地跟队渠道未找到本场可读原话。",
+              "team": "POR"
+            }
+          ]
+        },
         {
           "game_id": "0022600309",
           "note": "Historical attributed observations only; verify current roles, availability and tactics. Do not infer stable chemistry.",
@@ -49471,6 +51131,1260 @@
         }
       ],
       "prior_role_transitions": [
+        {
+          "checks": [
+            {
+              "actual_players": [
+                "Ja Morant"
+              ],
+              "alternative_explanation": "Avdija和Holiday分走后续创造，无法凭助攻计首次发起。",
+              "basis": "playbyplay_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_POR_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "Q1 #9切入助攻、#17先手推进转三分；正式3助，低于预测7–12。",
+              "lesson": "下一场标转换和半场第一触球。",
+              "measurements": [
+                {
+                  "method": "box_proxy",
+                  "metric": "Ja Morant助攻",
+                  "sample_definition": "全场官方球员行的一项统计，角色执行频率需要录像或跟踪。",
+                  "source_ids": [
+                    "RESULT"
+                  ],
+                  "unit": "次",
+                  "value": 3,
+                  "window": "本场全场技术统计"
+                }
+              ],
+              "media_item_ids": [],
+              "role_id": "POR_ROLE_1",
+              "source_ids": [
+                "PBP",
+                "RESULT",
+                "BOX",
+                "AP"
+              ]
+            },
+            {
+              "actual_players": [
+                "Jrue Holiday",
+                "Deni Avdija",
+                "Scoot Henderson"
+              ],
+              "alternative_explanation": "赛后传球归属只能说明分担，未量化错开时间。",
+              "basis": "playbyplay_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_POR_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "Holiday正式8助，#605接续快下；Avdija #656助Camara突破上篮，Henderson 2助。",
+              "lesson": "分别统计三人首传与第二攻。",
+              "measurements": [
+                {
+                  "method": "box_proxy",
+                  "metric": "Jrue Holiday助攻",
+                  "sample_definition": "全场官方球员行的一项统计，角色执行频率需要录像或跟踪。",
+                  "source_ids": [
+                    "RESULT"
+                  ],
+                  "unit": "次",
+                  "value": 8,
+                  "window": "本场全场技术统计"
+                }
+              ],
+              "media_item_ids": [],
+              "role_id": "POR_ROLE_2",
+              "source_ids": [
+                "PBP",
+                "RESULT",
+                "BOX",
+                "AP"
+              ]
+            },
+            {
+              "actual_players": [
+                "Ja Morant",
+                "Donovan Clingan"
+              ],
+              "alternative_explanation": "可能是传切接球，无法确认屏风位置或沉退。",
+              "basis": "playbyplay_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_POR_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "#192 Morant助Clingan抛投率先到35–26；动作未标掩护。",
+              "lesson": "补掩护起点、追防与滚筐样本。",
+              "measurements": [],
+              "media_item_ids": [],
+              "role_id": "POR_ROLE_3",
+              "source_ids": [
+                "PBP",
+                "RESULT",
+                "BOX",
+                "AP"
+              ]
+            },
+            {
+              "actual_players": [
+                "Donovan Clingan"
+              ],
+              "alternative_explanation": "接球终结不同于补篮，个人篮板不自动转为二次分。",
+              "basis": "playbyplay_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_POR_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "#123/#130均为空接协作，Clingan17分、13篮板。",
+              "lesson": "空接、切入、前板后终结分别编码。",
+              "measurements": [
+                {
+                  "method": "box_proxy",
+                  "metric": "Donovan Clingan得分",
+                  "sample_definition": "全场官方球员行的一项统计，角色执行频率需要录像或跟踪。",
+                  "source_ids": [
+                    "BOX"
+                  ],
+                  "unit": "分",
+                  "value": 17,
+                  "window": "本场全场技术统计"
+                }
+              ],
+              "media_item_ids": [],
+              "role_id": "POR_ROLE_4",
+              "source_ids": [
+                "PBP",
+                "RESULT",
+                "BOX",
+                "AP"
+              ]
+            },
+            {
+              "actual_players": [
+                "Toumani Camara",
+                "Sidy Cissoko"
+              ],
+              "alternative_explanation": "Camara 6/10偏热，队友外线2/28，平均效率无从推断创造质量。",
+              "basis": "playbyplay_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_POR_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "Q3 #431 Henderson助Camara三分，#439 Avdija助Camara切入；Cissoko #617外线未进。",
+              "lesson": "留同类接球机会与命中分别记。",
+              "measurements": [
+                {
+                  "method": "box_proxy",
+                  "metric": "Camara三分命中",
+                  "sample_definition": "全场官方球员行的一项统计，角色执行频率需要录像或跟踪。",
+                  "source_ids": [
+                    "AP"
+                  ],
+                  "unit": "次",
+                  "value": 6,
+                  "window": "本场全场技术统计"
+                }
+              ],
+              "media_item_ids": [],
+              "role_id": "POR_ROLE_5",
+              "source_ids": [
+                "PBP",
+                "RESULT",
+                "BOX",
+                "AP"
+              ]
+            },
+            {
+              "actual_players": [
+                "Toumani Camara",
+                "Jrue Holiday"
+              ],
+              "alternative_explanation": "Dosunmu出手结构、分球责任与Hyland同场可能同样驱动低助攻。",
+              "basis": "playbyplay_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_POR_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "Dosunmu仅6分0助，事件只可核其第四节#529远投不中，不足以确认防守执行者。",
+              "lesson": "下次标右路真实主防人及换防链。",
+              "measurements": [],
+              "media_item_ids": [],
+              "role_id": "POR_ROLE_6",
+              "source_ids": [
+                "PBP",
+                "RESULT",
+                "BOX",
+                "AP"
+              ]
+            },
+            {
+              "actual_players": [
+                "Scoot Henderson"
+              ],
+              "alternative_explanation": "该回合是队友给球后终结，Avdija出场34:40，缺席前提未触发。",
+              "basis": "playbyplay_proxy",
+              "effect": "unknown",
+              "evidence_review_ids": [
+                "EV_PLAYERS",
+                "EV_POR_INJ"
+              ],
+              "execution": "unknown",
+              "finding": "实际28:11、11分2助；第四节8:32 Holiday助其突破结束开局得分荒 #590。",
+              "lesson": "拆同Morant和错开两组持球。",
+              "measurements": [
+                {
+                  "method": "box_proxy",
+                  "metric": "Scoot Henderson得分",
+                  "sample_definition": "全场官方球员行的一项统计，角色执行频率需要录像或跟踪。",
+                  "source_ids": [
+                    "RESULT"
+                  ],
+                  "unit": "分",
+                  "value": 11,
+                  "window": "本场全场技术统计"
+                }
+              ],
+              "media_item_ids": [],
+              "role_id": "POR_ROLE_7",
+              "source_ids": [
+                "PBP",
+                "RESULT",
+                "BOX",
+                "AP"
+              ]
+            }
+          ],
+          "game_id": "0022600325",
+          "note": "Historical role observations; recheck current roster, coach and context. No automatic causal or forecast weight.",
+          "postgame_sources": [
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "FROZEN",
+              "title": "冻结原始预测与条件",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/d82ac19ab6a4034d15f4ae341ac918a84642aca7/predictions/0022600325-v202-initial/data.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "RESULT",
+              "title": "正式终场及个人和分节数据",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/d82ac19ab6a4034d15f4ae341ac918a84642aca7/results/0022600325/data.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "RESULT_RC",
+              "title": "终场结果正式入库回执",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/d82ac19ab6a4034d15f4ae341ac918a84642aca7/results/0022600325/receipt.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "PBP",
+              "title": "NBA全场逐回合归档和换人",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/d82ac19ab6a4034d15f4ae341ac918a84642aca7/live/events/2026-12-02T07-36-37.911707Z-f39edba6e927a6041fa3aa07.jsonl"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "NBA",
+              "title": "NBA比赛战报及分节、团队统计",
+              "url": "https://www.nba.com/game/0022600325?watchLive="
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "BOX",
+              "title": "官方球队赛后技术统计",
+              "url": "https://www.nba.com/blazers/game/0022600325-timberwolves-vs-blazers-portland-or-12-01-2026/box-score"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "corroborated",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "AP",
+              "title": "AP独立战报与赛事箱分",
+              "url": "https://www.cbssports.com/nba/gametracker/recap/NBA_20261201_MIN@POR/"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "POR_TEAM",
+              "title": "开拓者比赛、集锦、访谈聚合",
+              "url": "https://www.nba.com/blazers/"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "QUANT",
+              "title": "同包赛前V1.8.0量化输出",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/d82ac19ab6a4034d15f4ae341ac918a84642aca7/warehouse/quant_forecasts/0022600325/ccdc3a2a4e210a32206dd1ea5e98d01d05e1333c0c453ffd1670ecc876726e53.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "QUANT_RC",
+              "title": "同包V1.8.0赛前计算回执",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/d82ac19ab6a4034d15f4ae341ac918a84642aca7/warehouse/quant_receipts/0022600325/ccdc3a2a4e210a32206dd1ea5e98d01d05e1333c0c453ffd1670ecc876726e53.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "H2H1",
+              "title": "11月16日同季交锋",
+              "url": "https://www.nba.com/game/por-vs-min-0022600250"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "H2H2",
+              "title": "11月17日同季交锋",
+              "url": "https://www.nba.com/game/por-vs-min-0022600254"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "INDEX",
+              "title": "正式知识索引",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/d82ac19ab6a4034d15f4ae341ac918a84642aca7/reports/context_index.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "POR_K",
+              "title": "POR已纳入知识记录",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/d82ac19ab6a4034d15f4ae341ac918a84642aca7/knowledge/teams/POR/por-20261126-perimeter-upset-observation/data.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "POR_309",
+              "title": "POR历史复盘0022600309",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/d82ac19ab6a4034d15f4ae341ac918a84642aca7/reviews/0022600309-v202-initial/data.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "MIN_311",
+              "title": "MIN历史复盘0022600311",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/d82ac19ab6a4034d15f4ae341ac918a84642aca7/reviews/0022600311-v202-initial/data.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "INITIAL_EXEC",
+              "title": "原冻结执行回执",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/d82ac19ab6a4034d15f4ae341ac918a84642aca7/reports/automation/execution/0022600325/pregame/0022600325-v202-initial/2026-12-02T03-51-27-000Z.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "COACH_POR",
+              "title": "NBA教练协会 Nori 任职页",
+              "url": "https://nbacoaches.com/micah-nori/"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "COACH_POR_GAME",
+              "title": "开拓者官方本场Nori赛后采访页面（无可核文字）",
+              "url": "https://www.nba.com/blazers/videos/micah-nori-postgame-interview-portland-trail-blazers-104-minnesota-timberwolves-113-dec-1-2026"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "COACH_MIN",
+              "title": "对阵首发名单转录中的本场教练列示",
+              "url": "https://moptt.tw/p/NBA.M.1796182204.A.62F"
+            }
+          ],
+          "prediction_id": "0022600325-v202-initial",
+          "pregame_sources": [
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "game_id",
+                "scheduled_tipoff_utc",
+                "venue",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "NBA",
+              "title": "NBA比赛页",
+              "url": "https://www.nba.com/game/min-vs-por-0022600325"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "team_form",
+                "schedule_context",
+                "role_transition"
+              ],
+              "grade": "single_source",
+              "published_at_utc": "2026-11-30T22:43:06.442323Z",
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "PACKET",
+              "title": "不可变比赛数据包",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/match_packets/0022600325/6c0dca25fba6b0b61ba6296a7486db32605a6f6da96beab89167255d7f222333.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "data_utilization"
+              ],
+              "grade": "single_source",
+              "published_at_utc": "2026-11-30T22:43:06.442323Z",
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "BRIEF",
+              "title": "不可变研究锚点",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/research_briefs/0022600325/6c0dca25fba6b0b61ba6296a7486db32605a6f6da96beab89167255d7f222333.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "injury_status",
+                "media_intelligence",
+                "role_transition",
+                "matchup_scope"
+              ],
+              "grade": "official",
+              "published_at_utc": "2026-12-02T00:30:00Z",
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "INJ",
+              "title": "赛前NBA正式伤停PDF",
+              "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_07_30PM.pdf"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "research",
+                "evidence_trace"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "CTX",
+              "title": "两队单场上下文",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "research",
+                "evidence_trace"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "QUANT",
+              "title": "同比赛统计量化预览",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_forecasts/0022600325/ccdc3a2a4e210a32206dd1ea5e98d01d05e1333c0c453ffd1670ecc876726e53.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "research",
+                "evidence_trace"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "QREC",
+              "title": "同比赛量化远端回执",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_receipts/0022600325/ccdc3a2a4e210a32206dd1ea5e98d01d05e1333c0c453ffd1670ecc876726e53.json"
+            },
+            {
+              "applies_to": "POR",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "matchup_scope",
+                "projected_lineups",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "PORR",
+              "title": "POR 官方名单和最近赛程",
+              "url": "https://www.nba.com/team/1610612757/roster"
+            },
+            {
+              "applies_to": "MIN",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "matchup_scope",
+                "projected_lineups",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "MINR",
+              "title": "MIN 官方名单和最近赛程",
+              "url": "https://www.nba.com/team/1610612750/roster"
+            },
+            {
+              "applies_to": "0022600250",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "H2HA",
+              "title": "11月16日官方直接交锋",
+              "url": "https://www.nba.com/game/por-vs-min-0022600250"
+            },
+            {
+              "applies_to": "0022600254",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "H2HB",
+              "title": "11月17日官方直接交锋",
+              "url": "https://www.nba.com/game/0022600254"
+            },
+            {
+              "applies_to": "0022600250",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "H2HAB",
+              "title": "11月16日直接交锋比赛册",
+              "url": "https://statsdmz.nba.com/pdfs/20261116/20261116_PORMIN_book.pdf"
+            },
+            {
+              "applies_to": "0022600254",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "H2HBB",
+              "title": "11月17日直接交锋比赛册",
+              "url": "https://statsdmz.nba.com/pdfs/20261117/20261117_PORMIN_book.pdf"
+            },
+            {
+              "applies_to": "POR",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "KNOW",
+              "title": "波特兰正式知识条目",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/knowledge/teams/POR/por-20261126-perimeter-upset-observation/data.json"
+            },
+            {
+              "applies_to": "POR",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "CASE1",
+              "title": "波特兰最近正式复盘",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reviews/0022600309-v202-initial/data.json"
+            },
+            {
+              "applies_to": "MIN",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "CASE2",
+              "title": "明尼苏达最近正式复盘",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reviews/0022600311-v202-initial/data.json"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "LINE",
+              "title": "本场预计首发，发布日期精确时刻无",
+              "url": "https://www.fsroundup.com/nba/game/minnesota-timberwolves-at-portland-trail-blazers-2026-12-01"
+            },
+            {
+              "applies_to": "MIN",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "MINS",
+              "title": "明尼苏达官方赛程",
+              "url": "https://www.nba.com/timberwolves/schedule"
+            },
+            {
+              "applies_to": "POR",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "PORS",
+              "title": "波特兰官方赛程入口",
+              "url": "https://www.nba.com/team/1610612757/blazers/schedule"
+            },
+            {
+              "applies_to": "POR",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "PORBOOK",
+              "title": "上场比赛官方计分簿",
+              "url": "https://statsdmz.nba.com/pdfs/20261129/20261129_NOPPOR_book.pdf"
+            },
+            {
+              "applies_to": "POR",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "PORREC",
+              "title": "上场日期战报正文",
+              "url": "https://www.nba.com/game/0022600309"
+            },
+            {
+              "applies_to": "POR",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "PORCLIP",
+              "title": "上场赛后采访入口",
+              "url": "https://www.nba.com/blazers/videos/ja-morant-postgame-interview-portland-trail-blazers-112-new-orleans-pelicans-109-nov-29-2026"
+            },
+            {
+              "applies_to": "POR",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "PORNEWS",
+              "title": "球队原始新闻页",
+              "url": "https://www.nba.com/blazers/news"
+            },
+            {
+              "applies_to": "MIN",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "MINBOOK",
+              "title": "上场比赛官方计分簿",
+              "url": "https://statsdmz.nba.com/pdfs/20261129/20261129_MINSAC_book.pdf"
+            },
+            {
+              "applies_to": "MIN",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "MINREC",
+              "title": "上场日期战报正文",
+              "url": "https://www.nba.com/game/MIN-vs-SAC-0022600311"
+            },
+            {
+              "applies_to": "MIN",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "MINCLIP",
+              "title": "上场赛后采访入口",
+              "url": "https://www.youtube.com/watch?v=RBjqfrg7bC8"
+            },
+            {
+              "applies_to": "MIN",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "MINNEWS",
+              "title": "球队原始新闻页",
+              "url": "https://www.nba.com/timberwolves/news"
+            },
+            {
+              "applies_to": "POR",
+              "covers": [
+                "research",
+                "evidence_trace",
+                "media_intelligence",
+                "role_transition",
+                "schedule_context"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T03:51:27.000Z",
+              "source_id": "AVD",
+              "title": "NBA球员页RotoWire更新，精确时间缺失",
+              "url": "https://www.nba.com/player/1630166/deni-avdija"
+            }
+          ],
+          "reviewed_at_utc": "2026-12-02T20:13:48.719596Z",
+          "roles": [
+            {
+              "roles": [
+                {
+                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+                  "baseline_players": [
+                    "Ja Morant"
+                  ],
+                  "baseline_window": "赛季及双方最新已结束比赛",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_POR_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "POR_ROLE_1",
+                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+                  "measurements": [],
+                  "mechanism": "无Lillard时Morant承接第一推进；上一场28:02有10助，区分推进与半场职责。",
+                  "media_item_ids": [
+                    "POR_INJ"
+                  ],
+                  "role": "primary_initiator",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "记录抢板后第一持球及肘区分球"
+                },
+                {
+                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+                  "baseline_players": [
+                    "Scoot Henderson",
+                    "Jrue Holiday",
+                    "Deni Avdija"
+                  ],
+                  "baseline_window": "赛季及双方最新已结束比赛",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_POR_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "POR_ROLE_2",
+                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+                  "measurements": [],
+                  "mechanism": "Henderson与Holiday分担次持球；Avdija如可用承担身材错位及长传。",
+                  "media_item_ids": [
+                    "POR_INJ"
+                  ],
+                  "role": "secondary_initiator",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "三人实际交叉上场与首次发起"
+                },
+                {
+                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+                  "baseline_players": [
+                    "Ja Morant",
+                    "Donovan Clingan"
+                  ],
+                  "baseline_window": "赛季及双方最新已结束比赛",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_POR_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "POR_ROLE_3",
+                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+                  "measurements": [],
+                  "mechanism": "Morant配Clingan探测沉退，可用早传弱侧限制Gobert驻筐。",
+                  "media_item_ids": [
+                    "POR_INJ"
+                  ],
+                  "role": "pick_roll_handler",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "掩护高度及掩护后是否进入油漆区"
+                },
+                {
+                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+                  "baseline_players": [
+                    "Donovan Clingan"
+                  ],
+                  "baseline_window": "赛季及双方最新已结束比赛",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_POR_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "POR_ROLE_4",
+                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+                  "measurements": [],
+                  "mechanism": "靠纵向顺下、补篮与前场板作为备用。",
+                  "media_item_ids": [
+                    "POR_INJ"
+                  ],
+                  "role": "primary_finisher",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "区分补篮与滚筐"
+                },
+                {
+                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+                  "baseline_players": [
+                    "Toumani Camara",
+                    "Sidy Cissoko"
+                  ],
+                  "baseline_window": "赛季及双方最新已结束比赛",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_POR_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "POR_ROLE_5",
+                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+                  "measurements": [],
+                  "mechanism": "外侧移动、接球三分和背切依赖第一传；勿把单次高分当新常态。",
+                  "media_item_ids": [
+                    "POR_INJ"
+                  ],
+                  "role": "off_ball",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "接球后三分和空切"
+                },
+                {
+                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+                  "baseline_players": [
+                    "Toumani Camara",
+                    "Jrue Holiday"
+                  ],
+                  "baseline_window": "赛季及双方最新已结束比赛",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_POR_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "POR_ROLE_6",
+                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+                  "measurements": [],
+                  "mechanism": "Camara和Holiday先阻Dosunmu右路及迅速回防；对位实况待核。",
+                  "media_item_ids": [
+                    "POR_INJ"
+                  ],
+                  "role": "defensive_assignment",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "前三节映射防守对位"
+                },
+                {
+                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
+                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
+                  "baseline_players": [
+                    "Scoot Henderson"
+                  ],
+                  "baseline_window": "赛季及双方最新已结束比赛",
+                  "change_basis": "insufficient",
+                  "evidence_ids": [
+                    "EV_PLAYERS",
+                    "EV_POR_INJ"
+                  ],
+                  "expected_players": [],
+                  "id": "POR_ROLE_7",
+                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
+                  "measurements": [],
+                  "mechanism": "无Avdija时更早进入出球与末节阵容，强队护筐下效果待测。",
+                  "media_item_ids": [
+                    "POR_INJ"
+                  ],
+                  "role": "development_priority",
+                  "source_ids": [
+                    "PACKET",
+                    "INJ"
+                  ],
+                  "status": "unknown",
+                  "verification": "分开与Morant同场及替补领先"
+                }
+              ],
+              "summary": "Morant有实际复出证据；Avdija肩负条件性推进，预计非线性替换。",
+              "team": "POR"
+            }
+          ]
+        },
         {
           "checks": [
             {
@@ -52438,7 +55352,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 45.286,
+          "age_hours": 45.296,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "blocked_stale_sources"
@@ -52458,6 +55372,68 @@
         "sha256": "71be30af567f152501874e991ea1d9c01096865314e24eff047afe2f853ba09f"
       },
       "review_learning_cases": [
+        {
+          "game_id": "0022600325",
+          "latest_reviewed_version": {
+            "correct": 1,
+            "dimension_verdicts": {
+              "injuries": "mixed",
+              "margin": "missed",
+              "players": "mixed",
+              "pressure": "mixed",
+              "quarters": "mixed",
+              "score": "mixed",
+              "tactics": "mixed",
+              "total": "mixed",
+              "winner": "supported"
+            },
+            "error_codes": [
+              "E14",
+              "E15"
+            ],
+            "evidence_verdict_counts": {
+              "mixed": 11,
+              "supported": 2,
+              "unknown": 1
+            },
+            "final_at_utc": "2026-12-02T07:36:35.481943Z",
+            "freeze_utc": "2026-12-02T03:52:38.981302Z",
+            "game_id": "0022600325",
+            "hypothesis_verdicts": {
+              "H1": "mixed",
+              "H2": "mixed"
+            },
+            "knowledge_entry_ids": [],
+            "margin_error": 8,
+            "prediction_id": "0022600325-v202-initial",
+            "prediction_path": "predictions/0022600325-v202-initial/data.json",
+            "result_path": "results/0022600325/data.json",
+            "result_receipt_utc": "2026-12-02T07:36:52.086265Z",
+            "review_path": "reviews/0022600325-v202-initial/data.json",
+            "review_receipt_utc": "2026-12-02T20:13:48.719596Z",
+            "status": "reviewed",
+            "status_note": "Single-game review, not a validated causal rule.",
+            "supported_findings": {
+              "winner": "赛前森林狼客胜54%，实际胜。取主队胜为事件，Brier=(0.46−0)²=0.2116；此场仅一条计分记录。"
+            },
+            "teams": [
+              "POR",
+              "MIN"
+            ],
+            "total_error": 6,
+            "unresolved_or_failed_findings": {
+              "injuries": "Avdija从冻结时的存疑进入实际出场，34:40，20分15板7助，较条件中心28分钟多6:40；#54 首节投进、#130助Clingan。本次未核到正式升级发布时点，不据赛后首发反写冻结。Lillard缺席。MIN的Ball、Edwards、DiVincenzo无出场，Beringer 17:32。",
+              "margin": "主减客冻结 −1、实际 −9，预测偏向主队8分。V1.8.0同包效率中心主减客−1.49，绝对误差7.51；AI为8.00，本场差0.49分，不外推模型优劣。",
+              "players": "17/24个球员区间命中。Ja Morant 分钟28.517（26–34，内）、分12（18–28，外）、板4（3–6，内）、助3（7–12，外）；Scoot Henderson 分钟28.183（28–35，内）、分11（12–23，外）、板3（2–6，内）、助2（3–8，外）；Donovan Clingan 分钟35.217（30–38，内）、分17（8–15，外）、板13（8–15，内）、助3（1–4，内）；Ayo Dosunmu 分钟36.517（32–39，内）、分6（16–30，外）、板4（3–7，内）、助0（4–9，外）；Rudy Gobert 分钟29.467（26–35，内）、分13（9–18，内）、板12（8–15，内）、助3（0–3，内）；Jonathan Kuminga 分钟34.517（28–36，内）、分20（11–22，内）、板7（4–9，内）、助4（1–5，内）",
+              "pressure": "三分 MIN 15/33（45.45%）对 POR 8/38（21.05%），净多21分。两分 MIN 28中、POR 31中，罚球命中12–18，各抵消6分，合计胜9分。Camara 6/10，其余POR合计2/28。PBP及公开箱分不足以分离空位质量、换防和命中波动。 开拓者开场领先，末节连失多种出手，明州赢9分。原临场核验留档中无此版本追加，未知可用状态精确释放时间，未回写。 备用路径分别记录：POR禁区60分（#590切入），Avdija 13罚10中，Clingan 4个前板、3帽（#392），Holiday 8助并在末节拆外压，真正教练意图未知。MIN禁区50分（#565空接），Kuminga 6罚4中，Beringer #230/#260补篮、3帽，Gobert #567护筐，Hyland第4节前3:08带出9分，未建立教练具体战术指令。二次进攻动作包含在两分/三分账内。 冻结市场字段未提供两平台可验证的比赛时点报价，本场不补算。",
+              "quarters": "同序主/客，第一节预测27–28、实际29–21（误差−2/+7）；第二节27–28、30–38（−3/−10）；第三节28–28、27–28（+1/0）；第四节29–28、18–26（+11/+2）。半场59平；第三节结束POR 86–87 MIN。最大单队单节误差是高估POR末节11分。",
+              "score": "冻结 POR 111–112 MIN，正式 POR 104–113 MIN，预测减实际 +7/−1。实际开球 2026-12-02T04:13:11.393Z，官方终场归档保守上界 2026-12-02T07:36:35.481943Z，无加时。回读唯一合格冻结 0022600325-v202-initial。",
+              "tactics": "公开箱分标注POR首发Morant、Cissoko、Avdija、Camara、Clingan。Micah Nori为球队主教练且球队本场发布他的采访，具体更换指令无法核实。 开拓者用三组传球进入纵深。第一节 #9 Morant给Clingan切入、#17早传给Camara转换三分；Gobert首休回场后，#123 Henderson、#130 Avdija仍分别喂Clingan空接。第三节 #392 Clingan封盖后，#396 Avdija助Clingan追平。两位中锋都在6:38换下（#410/#412），到4:34 POR由65–66至73–68，中间是Henderson助Camara三分#431和Avdija助其切入#439等。换人重叠、没有完整对位跟踪，不能把这段得分归因于任何一人缺席。\n公开箱分标注MIN首发Dosunmu、Shannon、McDaniels、Kuminga、Gobert。Chris Finch为列示主教练，未取得足以逐条归因其本场调整的采访或指令。 森林狼Dosunmu第一节5:26–2:09离场，MIN 5–6，Hyland先有坏传#88，再助McDaniels反击#95；第二节7:36–3:58同类离场却打出16–10，Beringer两次补篮#230/#260，Kuminga自攻加罚#246/#249，Pullin助队友两次#262/#266。第三节4:34 Dosunmu与Kuminga下，Hyland投传、Beringer补篮促反超；第四节起步Dosunmu已返场#529，不能将9–0全算为其离场效应。\nPOR末节从86–87打到86–96；外线不中#531/#546、压到24秒#551，攻筐和跟进补篮#561/#563也失手，Gobert #567封盖。Avdija 9:28替Holiday上场#574，8:51 Camara、Holiday换下Clingan和Potter #588/#589。8:32 Holiday助Henderson突破打破3:28得分荒#590，之后#605/#640帮助Avdija和Camara，#656 Avdija反助Camara。禁区60–50领先仍不足弥补外线差。\n第四节开始MIN 87–86领先，至8:52变96–86。Hyland三次助攻直接产生7分（#533 Lyles三分、#565 Gobert空接、#583 Lyles快下），另有自己前板后的补篮#579/#580。全场16分8助，Lyles 11分9板，替补40–25；Gobert #608补篮及#677接Kuminga空切抵消追分。外线领先和二次机会同时存在。",
+              "total": "冻结总分223，实际217，有符号误差+6。V1.8.0同包效率223.29，误差+6.29。"
+            }
+          },
+          "other_reviewed_versions": []
+        },
         {
           "game_id": "0022600309",
           "latest_reviewed_version": {
@@ -52581,76 +55557,45 @@
             }
           },
           "other_reviewed_versions": []
-        },
-        {
-          "game_id": "0022600063",
-          "latest_reviewed_version": {
-            "correct": 0,
-            "dimension_verdicts": {
-              "injuries": "mixed",
-              "margin": "missed",
-              "players": "mixed",
-              "pressure": "supported",
-              "quarters": "unknown",
-              "score": "mixed",
-              "tactics": "mixed",
-              "total": "supported",
-              "winner": "missed"
-            },
-            "error_codes": [
-              "E02",
-              "E14",
-              "E15"
-            ],
-            "evidence_verdict_counts": {
-              "missed": 4,
-              "mixed": 3,
-              "not_testable": 1,
-              "unknown": 2
-            },
-            "final_at_utc": "2026-11-26T07:24:14.838363Z",
-            "freeze_utc": "2026-11-26T02:29:26.784970Z",
-            "game_id": "0022600063",
-            "hypothesis_verdicts": {
-              "H1": "missed",
-              "H2": "mixed",
-              "H3": "mixed"
-            },
-            "knowledge_entry_ids": [
-              "por-20261126-perimeter-upset-observation"
-            ],
-            "margin_error": -11,
-            "prediction_id": "0022600063-initial",
-            "prediction_path": "predictions/0022600063-initial/data.json",
-            "result_path": "results/0022600063/data.json",
-            "result_receipt_utc": "2026-11-26T07:24:20.674813Z",
-            "review_path": "reviews/0022600063-initial/data.json",
-            "review_receipt_utc": "2026-11-26T07:36:12.012451Z",
-            "status": "reviewed",
-            "status_note": "Single-game review, not a validated causal rule.",
-            "supported_findings": {
-              "pressure": "赛前favorite低于30%三分的压力阈值实际为SAS 27.78%，同时发生POR爆冷；仅支持触发路径，不证明因果。",
-              "total": "预计230，实际227，高估3；仅为单场误差。"
-            },
-            "teams": [
-              "POR",
-              "SAS"
-            ],
-            "total_error": 3,
-            "unresolved_or_failed_findings": {
-              "injuries": "Wembanyama实际34.667分钟44分16板，确认可用；Fox没有已入库出场行，不能把缺行默认为0或自行确定最终伤情；最终首发字段缺失。",
-              "margin": "主队预计−6，实际+5，有符号误差−11（预测减实际）。方向错误。",
-              "players": "Victor Wembanyama: points 44 (0–34 外), rebounds 16 (0–16 内), assists 3 (0–6 内), minutes 34.667 (0–36 内). De'Aaron Fox: official active-player row not established; not scored as zero. Deni Avdija: points 33 (19–34 内), rebounds 12 (5–12 内), assists 7 (4–10 内), minutes 36.283 (32–40 内). Donovan Clingan: points 5 (8–20 外), rebounds 8 (8–17 内), assists 2 (1–5 内), minutes 21.083 (26–37 外).",
-              "quarters": "冻结记录只有逐节观察任务，没有逐节数值预测；实际35:38、22:22、30:24、24:32，不事后补造逐节概率。",
-              "score": "SAS 118→111，高估7；POR 112→116，低估4。",
-              "tactics": "POR三分38.00%对SAS 27.78%，SAS总篮板率52.38%仍未转化为胜利；回合、内线得分、失误率和具体挡拆/护筐机制缺失。",
-              "winner": "预测SAS胜率0.68，实际POR 116:111获胜；单场结果不证明长期校准。"
-            }
-          },
-          "other_reviewed_versions": []
         }
       ],
       "reviewed_cases": [
+        {
+          "errors": [
+            {
+              "code": "E14",
+              "finding": "弱化了替补第一传的应变。Dosunmu 0助而Hyland 8助。历史MIN复盘的替补失分模式有真实证据，但本场第二节与末节反例显示角色组合和同时换人改变效果。",
+              "kind": "systematic_candidate",
+              "source_ids": [
+                "MIN_311",
+                "FROZEN",
+                "RESULT",
+                "PBP"
+              ]
+            },
+            {
+              "code": "E15",
+              "finding": "POR末节被高估11分。NBA/AP确认三分净影响21分，但单场无法分离防守迫使出手与自然命中起伏。V1.8.0同包也低估客胜幅度，V1.9.2.4独立配对仍缺。",
+              "kind": "uncertain",
+              "source_ids": [
+                "FROZEN",
+                "QUANT",
+                "QUANT_RC",
+                "AP",
+                "RESULT",
+                "PBP"
+              ]
+            }
+          ],
+          "game_id": "0022600325",
+          "prediction": "predictions/0022600325-v202-initial",
+          "prediction_id": "0022600325-v202-initial",
+          "review": "reviews/0022600325-v202-initial",
+          "tactics": {
+            "finding": "公开箱分标注POR首发Morant、Cissoko、Avdija、Camara、Clingan。Micah Nori为球队主教练且球队本场发布他的采访，具体更换指令无法核实。 开拓者用三组传球进入纵深。第一节 #9 Morant给Clingan切入、#17早传给Camara转换三分；Gobert首休回场后，#123 Henderson、#130 Avdija仍分别喂Clingan空接。第三节 #392 Clingan封盖后，#396 Avdija助Clingan追平。两位中锋都在6:38换下（#410/#412），到4:34 POR由65–66至73–68，中间是Henderson助Camara三分#431和Avdija助其切入#439等。换人重叠、没有完整对位跟踪，不能把这段得分归因于任何一人缺席。\n公开箱分标注MIN首发Dosunmu、Shannon、McDaniels、Kuminga、Gobert。Chris Finch为列示主教练，未取得足以逐条归因其本场调整的采访或指令。 森林狼Dosunmu第一节5:26–2:09离场，MIN 5–6，Hyland先有坏传#88，再助McDaniels反击#95；第二节7:36–3:58同类离场却打出16–10，Beringer两次补篮#230/#260，Kuminga自攻加罚#246/#249，Pullin助队友两次#262/#266。第三节4:34 Dosunmu与Kuminga下，Hyland投传、Beringer补篮促反超；第四节起步Dosunmu已返场#529，不能将9–0全算为其离场效应。\nPOR末节从86–87打到86–96；外线不中#531/#546、压到24秒#551，攻筐和跟进补篮#561/#563也失手，Gobert #567封盖。Avdija 9:28替Holiday上场#574，8:51 Camara、Holiday换下Clingan和Potter #588/#589。8:32 Holiday助Henderson突破打破3:28得分荒#590，之后#605/#640帮助Avdija和Camara，#656 Avdija反助Camara。禁区60–50领先仍不足弥补外线差。\n第四节开始MIN 87–86领先，至8:52变96–86。Hyland三次助攻直接产生7分（#533 Lyles三分、#565 Gobert空接、#583 Lyles快下），另有自己前板后的补篮#579/#580。全场16分8助，Lyles 11分9板，替补40–25；Gobert #608补篮及#677接Kuminga空切抵消追分。外线领先和二次机会同时存在。",
+            "verdict": "mixed"
+          }
+        },
         {
           "errors": [
             {
@@ -52766,7 +55711,7 @@
     }
   },
   "quantitative_shadow": {
-    "as_of_utc": "2026-12-02T20:00:38.525149Z",
+    "as_of_utc": "2026-12-02T20:14:28.131538Z",
     "fixture_scope": [
       "0022600064"
     ],
@@ -52824,7 +55769,7 @@
   },
   "research_repair": {
     "counts": {
-      "OPEN": 45,
+      "OPEN": 50,
       "SUBMITTED": 20
     },
     "items": [
@@ -53517,14 +56462,64 @@
         "source": "reports/automation/execution/0022600311/postgame/0022600311-v202-initial/2026-11-30T14-49-13-000Z.json",
         "stage": "away_role_and_fallback",
         "status": "OPEN"
+      },
+      {
+        "game_id": "0022600325",
+        "id": "0022600325-v202-initial:home_tactics_coach_lineup",
+        "origin": "execution_quality",
+        "record_id": "0022600325-v202-initial",
+        "requires_independent_verification": true,
+        "source": "reports/automation/execution/0022600325/postgame/0022600325-v202-initial/2026-12-02T20-09-46-760Z.json",
+        "stage": "home_tactics_coach_lineup",
+        "status": "OPEN"
+      },
+      {
+        "game_id": "0022600325",
+        "id": "0022600325-v202-initial:away_tactics_coach_lineup",
+        "origin": "execution_quality",
+        "record_id": "0022600325-v202-initial",
+        "requires_independent_verification": true,
+        "source": "reports/automation/execution/0022600325/postgame/0022600325-v202-initial/2026-12-02T20-09-46-760Z.json",
+        "stage": "away_tactics_coach_lineup",
+        "status": "OPEN"
+      },
+      {
+        "game_id": "0022600325",
+        "id": "0022600325-v202-initial:home_role_and_fallback",
+        "origin": "execution_quality",
+        "record_id": "0022600325-v202-initial",
+        "requires_independent_verification": true,
+        "source": "reports/automation/execution/0022600325/postgame/0022600325-v202-initial/2026-12-02T20-09-46-760Z.json",
+        "stage": "home_role_and_fallback",
+        "status": "OPEN"
+      },
+      {
+        "game_id": "0022600325",
+        "id": "0022600325-v202-initial:away_role_and_fallback",
+        "origin": "execution_quality",
+        "record_id": "0022600325-v202-initial",
+        "requires_independent_verification": true,
+        "source": "reports/automation/execution/0022600325/postgame/0022600325-v202-initial/2026-12-02T20-09-46-760Z.json",
+        "stage": "away_role_and_fallback",
+        "status": "OPEN"
+      },
+      {
+        "game_id": "0022600325",
+        "id": "0022600325-v202-initial:pressure_and_evidence_review",
+        "origin": "execution_quality",
+        "record_id": "0022600325-v202-initial",
+        "requires_independent_verification": true,
+        "source": "reports/automation/execution/0022600325/postgame/0022600325-v202-initial/2026-12-02T20-09-46-760Z.json",
+        "stage": "pressure_and_evidence_review",
+        "status": "OPEN"
       }
     ],
     "note": "Submitted evidence is not verification; expired claims reopen unless evidence exists.",
-    "open_count": 65,
+    "open_count": 70,
     "status": "verification_projection"
   },
   "supervision": {
-    "as_of_utc": "2026-12-02T20:00:38.525149Z",
+    "as_of_utc": "2026-12-02T20:14:28.131538Z",
     "items": [
       {
         "game_id": "0022600297",
@@ -53711,6 +56706,12 @@
         "phase": "pregame",
         "record_id": "0022600325-v202-initial",
         "status": "unreviewed"
+      },
+      {
+        "game_id": "0022600325",
+        "phase": "postgame",
+        "record_id": "0022600325-v202-initial",
+        "status": "unreviewed"
       }
     ],
     "limitations": [
@@ -53721,12 +56722,12 @@
     ],
     "phases": {
       "postgame": {
-        "eligible_versions": 15,
+        "eligible_versions": 16,
         "first_pass_defect_rate_per_examined_stage": null,
         "independent_audit_coverage": 0.0,
         "independent_resolution_rate": null,
         "timely_coverage": null,
-        "unreviewed_versions": 15
+        "unreviewed_versions": 16
       },
       "pregame": {
         "eligible_versions": 16,
@@ -54048,14 +57049,14 @@
     "0022600325-review": {
       "due_utc": "2026-12-02T09:36:35.481943Z",
       "game_id": "0022600325",
-      "last_change_utc": "2026-12-02T19:59:41.343298Z",
+      "last_change_utc": "2026-12-02T20:14:28.084081Z",
       "phase": "review",
       "prediction_ids": [
         "0022600325-v202-initial"
       ],
       "reason": null,
       "result_available": true,
-      "state": "due",
+      "state": "complete",
       "tipoff_utc": "2026-12-02T04:00:00Z"
     },
     "0022600326-initial": {
