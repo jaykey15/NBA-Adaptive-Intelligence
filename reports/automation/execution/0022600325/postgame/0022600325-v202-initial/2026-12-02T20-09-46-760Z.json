@@ -1,0 +1,491 @@
+{
+  "version": "1.0",
+  "phase": "postgame",
+  "game_id": "0022600325",
+  "record_id": "0022600325-v202-initial",
+  "teams": [
+    "POR",
+    "MIN"
+  ],
+  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+  "main_sha": "e8d7f9e15a8aa44a78b84e387e135b7b6d4781e4",
+  "dispatch_head_sha": "8fca78ecbb1b955b8471a4f2e976c4652c1bf7c5",
+  "stages": {
+    "result_and_numeric": {
+      "status": "completed",
+      "finding": "冻结 POR 111–112 MIN，正式 POR 104–113 MIN，预测减实际 +7/−1。实际开球 2026-12-02T04:13:11.393Z，官方终场归档保守上界 2026-12-02T07:36:35.481943Z，无加时。回读唯一合格冻结 0022600325-v202-initial。 赛前森林狼客胜54%，实际胜。取主队胜为事件，Brier=(0.46−0)²=0.2116；此场仅一条计分记录。 主减客冻结 −1、实际 −9，预测偏向主队8分。V1.8.0同包效率中心主减客−1.49，绝对误差7.51；AI为8.00，本场差0.49分，不外推模型优劣。 冻结总分223，实际217，有符号误差+6。V1.8.0同包效率223.29，误差+6.29。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/assessment/score/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "review",
+          "pointer": "/assessment/winner/finding",
+          "source_ids": [
+            "FROZEN",
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "review",
+          "pointer": "/assessment/margin/finding",
+          "source_ids": [
+            "QUANT",
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "review",
+          "pointer": "/assessment/total/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "players_and_quarters": {
+      "status": "completed",
+      "finding": "17/24 原区间命中。Ja Morant 分钟28.517（26–34，内）、分12（18–28，外）、板4（3–6，内）、助3（7–12，外）；Scoot Henderson 分钟28.183（28–35，内）、分11（12–23，外）、板3（2–6，内）、助2（3–8，外）；Donovan Clingan 分钟35.217（30–38，内）、分17（8–15，外）、板13（8–15，内）、助3（1–4，内）；Ayo Dosunmu 分钟36.517（32–39，内）、分6（16–30，外）、板4（3–7，内）、助0（4–9，外）；Rudy Gobert 分钟29.467（26–35，内）、分13（9–18，内）、板12（8–15，内）、助3（0–3，内）；Jonathan Kuminga 分钟34.517（28–36，内）、分20（11–22，内）、板7（4–9，内）、助4（1–5，内）\n同序主/客，第一节预测27–28、实际29–21（误差−2/+7）；第二节27–28、30–38（−3/−10）；第三节28–28、27–28（+1/0）；第四节29–28、18–26（+11/+2）。半场59平；第三节结束POR 86–87 MIN。最大单队单节误差是高估POR末节11分。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/assessment/players/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "review",
+          "pointer": "/assessment/quarters/finding",
+          "source_ids": [
+            "RESULT"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "home_tactics_coach_lineup": {
+      "status": "partial",
+      "finding": "公开箱分标注POR首发Morant、Cissoko、Avdija、Camara、Clingan。Micah Nori为球队主教练且球队本场发布他的采访，具体更换指令无法核实。 开拓者用三组传球进入纵深。第一节 #9 Morant给Clingan切入、#17早传给Camara转换三分；Gobert首休回场后，#123 Henderson、#130 Avdija仍分别喂Clingan空接。第三节 #392 Clingan封盖后，#396 Avdija助Clingan追平。两位中锋都在6:38换下（#410/#412），到4:34 POR由65–66至73–68，中间是Henderson助Camara三分#431和Avdija助其切入#439等。换人重叠、没有完整对位跟踪，不能把这段得分归因于任何一人缺席。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/assessment/tactics/finding",
+          "source_ids": [
+            "COACH_POR",
+            "AP",
+            "PBP"
+          ]
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-12-02T07-36-37.911707Z-f39edba6e927a6041fa3aa07.jsonl",
+          "event_id": "0022600325:9",
+          "revision": "558a487d218fd6a6ce58084d",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-12-02T07-36-37.911707Z-f39edba6e927a6041fa3aa07.jsonl",
+          "event_id": "0022600325:396",
+          "revision": "1e59771060a4003804066b33",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-12-02T07-36-37.911707Z-f39edba6e927a6041fa3aa07.jsonl",
+          "event_id": "0022600325:439",
+          "revision": "b64c4dd983cb740e8c658c89",
+          "pointer": "/action/description",
+          "source_ids": []
+        }
+      ],
+      "attempts": []
+    },
+    "away_tactics_coach_lineup": {
+      "status": "partial",
+      "finding": "公开箱分标注MIN首发Dosunmu、Shannon、McDaniels、Kuminga、Gobert。Chris Finch为列示主教练，未取得足以逐条归因其本场调整的采访或指令。 森林狼Dosunmu第一节5:26–2:09离场，MIN 5–6，Hyland先有坏传#88，再助McDaniels反击#95；第二节7:36–3:58同类离场却打出16–10，Beringer两次补篮#230/#260，Kuminga自攻加罚#246/#249，Pullin助队友两次#262/#266。第三节4:34 Dosunmu与Kuminga下，Hyland投传、Beringer补篮促反超；第四节起步Dosunmu已返场#529，不能将9–0全算为其离场效应。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/assessment/tactics/finding",
+          "source_ids": [
+            "COACH_MIN",
+            "AP",
+            "PBP"
+          ]
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-12-02T07-36-37.911707Z-f39edba6e927a6041fa3aa07.jsonl",
+          "event_id": "0022600325:95",
+          "revision": "2ea83ee5ee81a91ad5aa2da4",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-12-02T07-36-37.911707Z-f39edba6e927a6041fa3aa07.jsonl",
+          "event_id": "0022600325:230",
+          "revision": "002e7b7da85cbda6d3bb9b09",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-12-02T07-36-37.911707Z-f39edba6e927a6041fa3aa07.jsonl",
+          "event_id": "0022600325:262",
+          "revision": "ff14fbae5b3dd88afc3bb4ac",
+          "pointer": "/action/description",
+          "source_ids": []
+        }
+      ],
+      "attempts": []
+    },
+    "home_key_plays": {
+      "status": "completed",
+      "finding": "Q1 11:25 #9 Morant给Clingan切入追平2–2；Q3 4:51 #439 Avdija助Camara指尖切入至POR 71–68。Q4 9:54和9:49 #561/#563连续终结失败；8:32 #590 Holiday给Henderson突破才打破得分荒。只按PBP确认传球人和终结标签。",
+      "evidence": [
+        {
+          "artifact": "event",
+          "path": "live/events/2026-12-02T07-36-37.911707Z-f39edba6e927a6041fa3aa07.jsonl",
+          "event_id": "0022600325:9",
+          "revision": "558a487d218fd6a6ce58084d",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-12-02T07-36-37.911707Z-f39edba6e927a6041fa3aa07.jsonl",
+          "event_id": "0022600325:439",
+          "revision": "b64c4dd983cb740e8c658c89",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-12-02T07-36-37.911707Z-f39edba6e927a6041fa3aa07.jsonl",
+          "event_id": "0022600325:561",
+          "revision": "eed519c0ba2161d133c8b50a",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-12-02T07-36-37.911707Z-f39edba6e927a6041fa3aa07.jsonl",
+          "event_id": "0022600325:563",
+          "revision": "9cf8da2ed8439281204ccd66",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-12-02T07-36-37.911707Z-f39edba6e927a6041fa3aa07.jsonl",
+          "event_id": "0022600325:590",
+          "revision": "eb53ce997969354d955ab06e",
+          "pointer": "/action/description",
+          "source_ids": []
+        }
+      ],
+      "attempts": []
+    },
+    "away_key_plays": {
+      "status": "completed",
+      "finding": "Q2 6:42 #230 Beringer补扣追平37；Q3 :49.4 #502 Shannon突破抛投由落后转84–82；Q4 #533、#565、#583 Hyland三助，#580自己补篮，其中9–0多动作并存。",
+      "evidence": [
+        {
+          "artifact": "event",
+          "path": "live/events/2026-12-02T07-36-37.911707Z-f39edba6e927a6041fa3aa07.jsonl",
+          "event_id": "0022600325:230",
+          "revision": "002e7b7da85cbda6d3bb9b09",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-12-02T07-36-37.911707Z-f39edba6e927a6041fa3aa07.jsonl",
+          "event_id": "0022600325:502",
+          "revision": "0bcf4aa1063fdf6cc836cb04",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-12-02T07-36-37.911707Z-f39edba6e927a6041fa3aa07.jsonl",
+          "event_id": "0022600325:533",
+          "revision": "fb09bb715ee5235b0459820e",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-12-02T07-36-37.911707Z-f39edba6e927a6041fa3aa07.jsonl",
+          "event_id": "0022600325:565",
+          "revision": "2436090f64f716c797a0a73a",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-12-02T07-36-37.911707Z-f39edba6e927a6041fa3aa07.jsonl",
+          "event_id": "0022600325:580",
+          "revision": "3b27472cde28a2745b5cba2a",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-12-02T07-36-37.911707Z-f39edba6e927a6041fa3aa07.jsonl",
+          "event_id": "0022600325:583",
+          "revision": "77af4bb3a2594145743f68b5",
+          "pointer": "/action/description",
+          "source_ids": []
+        }
+      ],
+      "attempts": []
+    },
+    "home_role_and_fallback": {
+      "status": "partial",
+      "finding": "POR末节从86–87打到86–96；外线不中#531/#546、压到24秒#551，攻筐和跟进补篮#561/#563也失手，Gobert #567封盖。Avdija 9:28替Holiday上场#574，8:51 Camara、Holiday换下Clingan和Potter #588/#589。8:32 Holiday助Henderson突破打破3:28得分荒#590，之后#605/#640帮助Avdija和Camara，#656 Avdija反助Camara。禁区60–50领先仍不足弥补外线差。 角色对位追踪缺项，不能断言先手压力由特定一人直接造成。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/role_transition_review/checks/6/finding",
+          "source_ids": [
+            "PBP",
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-12-02T07-36-37.911707Z-f39edba6e927a6041fa3aa07.jsonl",
+          "event_id": "0022600325:590",
+          "revision": "eb53ce997969354d955ab06e",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-12-02T07-36-37.911707Z-f39edba6e927a6041fa3aa07.jsonl",
+          "event_id": "0022600325:605",
+          "revision": "631e020f483dff2906b6c1de",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-12-02T07-36-37.911707Z-f39edba6e927a6041fa3aa07.jsonl",
+          "event_id": "0022600325:640",
+          "revision": "0cdd4a642d3acf942bc14ccf",
+          "pointer": "/action/description",
+          "source_ids": []
+        }
+      ],
+      "attempts": []
+    },
+    "away_role_and_fallback": {
+      "status": "partial",
+      "finding": "第四节开始MIN 87–86领先，至8:52变96–86。Hyland三次助攻直接产生7分（#533 Lyles三分、#565 Gobert空接、#583 Lyles快下），另有自己前板后的补篮#579/#580。全场16分8助，Lyles 11分9板，替补40–25；Gobert #608补篮及#677接Kuminga空切抵消追分。外线领先和二次机会同时存在。 逐角色用不同定位核验，未取得完整追踪。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/role_transition_review/checks/10/finding",
+          "source_ids": [
+            "PBP",
+            "BOX"
+          ]
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-12-02T07-36-37.911707Z-f39edba6e927a6041fa3aa07.jsonl",
+          "event_id": "0022600325:608",
+          "revision": "78cbe0ac5c55fec531b868df",
+          "pointer": "/action/description",
+          "source_ids": []
+        },
+        {
+          "artifact": "event",
+          "path": "live/events/2026-12-02T07-36-37.911707Z-f39edba6e927a6041fa3aa07.jsonl",
+          "event_id": "0022600325:677",
+          "revision": "49a1e29ff204a3ccd6930590",
+          "pointer": "/action/description",
+          "source_ids": []
+        }
+      ],
+      "attempts": []
+    },
+    "home_media": {
+      "status": "evidence_insufficient",
+      "finding": "在球队比赛页及联盟比赛页核对本场。原始 Micah Nori 视频为8:10，页面只展示标题/时长，无法实核发言或段落。球队可读素材是比赛及 Camara 集锦，未取得本场球员原话。AP完整战报有赛果和外线数据，检索当地跟队渠道未找到本场可读原话。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/media_intelligence/teams/0/summary",
+          "source_ids": [
+            "POR_TEAM",
+            "AP"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "POR",
+          "query_or_page": "https://www.nba.com/blazers/videos/micah-nori-postgame-interview-portland-trail-blazers-104-minnesota-timberwolves-113-dec-1-2026",
+          "checked_at_utc": "2026-12-02T20:09:46.760Z",
+          "outcome": "unavailable",
+          "detail": "原发布页定位Micah Nori，只有标题和8:10时长，实际说话内容及发布时间不可核实。"
+        },
+        {
+          "team": "POR",
+          "query_or_page": "https://www.nba.com/blazers/",
+          "checked_at_utc": "2026-12-02T20:09:46.760Z",
+          "outcome": "searched_no_relevant",
+          "detail": "确认Camara集锦入口；未找到可核本场球员采访文字。"
+        },
+        {
+          "team": "POR",
+          "query_or_page": "https://www.nba.com/blazers/",
+          "checked_at_utc": "2026-12-02T20:09:46.760Z",
+          "outcome": "found",
+          "detail": "球队首页列出本场104–113、Camara投中6记三分集锦及赛后访谈入口。"
+        },
+        {
+          "team": "POR",
+          "query_or_page": "https://www.cbssports.com/nba/gametracker/recap/NBA_20261201_MIN@POR/",
+          "checked_at_utc": "2026-12-02T20:09:46.760Z",
+          "outcome": "found",
+          "detail": "读完AP本场独立战报，与联盟箱分核实；NBA页面的转载不另计独立来源。"
+        }
+      ]
+    },
+    "away_media": {
+      "status": "evidence_insufficient",
+      "finding": "从球队媒体入口和已验证球队频道找到 Hyland 本场采访，视频原页读取失败，仅可见频道及标题；未取得可核原话、时码。赛后联盟页和AP战报提供比赛事实；同场教练采访原话及明州跟队采访未找到。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/media_intelligence/teams/1/summary",
+          "source_ids": [
+            "NBA",
+            "AP"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "MIN",
+          "query_or_page": "https://www.nba.com/timberwolves/",
+          "checked_at_utc": "2026-12-02T20:09:46.760Z",
+          "outcome": "searched_no_relevant",
+          "detail": "实际按球队、对手、比赛日及Chris Finch检索；未找到含可核时点的本场教练原话。"
+        },
+        {
+          "team": "MIN",
+          "query_or_page": "https://www.youtube.com/watch?v=uTwfaE07jug",
+          "checked_at_utc": "2026-12-02T20:09:46.760Z",
+          "outcome": "unavailable",
+          "detail": "官方频道定位Bones Hyland，视频内容未取得，无可确认引语段。"
+        },
+        {
+          "team": "MIN",
+          "query_or_page": "https://www.nba.com/game/0022600325?watchLive=",
+          "checked_at_utc": "2026-12-02T20:09:46.760Z",
+          "outcome": "found",
+          "detail": "联盟本场战报及官方集锦确认客场获胜、第三节末领先和40分替补贡献。"
+        },
+        {
+          "team": "MIN",
+          "query_or_page": "https://www.cbssports.com/nba/gametracker/recap/NBA_20261201_MIN@POR/",
+          "checked_at_utc": "2026-12-02T20:09:46.760Z",
+          "outcome": "found",
+          "detail": "读完AP本场独立战报，与联盟箱分核实；NBA页面的转载不另计独立来源。"
+        }
+      ]
+    },
+    "pressure_and_evidence_review": {
+      "status": "partial",
+      "finding": "三分 MIN 15/33（45.45%）对 POR 8/38（21.05%），净多21分。两分 MIN 28中、POR 31中，罚球命中12–18，各抵消6分，合计胜9分。Camara 6/10，其余POR合计2/28。PBP及公开箱分不足以分离空位质量、换防和命中波动。 V1.8.0仓库中同包效率快照截止 03:42:28.861771 UTC，读回 03:43:14.952205 UTC；Pace 102.46，POR/MIN PPP 1.0824/1.0969，比分110.8992/112.3899，主胜45.44%，固定尺度未拟合。该同包Elo主胜59.23%仅主2/客1有效样本，无分差总分，未采纳。AI派生Pace 102.59、PPP 1.0788/1.0893、比分111/112、主胜46%；主分差−1→−1，人工0分。最近数据已部分吸收人员缺阵，两次同季交锋承载方向反证但无可定位独立幅度。反事实若POR有Avdija组织并非自动给分（其34:40输出真实，但队友外线未跟上），或MIN替补第一传中断则应收窄客队优势。未找到V1.9.2.4当场合格独立冻结和回执，分开记缺项。 V1.9.2.4独立基准缺项和无角色跟踪问题复发，保留原情景阈值与实测不确定性。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/scenario_checks/perimeter/finding",
+          "source_ids": [
+            "AP",
+            "RESULT"
+          ]
+        },
+        {
+          "artifact": "review",
+          "pointer": "/evidence_review/checks/7/finding",
+          "source_ids": [
+            "QUANT",
+            "QUANT_RC"
+          ]
+        },
+        {
+          "artifact": "review",
+          "pointer": "/original_scenario_checks/F_pace/finding",
+          "source_ids": [
+            "RESULT",
+            "AP"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "error_attribution": {
+      "status": "completed",
+      "finding": "弱化了替补第一传的应变。Dosunmu 0助而Hyland 8助。历史MIN复盘的替补失分模式有真实证据，但本场第二节与末节反例显示角色组合和同时换人改变效果。 POR末节被高估11分。NBA/AP确认三分净影响21分，但单场无法分离防守迫使出手与自然命中起伏。V1.8.0同包也低估客胜幅度，V1.9.2.4独立配对仍缺。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/errors/0/finding",
+          "source_ids": [
+            "PBP",
+            "MIN_311"
+          ]
+        },
+        {
+          "artifact": "review",
+          "pointer": "/errors/1/finding",
+          "source_ids": [
+            "AP",
+            "RESULT"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "knowledge_and_next_test": {
+      "status": "completed",
+      "finding": "按MIN/POR、缺主控的第二发起、Avdija分钟、三分失准，在正式索引查到 POR por-20261126-perimeter-upset-observation（对SAS 0022600063，POR 38%、SAS 27.78%），只用于设定失效路径，Avdija当时33分、本场20，不折算胜率。在同队正式复盘0022600309中，Avdija离场H1为mixed；相邻0022600311中Dosunmu头两个离场窗MIN分别净负3，本场Q1净负1、Q2净胜6，方向不复刻。未看到MIN同人员配置的独立知识条目。该对照支持下次按Hyland/Pullin出球与Beringer二次进攻分别标全回合，迭代前控制对手同时换人。 本场记录条件性反例，保留于现有复盘；当前不足以推出稳定横跨比赛的角色效应。",
+      "evidence": [
+        {
+          "artifact": "review",
+          "pointer": "/evidence_review/checks/12/finding",
+          "source_ids": [
+            "INDEX",
+            "POR_K",
+            "POR_309",
+            "MIN_311"
+          ]
+        },
+        {
+          "artifact": "review",
+          "pointer": "/hypothesis_checks/H1/finding",
+          "source_ids": [
+            "PBP"
+          ]
+        }
+      ],
+      "attempts": []
+    }
+  }
+}
