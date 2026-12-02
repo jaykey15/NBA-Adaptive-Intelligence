@@ -1,0 +1,263 @@
+{
+  "version": "1.0",
+  "phase": "pregame",
+  "game_id": "0022600325",
+  "record_id": "0022600325-v202-initial",
+  "teams": [
+    "POR",
+    "MIN"
+  ],
+  "checked_at_utc": "2026-12-02T03:51:27.000Z",
+  "stages": {
+    "01_data_audit": {
+      "status": "completed",
+      "finding": "两队最近比赛的原始日期已核对。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/data_utilization/source_freshness",
+          "source_ids": [
+            "PACKET",
+            "BRIEF",
+            "NBA"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "02_team_strength": {
+      "status": "completed",
+      "finding": "PACKET SHA-256 6c0dca25fba6b0b61ba6296a7486db32605a6f6da96beab89167255d7f222333，coverage_status partial。数据内容最近日期主队2026-11-29、客队2026-11-29，实际球队赛程交叉核对。POR 派生赛季20场进攻116.50 / 防守109.61 / 节奏99.95；last15 15场净效率+5.43, last10 10场净效率+6.85, last5 5场净效率+9.14, home 8场净效率+7.05. MIN 派生赛季21场进攻114.60 / 防守104.81 / 节奏100.53；last15 15场净效率+7.98, last10 10场净效率+8.69, last5 5场净效率+10.91, away 8场净效率+9.16。赛季派生与估算窗口回合口径区分。主队8场主场进/防111.22/104.17，客队8场客场113.69/104.53；两队最近10场净效均正，MIN +8.69对POR +6.85。主队历史主场三分出手占52.16%，明州客场41.13%；POR主场进攻篮板率27.37%，MIN客场32.88%。人员池不同；不拿球队防效冒充 Gobert 真正个人增益。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/team_strength",
+          "source_ids": [
+            "PACKET",
+            "BRIEF"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "03_player_lineup": {
+      "status": "partial",
+      "finding": "MIN Ball、Edwards、DiVincenzo、Clark全缺；Dosunmu先发主控、Shannon第二推进、Hyland接首次休息的组织，Kuminga接错位，McDaniels补外线领防。POR Lillard、Sharpe、Krejčí缺席；Morant推进，Holiday与Henderson接第一传。Avdija在官方最近可读PDF仍存疑，NBA球员页有RotoWire可用更新但日标签无精确时点，当前不按官方确认。基准给28分钟条件估计。若缺席，28分钟分配为Cissoko+5、Camara+4、Holiday+5、Morant+4、Henderson+4、Potter+2、Carlson+4；Holiday/Henderson增发起，Cissoko/Camara接翼侧及弱侧，不能替代长传与强突。Williams III已经从日间存疑下调至缺阵，杨瀚森也缺席；以Potter/Carlson补Clingan，须观察衔接护筐。预计首发见LINE，未当作官宣，两队各240分钟。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/personnel",
+          "source_ids": [
+            "INJ",
+            "PORR",
+            "MINR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "04_tactical_matchup": {
+      "status": "partial",
+      "finding": "本季两次直接交锋都是MIN主场。11月16日0022600250以106–98胜：POR三分12/41及14次总失误；Avdija出场。11月17日0022600254以106–105胜：POR外线16/44、前场板14，Lillard25分，Avdija缺阵，MIN Ball18分、Dosunmu三分7/11，最后由界外球抢断接McDaniels上篮；本场Lillard和Ball均缺席，两战不能直接外推。POR上一场0022600309官方簿Q4 4:26、3:49 Morant分别反手上篮、突破得分，3:23被Queen封盖，Q4 6:15 Henderson反手2+1。预计Morant/Clingan高掩护与Avdija第二次突破；MIN可让McDaniels挤过掩护、Gobert守框并收弱侧。备用Henderson提前起手、Clingan前板、Holiday跨侧传。下限为Avdija受限、Morant被封中路且外线低于30%。MIN 0022600311 Q2 2:43 Hyland助Dosunmu空切，2:30 Dosunmu突破，Q4 10:43 Hyland坏传、10:17 Dosunmu拔进三分、8:39 Hyland接Kuminga三分。假说为Dosunmu—Gobert高掩护、Shannon转换或Kuminga再突破；POR可Clingan沉退、Camara绕前、Holiday拦第一传。若夹击后MIN第二传迟或失误，备用为Gobert/Beringer前板及Lyles拉开。单场事件无共同PPP，不把预测覆盖当历史实测。 检查直接交锋遗漏未复发（两场正式ID均定位）；对位标签与PPP无法核实。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/tactics",
+          "source_ids": [
+            "PACKET",
+            "INJ",
+            "PORBOOK",
+            "MINBOOK"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "05_schedule_context": {
+      "status": "completed",
+      "finding": "双方上一场均为美国当地11月29日，夹一休息日、均非当前背靠背；POR同球馆，MIN由萨克拉门托前往波特兰，次日赛程另有快船，不由未来背靠背推限时。MIN Dosunmu 37:30，Kuminga 32:23，Gobert 25:51；POR上场Morant 28:02、Henderson 33:33、Clingan 35:49、Avdija 15:04伤退。两场均在不可变数据包内容中，实际另核对官方比分与比赛册。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/schedule",
+          "source_ids": [
+            "NBA",
+            "PORR",
+            "MINR"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "06_media_intelligence": {
+      "status": "evidence_insufficient",
+      "finding": "两队各四时段实际核对，存在未取得的公开访谈。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/media_intelligence/teams/0/phase_checks/0/detail",
+          "source_ids": [
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "POR",
+          "query_or_page": "https://www.nba.com/game/0022600309",
+          "checked_at_utc": "2026-12-02T03:51:27.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "已阅读日期战报并查上场采访入口，引用成绩与角色，不将标题当原话。"
+        },
+        {
+          "team": "POR",
+          "query_or_page": "December 1 2026 Portland Trail Blazers Minnesota preview Sean Highkin Casey Holdahl Avdija Pelicans November 29 postgame interview",
+          "checked_at_utc": "2026-12-02T03:51:27.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "未找到可验证的训练或投篮热身发言。"
+        },
+        {
+          "team": "POR",
+          "query_or_page": "https://www.nba.com/game/min-vs-por-0022600325",
+          "checked_at_utc": "2026-12-02T03:51:27.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "检查赛事页和当日检索，仅有赛程与预计首发，未核实赛前采访。"
+        },
+        {
+          "team": "POR",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_07_30PM.pdf",
+          "checked_at_utc": "2026-12-02T03:51:27.000Z",
+          "outcome": "found",
+          "detail": "读取可核最近官方伤病PDF第5–6页；更新与冲突另见伤病核验。"
+        },
+        {
+          "team": "MIN",
+          "query_or_page": "https://www.nba.com/game/MIN-vs-SAC-0022600311",
+          "checked_at_utc": "2026-12-02T03:51:27.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "已阅读日期战报并查上场采访入口，引用成绩与角色，不将标题当原话。"
+        },
+        {
+          "team": "MIN",
+          "query_or_page": "Minnesota Timberwolves December 1 2026 Chris Finch Portland Ayo Dosunmu November 29 interview Minnesota beat Jon Krawczynski",
+          "checked_at_utc": "2026-12-02T03:51:27.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "未找到可验证的训练或投篮热身发言。"
+        },
+        {
+          "team": "MIN",
+          "query_or_page": "https://www.nba.com/game/min-vs-por-0022600325",
+          "checked_at_utc": "2026-12-02T03:51:27.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "检查赛事页和当日检索，仅有赛程与预计首发，未核实赛前采访。"
+        },
+        {
+          "team": "MIN",
+          "query_or_page": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_07_30PM.pdf",
+          "checked_at_utc": "2026-12-02T03:51:27.000Z",
+          "outcome": "found",
+          "detail": "读取可核最近官方伤病PDF第5–6页；更新与冲突另见伤病核验。"
+        }
+      ]
+    },
+    "07_probability_model": {
+      "status": "partial",
+      "finding": "中值POR 111–112 MIN，总分223，主队差-1，主胜46.0%，研究主观胜率未经校准。原中心111–112，主队分差由-1到-1。主客场派生进攻/对手防守等权，预计102.59回合，POR/MIN PPP 1.0788/1.0893，原中心111–112；人工增量0分。两次实际直接交锋支持MIN能迫使POR改变发起，MIN客场篮板提供替代；反证是缺Ball也缺当时的深投牵引、主客转换、Morant已复出且Avdija状态未明确。正式同包1.8.0效率只作描述性对照；同包Elo给POR 59.23%但有效旅行样本仅POR2/MIN1，无分差和总分，未采为胜方。伤病及最近表现已部分纳入窗口，且无净因果幅度，可解释方向但不追加点数。胜率46/54是未校准主观判断，不能表示V1.9.2.4。 1.8.0独立同包效率快照（输入截止2026-12-02T03:42:28.861771Z，远端核验2026-12-02T03:43:14.952205Z）主110.90客112.39，回合102.46，主客PPP 1.0824/1.0969，主胜45.4%，未拟合误差尺度。 V1.9.2.4未见本场符合条件的独立研究输出及计算回执。 V1.9.2.4独立冻结证据不足；本场未把固定误差尺度输出升级为该基准。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/margin_accounting/final_margin",
+          "source_ids": [
+            "QUANT",
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "both",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_receipts/0022600325/ccdc3a2a4e210a32206dd1ea5e98d01d05e1333c0c453ffd1670ecc876726e53.json",
+          "checked_at_utc": "2026-12-02T03:51:27.000Z",
+          "outcome": "found",
+          "detail": "实际读回同包1.8.0；V1.9.2.4无可核当场输出。"
+        }
+      ]
+    },
+    "08_blowout_analysis": {
+      "status": "completed",
+      "finding": "MIN大胜情景为Dosunmu维持二传，替补回合也持续进入禁区，同时低效波特兰外线不给Gobert惩罚；反面为Morant持续造进油漆区、Clingan在前板缠住Gobert，且Minnesota在主控离场只能远投。Avdija伤病有两条条件路径，计划比对第一组换人及末节5分钟。历史尾部模型未激活，触发条件是预注册观察阈值而非估计发生率。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/blowout_analysis/scenarios/expanded/conditions",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "09_adversarial_review": {
+      "status": "completed",
+      "finding": "最强反证一是MIN直接交锋在主场，出场Ball而POR缺本场可能可用的推进分担；二是历史8场主客估计差小于一次三分，POR主场且Morant上一场已提供实际10助。保留POR获胜路径；不把Elo小样本反号或Avdija模糊更新用于强制翻号。反向检查MIN若保不住第一传且Gobert离场丢篮板，中心将被反证。比分、总分、四节和概率方向重新对账；末节不默认可控。 冲突证据和主观幅度均已记录；现行预测与导入路径预检无同场重复。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/research/sections/counterargument",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "10_final_synthesis": {
+      "status": "completed",
+      "finding": "明确胜负概率和可复验比分；正式对账后待远端入库。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/projected_total",
+          "source_ids": [
+            "PACKET",
+            "INJ"
+          ]
+        }
+      ],
+      "attempts": []
+    },
+    "knowledge_reuse": {
+      "status": "completed",
+      "finding": "核对两队正式知识账本与最新正式复盘。POR条目por-20261126-perimeter-upset-observation 对SAS（0022600063）记录38%对27.78%；同题仅用于三分失准情景，Avdija当时33分而本场不确定，未迁移幅度。POR 0022600309复盘H1对Avdija离场作用判mixed，首段6–2但次、三节方向变化。MIN正式知识匹配为空；0022600311复盘H1记录Dosunmu下场两个短段各被追回3分，作为替补组织优先检验，国王非同级护筐，未外推固定效果。正式复盘正反证优先服从两场直接交锋、当场人员及实际数据。",
+      "evidence": [
+        {
+          "artifact": "prediction",
+          "pointer": "/evidence_trace/items/12/finding",
+          "source_ids": [
+            "CTX"
+          ]
+        }
+      ],
+      "attempts": [
+        {
+          "team": "POR",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json",
+          "checked_at_utc": "2026-12-02T03:51:27.000Z",
+          "outcome": "found",
+          "detail": "核对两队正式知识账本与最新正式复盘。POR条目por-20261126-perimeter-upset-observation 对SAS（0022600063）记录38%对27.78%；同题仅用于三分失准情景，Avdija当时33分而本场不确定，未迁移幅度。POR 0022600309复盘H1对Avdija离场作用判mixed，首段6–2但次、三节方向变化。MIN正式知识匹配为空；0022600311复盘H1记录Dosunmu下场两个短段各被追回3分，作为替补组织优先检验，国王非同级护筐，未外推固定效果。正式复盘正反证优先服从两场直接交锋、当场人员及实际数据。"
+        },
+        {
+          "team": "MIN",
+          "query_or_page": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json",
+          "checked_at_utc": "2026-12-02T03:51:27.000Z",
+          "outcome": "searched_no_relevant",
+          "detail": "核对两队正式知识账本与最新正式复盘。POR条目por-20261126-perimeter-upset-observation 对SAS（0022600063）记录38%对27.78%；同题仅用于三分失准情景，Avdija当时33分而本场不确定，未迁移幅度。POR 0022600309复盘H1对Avdija离场作用判mixed，首段6–2但次、三节方向变化。MIN正式知识匹配为空；0022600311复盘H1记录Dosunmu下场两个短段各被追回3分，作为替补组织优先检验，国王非同级护筐，未外推固定效果。正式复盘正反证优先服从两场直接交锋、当场人员及实际数据。"
+        }
+      ]
+    }
+  },
+  "main_sha": "4f5450f249426a4df60191c4e459acae4baa26e2"
+}
