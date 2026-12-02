@@ -24,14 +24,14 @@
     }
   },
   "execution_quality": {
-    "as_of_utc": "2026-12-02T07:04:19.099049Z",
+    "as_of_utc": "2026-12-02T07:37:04.311264Z",
     "counts": {
       "confirmed_started": 30,
       "no_freeze": 14,
       "review_admitted_games": 15,
       "review_due_games": 15,
       "unsupported_completion_claims": 24,
-      "verified_results": 15,
+      "verified_results": 16,
       "with_freeze": 16
     },
     "eligible_review_admission_coverage": 1.0,
@@ -1553,8 +1553,13 @@
           "observations": 1,
           "status": "missing_ai_receipt"
         },
-        "postgame": [],
-        "postgame_status": "awaiting_verified_result",
+        "postgame": [
+          {
+            "due_utc": "2026-12-02T09:36:35.481943Z",
+            "prediction_id": "0022600325-v202-initial",
+            "status": "waiting_media"
+          }
+        ],
         "pregame": [
           {
             "attempt_coverage": 0.6363636363636364,
@@ -1595,7 +1600,7 @@
           "POR",
           "MIN"
         ],
-        "verified_result": false
+        "verified_result": true
       }
     ],
     "limitations": [
@@ -1609,7 +1614,7 @@
         "efficiency_unavailable": 1,
         "invalid_or_missing_baseline": 3,
         "missing_or_ambiguous_baseline": 2,
-        "result_and_ai_games": 15
+        "result_and_ai_games": 16
       },
       "exact_same_cutoff_subset": {
         "metrics": {
@@ -1794,27 +1799,45 @@
           "game_id": "0022600311",
           "prediction_id": "0022600311-v202-initial",
           "same_cutoff": false
+        },
+        {
+          "ai_cutoff_utc": "2026-12-02T03:51:27.000Z",
+          "ai_errors": {
+            "brier": 0.2116,
+            "margin_mae": 8,
+            "total_mae": 6
+          },
+          "baseline_cutoff_utc": "2026-12-02T03:42:28.861771Z",
+          "baseline_errors": {
+            "brier": 0.20643761239775787,
+            "margin_mae": 7.509313414466263,
+            "total_mae": 6.289151773179469
+          },
+          "baseline_path": "warehouse/quant_forecasts/0022600325/ccdc3a2a4e210a32206dd1ea5e98d01d05e1333c0c453ffd1670ecc876726e53.json",
+          "game_id": "0022600325",
+          "prediction_id": "0022600325-v202-initial",
+          "same_cutoff": false
         }
       ],
       "same_packet_baseline_no_later_cutoff": {
         "metrics": {
           "brier": {
-            "ai": 0.23906666666666668,
-            "baseline": 0.23798222965887803,
-            "paired_delta_ai_minus_baseline": 0.0010844370077886445
+            "ai": 0.23632,
+            "baseline": 0.23482776793276602,
+            "paired_delta_ai_minus_baseline": 0.0014922320672339936
           },
           "margin_mae": {
-            "ai": 11.222222222222221,
-            "baseline": 9.645541093067399,
-            "paired_delta_ai_minus_baseline": 1.576681129154824
+            "ai": 10.9,
+            "baseline": 9.431918325207285,
+            "paired_delta_ai_minus_baseline": 1.4680816747927152
           },
           "total_mae": {
-            "ai": 12.777777777777779,
-            "baseline": 12.39993480283794,
-            "paired_delta_ai_minus_baseline": 0.3778429749398369
+            "ai": 12.1,
+            "baseline": 11.788856499872093,
+            "paired_delta_ai_minus_baseline": 0.31114350012790626
           }
         },
-        "n": 9
+        "n": 10
       },
       "status": "descriptive_only"
     },
@@ -2487,10 +2510,10 @@
     },
     "version": "1.0"
   },
-  "generated_at_utc": "2026-12-02T07:04:19.099049Z",
+  "generated_at_utc": "2026-12-02T07:37:04.311264Z",
   "learning_coverage": {
-    "archive_case_count": 21,
-    "eligible_finished_versions": 21,
+    "archive_case_count": 22,
+    "eligible_finished_versions": 22,
     "note": "Full counts use all eligible games; recent index capped at ten unique games. Complete reviews/knowledge remain in the immutable ledger; use targeted context or explicit historical research.",
     "recent_case_index": [
       {
@@ -2614,12 +2637,12 @@
         "total_error": -13
       }
     ],
-    "review_coverage": 1.0,
+    "review_coverage": 0.9545454545454546,
     "reviewed_versions": 21,
     "reviewed_versions_with_explicit_knowledge": 11,
     "reviewed_winner_correct": 10,
     "reviewed_winner_incorrect": 11,
-    "unique_finished_games": 20
+    "unique_finished_games": 21
   },
   "limitations": [
     "No paid API calls; external ChatGPT performs deep research.",
@@ -10529,6 +10552,393 @@
           "tactical_causality": "requires evidence-based external AI review; not inferred by arithmetic"
         }
       ]
+    },
+    "0022600325": {
+      "actual_tipoff_utc": "2026-12-02T04:13:11.393Z",
+      "final_at_utc": "2026-12-02T07:36:35.481943Z",
+      "final_score": {
+        "away": 113,
+        "home": 104
+      },
+      "final_time_bounds": {
+        "lower_event_revision": "af7aa1721b050784b70875b2",
+        "lower_utc": "2026-12-02T04:36:22.388Z",
+        "observation_id": "f6cbb93d6a71f59aa9d0dc2e",
+        "terminal_event_revision": "48bcf1afbca6307b3f8e9142",
+        "tipoff_event_revision": "771eb48639086ab725687ebe",
+        "upper_utc": "2026-12-02T07:36:35.481943Z"
+      },
+      "result_receipt_utc": "2026-12-02T07:36:52.086265Z",
+      "sources": [
+        {
+          "applies_to": "0022600325",
+          "covers": [
+            "final_score",
+            "regulation_score",
+            "period_scores",
+            "overtime_periods",
+            "player_actuals",
+            "team_stats",
+            "final_at_utc",
+            "final_time_bounds"
+          ],
+          "grade": "official",
+          "published_at_utc": null,
+          "retrieved_at_utc": "2026-12-02T07:36:35.481943Z",
+          "source_id": "archive_final_box",
+          "title": "NBA Final box archived observation f6cbb93d6a71f59aa9d0dc2e; final_at_utc is verified upper bound, not buzzer time",
+          "url": "https://www.nba.com/game/min-vs-por-0022600325/box-score"
+        },
+        {
+          "applies_to": "0022600325",
+          "covers": [
+            "final_score",
+            "period_scores",
+            "final_time_bounds"
+          ],
+          "grade": "official",
+          "published_at_utc": null,
+          "retrieved_at_utc": "2026-12-02T07:36:37.763463Z",
+          "source_id": "archive_final_pbp",
+          "title": "NBA period-end cumulative score; terminal revision 48bcf1afbca6307b3f8e9142",
+          "url": "https://www.nba.com/game/min-vs-por-0022600325/play-by-play"
+        },
+        {
+          "applies_to": "0022600325",
+          "covers": [
+            "actual_tipoff_utc",
+            "final_time_bounds"
+          ],
+          "grade": "official",
+          "published_at_utc": null,
+          "retrieved_at_utc": "2026-12-02T04:38:37.063529Z",
+          "source_id": "archive_opening",
+          "title": "NBA exact opening jump archived revision 771eb48639086ab725687ebe",
+          "url": "https://www.nba.com/game/min-vs-por-0022600325/play-by-play"
+        },
+        {
+          "applies_to": "0022600325",
+          "covers": [
+            "final_time_bounds"
+          ],
+          "grade": "official",
+          "published_at_utc": null,
+          "retrieved_at_utc": "2026-12-02T04:38:37.063529Z",
+          "source_id": "archive_lower",
+          "title": "Last timestamped archived in-game action revision af7aa1721b050784b70875b2",
+          "url": "https://www.nba.com/game/min-vs-por-0022600325/play-by-play"
+        },
+        {
+          "applies_to": "0022600325",
+          "covers": [
+            "player_actuals"
+          ],
+          "grade": "official",
+          "published_at_utc": null,
+          "retrieved_at_utc": "2026-12-02T04:38:33.411351Z",
+          "source_id": "archive_player_identity_0",
+          "title": "NBA player identity by stable person ID in archived observation c6aa46d0185431058f91dca0",
+          "url": "https://www.nba.com/game/min-vs-por-0022600325/box-score"
+        }
+      ],
+      "versions": [
+        {
+          "eligible": true,
+          "formal_review_present": false,
+          "knowledge_readback": [],
+          "knowledge_records_exist": false,
+          "missing_regulation_checkpoints": [
+            "Q1_end",
+            "Q2_end",
+            "Q3_end"
+          ],
+          "observed_checkpoints": [],
+          "prediction_id": "0022600325-v202-initial",
+          "scorecard": {
+            "away_error": -1,
+            "brier": 0.2116,
+            "correct": 1,
+            "game_id": "0022600325",
+            "home_error": 7,
+            "home_win": 0,
+            "margin_error": 8,
+            "player_scores": [
+              {
+                "covered": false,
+                "interval": [
+                  18,
+                  28
+                ],
+                "midpoint_error": 11.0,
+                "observed": 12,
+                "player": "Ja Morant",
+                "stat": "points"
+              },
+              {
+                "covered": true,
+                "interval": [
+                  3,
+                  6
+                ],
+                "midpoint_error": 0.5,
+                "observed": 4,
+                "player": "Ja Morant",
+                "stat": "rebounds"
+              },
+              {
+                "covered": false,
+                "interval": [
+                  7,
+                  12
+                ],
+                "midpoint_error": 6.5,
+                "observed": 3,
+                "player": "Ja Morant",
+                "stat": "assists"
+              },
+              {
+                "covered": true,
+                "interval": [
+                  26,
+                  34
+                ],
+                "midpoint_error": 1.4830000000000005,
+                "observed": 28.517,
+                "player": "Ja Morant",
+                "stat": "minutes"
+              },
+              {
+                "covered": false,
+                "interval": [
+                  12,
+                  23
+                ],
+                "midpoint_error": 6.5,
+                "observed": 11,
+                "player": "Scoot Henderson",
+                "stat": "points"
+              },
+              {
+                "covered": true,
+                "interval": [
+                  2,
+                  6
+                ],
+                "midpoint_error": 1.0,
+                "observed": 3,
+                "player": "Scoot Henderson",
+                "stat": "rebounds"
+              },
+              {
+                "covered": false,
+                "interval": [
+                  3,
+                  8
+                ],
+                "midpoint_error": 3.5,
+                "observed": 2,
+                "player": "Scoot Henderson",
+                "stat": "assists"
+              },
+              {
+                "covered": true,
+                "interval": [
+                  28,
+                  35
+                ],
+                "midpoint_error": 3.317,
+                "observed": 28.183,
+                "player": "Scoot Henderson",
+                "stat": "minutes"
+              },
+              {
+                "covered": false,
+                "interval": [
+                  8,
+                  15
+                ],
+                "midpoint_error": -5.5,
+                "observed": 17,
+                "player": "Donovan Clingan",
+                "stat": "points"
+              },
+              {
+                "covered": true,
+                "interval": [
+                  8,
+                  15
+                ],
+                "midpoint_error": -1.5,
+                "observed": 13,
+                "player": "Donovan Clingan",
+                "stat": "rebounds"
+              },
+              {
+                "covered": true,
+                "interval": [
+                  1,
+                  4
+                ],
+                "midpoint_error": -0.5,
+                "observed": 3,
+                "player": "Donovan Clingan",
+                "stat": "assists"
+              },
+              {
+                "covered": true,
+                "interval": [
+                  30,
+                  38
+                ],
+                "midpoint_error": -1.2169999999999987,
+                "observed": 35.217,
+                "player": "Donovan Clingan",
+                "stat": "minutes"
+              },
+              {
+                "covered": false,
+                "interval": [
+                  16,
+                  30
+                ],
+                "midpoint_error": 17.0,
+                "observed": 6,
+                "player": "Ayo Dosunmu",
+                "stat": "points"
+              },
+              {
+                "covered": true,
+                "interval": [
+                  3,
+                  7
+                ],
+                "midpoint_error": 1.0,
+                "observed": 4,
+                "player": "Ayo Dosunmu",
+                "stat": "rebounds"
+              },
+              {
+                "covered": false,
+                "interval": [
+                  4,
+                  9
+                ],
+                "midpoint_error": 6.5,
+                "observed": 0,
+                "player": "Ayo Dosunmu",
+                "stat": "assists"
+              },
+              {
+                "covered": true,
+                "interval": [
+                  32,
+                  39
+                ],
+                "midpoint_error": -1.017000000000003,
+                "observed": 36.517,
+                "player": "Ayo Dosunmu",
+                "stat": "minutes"
+              },
+              {
+                "covered": true,
+                "interval": [
+                  9,
+                  18
+                ],
+                "midpoint_error": 0.5,
+                "observed": 13,
+                "player": "Rudy Gobert",
+                "stat": "points"
+              },
+              {
+                "covered": true,
+                "interval": [
+                  8,
+                  15
+                ],
+                "midpoint_error": -0.5,
+                "observed": 12,
+                "player": "Rudy Gobert",
+                "stat": "rebounds"
+              },
+              {
+                "covered": true,
+                "interval": [
+                  0,
+                  3
+                ],
+                "midpoint_error": -1.5,
+                "observed": 3,
+                "player": "Rudy Gobert",
+                "stat": "assists"
+              },
+              {
+                "covered": true,
+                "interval": [
+                  26,
+                  35
+                ],
+                "midpoint_error": 1.0330000000000013,
+                "observed": 29.467,
+                "player": "Rudy Gobert",
+                "stat": "minutes"
+              },
+              {
+                "covered": true,
+                "interval": [
+                  11,
+                  22
+                ],
+                "midpoint_error": -3.5,
+                "observed": 20,
+                "player": "Jonathan Kuminga",
+                "stat": "points"
+              },
+              {
+                "covered": true,
+                "interval": [
+                  4,
+                  9
+                ],
+                "midpoint_error": -0.5,
+                "observed": 7,
+                "player": "Jonathan Kuminga",
+                "stat": "rebounds"
+              },
+              {
+                "covered": true,
+                "interval": [
+                  1,
+                  5
+                ],
+                "midpoint_error": -1.0,
+                "observed": 4,
+                "player": "Jonathan Kuminga",
+                "stat": "assists"
+              },
+              {
+                "covered": true,
+                "interval": [
+                  28,
+                  36
+                ],
+                "midpoint_error": -2.517000000000003,
+                "observed": 34.517,
+                "player": "Jonathan Kuminga",
+                "stat": "minutes"
+              }
+            ],
+            "prediction_id": "0022600325-v202-initial",
+            "probability": 0.46,
+            "score_interval_hits": {
+              "away": true,
+              "home": true
+            },
+            "total_error": 6
+          },
+          "tactical_causality": "requires evidence-based external AI review; not inferred by arithmetic"
+        }
+      ]
     }
   },
   "predictive_progress": {
@@ -10536,26 +10946,26 @@
       "reason": "Requires separately frozen same-cutoff same-estimand independent comparator; formal full-game AI and regulation-equivalent shadow are not interchangeable.",
       "status": "not_established"
     },
-    "as_of_utc": "2026-12-02T07:04:19.099049Z",
+    "as_of_utc": "2026-12-02T07:37:04.311264Z",
     "coverage": {
-      "confirmed_coverage_lower_bound": 0.0,
-      "confirmed_eligible_finished_games": 0,
+      "confirmed_coverage_lower_bound": 0.06666666666666667,
+      "confirmed_eligible_finished_games": 1,
       "due_within_60m_games": 0,
       "note": "Rolling schedule subset, not complete season denominator; unresolved games are not misses or successes. See reliability for initial freeze status.",
       "observed_started_games": 15,
       "result_backed_without_eligible_prediction": 0,
       "scheduled_past_unverified_games": 0,
       "stale_or_unavailable_dates": [],
-      "started_unresolved_games": 15
+      "started_unresolved_games": 14
     },
     "formal": {
       "accuracy": {
-        "n": 20,
-        "value": 0.45
+        "n": 21,
+        "value": 0.47619047619047616
       },
       "brier": {
-        "n": 20,
-        "value": 0.26622915
+        "n": 21,
+        "value": 0.2636277619047619
       },
       "error_games": {
         "E01": 1,
@@ -10569,11 +10979,11 @@
         "E14": 18,
         "E15": 19
       },
-      "games": 20,
+      "games": 21,
       "knowledge_linked_games": 11,
       "margin_mae": {
-        "n": 20,
-        "value": 13.5
+        "n": 21,
+        "value": 13.238095238095237
       },
       "milestones": {
         "100": false,
@@ -10582,8 +10992,8 @@
       },
       "reviewed_latest_games": 20,
       "total_mae": {
-        "n": 20,
-        "value": 14.3
+        "n": 21,
+        "value": 13.904761904761905
       }
     },
     "independent_300_game_trial": {
@@ -10717,7 +11127,7 @@
   },
   "pregame_contexts": {
     "0022600327": {
-      "as_of_utc": "2026-12-02T07:04:19.099049Z",
+      "as_of_utc": "2026-12-02T07:37:04.311264Z",
       "game_lock": {
         "away_team": "MEM",
         "game_id": "0022600327",
@@ -13340,7 +13750,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 31.287,
+          "age_hours": 32.895,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "within_age_limit"
@@ -13679,7 +14089,7 @@
       ]
     },
     "0022600328": {
-      "as_of_utc": "2026-12-02T07:04:19.099049Z",
+      "as_of_utc": "2026-12-02T07:37:04.311264Z",
       "game_lock": {
         "away_team": "DEN",
         "game_id": "0022600328",
@@ -16411,7 +16821,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 31.287,
+          "age_hours": 32.895,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "within_age_limit"
@@ -16775,7 +17185,7 @@
       ]
     },
     "0022600329": {
-      "as_of_utc": "2026-12-02T07:04:19.099049Z",
+      "as_of_utc": "2026-12-02T07:37:04.311264Z",
       "game_lock": {
         "away_team": "CHA",
         "game_id": "0022600329",
@@ -19346,7 +19756,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 31.287,
+          "age_hours": 32.895,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "within_age_limit"
@@ -19763,7 +20173,7 @@
       ]
     },
     "0022600330": {
-      "as_of_utc": "2026-12-02T07:04:19.099049Z",
+      "as_of_utc": "2026-12-02T07:37:04.311264Z",
       "game_lock": {
         "away_team": "ORL",
         "game_id": "0022600330",
@@ -22880,7 +23290,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 31.287,
+          "age_hours": 32.895,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "within_age_limit"
@@ -23307,7 +23717,7 @@
       ]
     },
     "0022600331": {
-      "as_of_utc": "2026-12-02T07:04:19.099049Z",
+      "as_of_utc": "2026-12-02T07:37:04.311264Z",
       "game_lock": {
         "away_team": "NYK",
         "game_id": "0022600331",
@@ -25525,7 +25935,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 31.287,
+          "age_hours": 32.895,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "within_age_limit"
@@ -25749,7 +26159,7 @@
       ]
     },
     "0022600332": {
-      "as_of_utc": "2026-12-02T07:04:19.099049Z",
+      "as_of_utc": "2026-12-02T07:37:04.311264Z",
       "game_lock": {
         "away_team": "LAL",
         "game_id": "0022600332",
@@ -28102,7 +28512,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 31.287,
+          "age_hours": 32.895,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "within_age_limit"
@@ -28320,7 +28730,7 @@
       ]
     },
     "0022600333": {
-      "as_of_utc": "2026-12-02T07:04:19.099049Z",
+      "as_of_utc": "2026-12-02T07:37:04.311264Z",
       "game_lock": {
         "away_team": "BKN",
         "game_id": "0022600333",
@@ -30407,7 +30817,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 31.287,
+          "age_hours": 32.895,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "within_age_limit"
@@ -30630,7 +31040,7 @@
       ]
     },
     "0022600334": {
-      "as_of_utc": "2026-12-02T07:04:19.099049Z",
+      "as_of_utc": "2026-12-02T07:37:04.311264Z",
       "game_lock": {
         "away_team": "SAC",
         "game_id": "0022600334",
@@ -33925,7 +34335,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 31.287,
+          "age_hours": 32.895,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "within_age_limit"
@@ -34251,7 +34661,7 @@
       ]
     },
     "0022600335": {
-      "as_of_utc": "2026-12-02T07:04:19.099049Z",
+      "as_of_utc": "2026-12-02T07:37:04.311264Z",
       "game_lock": {
         "away_team": "MIN",
         "game_id": "0022600335",
@@ -36428,6 +36838,140 @@
       "recent_verified_games": [
         {
           "away_team": "MIN",
+          "final_at_utc": "2026-12-02T07:36:35.481943Z",
+          "final_score": {
+            "away": 113,
+            "home": 104
+          },
+          "final_time_bounds": {
+            "lower_event_revision": "af7aa1721b050784b70875b2",
+            "lower_utc": "2026-12-02T04:36:22.388Z",
+            "observation_id": "f6cbb93d6a71f59aa9d0dc2e",
+            "terminal_event_revision": "48bcf1afbca6307b3f8e9142",
+            "tipoff_event_revision": "771eb48639086ab725687ebe",
+            "upper_utc": "2026-12-02T07:36:35.481943Z"
+          },
+          "game_id": "0022600325",
+          "home_team": "POR",
+          "period_scores": [
+            {
+              "away": 21,
+              "home": 29
+            },
+            {
+              "away": 38,
+              "home": 30
+            },
+            {
+              "away": 28,
+              "home": 27
+            },
+            {
+              "away": 26,
+              "home": 18
+            }
+          ],
+          "result_recorded_at_utc": "2026-12-02T07:36:52.086265Z",
+          "scope": "verified single-game observation; not a general team rule",
+          "source_references": [
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "final_score",
+                "regulation_score",
+                "period_scores",
+                "overtime_periods",
+                "player_actuals",
+                "team_stats",
+                "final_at_utc",
+                "final_time_bounds"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T07:36:35.481943Z",
+              "source_id": "archive_final_box",
+              "title": "NBA Final box archived observation f6cbb93d6a71f59aa9d0dc2e; final_at_utc is verified upper bound, not buzzer time",
+              "url": "https://www.nba.com/game/min-vs-por-0022600325/box-score"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "final_score",
+                "period_scores",
+                "final_time_bounds"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T07:36:37.763463Z",
+              "source_id": "archive_final_pbp",
+              "title": "NBA period-end cumulative score; terminal revision 48bcf1afbca6307b3f8e9142",
+              "url": "https://www.nba.com/game/min-vs-por-0022600325/play-by-play"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "actual_tipoff_utc",
+                "final_time_bounds"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T04:38:37.063529Z",
+              "source_id": "archive_opening",
+              "title": "NBA exact opening jump archived revision 771eb48639086ab725687ebe",
+              "url": "https://www.nba.com/game/min-vs-por-0022600325/play-by-play"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "final_time_bounds"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T04:38:37.063529Z",
+              "source_id": "archive_lower",
+              "title": "Last timestamped archived in-game action revision af7aa1721b050784b70875b2",
+              "url": "https://www.nba.com/game/min-vs-por-0022600325/play-by-play"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "player_actuals"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T04:38:33.411351Z",
+              "source_id": "archive_player_identity_0",
+              "title": "NBA player identity by stable person ID in archived observation c6aa46d0185431058f91dca0",
+              "url": "https://www.nba.com/game/min-vs-por-0022600325/box-score"
+            }
+          ],
+          "team_stats": {
+            "away": {
+              "def_rating": null,
+              "free_throw_rate": 0.23,
+              "net_rating": null,
+              "off_rating": null,
+              "pace": null,
+              "paint_points": null,
+              "rebound_rate": 0.5096153846153846,
+              "three_pct": 0.45454545454545453,
+              "turnover_rate": null
+            },
+            "home": {
+              "def_rating": null,
+              "free_throw_rate": 0.2608695652173913,
+              "net_rating": null,
+              "off_rating": null,
+              "pace": null,
+              "paint_points": null,
+              "rebound_rate": 0.49038461538461536,
+              "three_pct": 0.21052631578947367,
+              "turnover_rate": null
+            }
+          }
+        },
+        {
+          "away_team": "MIN",
           "final_at_utc": "2026-11-30T04:58:50.490715Z",
           "final_score": {
             "away": 116,
@@ -36652,7 +37196,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 31.287,
+          "age_hours": 32.895,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "within_age_limit"
@@ -36870,7 +37414,7 @@
       ]
     },
     "0022600336": {
-      "as_of_utc": "2026-12-02T07:04:19.099049Z",
+      "as_of_utc": "2026-12-02T07:37:04.311264Z",
       "game_lock": {
         "away_team": "IND",
         "game_id": "0022600336",
@@ -38961,7 +39505,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 31.287,
+          "age_hours": 32.895,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "within_age_limit"
@@ -39180,7 +39724,7 @@
       ]
     },
     "0022600339": {
-      "as_of_utc": "2026-12-02T07:04:19.099049Z",
+      "as_of_utc": "2026-12-02T07:37:04.311264Z",
       "game_lock": {
         "away_team": "TOR",
         "game_id": "0022600339",
@@ -42411,7 +42955,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 31.287,
+          "age_hours": 32.895,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-11-30T22:42:56.565308Z",
           "status": "within_age_limit"
@@ -42743,7 +43287,7 @@
     }
   },
   "quantitative_shadow": {
-    "as_of_utc": "2026-12-02T07:04:19.099049Z",
+    "as_of_utc": "2026-12-02T07:37:04.311264Z",
     "fixture_scope": [
       "0022600064"
     ],
@@ -43501,7 +44045,7 @@
     "status": "verification_projection"
   },
   "supervision": {
-    "as_of_utc": "2026-12-02T07:04:19.099049Z",
+    "as_of_utc": "2026-12-02T07:37:04.311264Z",
     "items": [
       {
         "game_id": "0022600297",
@@ -44300,7 +44844,7 @@
         "0022600325-v202-initial"
       ],
       "reason": null,
-      "result_available": false,
+      "result_available": true,
       "state": "frozen",
       "tipoff_utc": "2026-12-02T04:00:00Z"
     },
@@ -44313,7 +44857,7 @@
         "0022600325-v202-initial"
       ],
       "reason": "window closed without eligible freeze",
-      "result_available": false,
+      "result_available": true,
       "state": "missed",
       "tipoff_utc": "2026-12-02T04:00:00Z"
     },
@@ -44326,21 +44870,21 @@
         "0022600325-v202-initial"
       ],
       "reason": null,
-      "result_available": false,
+      "result_available": true,
       "state": "frozen",
       "tipoff_utc": "2026-12-02T04:00:00Z"
     },
     "0022600325-review": {
-      "due_utc": "2026-12-02T04:00:00Z",
+      "due_utc": "2026-12-02T09:36:35.481943Z",
       "game_id": "0022600325",
-      "last_change_utc": "2026-11-30T17:13:05.695616Z",
+      "last_change_utc": "2026-12-02T07:37:04.279027Z",
       "phase": "review",
       "prediction_ids": [
         "0022600325-v202-initial"
       ],
-      "reason": null,
-      "result_available": false,
-      "state": "awaiting_final",
+      "reason": "Deep review due 120 minutes after verified final",
+      "result_available": true,
+      "state": "waiting_media",
       "tipoff_utc": "2026-12-02T04:00:00Z"
     },
     "0022600326-initial": {
@@ -44379,12 +44923,12 @@
     "0022600326-review": {
       "due_utc": "2026-12-02T03:00:00Z",
       "game_id": "0022600326",
-      "last_change_utc": "2026-11-30T17:13:05.695616Z",
+      "last_change_utc": "2026-12-02T07:36:17.549576Z",
       "phase": "review",
       "prediction_ids": [],
-      "reason": null,
+      "reason": "no eligible version to review",
       "result_available": false,
-      "state": "awaiting_final",
+      "state": "no_pregame_record",
       "tipoff_utc": "2026-12-02T03:00:00Z"
     },
     "0022600327-initial": {

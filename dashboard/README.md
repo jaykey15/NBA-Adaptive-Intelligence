@@ -2,7 +2,7 @@
 
 比分均按主队在前。静态快照并非实时比分；读取时必须另行核验当前比赛钟与源端时间。
 
-正式完赛样本 20 场 · 胜负准确率 0.45 · Brier 0.26622915。
+正式完赛样本 21 场 · 胜负准确率 0.47619047619047616 · Brier 0.2636277619047619。
 
 [累计成绩](../reports/latest.md) · [赛中独立评价](../live/evaluation/latest.json) · [最新采集时间与异常](../reports/automation/latest.json)
 
@@ -32,8 +32,8 @@
 | NYK @ CHI | 09:00 | — | — | 123–117 | Final | — | not_archived |
 | TOR @ HOU | 09:30 | — | — | 119–114 | Final | — | not_archived |
 | LAC @ PHX | 10:00 | — | — | 94–104 | Final | — | not_archived |
-| UTA @ GSW | 11:00 | — | — | 67–65 | Q3 4:58 | — | not_archived |
-| [MIN @ POR](../predictions/0022600325-v202-initial/report.md) | 12:00 | 46% | 111–112 | 29–21 | Q2 12:00 | — | not_archived |
+| UTA @ GSW | 11:00 | — | — | 110–114 | Final | — | not_archived |
+| [MIN @ POR](../predictions/0022600325-v202-initial/report.md) | 12:00 | 46% | 111–112 | 104–113 | Final | — | not_archived |
 
 ## 2026-12-03 · 北京时间
 
