@@ -1,0 +1,873 @@
+{
+  "record_id": "0022600306-v202-initial",
+  "game_id": "0022600306",
+  "dispatch_head_sha": "46999fc1a1639fc9a75bc1d18441a29d1d2f1b86",
+  "dispatch_key": "0022600306-v202-initial:repair",
+  "attempt": 1,
+  "source_snapshot_sha": "e613ddafad2c6f8056d0df2ca140d62dc2884eca",
+  "original_receipt_path": "reports/automation/execution/0022600306/postgame/0022600306-v202-initial/2026-11-30T14-46-56-000Z.json",
+  "source_receipt_path": "reports/automation/execution/0022600306/postgame/0022600306-v202-initial/2026-11-30T14-46-56-000Z.json",
+  "formal_review_receipt_path": "reviews/0022600306-v202-initial/receipt.json",
+  "formal_result_receipt_path": "results/0022600306/receipt.json",
+  "source_urls": {
+    "nba_gamebook": "https://statsdmz.nba.com/pdfs/20261129/20261129_ORLDET_book.pdf",
+    "nba_play_by_play": "https://www.nba.com/game/orl-vs-det-0022600306/play-by-play",
+    "nba_box_score": "https://www.nba.com/game/orl-vs-det-0022600306/box-score",
+    "nba_prior_head_to_head_gamebook": "https://statsdmz.nba.com/pdfs/20261124/20261124_DETORL_book.pdf",
+    "nba_prior_head_to_head_box_score": "https://www.nba.com/game/det-vs-orl-0022600052/box-score",
+    "detroit_team_game": "https://www.nba.com/pistons/game/0022600306-magic-vs-pistons-detroit-mi-11-29-2026/event-details",
+    "orlando_team_recap": "https://www.nba.com/magic/news/orlando-magic-dominate-the-offensive-glass-to-gut-out-road-win-over-detroit-pistons-20261129",
+    "orlando_coach_video": "https://www.nba.com/magic/videos/sean-sweeney-orlando-magic-detroit-pistons-postgame-interview-20261129",
+    "detroit_coach_video_index": "https://legalsportsreport.static.api.areyouwatchingthis.com/hosted/nba/games/661965?video=zHRtOIm_h08",
+    "detroit_coach_video": "https://www.youtube.com/watch?v=zHRtOIm_h08",
+    "detroit_media_attributed_quotes": "https://www.reuters.com/sports/basketball/undermanned-pistons-face-tall-task-vs-nikola-jokic-nuggets--flm-2026-11-30/"
+  },
+  "unresolved_reason": "仍缺独立首审及可逐句核验的双教练音视频，亦缺逐回合空间、战术动作及覆盖类型标注、阵容同口径PPP，以及V1.9.2.4本场冻结配对。短区间作为观察，工单等待独立验收。",
+  "media": {
+    "ORL": {
+      "team_postgame_text": {
+        "url": "https://www.nba.com/magic/news/orlando-magic-dominate-the-offensive-glass-to-gut-out-road-win-over-detroit-pistons-20261129",
+        "speaker": [
+          "Franz Wagner",
+          "Desmond Bane"
+        ],
+        "published_at_utc": "2026-11-30T02:34:00Z",
+        "quote_time": "赛后，分钟未公开",
+        "locator": "第43行 Wagner；第50–51行 Bane",
+        "availability": "read_primary_team_publication"
+      },
+      "coach_video": {
+        "url": "https://www.nba.com/magic/videos/sean-sweeney-orlando-magic-detroit-pistons-postgame-interview-20261129",
+        "speaker": "Sean Sweeney",
+        "quote_time": "赛后，分钟未公开",
+        "locator": "第26–36行",
+        "availability": "official_video_page_read_no_transcript"
+      },
+      "scope": "本次补的是到期的四项旧赛后证据，未重跑赛前媒体搜索。"
+    },
+    "DET": {
+      "team_game_page": {
+        "url": "https://www.nba.com/pistons/game/0022600306-magic-vs-pistons-detroit-mi-11-29-2026/event-details",
+        "availability": "team_event_page"
+      },
+      "coach_video": {
+        "index_url": "https://legalsportsreport.static.api.areyouwatchingthis.com/hosted/nba/games/661965?video=zHRtOIm_h08",
+        "video_url": "https://www.youtube.com/watch?v=zHRtOIm_h08",
+        "availability": "indexed_original_clip_inaccessible",
+        "locator": "视频索引第39行"
+      },
+      "attributed_report": {
+        "url": "https://www.reuters.com/sports/basketball/undermanned-pistons-face-tall-task-vs-nikola-jokic-nuggets--flm-2026-11-30/",
+        "speaker": [
+          "J.B. Bickerstaff",
+          "Ausar Thompson"
+        ],
+        "published_at_utc": "2026-11-30T13:29:00Z",
+        "quote_time": "讨论本场，讲话具体时点未公开",
+        "locator": "第165–171行",
+        "availability": "read_secondary_attributed_direct_quotes"
+      }
+    }
+  },
+  "context_checks": {
+    "result": {
+      "DET": 101,
+      "ORL": 108,
+      "scorekeeper_end_utc_minute": "2026-11-30T01:34Z",
+      "warehouse_final_conservative_upper_bound_utc": "2026-11-30T03:48:14.456017Z",
+      "official_notes": "官方PDF第18页明确末节结束为底特律20:34 EST，精度到分钟。仓库的较晚时间为保守终场上界。球队战报发布时间对应02:34 UTC，晚于比赛记分时间；不把采集时点当发言时点。"
+    },
+    "directly_comparable_game": {
+      "game_id": "0022600052",
+      "review_path": "reviews/0022600052-v12-initial/data.json",
+      "knowledge_entry_id": "orl-20261125-turnover-second-quarter-observation",
+      "knowledge_entry_path": "knowledge/teams/ORL/orl-20261125-turnover-second-quarter-observation/data.json",
+      "lookup": "正式知识账本按DET、ORL、同场对决、失误与双大前板核对。DET目录未找到，ORL正式单场观察已读并追溯旧复盘及两场技术报告。",
+      "finding": "11月24日同赛季在奥兰多活塞104–86，ORL第二节只14分；本场客战ORL108–101，第二节23分。两场Cunningham、Duren、Robinson及Banchero均未打。旧场Joe首发21分、Jenkins首发15分，Carter Jr.首发、Bitadze替补约13分钟、Vučević未出场；本场Carter Jr.和Bitadze同首发且Vučević出场，Joe替补23分。ORL球员前板10→20，二次得分9→25，两场记分员球队总失误均20。旧样本支持持球压力继续风险，实际没有失误总量下降来解释反转；主客场、外线命中及轮换同时变化，不能仅凭两场将25分净分差反转归因于双大，不能直接迁移旧分差。"
+    },
+    "numeric_reconciliation": {
+      "same_packet_version": "1.8.0",
+      "packet_preview_path": "warehouse/quant_forecasts/0022600306/9690cdb110bc48c9c9c942f1a63811efcd753efb656581f4b2dd3d7d7d2ff65c.json",
+      "receipt_path": "warehouse/quant_receipts/0022600306/9690cdb110bc48c9c9c942f1a63811efcd753efb656581f4b2dd3d7d7d2ff65c.json",
+      "input_cutoff_utc": "2026-11-29T22:39:14.319052Z",
+      "receipt_readback_utc": "2026-11-29T22:39:37.095203Z",
+      "same_packet": {
+        "pace": 99.32149665703761,
+        "DET_ppp": 1.1179264596311442,
+        "ORL_ppp": 1.0711460220480686,
+        "DET_score": 111.0341291230686,
+        "ORL_score": 106.38782604804639,
+        "DET_win_probability": 0.6396067790659973,
+        "DET_margin": 4.646303075022203,
+        "margin_absolute_error": 11.646303075022203,
+        "total_error": 8.421955171114973,
+        "applicability": "同包回合/效率预览，模型标签V1.8.0，固定未拟合SD=13；仅描述比较。"
+      },
+      "frozen_research": {
+        "pace": 99.17,
+        "DET_ppp": 1.1132,
+        "ORL_ppp": 1.0953,
+        "DET_score": 110,
+        "ORL_score": 109,
+        "DET_win_probability": 0.54,
+        "manual_margin_delta": 0,
+        "margin_absolute_error": 8,
+        "total_error": 10
+      },
+      "limitation": "已单独读回同包计算回执。原复盘QUANT_RC指向了计算文件目录，本条给出实际回执仓库路径。V1.9.2.4本场独立冻结配对未找到。冻结反事实是ORL减少失误会削弱DET转换，本场与上一交锋均20次官方总失误、DET本场快攻22分，翻盘不能据此计入确定性量化增量。原人工分差改动0，伤停/近况与基础输入重叠风险无法回算，保留原冻结。"
+    },
+    "source_conflicts": "本场正式数据取NBA技术报告。ORL赛后团体战报写21次失误及Wagner 7板，官方为19个球员失误加1个球队失误、Wagner 6板。采用官方20次和6板；两者均报出活塞从失误获21分。不取累计Off标签来判断单个篮板性质；用前一投篮所属方判断。",
+    "recurring_defect": {
+      "status": "observed_in_original_receipt",
+      "finding": "原执行回执在主队战术与主队备用角色的结论重复使用Q1/Q3/Q4的同一组Reed、Jenkins、Joe回合，客队同样复用了末节Wagner与Bane片段，未分别举证。对照了同类整改中逐窗定位做法。本次四个阶段各用不同换人/得分窗和逐回合定位；教练决策归因仍待证。该结论来自原回执比对，当前场与同类示例均未找到独立首审。",
+      "same_defect_example": "reports/research-supplements/0022600305-v202-initial/2026-12-03T09:23:05.649Z.json"
+    }
+  },
+  "repairs": {
+    "home_tactics_coach_lineup": {
+      "finding": "第二节8:22至5:28，活塞以Ausar Thompson和Isaiah Joe替下Kevin Huerter与Tolu Smith，Elijah Harkless继续在场。换人前底特律27–37，交接时34–42，区间7–5。Thompson先助Joe中投，随后抢断Jalen Suggs传球，Harkless找到Joe快攻三分。Joe再断Anthony Black传球，Thompson找到Ronald Holland II快攻扣篮。魔术也以Suggs转换三分与Black接Desmond Bane传球抛投回应。活塞这个组合的7分有5分出自两次抢断后的快攻，说明无Cade Cunningham时小阵容有可观测的转换路径。这个短段不支持将压力制造、进攻提速或整体篮板代价归因于一次换人。魔术本段先让Franz Wagner休息，又在7:07换入Black和Goga Bitadze，5:28两队再次同时调整。",
+      "evidence_locator": "NBA官方技术报告 https://statsdmz.nba.com/pdfs/20261129/20261129_ORLDET_book.pdf#page=11（PDF第11–12页，Q2 8:45–5:28）；仓库原始逐回合 live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl，事件 0022600306:214、0022600306:222、0022600306:227、0022600306:228、0022600306:231、0022600306:241、0022600306:246、0022600306:247、0022600306:249、0022600306:251、0022600306:261、0022600306:265、0022600306:267、0022600306:274、0022600306:275、0022600306:277；原执行回执 reports/automation/execution/0022600306/postgame/0022600306-v202-initial/2026-11-30T14-46-56-000Z.json#/stages/home_tactics_coach_lineup。",
+      "original_receipt_pointer": "/stages/home_tactics_coach_lineup",
+      "finding_basis": "official_gamebook_and_archived_play_by_play",
+      "unresolved_reason": "未取得可逐句定位的Bickerstaff发布会原声，无法确认这次双换的战术指令、计划对位和压迫触发条件。回合日志无全员防守站位与统一的挡拆类型分母。",
+      "media_context": "Field Level Media发表于Reuters的文章（2026-11-30T13:29Z，段落第165–171行，https://www.reuters.com/sports/basketball/undermanned-pistons-face-tall-task-vs-nikola-jokic-nuggets--flm-2026-11-30/）有Bickerstaff关于阵容深度和篮板、及Thompson关于小阵容外线协防篮板的署名引语。仅支持赛后公开解释，无法定位到8:22这组换人。",
+      "events": [
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:214",
+          "revision": "cc51ea6570edbb760d25772d",
+          "period": 2,
+          "clock": "PT08M45.00S",
+          "pointer": "/action/description",
+          "description": "SUB: Bane FOR Wagner",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:222",
+          "revision": "8330a502c0d6140f8b94f378",
+          "period": 2,
+          "clock": "PT08M22.00S",
+          "pointer": "/action/description",
+          "description": "Instant Replay2nd Period (6:46 PM EST)",
+          "score_home": "27",
+          "score_away": "37"
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:227",
+          "revision": "8cec5933d6b6705333cd170e",
+          "period": 2,
+          "clock": "PT08M22.00S",
+          "pointer": "/action/description",
+          "description": "SUB: Thompson FOR Huerter",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:228",
+          "revision": "442190d325a804967ab12e6c",
+          "period": 2,
+          "clock": "PT08M22.00S",
+          "pointer": "/action/description",
+          "description": "SUB: Joe FOR Smith",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:231",
+          "revision": "efef2557e8bf618bde835a3d",
+          "period": 2,
+          "clock": "PT07M59.00S",
+          "pointer": "/action/description",
+          "description": "Joe 13' Pullup Jump Shot (6 PTS) (Thompson 1 AST)",
+          "score_home": "29",
+          "score_away": "37"
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:241",
+          "revision": "9fdf5489fea6dbdcf8eb5222",
+          "period": 2,
+          "clock": "PT07M12.00S",
+          "pointer": "/action/description",
+          "description": "Suggs 28' 3PT Running Pull-Up Jump Shot (3 PTS) (Carter 2 AST)",
+          "score_home": "29",
+          "score_away": "40"
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:246",
+          "revision": "d142188e91bcf47c71624007",
+          "period": 2,
+          "clock": "PT07M07.00S",
+          "pointer": "/action/description",
+          "description": "SUB: Black FOR Carter",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:247",
+          "revision": "668a021d47898c584d41b0ba",
+          "period": 2,
+          "clock": "PT07M07.00S",
+          "pointer": "/action/description",
+          "description": "SUB: Bitadze FOR Carter Jr.",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:249",
+          "revision": "5c1d851eed27f5908f5ce56a",
+          "period": 2,
+          "clock": "PT06M56.00S",
+          "pointer": "/action/description",
+          "description": "Thompson STEAL (1 STL)",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:251",
+          "revision": "71981551f0d5eebb18437495",
+          "period": 2,
+          "clock": "PT06M51.00S",
+          "pointer": "/action/description",
+          "description": "Joe 3PT Running Jump Shot (9 PTS) (Harkless 3 AST)",
+          "score_home": "32",
+          "score_away": "40"
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:261",
+          "revision": "41f0a0ef9336facbe0c9b1c6",
+          "period": 2,
+          "clock": "PT06M13.00S",
+          "pointer": "/action/description",
+          "description": "Black 7' Driving Floating Jump Shot (2 PTS) (Bane 2 AST)",
+          "score_home": "32",
+          "score_away": "42"
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:265",
+          "revision": "1a224b0dbe854d2c477acdb0",
+          "period": 2,
+          "clock": "PT05M47.00S",
+          "pointer": "/action/description",
+          "description": "Joe STEAL (1 STL)",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:267",
+          "revision": "bde0e5bf2469ccb496d297f3",
+          "period": 2,
+          "clock": "PT05M41.00S",
+          "pointer": "/action/description",
+          "description": "Holland II 1' Running Dunk (8 PTS) (Thompson 2 AST)",
+          "score_home": "34",
+          "score_away": "42"
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:274",
+          "revision": "92930d665431c36bd2e3e9e7",
+          "period": 2,
+          "clock": "PT05M28.00S",
+          "pointer": "/action/description",
+          "description": "SUB: Jenkins FOR Harkless",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:275",
+          "revision": "19d00c242b87de56703c2213",
+          "period": 2,
+          "clock": "PT05M28.00S",
+          "pointer": "/action/description",
+          "description": "SUB: Reed FOR Collins",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:277",
+          "revision": "845026b6d0eb7d593c6d559c",
+          "period": 2,
+          "clock": "PT05M28.00S",
+          "pointer": "/action/description",
+          "description": "SUB: Wagner FOR Suggs",
+          "score_home": null,
+          "score_away": null
+        }
+      ]
+    },
+    "away_tactics_coach_lineup": {
+      "finding": "第四节8:05，Franz Wagner与Wendell Carter Jr.在魔术95–84领先时同下，由Goga Bitadze和Desmond Bane换入。至6:36两人一起回场时魔术95–89，区间0–5：底特律5分均来自Isaiah Joe（3次罚球命中2次、一个后撤三分）。魔术有Anthony Black投丢后Bitadze抢下前板紧接着进攻时间到，以及Jalen Suggs远投失手。两人回归到5:53下一轮换前比分仍是95–89，Bane走步、Bitadze累积第五犯，5:53由Tristan da Silva换下Bitadze。该窗口支持同时缺少Wagner和Carter时出现短时断电，但活塞同在8:05换了三人、Joe独立创造5分，且回归后也未立即得分。观察不等于控制阵容、对手与哨音后的个人影响。",
+      "evidence_locator": "NBA官方技术报告 https://statsdmz.nba.com/pdfs/20261129/20261129_ORLDET_book.pdf#page=16（PDF第16页，Q4 8:05–5:53）；仓库原始逐回合 live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl，事件 0022600306:557、0022600306:558、0022600306:559、0022600306:562、0022600306:563、0022600306:568、0022600306:569、0022600306:570、0022600306:571、0022600306:572、0022600306:579、0022600306:583、0022600306:584、0022600306:585、0022600306:586、0022600306:590、0022600306:593、0022600306:595；原执行回执 reports/automation/execution/0022600306/postgame/0022600306-v202-initial/2026-11-30T14-46-56-000Z.json#/stages/away_tactics_coach_lineup。",
+      "original_receipt_pointer": "/stages/away_tactics_coach_lineup",
+      "finding_basis": "official_gamebook_and_archived_play_by_play",
+      "unresolved_reason": "未取得Sean Sweeney发布会逐字稿或逐球镜头，无法核实让两名球员同休的原因、未命中是战术质量还是短样本投射波动、或双塔净效率。",
+      "media_context": "魔术官方https://www.nba.com/magic/news/orlando-magic-dominate-the-offensive-glass-to-gut-out-road-win-over-detroit-pistons-20261129第43、48行，Wagner赛后提到双大阵容以及教练强调此点。这是球员归因。Sweeney的球队视频https://www.nba.com/magic/videos/sean-sweeney-orlando-magic-detroit-pistons-postgame-interview-20261129正文仅有标题、时长和身份说明，未提取发言正文。",
+      "events": [
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:557",
+          "revision": "9d53c0730b7fa8b38880961c",
+          "period": 4,
+          "clock": "PT08M05.00S",
+          "pointer": "/action/description",
+          "description": "SUB: Holland II FOR Green",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:558",
+          "revision": "938a9afafc79fe46e755a9e0",
+          "period": 4,
+          "clock": "PT08M05.00S",
+          "pointer": "/action/description",
+          "description": "SUB: Collins FOR Jenkins",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:559",
+          "revision": "be7b0882a0530a0532812812",
+          "period": 4,
+          "clock": "PT08M05.00S",
+          "pointer": "/action/description",
+          "description": "SUB: Harkless FOR Reed",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:562",
+          "revision": "fbd177880e43cadc3e7daae5",
+          "period": 4,
+          "clock": "PT08M05.00S",
+          "pointer": "/action/description",
+          "description": "SUB: Bitadze FOR Wagner",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:563",
+          "revision": "e5f899bc0b0b039466575711",
+          "period": 4,
+          "clock": "PT08M05.00S",
+          "pointer": "/action/description",
+          "description": "SUB: Bane FOR Carter Jr.",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:568",
+          "revision": "8462b567da809ea84b632b55",
+          "period": 4,
+          "clock": "PT07M53.00S",
+          "pointer": "/action/description",
+          "description": "Joe Free Throw 2 of 3 (13 PTS)",
+          "score_home": "85",
+          "score_away": "95"
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:569",
+          "revision": "9abadaa4e079a808ce32e73f",
+          "period": 4,
+          "clock": "PT07M53.00S",
+          "pointer": "/action/description",
+          "description": "Joe Free Throw 3 of 3 (14 PTS)",
+          "score_home": "86",
+          "score_away": "95"
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:570",
+          "revision": "e98b661b37b85148d9f63e82",
+          "period": 4,
+          "clock": "PT07M30.00S",
+          "pointer": "/action/description",
+          "description": "MISS Black 8' Fadeaway Jumper",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:571",
+          "revision": "05a98c888e0e1991a80a6108",
+          "period": 4,
+          "clock": "PT07M30.00S",
+          "pointer": "/action/description",
+          "description": "Bitadze REBOUND (Off:3 Def:6)",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:572",
+          "revision": "5b038d8156d7233bb60df020",
+          "period": 4,
+          "clock": "PT07M29.00S",
+          "pointer": "/action/description",
+          "description": "Magic Turnover: Shot Clock (T#17)",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:579",
+          "revision": "0dcf30d10cf39012abfaeb09",
+          "period": 4,
+          "clock": "PT06M38.00S",
+          "pointer": "/action/description",
+          "description": "Joe 25' 3PT Step Back Jump Shot (17 PTS)",
+          "score_home": "89",
+          "score_away": "95"
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:583",
+          "revision": "6d176d0bc3639cf569b08e41",
+          "period": 4,
+          "clock": "PT06M36.00S",
+          "pointer": "/action/description",
+          "description": "SUB: Carter Jr. FOR Black",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:584",
+          "revision": "259ff61ab23571cc6e934f83",
+          "period": 4,
+          "clock": "PT06M36.00S",
+          "pointer": "/action/description",
+          "description": "SUB: Wagner FOR da Silva",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:585",
+          "revision": "a78edf644e5a514fbed45e51",
+          "period": 4,
+          "clock": "PT06M25.00S",
+          "pointer": "/action/description",
+          "description": "Bane Traveling Turnover (P3.T18)",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:586",
+          "revision": "e55aeb8fc62540e883faff14",
+          "period": 4,
+          "clock": "PT06M17.00S",
+          "pointer": "/action/description",
+          "description": "Bitadze P.FOUL (P5.T3) (T.Maddox)",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:590",
+          "revision": "469cdb0a0e297fff6b96d082",
+          "period": 4,
+          "clock": "PT05M53.00S",
+          "pointer": "/action/description",
+          "description": "Carter Jr. P.FOUL (P2.T4) (M.Kogut)",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:593",
+          "revision": "a2b33b7f7ad5953e08ec1ce7",
+          "period": 4,
+          "clock": "PT05M53.00S",
+          "pointer": "/action/description",
+          "description": "SUB: Jenkins FOR Harkless",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:595",
+          "revision": "96529bca7c5007ad67a31c66",
+          "period": 4,
+          "clock": "PT05M53.00S",
+          "pointer": "/action/description",
+          "description": "SUB: da Silva FOR Bitadze",
+          "score_home": null,
+          "score_away": null
+        }
+      ]
+    },
+    "home_role_and_fallback": {
+      "finding": "第三节3:39第一罚后活塞68–65，Harkless换下Daniss Jenkins，末罚未中；节末75–81，此段活塞7–16。底特律7分中，Thompson自主突破获2分，Harkless在1:28助Paul Reed抛投、1:05抓防守篮板后再助Huerter转换三分，直接创造其余5分。Harkless节末自己的上篮未中。他全场0分5助，Jenkins全场4助4失误，两人的责任可区分为替代传导与常规持球。魔术在这一段有三分得手及Bitadze两次封盖Holland，Bickerstaff的技术犯规也造成一分。活塞实际存在传导与转换备用得分，但这个7–16不能单归因于谁持球，亦不能把传球接续视为稳定的自主半场得分。",
+      "evidence_locator": "NBA官方技术报告 https://statsdmz.nba.com/pdfs/20261129/20261129_ORLDET_book.pdf#page=15（PDF第15页，Q3 3:39–节末）；同一报告第1页个人统计；仓库原始逐回合 live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl，事件 0022600306:462、0022600306:465、0022600306:467、0022600306:469、0022600306:477、0022600306:480、0022600306:484、0022600306:493、0022600306:496、0022600306:497、0022600306:510、0022600306:514；原执行回执 reports/automation/execution/0022600306/postgame/0022600306-v202-initial/2026-11-30T14-46-56-000Z.json#/stages/home_role_and_fallback。",
+      "original_receipt_pointer": "/stages/home_role_and_fallback",
+      "finding_basis": "official_gamebook_and_archived_play_by_play",
+      "unresolved_reason": "换人同时存在魔术外线命中、护筐和罚球因素。缺传球追踪和标注过的防守布置，不能量化Cunningham缺阵导致的第一拍吸引力损失或Harkless替代后半场PPP。",
+      "events": [
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:462",
+          "revision": "30943a43152dd9e89b7b9e68",
+          "period": 3,
+          "clock": "PT03M39.00S",
+          "pointer": "/action/description",
+          "description": "Holland II Free Throw 1 of 2 (16 PTS)",
+          "score_home": "68",
+          "score_away": "65"
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:465",
+          "revision": "f505e4a34b54872b780c3e4f",
+          "period": 3,
+          "clock": "PT03M39.00S",
+          "pointer": "/action/description",
+          "description": "SUB: Harkless FOR Jenkins",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:467",
+          "revision": "d3addcf53e94c0cf3419fc39",
+          "period": 3,
+          "clock": "PT03M21.00S",
+          "pointer": "/action/description",
+          "description": "da Silva 25' 3PT Jump Shot (6 PTS) (Black 5 AST)",
+          "score_home": "68",
+          "score_away": "68"
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:469",
+          "revision": "15047ccb27cef56d693c3672",
+          "period": 3,
+          "clock": "PT03M09.00S",
+          "pointer": "/action/description",
+          "description": "Thompson 1' Driving Layup (6 PTS)",
+          "score_home": "70",
+          "score_away": "68"
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:477",
+          "revision": "59412235f0884c86f6986dda",
+          "period": 3,
+          "clock": "PT02M31.00S",
+          "pointer": "/action/description",
+          "description": "Bitadze BLOCK (1 BLK)",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:480",
+          "revision": "197822df0645a21489b19cd6",
+          "period": 3,
+          "clock": "PT02M27.00S",
+          "pointer": "/action/description",
+          "description": "Bitadze BLOCK (2 BLK)",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:484",
+          "revision": "6c0789355316233780ba92ac",
+          "period": 3,
+          "clock": "PT02M16.00S",
+          "pointer": "/action/description",
+          "description": "Wagner Free Throw Technical (20 PTS)",
+          "score_home": "70",
+          "score_away": "72"
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:493",
+          "revision": "a2e811f3645eee9b3fe9d1f8",
+          "period": 3,
+          "clock": "PT01M28.00S",
+          "pointer": "/action/description",
+          "description": "Reed 6' Floating Jump Shot (11 PTS) (Harkless 4 AST)",
+          "score_home": "72",
+          "score_away": "77"
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:496",
+          "revision": "6eecaee2ffd380fab3459293",
+          "period": 3,
+          "clock": "PT01M14.00S",
+          "pointer": "/action/description",
+          "description": "Harkless REBOUND (Off:0 Def:1)",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:497",
+          "revision": "089d2da5cd9fdb9c36a94b86",
+          "period": 3,
+          "clock": "PT01M05.00S",
+          "pointer": "/action/description",
+          "description": "Huerter 24' 3PT Running Jump Shot (10 PTS) (Harkless 5 AST)",
+          "score_home": "75",
+          "score_away": "77"
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:510",
+          "revision": "a9b33efa5fd3416fdcdbb8fb",
+          "period": 3,
+          "clock": "PT00M10.70S",
+          "pointer": "/action/description",
+          "description": "MISS Harkless 2' Driving Finger Roll Layup",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:514",
+          "revision": "9de91502c384dca7626de642",
+          "period": 3,
+          "clock": "PT00M00.00S",
+          "pointer": "/action/description",
+          "description": "End of 3rd Period (7:52 PM EST)",
+          "score_home": "75",
+          "score_away": "81"
+        }
+      ]
+    },
+    "away_role_and_fallback": {
+      "finding": "第四节开始到8:05换人前，魔术由81–75到95–84，得分14–9。Black先捡回Wagner投丢的球补篮，Carter Jr.再抢下da Silva一球的前板补扣；两人各提供2分实际续攻。8:16 Wagner收下Reed补篮未中的防守板，随后助Suggs投进三分，这3分按回合起点属于防守板后的进攻。官方逐节报告末节二次得分8–0、禁区14–4。晚段1:26 Bane被封后是魔术球队篮板，随后他获两罚；51.5秒Carter Jr.抢回Wagner被封的一球却两罚全失，是续攻没有转化的反例。2:21以后魔术以7比3罚球得分收尾，两队均无运动战得分；前板维持球权、制造罚球和罚篮实际转化需分开解释。Banchero缺阵时，Black、Carter和Bane各承担以上不同责任。",
+      "evidence_locator": "NBA官方技术报告 https://statsdmz.nba.com/pdfs/20261129/20261129_ORLDET_book.pdf#page=16（PDF第16页，Q4 12:00–8:05）；第17–18页最后2:21；第7页第四节分类得分；仓库原始逐回合 live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl，事件 0022600306:521、0022600306:522、0022600306:523、0022600306:524、0022600306:537、0022600306:538、0022600306:539、0022600306:550、0022600306:551、0022600306:652、0022600306:653、0022600306:658、0022600306:659、0022600306:662、0022600306:663、0022600306:665、0022600306:667、0022600306:669；原执行回执 reports/automation/execution/0022600306/postgame/0022600306-v202-initial/2026-11-30T14-46-56-000Z.json#/stages/away_role_and_fallback。",
+      "original_receipt_pointer": "/stages/away_role_and_fallback",
+      "finding_basis": "official_gamebook_and_archived_play_by_play",
+      "unresolved_reason": "单场前板与罚球证据可区分得分路径，无法推定每轮进攻的固定战术指令、冲板牺牲的退防效率或跨场可重复幅度。",
+      "media_context": "魔术官方战报https://www.nba.com/magic/news/orlando-magic-dominate-the-offensive-glass-to-gut-out-road-win-over-detroit-pistons-20261129第50–51行，Bane赛后把前板解释为争取进攻机会，列表中保留两罚全失作为竞争证据。",
+      "events": [
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:521",
+          "revision": "3fd0b5373517461fe4b33e7c",
+          "period": 4,
+          "clock": "PT12M00.00S",
+          "pointer": "/action/description",
+          "description": "Start of 4th Period (7:55 PM EST)",
+          "score_home": "75",
+          "score_away": "81"
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:522",
+          "revision": "452ddca7d8181328a2191b35",
+          "period": 4,
+          "clock": "PT11M35.00S",
+          "pointer": "/action/description",
+          "description": "MISS Wagner 22' Step Back Jump Shot",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:523",
+          "revision": "a5457b5d88cb66d2f2ff6bce",
+          "period": 4,
+          "clock": "PT11M35.00S",
+          "pointer": "/action/description",
+          "description": "Black REBOUND (Off:1 Def:1)",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:524",
+          "revision": "12417cb6a8c33cb264e0b684",
+          "period": 4,
+          "clock": "PT11M32.00S",
+          "pointer": "/action/description",
+          "description": "Black 1' Putback Layup (5 PTS)",
+          "score_home": "75",
+          "score_away": "83"
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:537",
+          "revision": "af6ae30ed5251b44fddc520c",
+          "period": 4,
+          "clock": "PT09M51.00S",
+          "pointer": "/action/description",
+          "description": "MISS da Silva 4' Driving Floating Jump Shot",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:538",
+          "revision": "260f2b4a72991d2da71f23c1",
+          "period": 4,
+          "clock": "PT09M51.00S",
+          "pointer": "/action/description",
+          "description": "Carter Jr. REBOUND (Off:4 Def:4)",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:539",
+          "revision": "95d5985c448df6758525527f",
+          "period": 4,
+          "clock": "PT09M47.00S",
+          "pointer": "/action/description",
+          "description": "Carter Jr. Tip Dunk Shot (10 PTS)",
+          "score_home": "82",
+          "score_away": "88"
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:550",
+          "revision": "c6dae0fc4b85aae2bc156306",
+          "period": 4,
+          "clock": "PT08M16.00S",
+          "pointer": "/action/description",
+          "description": "Wagner REBOUND (Off:2 Def:3)",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:551",
+          "revision": "08c704c799216d19cacc150a",
+          "period": 4,
+          "clock": "PT08M07.00S",
+          "pointer": "/action/description",
+          "description": "Suggs 26' 3PT Jump Shot (11 PTS) (Wagner 7 AST)",
+          "score_home": "84",
+          "score_away": "95"
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:652",
+          "revision": "0766b4e43b053e41808c7348",
+          "period": 4,
+          "clock": "PT01M26.00S",
+          "pointer": "/action/description",
+          "description": "Huerter BLOCK (1 BLK)",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:653",
+          "revision": "153d842aa77ce3aeeac165ec",
+          "period": 4,
+          "clock": "PT01M26.00S",
+          "pointer": "/action/description",
+          "description": "Magic Rebound",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:658",
+          "revision": "23c219f658b0b4f95c53e348",
+          "period": 4,
+          "clock": "PT01M25.00S",
+          "pointer": "/action/description",
+          "description": "Bane Free Throw 1 of 2 (26 PTS)",
+          "score_home": "99",
+          "score_away": "102"
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:659",
+          "revision": "21cb7daa5ed33d6bde3364f7",
+          "period": 4,
+          "clock": "PT01M25.00S",
+          "pointer": "/action/description",
+          "description": "Bane Free Throw 2 of 2 (27 PTS)",
+          "score_home": "99",
+          "score_away": "103"
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:662",
+          "revision": "f287361df94d0b687ffdd215",
+          "period": 4,
+          "clock": "PT00M51.50S",
+          "pointer": "/action/description",
+          "description": "Reed BLOCK (1 BLK)",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:663",
+          "revision": "a4529229e1f487fa4ea5bd12",
+          "period": 4,
+          "clock": "PT00M51.50S",
+          "pointer": "/action/description",
+          "description": "Carter Jr. REBOUND (Off:5 Def:4)",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:665",
+          "revision": "35d307b671209777651d1c25",
+          "period": 4,
+          "clock": "PT00M51.50S",
+          "pointer": "/action/description",
+          "description": "Joe S.FOUL (P3.PN) (M.Kogut)",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:667",
+          "revision": "f00d6207967a172fe7e6ddbe",
+          "period": 4,
+          "clock": "PT00M51.50S",
+          "pointer": "/action/description",
+          "description": "MISS Carter Jr. Free Throw 1 of 2",
+          "score_home": null,
+          "score_away": null
+        },
+        {
+          "path": "live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl",
+          "event_id": "0022600306:669",
+          "revision": "61b76516715a0a31597310e1",
+          "period": 4,
+          "clock": "PT00M51.50S",
+          "pointer": "/action/description",
+          "description": "MISS Carter Jr. Free Throw 2 of 2",
+          "score_home": null,
+          "score_away": null
+        }
+      ]
+    }
+  },
+  "submitted_at_utc": "2026-12-03T12:29:22.180Z",
+  "main_sha": "a82f73766966c6ef1b5eac4f307111671748e540"
+}
