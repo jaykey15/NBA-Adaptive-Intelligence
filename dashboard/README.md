@@ -27,16 +27,16 @@
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
-| MEM @ DET | 08:00 | — | — | — | Scheduled | — | not_archived |
-| DEN @ PHI | 08:00 | — | — | — | Scheduled | — | not_archived |
-| CHA @ BOS | 08:30 | — | — | — | Scheduled | — | not_archived |
-| ORL @ DAL | 09:00 | — | — | — | Scheduled | — | not_archived |
-| NYK @ MIL | 09:00 | — | — | — | Scheduled | — | not_archived |
-| LAL @ NOP | 09:00 | — | — | — | Scheduled | — | not_archived |
-| BKN @ OKC | 09:00 | — | — | — | Scheduled | — | not_archived |
-| IND @ ATL | 09:00 | — | — | — | Scheduled | — | not_archived |
-| TOR @ SAS | 09:00 | — | — | — | Scheduled | — | not_archived |
-| SAC @ PHX | 10:00 | — | — | — | Scheduled | — | not_archived |
+| MEM @ DET | 08:00 | — | — | 97–89 | Final | — | not_archived |
+| DEN @ PHI | 08:00 | — | — | 119–103 | Final | — | not_archived |
+| CHA @ BOS | 08:30 | — | — | 105–99 | Final | — | not_archived |
+| ORL @ DAL | 09:00 | — | — | 87–89 | Q4 5:51 | — | not_archived |
+| NYK @ MIL | 09:00 | — | — | 108–100 | Q4 3:08 | — | not_archived |
+| LAL @ NOP | 09:00 | — | — | 110–115 | Q4 4:07 | — | not_archived |
+| BKN @ OKC | 09:00 | — | — | 97–103 | Q4 4:46 | — | not_archived |
+| IND @ ATL | 09:00 | — | — | 115–124 | Q4 3:02 | — | not_archived |
+| TOR @ SAS | 09:00 | — | — | 99–97 | Q4 6:22 | — | not_archived |
+| SAC @ PHX | 10:00 | — | — | 64–47 | Half | — | not_archived |
 | MIN @ LAC | 11:30 | — | — | — | Scheduled | — | not_archived |
 
 ## 2026-12-04 · 北京时间
