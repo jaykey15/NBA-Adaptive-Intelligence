@@ -4,7 +4,7 @@
     "dense_slate": false,
     "initial_window_minutes": 60,
     "trial_early_dispatch": false,
-    "unfrozen_next_120": 1
+    "unfrozen_next_120": 0
   },
   "dispatched": {
     "0022600070:pregame:2026-11-28T02:00:00Z": {
@@ -274,8 +274,8 @@
       "task_id": "0022600304-initial"
     },
     "0022600305-v202-initial:repair": {
-      "attempt": 1,
-      "dispatched_at_utc": "2026-12-02T08:00:58.119770Z",
+      "attempt": 2,
+      "dispatched_at_utc": "2026-12-03T09:12:14.341297Z",
       "game_id": "0022600305",
       "phase": "repair",
       "task_id": "0022600305-v202-initial-repair"
@@ -501,9 +501,9 @@
       "task_id": "0022600325-initial"
     }
   },
-  "generated_at_utc": "2026-12-03T03:16:18.048570Z",
+  "generated_at_utc": "2026-12-03T09:12:14.341297Z",
   "kind": "repair_only",
-  "main_sha": "314866938b3b06c595bcae5033759da651c068d6",
+  "main_sha": "90b054f13f22932ba7ceac78ce20fc86ec48d65b",
   "reconciliation": {
     "daily": {
       "2026-12-02": {
@@ -514,8 +514,8 @@
       },
       "2026-12-03": {
         "frozen": 0,
-        "missed": 10,
-        "not_frozen_yet": 1,
+        "missed": 11,
+        "not_frozen_yet": 0,
         "scheduled": 11
       },
       "2026-12-04": {
@@ -798,8 +798,12 @@
       "0022600335:pregame": {
         "game_id": "0022600335",
         "phase": "pregame",
-        "reason": "blocked_stale_sources",
-        "status": "blocked_source"
+        "status": "missed"
+      },
+      "0022600335:pretip": {
+        "game_id": "0022600335",
+        "phase": "pretip",
+        "status": "not_applicable_no_initial"
       },
       "0022600336:pregame": {
         "game_id": "0022600336",
@@ -841,52 +845,52 @@
   "repair_batch": [
     {
       "attempt": 2,
-      "dispatch_key": "0022600304-v202-initial:repair",
-      "game_id": "0022600304",
+      "dispatch_key": "0022600305-v202-initial:repair",
+      "game_id": "0022600305",
       "items": [
         {
-          "game_id": "0022600304",
-          "id": "0022600304-v202-initial:home_tactics_coach_lineup",
+          "game_id": "0022600305",
+          "id": "0022600305-v202-initial:home_tactics_coach_lineup",
           "origin": "execution_quality",
-          "record_id": "0022600304-v202-initial",
+          "record_id": "0022600305-v202-initial",
           "requires_independent_verification": true,
-          "source": "reports/automation/execution/0022600304/postgame/0022600304-v202-initial/2026-11-30T04-08-08-000Z.json",
+          "source": "reports/automation/execution/0022600305/postgame/0022600305-v202-initial/2026-11-30T04-08-08-000Z.json",
           "stage": "home_tactics_coach_lineup",
           "status": "OPEN"
         },
         {
-          "game_id": "0022600304",
-          "id": "0022600304-v202-initial:away_tactics_coach_lineup",
+          "game_id": "0022600305",
+          "id": "0022600305-v202-initial:away_tactics_coach_lineup",
           "origin": "execution_quality",
-          "record_id": "0022600304-v202-initial",
+          "record_id": "0022600305-v202-initial",
           "requires_independent_verification": true,
-          "source": "reports/automation/execution/0022600304/postgame/0022600304-v202-initial/2026-11-30T04-08-08-000Z.json",
+          "source": "reports/automation/execution/0022600305/postgame/0022600305-v202-initial/2026-11-30T04-08-08-000Z.json",
           "stage": "away_tactics_coach_lineup",
           "status": "OPEN"
         },
         {
-          "game_id": "0022600304",
-          "id": "0022600304-v202-initial:home_role_and_fallback",
+          "game_id": "0022600305",
+          "id": "0022600305-v202-initial:home_role_and_fallback",
           "origin": "execution_quality",
-          "record_id": "0022600304-v202-initial",
+          "record_id": "0022600305-v202-initial",
           "requires_independent_verification": true,
-          "source": "reports/automation/execution/0022600304/postgame/0022600304-v202-initial/2026-11-30T04-08-08-000Z.json",
+          "source": "reports/automation/execution/0022600305/postgame/0022600305-v202-initial/2026-11-30T04-08-08-000Z.json",
           "stage": "home_role_and_fallback",
           "status": "OPEN"
         },
         {
-          "game_id": "0022600304",
-          "id": "0022600304-v202-initial:away_role_and_fallback",
+          "game_id": "0022600305",
+          "id": "0022600305-v202-initial:away_role_and_fallback",
           "origin": "execution_quality",
-          "record_id": "0022600304-v202-initial",
+          "record_id": "0022600305-v202-initial",
           "requires_independent_verification": true,
-          "source": "reports/automation/execution/0022600304/postgame/0022600304-v202-initial/2026-11-30T04-08-08-000Z.json",
+          "source": "reports/automation/execution/0022600305/postgame/0022600305-v202-initial/2026-11-30T04-08-08-000Z.json",
           "stage": "away_role_and_fallback",
           "status": "OPEN"
         }
       ],
-      "record_id": "0022600304-v202-initial",
-      "task_id": "0022600304-v202-initial-repair"
+      "record_id": "0022600305-v202-initial",
+      "task_id": "0022600305-v202-initial-repair"
     }
   ],
   "version": 1
