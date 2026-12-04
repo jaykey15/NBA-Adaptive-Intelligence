@@ -32,7 +32,7 @@
 |---|---|---:|---|---|---|---:|---|
 | WAS @ MIA | 08:30 | — | — | 125–121 | Final | — | not_archived |
 | CLE @ CHI | 09:00 | — | — | 104–116 | Final | — | not_archived |
-| UTA @ POR | 11:00 | — | — | 66–65 | Q3 6:22 | — | not_archived |
+| UTA @ POR | 11:00 | — | — | 118–109 | Final | — | not_archived |
 
 ## 2026-12-05 · 北京时间
 
