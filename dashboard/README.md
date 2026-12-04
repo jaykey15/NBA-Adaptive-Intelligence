@@ -6,24 +6,6 @@
 
 [累计成绩](../reports/latest.md) · [赛中独立评价](../live/evaluation/latest.json) · [最新采集时间与异常](../reports/automation/latest.json)
 
-## 2026-12-03 · 北京时间
-
-覆盖 published，赛程 11 场，已冻结 0 场，复盘已入库 0 场，质量合格 0 场。
-
-| 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
-|---|---|---:|---|---|---|---:|---|
-| MEM @ DET | 08:00 | — | — | 97–89 | Final | — | not_archived |
-| DEN @ PHI | 08:00 | — | — | 119–103 | Final | — | not_archived |
-| CHA @ BOS | 08:30 | — | — | 105–99 | Final | — | not_archived |
-| ORL @ DAL | 09:00 | — | — | 96–104 | Final | — | not_archived |
-| NYK @ MIL | 09:00 | — | — | 114–103 | Final | — | not_archived |
-| LAL @ NOP | 09:00 | — | — | 123–129 | Final | — | not_archived |
-| BKN @ OKC | 09:00 | — | — | 111–119 | Final | — | not_archived |
-| IND @ ATL | 09:00 | — | — | 119–127 | Final | — | not_archived |
-| TOR @ SAS | 09:00 | — | — | 120–109 | Final | — | not_archived |
-| SAC @ PHX | 10:00 | — | — | 116–101 | Final | — | not_archived |
-| MIN @ LAC | 11:30 | — | — | 122–124 | Final | — | not_archived |
-
 ## 2026-12-04 · 北京时间
 
 覆盖 published，赛程 3 场，已冻结 0 场，复盘已入库 0 场，质量合格 0 场。
@@ -42,5 +24,14 @@
 |---|---|---:|---|---|---|---:|---|
 | PHI @ ATL | 08:00 | — | — | — | Scheduled | — | not_archived |
 | SAS @ DAL | 10:30 | — | — | — | Scheduled | — | not_archived |
+
+## 2026-12-06 · 北京时间
+
+覆盖 published，赛程 2 场，已冻结 0 场，复盘已入库 0 场，质量合格 0 场。
+
+| 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
+|---|---|---:|---|---|---|---:|---|
+| BOS @ DET | 08:30 | — | — | — | Scheduled | — | not_archived |
+| MEM @ POR | 11:00 | — | — | — | Scheduled | — | not_archived |
 
 [自动研究交接：待办、逐版数值复盘和知识回读](../reports/automation/handoff.json)
