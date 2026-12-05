@@ -1,30 +1,37 @@
 {
-  "active_games": 0,
+  "active_games": 2,
   "api_outcomes": [],
-  "checked_at_utc": "2026-12-04T23:10:01.588630Z",
+  "checked_at_utc": "2026-12-05T04:30:58.683295Z",
   "games_by_date": {
     "2026-12-04": 3,
     "2026-12-05": 2,
     "2026-12-06": 2
   },
   "health": {
-    "active_observation_health": {},
+    "active_observation_health": {
+      "0022601203": {
+        "event_age_seconds": 47.720295,
+        "last_observation_utc": "2026-12-05T04:30:56.957085Z",
+        "observation_age_seconds": 1.72621,
+        "quality": [],
+        "status": "fresh"
+      }
+    },
     "api_configuration_verified_by_call": false,
-    "heartbeat_utc": "2026-12-04T23:10:01.588630Z",
+    "heartbeat_utc": "2026-12-05T04:30:58.683295Z",
     "needs_attention": true,
     "note": "Snapshot only; compare heartbeat with current UTC independently. Cron is best effort, not a realtime SLA.",
     "queue_counts": {
-      "awaiting_final": 4,
-      "due": 2,
-      "missed": 10,
-      "no_pregame_record": 3,
-      "scheduled": 9
+      "awaiting_final": 3,
+      "missed": 15,
+      "no_pregame_record": 4,
+      "scheduled": 6
     },
     "research_executor": "external_ai_required",
     "schedule_age_seconds": {
-      "2026-12-04": 15.067119,
-      "2026-12-05": 13.943115,
-      "2026-12-06": 12.978003
+      "2026-12-04": 16.274418,
+      "2026-12-05": 15.260647,
+      "2026-12-06": 14.574383
     }
   },
   "issues": [
@@ -32,12 +39,17 @@
     "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json: HTTP Error 403: Forbidden",
     "2026-12-04 https://www.nba.com/schedule: Empty/unrecognized official schedule response",
     "2026-12-05 https://www.nba.com/schedule: Empty/unrecognized official schedule response",
-    "2026-12-06 https://www.nba.com/schedule: Empty/unrecognized official schedule response"
+    "2026-12-06 https://www.nba.com/schedule: Empty/unrecognized official schedule response",
+    "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json: HTTP Error 403: Forbidden",
+    "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022601202.json: HTTP Error 403: Forbidden",
+    "https://cdn.nba.com/static/json/liveData/playbyplay/playbyplay_0022601202.json: HTTP Error 403: Forbidden",
+    "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_0022601203.json: HTTP Error 403: Forbidden",
+    "https://cdn.nba.com/static/json/liveData/playbyplay/playbyplay_0022601203.json: HTTP Error 403: Forbidden"
   ],
-  "new_events": 0,
+  "new_events": 823,
   "new_forecasts": 0,
-  "new_observations": 0,
-  "run_id": "47444309331",
+  "new_observations": 2,
+  "run_id": "47478955914",
   "schedule_urls_attempted": [
     "https://www.nba.com/schedule"
   ],
