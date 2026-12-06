@@ -21,8 +21,8 @@
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
-| PHX @ HOU | 04:30 | — | — | — | Scheduled | — | not_archived |
-| MIL @ UTA | 06:00 | — | — | — | Scheduled | — | not_archived |
+| PHX @ HOU | 04:30 | — | — | 118–103 | Q4 2:33 | — | not_archived |
+| MIL @ UTA | 06:00 | — | — | 36–42 | Q2 9:33 | — | not_archived |
 | ORL @ CLE | 07:00 | — | — | — | Scheduled | — | not_archived |
 | WAS @ NYK | 07:00 | — | — | — | Scheduled | — | not_archived |
 | LAC @ MIN | 08:00 | — | — | — | Scheduled | — | not_archived |
