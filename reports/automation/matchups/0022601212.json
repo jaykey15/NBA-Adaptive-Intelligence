@@ -1,0 +1,458 @@
+{
+  "as_of_utc": "2026-12-06T16:28:27.084587Z",
+  "game_lock": {
+    "away_team": "MIA",
+    "game_id": "0022601212",
+    "home_team": "IND",
+    "scheduled_tipoff_utc": "2026-12-08T00:00:00Z"
+  },
+  "match_packet": {
+    "generated_at_utc": "2026-12-06T16:27:57.266815Z",
+    "path": "match_packets/0022601212/81491cec13e2a2e52b86b2bb0a21dec07e38863924a2e585fe86746043151e0e.json",
+    "sha256": "81491cec13e2a2e52b86b2bb0a21dec07e38863924a2e585fe86746043151e0e",
+    "status": "repacked_existing_snapshot"
+  },
+  "note": "Only these two current teams. Historical opponents are labeled reference evidence, never current roster/strength. Verify official current roster and availability; cross-team research only by explicit question.",
+  "quantitative_shadow_current": [],
+  "research_brief": {
+    "freshness": {
+      "age_hours": 22.265,
+      "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
+      "oldest_input_utc": "2026-12-05T18:12:03.235830Z",
+      "status": "within_age_limit"
+    },
+    "full_packet_status": "within_age_limit",
+    "matchup_quality_issues": {},
+    "module_count": 9,
+    "packet": {
+      "generated_at_utc": "2026-12-06T16:27:57.266815Z",
+      "path": "match_packets/0022601212/81491cec13e2a2e52b86b2bb0a21dec07e38863924a2e585fe86746043151e0e.json",
+      "sha256": "81491cec13e2a2e52b86b2bb0a21dec07e38863924a2e585fe86746043151e0e",
+      "status": "repacked_existing_snapshot"
+    },
+    "path": "research_briefs/0022601212/81491cec13e2a2e52b86b2bb0a21dec07e38863924a2e585fe86746043151e0e.json",
+    "populated_modules": 7,
+    "research_quality": "standard",
+    "sha256": "25e4ac11bf773a3e3bf4b48376d37c1f5190c79744d7e51d52a493fad281fb84"
+  },
+  "team_contexts": {
+    "IND": {
+      "knowledge": [],
+      "prior_media": [
+        {
+          "game_id": "0022600299",
+          "note": "Historical media only; verify current affiliation and role.",
+          "prediction_id": "0022600299-v202-initial",
+          "recorded_at_utc": "2026-11-29T09:06:34.699865Z",
+          "source_references": [
+            {
+              "applies_to": "0022600299",
+              "covers": [
+                "media_intelligence",
+                "evidence_review"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-29T08:59:09.561Z",
+              "source_id": "LEAGUE",
+              "title": "NBA 官方本场完赛报道或计分簿",
+              "url": "https://www.nba.com/watch/video/game-recap-bulls-108-pacers-107-nov-28"
+            }
+          ],
+          "subject_team": "IND",
+          "teams": [
+            {
+              "checks": [
+                {
+                  "channel": "official_team",
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "Carlisle team video landing page, no readable statement",
+                  "query_or_page": "site:nba.com/pacers \"Indiana Pacers\" Indiana Pacers vs Chicago Bulls November 28 2026 postgame coach or team recap",
+                  "status": "unavailable"
+                },
+                {
+                  "channel": "league_media",
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "核对 NBA 终场来源。比赛报道、计分簿或标题不算原始访谈。",
+                  "query_or_page": "https://www.nba.com/watch/video/game-recap-bulls-108-pacers-107-nov-28",
+                  "status": "found"
+                },
+                {
+                  "channel": "beat_reporting",
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "查询本场随队报道；只有结果/标题或取文失败，未使用未核实的引用。",
+                  "query_or_page": "Indianapolis Star Dustin Dopirak Indiana Pacers vs Chicago Bulls November 28 2026 postgame quotes game recap",
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "channel": "player_media",
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "本场球员媒体定向检索未读到可核验发言正文。",
+                  "query_or_page": "\"Indiana Pacers\" Indiana Pacers vs Chicago Bulls November 28 2026 postgame player interview locker room player media November 28 2026",
+                  "status": "searched_no_relevant"
+                }
+              ],
+              "items": [
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "official_action",
+                  "id": "IND_FINAL",
+                  "interpretation": "用于确认事实和阶段线索，不能单独建立战术因果。",
+                  "observed_at_utc": "2026-11-29T08:59:09.561Z",
+                  "role": "team",
+                  "source_ids": [
+                    "LEAGUE"
+                  ],
+                  "speaker": "NBA",
+                  "statement_summary": "正式终场 IND 107–108 CHI。",
+                  "test_indicator": "以已入库比分、球员数据或实际回合核对",
+                  "topic": "other"
+                }
+              ],
+              "phase_checks": [
+                {
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "Carlisle team video landing page, no readable statement",
+                  "phase": "postgame_coach",
+                  "query_or_page": "site:nba.com \"Indiana Pacers\" Indiana Pacers vs Chicago Bulls November 28 2026 postgame media availability coach video",
+                  "source_ids": [],
+                  "status": "unavailable"
+                },
+                {
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "本场球员媒体定向检索未读到可核验发言正文。",
+                  "phase": "postgame_player",
+                  "query_or_page": "\"Indiana Pacers\" Indiana Pacers vs Chicago Bulls November 28 2026 postgame player interview locker room player media November 28 2026",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "未使用可作为球队独立赛后声明的正文；官方联盟赛果另列。",
+                  "phase": "postgame_team_news",
+                  "query_or_page": "site:nba.com/pacers \"Indiana Pacers\" Indiana Pacers vs Chicago Bulls November 28 2026 postgame coach or team recap",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "查询本场随队报道；只有结果/标题或取文失败，未使用未核实的引用。",
+                  "phase": "independent_reporting",
+                  "query_or_page": "Indianapolis Star Dustin Dopirak Indiana Pacers vs Chicago Bulls November 28 2026 postgame quotes game recap",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                }
+              ],
+              "summary": "赛后四类渠道已定向检索；采访文本不足。比分和回合解释以官方档案为基础。",
+              "team": "IND"
+            }
+          ]
+        }
+      ],
+      "prior_role_index": [
+        {
+          "game_id": "0022600299",
+          "prediction_id": "0022600299-v202-initial",
+          "review_path": "reviews/0022600299-v202-initial/data.json",
+          "reviewed_at_utc": "2026-11-29T09:06:34.699865Z",
+          "role_ids": [
+            "IND_ROLE_1",
+            "IND_ROLE_2",
+            "IND_ROLE_3",
+            "IND_ROLE_4",
+            "IND_ROLE_5",
+            "IND_ROLE_6",
+            "IND_ROLE_7"
+          ],
+          "subject_team": "IND"
+        }
+      ],
+      "quantitative_shadow_prior_index": [],
+      "recent_results": [
+        {
+          "final_at_utc": "2026-11-29T04:19:40.943040Z",
+          "game_id": "0022600299",
+          "historical_opponent": "CHI",
+          "historical_side": "away",
+          "result_path": "results/0022600299/data.json",
+          "score_against": 108,
+          "score_for": 107,
+          "subject_team": "IND",
+          "team_stats": {
+            "def_rating": null,
+            "free_throw_rate": 0.27586206896551724,
+            "net_rating": null,
+            "off_rating": null,
+            "pace": null,
+            "paint_points": null,
+            "rebound_rate": 0.5,
+            "three_pct": 0.3448275862068966,
+            "turnover_rate": null
+          }
+        }
+      ],
+      "recent_review_index": [
+        {
+          "correct": 0,
+          "final_at_utc": "2026-11-29T04:19:40.943040Z",
+          "freeze_utc": "2026-11-29T00:16:30.684743Z",
+          "game_id": "0022600299",
+          "historical_opponents": [
+            "CHI"
+          ],
+          "margin_error": -4,
+          "prediction_id": "0022600299-v202-initial",
+          "prediction_path": "predictions/0022600299-v202-initial/data.json",
+          "review_path": "reviews/0022600299-v202-initial/data.json",
+          "review_receipt_utc": "2026-11-29T09:06:34.699865Z",
+          "subject_team": "IND",
+          "total_error": 6
+        }
+      ],
+      "side": "home"
+    },
+    "MIA": {
+      "knowledge": [],
+      "prior_media": [
+        {
+          "game_id": "0022600305",
+          "note": "Historical media only; verify current affiliation and role.",
+          "prediction_id": "0022600305-v202-initial",
+          "recorded_at_utc": "2026-11-30T04:03:46.319016Z",
+          "source_references": [
+            {
+              "applies_to": "0022600305",
+              "covers": [
+                "media_intelligence",
+                "evidence_review",
+                "role_transition_review"
+              ],
+              "grade": "single_source",
+              "published_at_utc": "2026-11-29T23:37:28Z",
+              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
+              "source_id": "MIA_REPORT",
+              "title": "Reuters 对应本场的原始页面或署名报道",
+              "url": "https://www.reuters.com/sports/basketball/giannis-antetokounmpo-doesnt-start-then-leads-heat-past-cavaliers--flm-2026-11-29/"
+            },
+            {
+              "applies_to": "0022600305",
+              "covers": [
+                "media_intelligence",
+                "evidence_review",
+                "role_transition_review"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
+              "source_id": "MIA_TEAM",
+              "title": "Couper Moorhead 对应本场的原始页面或署名报道",
+              "url": "https://www.nba.com/heat/news/coups-takeaways-clutch-win-cavaliers-mitchell-harden-antetokounmpo-thompson"
+            },
+            {
+              "applies_to": "0022600305",
+              "covers": [
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence",
+                "assessment"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
+              "source_id": "NBA",
+              "title": "NBA比赛终场和官方比赛聚合页",
+              "url": "https://www.nba.com/game/mia-vs-cle-0022600305"
+            }
+          ],
+          "subject_team": "MIA",
+          "teams": [
+            {
+              "checks": [
+                {
+                  "channel": "official_team",
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "Heat本队战报明确Portis临时代替Giannis首发并报告早段穿插区域防守；仅作球队报道。",
+                  "query_or_page": "https://www.nba.com/heat/news/coups-takeaways-clutch-win-cavaliers-mitchell-harden-antetokounmpo-thompson",
+                  "status": "found"
+                },
+                {
+                  "channel": "beat_reporting",
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "三分有效和挑战由两次回看处理；领先118平到122–118的变化有官方序列支持。",
+                  "query_or_page": "https://www.reuters.com/sports/basketball/giannis-antetokounmpo-doesnt-start-then-leads-heat-past-cavaliers--flm-2026-11-29/",
+                  "status": "found"
+                },
+                {
+                  "channel": "player_media",
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "页面列出Giannis有关关键球经验的视频，未得到原话音轨或转录。",
+                  "query_or_page": "https://www.nba.com/heat/game/0022600305-heat-vs-cavaliers-cleveland-oh-11-29-2026/event-details",
+                  "status": "unavailable"
+                },
+                {
+                  "channel": "league_media",
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "核对NBA本场终场、独立球队新闻和联盟转引的边界。",
+                  "query_or_page": "https://www.nba.com/game/mia-vs-cle-0022600305",
+                  "status": "found"
+                }
+              ],
+              "items": [
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "MIA_TEAM",
+                  "interpretation": "原文提供已归因的说明或事实线索；战术独立验证依赖实际回合。",
+                  "observed_at_utc": "2026-11-30T04:01:00.000Z",
+                  "role": "team",
+                  "source_ids": [
+                    "MIA_TEAM"
+                  ],
+                  "speaker": "Couper Moorhead",
+                  "statement_summary": "Heat本队战报明确Portis临时代替Giannis首发并报告早段穿插区域防守；仅作球队报道。",
+                  "test_indicator": "对照正式NBA档案的相应比分、回合与实际轮换。",
+                  "topic": "other"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "MIA_REPORT",
+                  "interpretation": "原文提供已归因的说明或事实线索；战术独立验证依赖实际回合。",
+                  "observed_at_utc": "2026-11-30T04:01:00.000Z",
+                  "role": "reporter",
+                  "source_ids": [
+                    "MIA_REPORT"
+                  ],
+                  "speaker": "Reuters",
+                  "statement_summary": "三分有效和挑战由两次回看处理；领先118平到122–118的变化有官方序列支持。",
+                  "test_indicator": "对照正式NBA档案的相应比分、回合与实际轮换。",
+                  "topic": "other"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "official_action",
+                  "id": "MIA_NBA_FINAL",
+                  "interpretation": "原文提供已归因的说明或事实线索；战术独立验证依赖实际回合。",
+                  "observed_at_utc": "2026-11-30T04:01:00.000Z",
+                  "role": "team",
+                  "source_ids": [
+                    "NBA"
+                  ],
+                  "speaker": "NBA",
+                  "statement_summary": "正式终场 MIA 124，CLE 119",
+                  "test_indicator": "对照正式NBA档案的相应比分、回合与实际轮换。",
+                  "topic": "other"
+                }
+              ],
+              "phase_checks": [
+                {
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "按日期与双方定向检索，未读到该类别可另行指认的本场正文。",
+                  "phase": "postgame_coach",
+                  "query_or_page": "Miami Heat Cleveland Cavaliers November 29 2026 coach postgame",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "页面列出Giannis有关关键球经验的视频，未得到原话音轨或转录。",
+                  "phase": "postgame_player",
+                  "query_or_page": "https://www.nba.com/heat/game/0022600305-heat-vs-cavaliers-cleveland-oh-11-29-2026/event-details",
+                  "source_ids": [],
+                  "status": "unavailable"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "Heat本队战报明确Portis临时代替Giannis首发并报告早段穿插区域防守；仅作球队报道。",
+                  "phase": "postgame_team_news",
+                  "query_or_page": "https://www.nba.com/heat/news/coups-takeaways-clutch-win-cavaliers-mitchell-harden-antetokounmpo-thompson",
+                  "source_ids": [
+                    "MIA_TEAM"
+                  ],
+                  "status": "found"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "三分有效和挑战由两次回看处理；领先118平到122–118的变化有官方序列支持。",
+                  "phase": "independent_reporting",
+                  "query_or_page": "https://www.reuters.com/sports/basketball/giannis-antetokounmpo-doesnt-start-then-leads-heat-past-cavaliers--flm-2026-11-29/",
+                  "source_ids": [
+                    "MIA_REPORT"
+                  ],
+                  "status": "found"
+                }
+              ],
+              "summary": "MIA 按比赛日期及双方核查教练、球员、球队及独立报道；有真实回合的结论另对照逐回合。",
+              "team": "MIA"
+            }
+          ]
+        }
+      ],
+      "prior_role_index": [
+        {
+          "game_id": "0022600305",
+          "prediction_id": "0022600305-v202-initial",
+          "review_path": "reviews/0022600305-v202-initial/data.json",
+          "reviewed_at_utc": "2026-11-30T04:03:46.319016Z",
+          "role_ids": [
+            "MIA_ROLE_1",
+            "MIA_ROLE_2",
+            "MIA_ROLE_3",
+            "MIA_ROLE_4",
+            "MIA_ROLE_5",
+            "MIA_ROLE_6",
+            "MIA_ROLE_7"
+          ],
+          "subject_team": "MIA"
+        }
+      ],
+      "quantitative_shadow_prior_index": [],
+      "recent_results": [
+        {
+          "final_at_utc": "2026-11-30T00:41:21.721003Z",
+          "game_id": "0022600305",
+          "historical_opponent": "CLE",
+          "historical_side": "away",
+          "result_path": "results/0022600305/data.json",
+          "score_against": 119,
+          "score_for": 124,
+          "subject_team": "MIA",
+          "team_stats": {
+            "def_rating": null,
+            "free_throw_rate": 0.37037037037037035,
+            "net_rating": null,
+            "off_rating": null,
+            "pace": null,
+            "paint_points": null,
+            "rebound_rate": 0.547945205479452,
+            "three_pct": 0.45161290322580644,
+            "turnover_rate": null
+          }
+        }
+      ],
+      "recent_review_index": [
+        {
+          "correct": 0,
+          "final_at_utc": "2026-11-30T00:41:21.721003Z",
+          "freeze_utc": "2026-11-29T18:45:30.307709Z",
+          "game_id": "0022600305",
+          "historical_opponents": [
+            "CLE"
+          ],
+          "margin_error": 9,
+          "prediction_id": "0022600305-v202-initial",
+          "prediction_path": "predictions/0022600305-v202-initial/data.json",
+          "review_path": "reviews/0022600305-v202-initial/data.json",
+          "review_receipt_utc": "2026-11-30T04:03:46.319016Z",
+          "subject_team": "MIA",
+          "total_error": -13
+        }
+      ],
+      "side": "away"
+    }
+  }
+}
