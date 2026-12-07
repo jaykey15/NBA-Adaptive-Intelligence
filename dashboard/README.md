@@ -27,7 +27,7 @@
 | WAS @ NYK | 07:00 | — | — | 112–115 | Final | — | not_archived |
 | LAC @ MIN | 08:00 | — | — | 105–104 | Final | — | not_archived |
 | LAL @ OKC | 08:00 | — | — | 113–117 | Final | — | not_archived |
-| SAC @ DEN | 10:00 | — | — | 92–77 | Q4 9:37 | — | not_archived |
+| SAC @ DEN | 10:00 | — | — | 115–102 | Final | — | not_archived |
 
 ## 2026-12-08 · 北京时间
 
