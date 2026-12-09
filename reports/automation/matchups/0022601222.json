@@ -1,0 +1,457 @@
+{
+  "as_of_utc": "2026-12-09T22:34:32.946310Z",
+  "game_lock": {
+    "away_team": "OKC",
+    "game_id": "0022601222",
+    "home_team": "PHX",
+    "scheduled_tipoff_utc": "2026-12-11T02:00:00Z"
+  },
+  "match_packet": {
+    "generated_at_utc": "2026-12-09T22:33:49.356708Z",
+    "path": "match_packets/0022601222/805acbce12b5a4ee32aae383911592f6f2f80023da52926ba976023d0459afd6.json",
+    "sha256": "805acbce12b5a4ee32aae383911592f6f2f80023da52926ba976023d0459afd6",
+    "status": "repacked_existing_snapshot"
+  },
+  "note": "Only these two current teams. Historical opponents are labeled reference evidence, never current roster/strength. Verify official current roster and availability; cross-team research only by explicit question.",
+  "quantitative_shadow_current": [],
+  "research_brief": {
+    "freshness": {
+      "age_hours": 25.103,
+      "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
+      "oldest_input_utc": "2026-12-08T21:27:40.604485Z",
+      "status": "within_age_limit"
+    },
+    "full_packet_status": "within_age_limit",
+    "matchup_quality_issues": {},
+    "module_count": 9,
+    "packet": {
+      "generated_at_utc": "2026-12-09T22:33:49.356708Z",
+      "path": "match_packets/0022601222/805acbce12b5a4ee32aae383911592f6f2f80023da52926ba976023d0459afd6.json",
+      "sha256": "805acbce12b5a4ee32aae383911592f6f2f80023da52926ba976023d0459afd6",
+      "status": "repacked_existing_snapshot"
+    },
+    "path": "research_briefs/0022601222/805acbce12b5a4ee32aae383911592f6f2f80023da52926ba976023d0459afd6.json",
+    "populated_modules": 7,
+    "research_quality": "standard",
+    "sha256": "077fd8e3611b6049f69f546bd07c0b2edff28a51de8cc525d1ba36934b129f4e"
+  },
+  "team_contexts": {
+    "OKC": {
+      "knowledge": [],
+      "prior_media": [
+        {
+          "game_id": "0022600300",
+          "note": "Historical media only; verify current affiliation and role.",
+          "prediction_id": "0022600300-v202-initial",
+          "recorded_at_utc": "2026-11-29T09:07:17.690565Z",
+          "source_references": [
+            {
+              "applies_to": "0022600300",
+              "covers": [
+                "media_intelligence",
+                "evidence_review"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-29T08:59:09.561Z",
+              "source_id": "LEAGUE",
+              "title": "NBA 官方本场完赛报道或计分簿",
+              "url": "https://www.nba.com/watch/video/game-recap-bucks-119-thunder-111-nov-28"
+            },
+            {
+              "applies_to": "0022600300",
+              "covers": [
+                "media_intelligence",
+                "evidence_review"
+              ],
+              "grade": "corroborated",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-29T08:59:09.561Z",
+              "source_id": "REPORT",
+              "title": "Brew Hoop 本场赛后报道",
+              "url": "https://www.brewhoop.com/bucks-scores-results/82797/milwaukee-vs-oklahoma-city-thunder-final-score-recap-ryan-rollins-brayden-burries-kelel-ware"
+            }
+          ],
+          "subject_team": "OKC",
+          "teams": [
+            {
+              "checks": [
+                {
+                  "channel": "official_team",
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "已定向搜索球队赛后页面；没有可逐段核验的本场采访正文进入研究。",
+                  "query_or_page": "site:nba.com/thunder \"Oklahoma City Thunder\" Oklahoma City Thunder vs Milwaukee Bucks November 28 2026 postgame coach or team recap",
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "channel": "league_media",
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "核对 NBA 终场来源。比赛报道、计分簿或标题不算原始访谈。",
+                  "query_or_page": "https://www.nba.com/watch/video/game-recap-bucks-119-thunder-111-nov-28",
+                  "status": "found"
+                },
+                {
+                  "channel": "beat_reporting",
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "当地复盘核对雄鹿第三节转势与Ware、Rollins、Burries。作为有署名报道，只用作结果和阶段线索。",
+                  "query_or_page": "https://www.brewhoop.com/bucks-scores-results/82797/milwaukee-vs-oklahoma-city-thunder-final-score-recap-ryan-rollins-brayden-burries-kelel-ware",
+                  "status": "found"
+                },
+                {
+                  "channel": "player_media",
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "本场球员媒体定向检索未读到可核验发言正文。",
+                  "query_or_page": "\"Oklahoma City Thunder\" Oklahoma City Thunder vs Milwaukee Bucks November 28 2026 postgame player interview locker room player media November 28 2026",
+                  "status": "searched_no_relevant"
+                }
+              ],
+              "items": [
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "official_action",
+                  "id": "OKC_FINAL",
+                  "interpretation": "用于确认事实和阶段线索，不能单独建立战术因果。",
+                  "observed_at_utc": "2026-11-29T08:59:09.561Z",
+                  "role": "team",
+                  "source_ids": [
+                    "LEAGUE"
+                  ],
+                  "speaker": "NBA",
+                  "statement_summary": "正式终场 OKC 111–119 MIL。",
+                  "test_indicator": "以已入库比分、球员数据或实际回合核对",
+                  "topic": "other"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "OKC_REPORT",
+                  "interpretation": "用于确认事实和阶段线索，不能单独建立战术因果。",
+                  "observed_at_utc": "2026-11-29T08:59:09.561Z",
+                  "role": "reporter",
+                  "source_ids": [
+                    "REPORT"
+                  ],
+                  "speaker": "Brew Hoop",
+                  "statement_summary": "当地复盘核对雄鹿第三节转势与Ware、Rollins、Burries。作为有署名报道，只用作结果和阶段线索。",
+                  "test_indicator": "以已入库比分、球员数据或实际回合核对",
+                  "topic": "other"
+                }
+              ],
+              "phase_checks": [
+                {
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "没有可核验的本场教练发言原文。",
+                  "phase": "postgame_coach",
+                  "query_or_page": "site:nba.com \"Oklahoma City Thunder\" Oklahoma City Thunder vs Milwaukee Bucks November 28 2026 postgame media availability coach video",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "本场球员媒体定向检索未读到可核验发言正文。",
+                  "phase": "postgame_player",
+                  "query_or_page": "\"Oklahoma City Thunder\" Oklahoma City Thunder vs Milwaukee Bucks November 28 2026 postgame player interview locker room player media November 28 2026",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "未使用可作为球队独立赛后声明的正文；官方联盟赛果另列。",
+                  "phase": "postgame_team_news",
+                  "query_or_page": "site:nba.com/thunder \"Oklahoma City Thunder\" Oklahoma City Thunder vs Milwaukee Bucks November 28 2026 postgame coach or team recap",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-29T08:59:09.561Z",
+                  "detail": "当地复盘核对雄鹿第三节转势与Ware、Rollins、Burries。作为有署名报道，只用作结果和阶段线索。",
+                  "phase": "independent_reporting",
+                  "query_or_page": "https://www.brewhoop.com/bucks-scores-results/82797/milwaukee-vs-oklahoma-city-thunder-final-score-recap-ryan-rollins-brayden-burries-kelel-ware",
+                  "source_ids": [
+                    "REPORT"
+                  ],
+                  "status": "found"
+                }
+              ],
+              "summary": "赛后四类渠道已定向检索；采访文本不足。比分和回合解释以官方档案为基础。",
+              "team": "OKC"
+            }
+          ]
+        }
+      ],
+      "prior_role_index": [
+        {
+          "game_id": "0022600300",
+          "prediction_id": "0022600300-v202-initial",
+          "review_path": "reviews/0022600300-v202-initial/data.json",
+          "reviewed_at_utc": "2026-11-29T09:07:17.690565Z",
+          "role_ids": [
+            "OKC_ROLE_1",
+            "OKC_ROLE_2",
+            "OKC_ROLE_3",
+            "OKC_ROLE_4",
+            "OKC_ROLE_5",
+            "OKC_ROLE_6",
+            "OKC_ROLE_7"
+          ],
+          "subject_team": "OKC"
+        }
+      ],
+      "quantitative_shadow_prior_index": [],
+      "recent_results": [
+        {
+          "final_at_utc": "2026-11-29T04:19:41.719427Z",
+          "game_id": "0022600300",
+          "historical_opponent": "MIL",
+          "historical_side": "away",
+          "result_path": "results/0022600300/data.json",
+          "score_against": 119,
+          "score_for": 111,
+          "subject_team": "OKC",
+          "team_stats": {
+            "def_rating": null,
+            "free_throw_rate": 0.09183673469387756,
+            "net_rating": null,
+            "off_rating": null,
+            "pace": null,
+            "paint_points": null,
+            "rebound_rate": 0.45161290322580644,
+            "three_pct": 0.4186046511627907,
+            "turnover_rate": null
+          }
+        }
+      ],
+      "recent_review_index": [
+        {
+          "correct": 0,
+          "final_at_utc": "2026-11-29T04:19:41.719427Z",
+          "freeze_utc": "2026-11-29T00:19:20.627949Z",
+          "game_id": "0022600300",
+          "historical_opponents": [
+            "MIL"
+          ],
+          "margin_error": -20,
+          "prediction_id": "0022600300-v202-initial",
+          "prediction_path": "predictions/0022600300-v202-initial/data.json",
+          "review_path": "reviews/0022600300-v202-initial/data.json",
+          "review_receipt_utc": "2026-11-29T09:07:17.690565Z",
+          "subject_team": "OKC",
+          "total_error": -14
+        }
+      ],
+      "side": "away"
+    },
+    "PHX": {
+      "knowledge": [],
+      "prior_media": [
+        {
+          "game_id": "0022600304",
+          "note": "Historical media only; verify current affiliation and role.",
+          "prediction_id": "0022600304-v202-initial",
+          "recorded_at_utc": "2026-11-30T04:07:00.668428Z",
+          "source_references": [
+            {
+              "applies_to": "0022600304",
+              "covers": [
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence",
+                "assessment"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
+              "source_id": "NBA",
+              "title": "NBA比赛终场和官方比赛聚合页",
+              "url": "https://www.nba.com/game/phx-vs-uta-0022600304"
+            },
+            {
+              "applies_to": "0022600304",
+              "covers": [
+                "media_intelligence",
+                "evidence_review",
+                "role_transition_review"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
+              "source_id": "PHX_REPORT",
+              "title": "Arizona Sports 对应本场的原始页面或署名报道",
+              "url": "https://arizonasports.com/nba/phoenix-suns/loss-jazz-bad"
+            }
+          ],
+          "subject_team": "PHX",
+          "teams": [
+            {
+              "checks": [
+                {
+                  "channel": "official_team",
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "按日期与双方定向检索，未读到该类别可另行指认的本场正文。",
+                  "query_or_page": "Phoenix Suns Utah Jazz November 29 2026 official team recap",
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "channel": "beat_reporting",
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "Phoenix当地赛后报道确认输球路径和客队后半段出手；文中Booker meltdown发言属于上场打独行侠，排除为本场采访。",
+                  "query_or_page": "https://arizonasports.com/nba/phoenix-suns/loss-jazz-bad",
+                  "status": "found"
+                },
+                {
+                  "channel": "player_media",
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "按日期与双方定向检索，未读到该类别可另行指认的本场正文。",
+                  "query_or_page": "Phoenix Suns Utah Jazz November 29 2026 postgame player interview",
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "channel": "league_media",
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "核对NBA本场终场、独立球队新闻和联盟转引的边界。",
+                  "query_or_page": "https://www.nba.com/game/phx-vs-uta-0022600304",
+                  "status": "found"
+                }
+              ],
+              "items": [
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "PHX_REPORT",
+                  "interpretation": "原文提供已归因的说明或事实线索；战术独立验证依赖实际回合。",
+                  "observed_at_utc": "2026-11-30T04:01:00.000Z",
+                  "role": "reporter",
+                  "source_ids": [
+                    "PHX_REPORT"
+                  ],
+                  "speaker": "Arizona Sports",
+                  "statement_summary": "Phoenix当地赛后报道确认输球路径和客队后半段出手；文中Booker meltdown发言属于上场打独行侠，排除为本场采访。",
+                  "test_indicator": "对照正式NBA档案的相应比分、回合与实际轮换。",
+                  "topic": "other"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "official_action",
+                  "id": "PHX_NBA_FINAL",
+                  "interpretation": "原文提供已归因的说明或事实线索；战术独立验证依赖实际回合。",
+                  "observed_at_utc": "2026-11-30T04:01:00.000Z",
+                  "role": "team",
+                  "source_ids": [
+                    "NBA"
+                  ],
+                  "speaker": "NBA",
+                  "statement_summary": "正式终场 PHX 105，UTA 112",
+                  "test_indicator": "对照正式NBA档案的相应比分、回合与实际轮换。",
+                  "topic": "other"
+                }
+              ],
+              "phase_checks": [
+                {
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "按日期与双方定向检索，未读到该类别可另行指认的本场正文。",
+                  "phase": "postgame_coach",
+                  "query_or_page": "Phoenix Suns Utah Jazz November 29 2026 coach postgame",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "按日期与双方定向检索，未读到该类别可另行指认的本场正文。",
+                  "phase": "postgame_player",
+                  "query_or_page": "Phoenix Suns Utah Jazz November 29 2026 postgame player interview",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "按日期与双方定向检索，未读到该类别可另行指认的本场正文。",
+                  "phase": "postgame_team_news",
+                  "query_or_page": "Phoenix Suns Utah Jazz November 29 2026 official team recap",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "Phoenix当地赛后报道确认输球路径和客队后半段出手；文中Booker meltdown发言属于上场打独行侠，排除为本场采访。",
+                  "phase": "independent_reporting",
+                  "query_or_page": "https://arizonasports.com/nba/phoenix-suns/loss-jazz-bad",
+                  "source_ids": [
+                    "PHX_REPORT"
+                  ],
+                  "status": "found"
+                }
+              ],
+              "summary": "PHX 按比赛日期及双方核查教练、球员、球队及独立报道；有真实回合的结论另对照逐回合。",
+              "team": "PHX"
+            }
+          ]
+        }
+      ],
+      "prior_role_index": [
+        {
+          "game_id": "0022600304",
+          "prediction_id": "0022600304-v202-initial",
+          "review_path": "reviews/0022600304-v202-initial/data.json",
+          "reviewed_at_utc": "2026-11-30T04:07:00.668428Z",
+          "role_ids": [
+            "PHX_ROLE_1",
+            "PHX_ROLE_2",
+            "PHX_ROLE_3",
+            "PHX_ROLE_4",
+            "PHX_ROLE_5",
+            "PHX_ROLE_6",
+            "PHX_ROLE_7"
+          ],
+          "subject_team": "PHX"
+        }
+      ],
+      "quantitative_shadow_prior_index": [],
+      "recent_results": [
+        {
+          "final_at_utc": "2026-11-30T00:22:44.887Z",
+          "game_id": "0022600304",
+          "historical_opponent": "UTA",
+          "historical_side": "away",
+          "result_path": "results/0022600304/data.json",
+          "score_against": 112,
+          "score_for": 105,
+          "subject_team": "PHX",
+          "team_stats": {
+            "def_rating": null,
+            "free_throw_rate": 0.25287356321839083,
+            "net_rating": null,
+            "off_rating": null,
+            "pace": null,
+            "paint_points": 34,
+            "rebound_rate": null,
+            "three_pct": 0.37142857142857144,
+            "turnover_rate": null
+          }
+        }
+      ],
+      "recent_review_index": [
+        {
+          "correct": 0,
+          "final_at_utc": "2026-11-30T00:22:44.887Z",
+          "freeze_utc": "2026-11-29T20:12:50.265713Z",
+          "game_id": "0022600304",
+          "historical_opponents": [
+            "UTA"
+          ],
+          "margin_error": -10,
+          "prediction_id": "0022600304-v202-initial",
+          "prediction_path": "predictions/0022600304-v202-initial/data.json",
+          "review_path": "reviews/0022600304-v202-initial/data.json",
+          "review_receipt_utc": "2026-11-30T04:07:00.668428Z",
+          "subject_team": "PHX",
+          "total_error": 6
+        }
+      ],
+      "side": "home"
+    }
+  }
+}
