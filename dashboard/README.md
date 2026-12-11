@@ -19,10 +19,10 @@
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
-| NYK @ CHA | 08:00 | — | — | — | Scheduled | — | not_archived |
-| CHI @ ORL | 08:00 | — | — | — | Scheduled | — | not_archived |
-| IND @ WAS | 08:00 | — | — | — | Scheduled | — | not_archived |
-| DET @ PHI | 08:00 | — | — | — | Scheduled | — | not_archived |
+| NYK @ CHA | 08:00 | — | — | 7–15 | Q1 8:21 | — | not_archived |
+| CHI @ ORL | 08:00 | — | — | 9–10 | Q1 6:56 | — | not_archived |
+| IND @ WAS | 08:00 | — | — | 8–2 | Q1 7:47 | — | not_archived |
+| DET @ PHI | 08:00 | — | — | 12–15 | Q1 7:00 | — | not_archived |
 | NOP @ BKN | 08:30 | — | — | — | Scheduled | — | not_archived |
 | CLE @ MIA | 08:30 | — | — | — | Scheduled | — | not_archived |
 | TOR @ MIL | 09:00 | — | — | — | Scheduled | — | not_archived |
