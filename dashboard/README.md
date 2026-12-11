@@ -23,15 +23,15 @@
 | CHI @ ORL | 08:00 | — | — | 101–106 | Final | — | not_archived |
 | IND @ WAS | 08:00 | — | — | 106–105 | Final | — | not_archived |
 | DET @ PHI | 08:00 | — | — | 93–110 | Final | — | not_archived |
-| NOP @ BKN | 08:30 | — | — | 121–116 | Final | — | not_archived |
+| NOP @ BKN | 08:30 | — | — | 121–116 | Final/OT | — | not_archived |
 | CLE @ MIA | 08:30 | — | — | 139–89 | Final | — | not_archived |
-| TOR @ MIL | 09:00 | — | — | 114–124 | Q4 1:55 | — | not_archived |
-| POR @ DAL | 09:00 | — | — | 107–90 | Q4 6:50 | — | not_archived |
-| OKC @ PHX | 10:00 | — | — | 57–59 | Half | — | not_archived |
-| DEN @ GSW | 11:00 | — | — | 19–16 | Q1 5:14 | — | not_archived |
-| UTA @ LAL | 11:00 | — | — | 17–14 | Q1 6:46 | — | not_archived |
-| MIN @ SAC | 11:00 | — | — | 13–15 | Q1 3:58 | — | not_archived |
-| HOU @ LAC | 11:30 | — | — | 0–0 | pregame | — | not_archived |
+| TOR @ MIL | 09:00 | — | — | 119–130 | Final | — | not_archived |
+| POR @ DAL | 09:00 | — | — | 129–95 | Final | — | not_archived |
+| OKC @ PHX | 10:00 | — | — | 104–123 | Final | — | not_archived |
+| DEN @ GSW | 11:00 | — | — | 142–117 | Final | — | not_archived |
+| UTA @ LAL | 11:00 | — | — | 119–120 | Final | — | not_archived |
+| MIN @ SAC | 11:00 | — | — | 109–106 | Final | — | not_archived |
+| HOU @ LAC | 11:30 | — | — | 113–127 | Final | — | not_archived |
 
 ## 2026-12-12 · 北京时间
 
