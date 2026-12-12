@@ -9,6 +9,10 @@ for attempt in 1 2 3; do
   (
     cd "$tmp/job" || exit 1
     status=0
+    if [ -f scripts/compile_gemini_draft.py ]; then
+      python scripts/compile_gemini_draft.py || status=$?
+      if [ -d inbox ]; then git add -- inbox || exit 1; fi
+    fi
     python scripts/ingest.py || status=$?
     python scripts/v202p0_shadow_review.py || echo 'Shadow review blocked; formal import unaffected' >&2
     python scripts/nba.py check || exit 1
