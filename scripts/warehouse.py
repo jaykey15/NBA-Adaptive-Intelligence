@@ -12,6 +12,7 @@ from providers import instant
 
 ROOT_URL="https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/"
 TEAM_MAP={"BKN":"BKN","BRK":"BKN","WSH":"WAS","PHO":"PHX","GS":"GSW","NO":"NOP","NY":"NYK","SA":"SAS"}
+ELO_DEFAULTS={"initial":1500.0,"k":20.0,"home_advantage":60.0}
 def team(x): return TEAM_MAP.get(str(x),str(x))
 def number(x):
     try:
@@ -113,6 +114,52 @@ def windows(rows,t):
     # Cup and regular-season game IDs are not chronological. Sort the combined feed before slicing.
     r=sorted((x for x in rows if x["team"]==t),key=lambda x:(x["day"],x["game_id"]))
     return {k:aggregate(v) for k,v in {"season":r,"last15":r[-15:],"last10":r[-10:],"last5":r[-5:],"home":[x for x in r if x["home"] is True],"away":[x for x in r if x["home"] is False]}.items()}
+def elo_parameters(cfg=None):
+    if cfg is None and (PROJECT/"config/quantitative.json").is_file():
+        cfg=read(PROJECT/"config/quantitative.json").get("elo")
+    src=cfg or ELO_DEFAULTS
+    return {k:float(src.get(k,ELO_DEFAULTS[k])) for k in ("initial","k","home_advantage")}
+def season_elo(pairs,cfg=None):
+    """Derived in-memory chronological season Elo from paired pre-cutoff team logs; zero raw rows persisted.
+    Same-date games are batched so unordered game IDs on the same US date cannot perturb ratings.
+    Neutral or unresolved-venue pairs apply zero home-court bonus so league mean rating stays invariant.
+    """
+    if not pairs:return {}
+    params=elo_parameters(cfg)
+    init,k,h_adv=params["initial"],params["k"],params["home_advantage"]
+    by_game=defaultdict(list)
+    for r in pairs:by_game[(r["day"],str(r["game_id"]))].append(r)
+    by_day=defaultdict(list)
+    for (day,gid),g_rows in sorted(by_game.items()):
+        require(len(g_rows)==2,"Unpaired game in season_elo: "+gid)
+        a,b=sorted(g_rows,key=lambda x:x["team"])
+        require(a["team"]!=b["team"] and a.get("opponent") in (None,b["team"]) and b.get("opponent") in (None,a["team"]),"Mismatched season_elo pair: "+gid)
+        require(bool(a["win"])!=bool(b["win"]),"Invalid win/loss pair in season_elo: "+gid)
+        by_day[day].append((gid,a,b))
+    ratings=defaultdict(lambda:init)
+    games=defaultdict(int)
+    wins=defaultdict(int)
+    last_date={}
+    for day in sorted(by_day):
+        deltas=defaultdict(float)
+        for gid,a,b in by_day[day]:
+            if {a.get("home"),b.get("home")}=={True,False}:
+                h_row,a_row=(a,b) if a.get("home") is True else (b,a)
+                t1,t2,y1,adv=h_row["team"],a_row["team"],int(bool(h_row["win"])),h_adv
+            else:
+                t1,t2,y1,adv=a["team"],b["team"],int(bool(a["win"])),0.0
+            expected=1.0/(1.0+10.0**((ratings[t2]-ratings[t1]-adv)/400.0))
+            d=k*(y1-expected)
+            deltas[t1]+=d;deltas[t2]-=d
+            games[t1]+=1;games[t2]+=1
+            wins[t1]+=y1;wins[t2]+=1-y1
+            last_date[t1]=day;last_date[t2]=day
+        for t,d in deltas.items():
+            ratings[t]+=d
+    return {t:{"rating":ratings[t],"games":games[t],"wins":wins[t],"last_date":last_date[t],
+               "initial":init,"k":k,"home_advantage":h_adv,
+               "definition":"derived in-memory chronological current-season Elo from paired pre-cutoff games; same-day batched; neutral/unresolved venue adv=0"}
+            for t in sorted(games)}
 def fields(r,names):
     return {k:(number(r[k]) if isinstance(r[k],(int,float)) else r[k]) for k in names if k in r and r[k] is not None}
 def advanced(rows,tid,names):
@@ -148,6 +195,7 @@ def profile(data,pairs,t,cutoff_day):
     eligible=[r for r in pairs if r["team"]==t]
     ids_by_team={team(r["team_abbreviation"]):str(r["team_id"]) for r in data.get("team_log",[])}
     return {"team":t,"windows":windows(pairs,t),
+      "derived_season_elo":season_elo(pairs).get(t),
       "schedule_features":schedule_features(pairs,t),
       "player_pair_evidence":pair_evidence(data.get("lineups",[]),tid),
       "shot_zone_profile":shot_zones(data.get("shots",[]),tid,[str(r["game_id"]).zfill(10) for r in eligible],{str(r["game_id"]).zfill(10):ids_by_team.get(r["opponent"]) for r in eligible},{"offense":sum(r["stats"]["fga"] for r in eligible),"defense":sum(r["opponent_stats"]["fga"] for r in eligible)}),
