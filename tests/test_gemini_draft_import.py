@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import compile_gemini_draft as compiler
-from execution_quality import STAGES
+from execution_quality import STAGES, build as build_execution_quality
 from player_roles import ROLES
 from records import Ledger, encode, read
 from research import SECTIONS, narrative
@@ -41,7 +41,10 @@ def make_team_packet(team, tid, player_id, player_name):
         "windows": {
             "season": {
                 "games": 25,
+                "off_rating_est": 115.2 if team == "MEM" else 109.8,
+                "def_rating_est": 109.4 if team == "MEM" else 118.6,
                 "net_rating_est": 5.8 if team == "MEM" else -8.8,
+                "pace_est": 99.2,
                 "last_date": "2026-11-29",
                 "efg_pct": 0.545,
                 "orb_pct": 0.295,
@@ -53,8 +56,24 @@ def make_team_packet(team, tid, player_id, player_name):
                 "opp_fta_rate": 0.279,
             },
             "last15": {"games": 15, "net_rating_est": 4.5},
-            "last10": {"games": 10, "net_rating_est": 2.1},
-            "last5": {"games": 5, "net_rating_est": -1.5},
+            "last10": {
+                "games": 10,
+                "off_rating_est": 114.1,
+                "def_rating_est": 112.0,
+                "net_rating_est": 2.1,
+                "pace_est": 98.8,
+                "tov_per_est_possession": 0.142,
+                "fta_rate": 0.244,
+            },
+            "last5": {
+                "games": 5,
+                "off_rating_est": 111.5,
+                "def_rating_est": 113.0,
+                "net_rating_est": -1.5,
+                "pace_est": 98.4,
+                "tov_per_est_possession": 0.151,
+                "fta_rate": 0.239,
+            },
             "home": {"games": 11, "wins": 6, "net_rating_est": 4.2},
             "away": {"games": 11, "wins": 2, "net_rating_est": -9.1},
         },
@@ -875,6 +894,82 @@ class GeminiDraftCompilerTests(unittest.TestCase):
             self.assertIn("/final_score/home", e1_check["actual_result_paths"])
             rev_bundle = ledger.put("review", rev_req["data"])
         self.assertTrue((rev_bundle / "receipt.json").is_file())
+
+    def test_auto_team_form_and_archived_h2h_direct_meeting_guard(self):
+        # Admit an earlier same-season direct meeting (0022600100: MEM @ MIL) before cutoff.
+        prior_gid = "0022600100"
+        ledger = Ledger(self.root, synthetic=False)
+        prior_result = {
+            "game_id": prior_gid,
+            "synthetic": False,
+            "home_team": "MIL",
+            "away_team": "MEM",
+            "actual_tipoff_utc": "2026-11-29T01:00:00Z",
+            "final_at_utc": "2026-11-29T03:20:00Z",
+            "final_score": {"home": 104, "away": 112},
+            "regulation_score": {"home": 104, "away": 112},
+            "overtime_periods": 0,
+            "period_scores": [
+                {"home": 25, "away": 28},
+                {"home": 26, "away": 29},
+                {"home": 27, "away": 27},
+                {"home": 26, "away": 28},
+            ],
+            "player_actuals": [],
+            "final_lineups": {"home": None, "away": None},
+            "final_injuries": None,
+            "turning_points": None,
+            "team_stats": {"home": None, "away": None},
+            "source_references": [
+                {
+                    "source_id": "BOX0",
+                    "url": f"https://www.nba.com/game/mem-vs-mil-{prior_gid}/box-score",
+                    "title": "Prior H2H official box score",
+                    "published_at_utc": None,
+                    "retrieved_at_utc": "2026-11-29T03:25:00Z",
+                    "applies_to": prior_gid,
+                    "grade": "official",
+                    "covers": [
+                        "actual_tipoff_utc",
+                        "final_at_utc",
+                        "final_score",
+                        "regulation_score",
+                        "overtime_periods",
+                        "period_scores",
+                        "player_actuals",
+                    ],
+                }
+            ],
+        }
+        compiler.sync_missing_data("result", prior_result)
+        with patch("records.now", return_value="2026-11-29T03:30:00Z"):
+            ledger.put("result", prior_result)
+
+        draft = self.sample_prediction_draft()
+        draft["data"]["team_form"] = "auto"
+        draft_file = self.root / "jobs/import-requests/draft-0022600341-auto-h2h.json"
+        draft_file.write_bytes(encode(draft))
+
+        with patch.dict(os.environ, {"REQUEST_FILE": "", "DRAFT_FILE": ""}), patch(
+            "records.now", return_value=FREEZE
+        ), patch("compile_gemini_draft.now", return_value=FREEZE), redirect_stdout(io.StringIO()):
+            self.assertEqual(compiler.run(self.root), [])
+
+        compiled = read(self.root / "inbox/draft-0022600341-auto-h2h.json")["data"]
+        self.assertAlmostEqual(compiled["team_form"]["home"]["season"]["off_rating"], 115.2)
+        self.assertAlmostEqual(compiled["team_form"]["home"]["last10"]["net_rating"], 2.1)
+        self.assertAlmostEqual(compiled["team_form"]["away"]["last5"]["pace"], 98.4)
+        self.assertTrue(any(x["id"] == f"H2H_{prior_gid}" for x in compiled["evidence_trace"]["items"]))
+
+        with patch("records.now", return_value=FREEZE):
+            ledger.put("prediction", compiled)
+
+        # Verify execution_quality sees 0 missing direct meetings and full stage coverage.
+        eq = build_execution_quality(self.root, ledger.load(), {}, {}, "2026-12-01T22:05:00Z")
+        g_row = next(r for r in eq["games"] if r["game_id"] == GID)
+        self.assertNotIn("known_direct_meetings_missing", g_row["pregame"][0])
+        self.assertEqual(g_row["pregame"][0]["status"], "coverage_documented")
+        self.assertEqual(g_row["pregame"][0]["attempt_coverage"], 1.0)
 
     def test_limited_shot_coverage_auto_quarantine(self):
         self.packet_sha = self.publish_packet(shot_gap=True)

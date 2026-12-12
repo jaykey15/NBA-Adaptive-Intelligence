@@ -3,7 +3,8 @@
 Triggered through the existing serialized File import workflow (jobs/import-requests/draft-*.json
 or jobs/gemini-drafts/*.json). Never fabricates basketball facts, sources, timestamps,
 probabilities, scores, or player affiliations. Only expands already-frozen warehouse anchors,
-computes deterministic blowout/numeric-test outputs, synchronizes null-path missing_data,
+populates exact packet team_form windows, links already-admitted repository H2H results when
+omitted, computes deterministic blowout/numeric-test outputs, synchronizes null-path missing_data,
 renders canonical analysis_markdown, and runs full formal validation before any file enters inbox/.
 """
 import argparse
@@ -105,6 +106,129 @@ def resolve_packet_and_brief(root, d):
     return sha, read(packet_path), read(brief_path)
 
 
+def window_to_team_form(win_data):
+    if not isinstance(win_data, dict):
+        return None
+    keys = ("off_rating_est", "def_rating_est", "net_rating_est", "pace_est")
+    if any(win_data.get(k) is None for k in keys):
+        return None
+    return {
+        "off_rating": win_data["off_rating_est"],
+        "def_rating": win_data["def_rating_est"],
+        "net_rating": win_data["net_rating_est"],
+        "pace": win_data["pace_est"],
+        "rebound_rate": None,
+        "turnover_rate": win_data.get("tov_per_est_possession"),
+        "three_pct": None,
+        "paint_points": None,
+        "free_throw_rate": win_data.get("fta_rate"),
+    }
+
+
+def normalize_team_form(d, packet):
+    tf = d.get("team_form")
+    if tf in (None, "auto"):
+        tf = {"home": "auto", "away": "auto"}
+        d["team_form"] = tf
+    if not isinstance(tf, dict):
+        return
+    used_packet = False
+    for side in ("home", "away"):
+        side_val = tf.get(side)
+        if side_val in (None, "auto"):
+            side_val = {"season": "auto", "last10": "auto", "last5": "auto"}
+            tf[side] = side_val
+        if not isinstance(side_val, dict):
+            continue
+        pkt_windows = (packet.get(side) or {}).get("windows") or {}
+        for win in ("season", "last10", "last5"):
+            cur = side_val.get(win)
+            if cur == "auto" or (win == "season" and cur is None):
+                mapped = window_to_team_form(pkt_windows.get(win))
+                side_val[win] = mapped
+                if mapped is not None:
+                    used_packet = True
+    if used_packet:
+        for ref in d.get("source_references", []):
+            if ref.get("source_id") == "PACKET" and "team_form" not in ref.get("covers", []):
+                ref.setdefault("covers", []).append("team_form")
+
+
+def ensure_archived_direct_meetings_linked(ledger, d):
+    if ledger.synthetic or "evidence_trace" not in d:
+        return
+    gid = d.get("game_id", "")
+    teams = {d.get("home_team"), d.get("away_team")}
+    cutoff = utc(d["data_cutoff_utc"])
+    refs = {r["source_id"]: r for r in d.get("source_references", []) if isinstance(r, dict) and "source_id" in r}
+    trace_items = d["evidence_trace"].setdefault("items", [])
+    existing_item_ids = {x.get("id") for x in trace_items if isinstance(x, dict)}
+
+    for prior_id, (prior, known) in sorted(ledger.rows["result"].items()):
+        if prior_id == gid or prior_id[:5] != gid[:5] or prior.get("synthetic"):
+            continue
+        if {prior.get("home_team"), prior.get("away_team")} != teams:
+            continue
+        if utc(known) > cutoff or utc(prior["final_at_utc"]) > cutoff:
+            continue
+        linked = any(
+            prior_id in str(refs.get(sid, {}).get("url", ""))
+            and prior_id in str(item.get("finding", ""))
+            for item in trace_items
+            for sid in item.get("source_ids", [])
+        )
+        if linked:
+            continue
+
+        sid = next((k for k, r in refs.items() if prior_id in str(r.get("url", ""))), None)
+        if sid is None:
+            sid = f"H2H_{prior_id}"
+            while sid in refs:
+                sid += "_REF"
+            new_ref = {
+                "source_id": sid,
+                "url": f"{ROOT_URL}results/{prior_id}/data.json",
+                "title": f"本库已归档同赛季直接交锋官方终场结果 {prior_id}",
+                "published_at_utc": None,
+                "retrieved_at_utc": d["data_cutoff_utc"],
+                "applies_to": gid,
+                "grade": "official",
+                "covers": ["evidence_trace", "research"],
+            }
+            d.setdefault("source_references", []).append(new_ref)
+            refs[sid] = new_ref
+        else:
+            for cov in ("evidence_trace", "research"):
+                if cov not in refs[sid].get("covers", []):
+                    refs[sid].setdefault("covers", []).append(cov)
+
+        item_id = f"H2H_{prior_id}"
+        while item_id in existing_item_ids:
+            item_id += "_CHK"
+        existing_item_ids.add(item_id)
+        ph, pa = prior["home_team"], prior["away_team"]
+        sh, sa = prior["final_score"]["home"], prior["final_score"]["away"]
+        trace_items.append({
+            "id": item_id,
+            "modules": [],
+            "anchor_paths": [],
+            "source_ids": [sid],
+            "media_item_ids": [],
+            "finding": f"同赛季已归档直接交锋 {prior_id}：{pa} {sa} @ {ph} {sh}（终场核验 {prior['final_at_utc']}）。",
+            "interpretation": "该场同赛季直接交锋结果已反映在赛季统计窗口内，不重复追加分差修正，仅作对位与轮换连续性参考。",
+            "target": "tactics",
+            "impact": "no_change",
+            "limitation": "单场历史交锋受当日投篮方差与当时出勤阵容约束，需结合本场最新伤病核验。",
+            "verification": "赛后对照本场对位表现与前次直接交锋差异。",
+        })
+        sections = d.get("research", {}).get("sections", {})
+        if isinstance(sections.get("tactics"), str) and prior_id not in sections["tactics"]:
+            sections["tactics"] = (
+                sections["tactics"].strip()
+                + f" 同赛季已入库直接交锋核对：{prior_id}（{pa} {sa} @ {ph} {sh}）。"
+            )
+
+
 def normalize_data_utilization(d, packet, brief):
     du = d["data_utilization"]
     du["packet_sha256"] = brief["packet_sha256"]
@@ -178,6 +302,7 @@ def compile_prediction(root, ledger, d):
     if not ledger.synthetic and (root / "config/research_pipeline.json").exists():
         sha, packet, brief = resolve_packet_and_brief(root, d)
         normalize_data_utilization(d, packet, brief)
+        normalize_team_form(d, packet)
         sections = d.get("research", {}).get("sections", {})
         if isinstance(sections.get("team_strength"), str) and sha not in sections["team_strength"]:
             sections["team_strength"] = (
@@ -193,6 +318,8 @@ def compile_prediction(root, ledger, d):
                 item["anchor_paths"] = anchors
                 if anchors and "PACKET" not in item.get("source_ids", []):
                     item.setdefault("source_ids", []).append("PACKET")
+
+    ensure_archived_direct_meetings_linked(ledger, d)
 
     if "blowout_analysis" in d:
         ba = d["blowout_analysis"]

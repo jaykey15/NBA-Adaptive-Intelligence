@@ -2,6 +2,7 @@
 from collections import defaultdict
 from datetime import timedelta
 from math import exp, log, sqrt
+from pathlib import Path
 from random import Random
 from statistics import NormalDist, fmean
 from records import utc, require
@@ -54,22 +55,54 @@ def paired_delta(differences):
     return out
 
 
-def baselines(ledger,p):
+def baselines(ledger,p,snapshot_cache=None):
     cutoff = utc(p["data_cutoff_utc"])
     past = sorted((utc(r["actual_tipoff_utc"]),r["game_id"],r) for r,stamp in ledger.rows["result"].values()
                   if utc(stamp)<=cutoff and utc(r["final_at_utc"])<=cutoff and r["game_id"]!=p["game_id"])
-    ratings = defaultdict(lambda:1500.)
-    wins = 0
-    for _,__,r in past:
-        h,a = r["home_team"],r["away_team"]
-        y = int(r["final_score"]["home"]>r["final_score"]["away"])
-        wins += y
-        expected = 1/(1+10**((ratings[a]-ratings[h]-60)/400))
-        update = 20*(y-expected)
-        ratings[h] += update
-        ratings[a] -= update
+    wins = sum(int(r["final_score"]["home"]>r["final_score"]["away"]) for _,__,r in past)
     h,a = p["home_team"],p["away_team"]
-    elo = 1/(1+10**((ratings[a]-ratings[h]-60)/400)) if h in ratings and a in ratings else None
+    root = getattr(ledger,"root",None)
+    use_quant = bool(root is not None and not getattr(ledger,"synthetic",False) and not p.get("synthetic")
+                     and (Path(root)/"config/quantitative.json").is_file())
+    packet_ref = None
+    cfg = None
+    g = None
+    if use_quant:
+        from records import read
+        from warehouse import ROOT_URL
+        from quantitative import season_elo_baseline, efficiency as packet_efficiency
+        root_path = Path(root)
+        cfg = snapshot_cache.get("_quant_cfg") if snapshot_cache is not None else None
+        if cfg is None:
+            cfg = read(root_path/"config/quantitative.json")
+            if snapshot_cache is not None:
+                snapshot_cache["_quant_cfg"] = cfg
+        prefix = f"{ROOT_URL}match_packets/{p['game_id']}/"
+        for ref in p.get("source_references",[]):
+            url = str(ref.get("url",""))
+            if ref.get("source_id")=="PACKET" and url.startswith(prefix) and url.endswith(".json"):
+                sha = url[len(prefix):-5]
+                rel = f"match_packets/{p['game_id']}/{sha}.json"
+                if (root_path/rel).is_file():
+                    packet_ref = {"path":rel,"sha256":sha}
+                break
+        g = {k:p[k] for k in ("game_id","home_team","away_team","scheduled_tipoff_utc")}
+        past_pairs = [(r,ledger.rows["result"][gid][1]) for _,gid,r in past if not r.get("synthetic")]
+        try:
+            el_obj,_ = season_elo_baseline(root_path,packet_ref,g,past_pairs,p["data_cutoff_utc"],cfg,snapshot_cache)
+            elo = el_obj["home_probability"] if el_obj is not None else None
+        except (ValueError,TypeError,KeyError,OSError):
+            elo = None
+    else:
+        ratings = defaultdict(lambda:1500.)
+        for _,__,r in past:
+            rh,ra = r["home_team"],r["away_team"]
+            y = int(r["final_score"]["home"]>r["final_score"]["away"])
+            expected = 1/(1+10**((ratings[ra]-ratings[rh]-60)/400))
+            update = 20*(y-expected)
+            ratings[rh] += update
+            ratings[ra] -= update
+        elo = 1/(1+10**((ratings[a]-ratings[h]-60)/400)) if h in ratings and a in ratings else None
     form = p["team_form"]
     home,away = form["home"]["season"],form["away"]["season"]
     efficiency = None
@@ -77,6 +110,12 @@ def baselines(ledger,p):
         pace = (home["pace"]+away["pace"])/2
         margin = (home["off_rating"]+away["def_rating"]-away["off_rating"]-home["def_rating"])*pace/200
         efficiency = NormalDist().cdf(margin/13)
+    elif use_quant and packet_ref is not None:
+        try:
+            eff_obj,_ = packet_efficiency(Path(root),packet_ref,g,p["data_cutoff_utc"],cfg)
+            efficiency = eff_obj["home_probability"] if eff_obj is not None else None
+        except (ValueError,TypeError,KeyError,OSError):
+            efficiency = None
     quote = p.get("research",{}).get("two_way_odds")
     market = None
     if quote and utc(quote["observed_at_utc"])<=cutoff:
@@ -124,6 +163,7 @@ def evaluate(ledger,asof):
     pairs = defaultdict(list)
     strata = defaultdict(list)
     conditions = defaultdict(list)
+    snapshot_cache = {}
     for r,known in sorted(ledger.rows["result"].values(),key=lambda rt:(rt[0]["actual_tipoff_utc"],rt[0]["game_id"])):
         if utc(known)>utc(asof):
             continue
@@ -140,7 +180,7 @@ def evaluate(ledger,asof):
             c = scorecard(p,r)
             c.update(tip=r["actual_tipoff_utc"],result_known=known,cutoff=p["data_cutoff_utc"])
             cohorts[lane].append(c)
-            for name,base in baselines(ledger,p).items():
+            for name,base in baselines(ledger,p,snapshot_cache).items():
                 if base is not None and c["probability"] is not None:
                     pairs[lane,name].append((c,base))
             if lane=="latest":
