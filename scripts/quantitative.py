@@ -71,7 +71,7 @@ def features(past,home,away,cfg):
     return [math.log(p/(1-p)),(fmean(x[0] for x in h)-fmean(x[0] for x in a))/10,
             (fmean(x[1] for x in h+a)-220)/20]
 
-def efficiency(root,packet_ref,g,cutoff,cfg):
+def admitted_packet(root,packet_ref,g,cutoff,cfg):
     if not packet_ref:return None,"packet_missing"
     at=utc(cutoff);path=root/packet_ref["path"];raw=path.read_bytes()
     require(digest(raw)==packet_ref["sha256"],"Packet hash mismatch")
@@ -79,11 +79,18 @@ def efficiency(root,packet_ref,g,cutoff,cfg):
     if utc(d["generated_at_utc"])>at:return None,"packet_after_cutoff"
     if d.get("candidate_validation_only") or d.get("coverage_status")=="candidate_validation_only_not_production":return None,"candidate_packet_not_admitted"
     quality=d.get("dual_source_quality",{})
-    if quality.get("blockers") or any(t in quality.get("team_issues",{}) for t in (d["home_team"],d["away_team"])):return None,"dual_source_quality_blocked"
+    from research_brief import limited_shot_coverage,matchup_quality_issues
+    if quality.get("blockers") or (matchup_quality_issues(d) and not limited_shot_coverage(d)):return None,"dual_source_quality_blocked"
     if not d["sources"]:return None,"no_statistics"
-    maxage=timedelta(hours=cfg["efficiency"]["max_source_age_hours"])
+    maxage=timedelta(hours=cfg.get("efficiency",{}).get("max_source_age_hours",36))
     if any(not utc(s["retrieved_at_utc"])<=at or at-utc(s["retrieved_at_utc"])>maxage for s in d["sources"].values()):return None,"source_stale_or_future"
     if at-utc(d["generated_at_utc"])>maxage:return None,"packet_stale"
+    return d,"ok"
+
+def efficiency(root,packet_ref,g,cutoff,cfg):
+    d,status=admitted_packet(root,packet_ref,g,cutoff,cfg)
+    if d is None:return None,status
+    at=utc(cutoff)
     h,a=[d[k]["windows"].get("season") for k in ("home","away")]
     fields=("off_rating_est","def_rating_est","pace_est")
     if any(not x or x["games"]<cfg["efficiency"]["min_team_games"] or any(not isinstance(x.get(k),(int,float)) or not math.isfinite(x[k]) or x[k]<=0 for k in fields) for x in (h,a)):return None,"insufficient_efficiency"
@@ -99,6 +106,70 @@ def efficiency(root,packet_ref,g,cutoff,cfg):
             "pace":pace,"home_games":h["games"],"away_games":a["games"],"packet_sha256":packet_ref["sha256"],
             "packet_path":packet_ref["path"],"oldest_retrieval_utc":min(s["retrieved_at_utc"] for s in d["sources"].values()),
             "assumptions":"fixed SD=13 (unfitted); no injury or home bonus; descriptive contemporaneous packet baseline"},"available_unvalidated"
+
+def load_snapshot(root,snap_sha,cache=None):
+    if not snap_sha:return None
+    if cache is not None and snap_sha in cache:return cache[snap_sha]
+    path=root/"warehouse/snapshots"/(snap_sha+".json")
+    if not path.is_file():return None
+    raw=path.read_bytes()
+    require(digest(raw)==snap_sha,"Snapshot hash mismatch")
+    snap=read(path)
+    if cache is not None:cache[snap_sha]=snap
+    return snap
+
+def season_elo_baseline(root,packet_ref,g,past,cutoff,cfg,snapshot_cache=None):
+    """Use full pre-cutoff warehouse season Elo plus post-cutoff admitted results; fall back to admitted results when unavailable."""
+    d,status=admitted_packet(root,packet_ref,g,cutoff,cfg)
+    if d is None:
+        fallback=elo(past,g["home_team"],g["away_team"],cfg)
+        return fallback,("admitted_results_fallback" if fallback is not None else status)
+    snap=load_snapshot(root,d.get("warehouse_snapshot_sha256"),snapshot_cache)
+    profiles=snap.get("profiles",{}) if snap else {d["home_team"]:d["home"],d["away_team"]:d["away"]}
+    h_elo=(profiles.get(g["home_team"]) or {}).get("derived_season_elo")
+    a_elo=(profiles.get(g["away_team"]) or {}).get("derived_season_elo")
+    if not h_elo or not a_elo:
+        fallback=elo(past,g["home_team"],g["away_team"],cfg)
+        return fallback,("admitted_results_fallback" if fallback is not None else "season_elo_unavailable")
+    from zoneinfo import ZoneInfo
+    ny=ZoneInfo("America/New_York")
+    at=utc(cutoff);day=at.astimezone(ny).date().isoformat()
+    cutoff_day=d.get("date_only_log_cutoff_exclusive") or (snap.get("date_only_log_cutoff_exclusive") if snap else None)
+    if cutoff_day and cutoff_day>day:return None,"date_only_leakage"
+    c=cfg["elo"]
+    ratings={};counts=Counter();covered_ids=set()
+    for t,prof in profiles.items():
+        se=(prof or {}).get("derived_season_elo")
+        if not se:continue
+        ld=se.get("last_date")
+        if not ld or ld>=day or (cutoff_day and ld>=cutoff_day):return None,"date_only_leakage"
+        if any(not math.isclose(float(se.get(k,0.0)),float(c[k]),rel_tol=0,abs_tol=1e-9) for k in ("initial","k","home_advantage")):
+            return None,"elo_parameter_mismatch"
+        ratings[t]=float(se["rating"]);counts[t]=int(se["games"])
+        for gid in ((prof.get("windows",{}).get("season") or {}).get("game_ids") or []):
+            s=str(gid);covered_ids.add(s)
+            if s.isdigit():covered_ids.add(s.zfill(10))
+    post_ids=[]
+    for r,_ in past:
+        s=str(r["game_id"]);norm=s.zfill(10) if s.isdigit() else s
+        if s in covered_ids or norm in covered_ids:continue
+        r_day=utc(r["actual_tipoff_utc"]).astimezone(ny).date().isoformat()
+        if cutoff_day and r_day<cutoff_day:continue
+        rh,ra=r["home_team"],r["away_team"]
+        if rh not in ratings or ra not in ratings:return None,"incomplete_league_elo_snapshot"
+        p_exp=1.0/(1.0+10.0**((ratings[ra]-ratings[rh]-c["home_advantage"])/400.0))
+        delta=c["k"]*(int(r["final_score"]["home"]>r["final_score"]["away"])-p_exp)
+        ratings[rh]+=delta;ratings[ra]-=delta
+        counts[rh]+=1;counts[ra]+=1
+        covered_ids.add(s);covered_ids.add(norm);post_ids.append(s)
+    home,away=g["home_team"],g["away_team"]
+    if min(counts[home],counts[away])<c["min_team_games"]:return None,"insufficient_elo_games"
+    p_home=1.0/(1.0+10.0**((ratings[away]-ratings[home]-c["home_advantage"])/400.0))
+    return {"home_probability":p_home,"home_games":counts[home],"away_games":counts[away],
+            "ratings":[ratings[home],ratings[away]],"margin":None,"total":None,
+            "source":"warehouse_season_log_plus_post_cutoff_results","packet_sha256":packet_ref["sha256"],
+            "cutoff_day_exclusive":cutoff_day,"post_cutoff_result_ids":post_ids,
+            "oldest_retrieval_utc":min(x["retrieved_at_utc"] for x in d["sources"].values())},"available_season_elo"
 
 def historical_features(ledger,at,cfg):
     out=[]
@@ -224,7 +295,7 @@ def build(root,ledger,books,at,archive=False):
     mart=game_mart(ledger,at);save(root/"reports/quantitative/game_mart.json",mart)
     rows=historical_features(ledger,at,cfg);training=train_report(rows,cfg)
     index=read(root/"warehouse/index.json") if (root/"warehouse/index.json").exists() else {}
-    previews={}
+    previews={};snapshot_cache={}
     ext_path=root/"reports/quantitative/external_benchmark.json"
     ext_cfg_path=root/"config/external_benchmark.json"
     ext=read(ext_path) if ext_path.exists() and ext_cfg_path.exists() else None
@@ -238,10 +309,13 @@ def build(root,ledger,books,at,archive=False):
             past=past_results(ledger,at,gid);pr=index.get("packets",{}).get(gid)
             try:e,reason=efficiency(root,pr,g,at,cfg)
             except (ValueError,TypeError,KeyError,OSError) as exc:e,reason=None,"packet_rejected:"+str(exc)[:120]
-            el=elo(past,g["home_team"],g["away_team"],cfg)
+            try:el,elo_reason=season_elo_baseline(root,pr,g,past,at,cfg,snapshot_cache)
+            except (ValueError,TypeError,KeyError,OSError) as exc:el,elo_reason=None,"elo_rejected:"+str(exc)[:120]
             external=match_external(ext,g,at,ext_cfg) if ext is not None else None
             previews[gid]={"fixture":{k:g[k] for k in ("game_id","home_team","away_team","scheduled_tipoff_utc")},
-                           "models":{"elo":el,"efficiency":e,"clutch_publisher_benchmark":external},"efficiency_status":reason,"packet":pr,"history_result_ids":[r["game_id"] for r,_ in past],
+                           "models":{"elo":el,"efficiency":e,"clutch_publisher_benchmark":external},
+                           "efficiency_status":reason,"elo_status":elo_reason,
+                           "packet":pr,"history_result_ids":[r["game_id"] for r,_ in past],
                            "status":"unvalidated_preview"}
     inventory=root/"reports/warehouse/free_source_engine.json"
     source=read(inventory)["summary"] if inventory.exists() else {}
@@ -249,7 +323,7 @@ def build(root,ledger,books,at,archive=False):
     report={"version":cfg["version"],"as_of_utc":at,"mode":"research_only","mart_counts":mart["counts"],"historical_summary_games":index.get("paired_games",0),
             "training":training,"upcoming_previews":previews,"prospective":pro,"operations":coverage(root,ledger,at,cfg),"free_source_status":source,
             "limitations":["No production AI rule changes or automatic model selection.","Aggregate snapshot not used for historical training. Fixed baseline parameters uncalibrated.",
-                           "Elo only uses actually admitted official results; no fabricated initial history.","Third-party approval required before recurring payload access."]}
+                           "Elo uses full pre-cutoff warehouse season game logs plus post-cutoff admitted official results when a fresh packet is available; falls back to admitted results otherwise.","Third-party approval required before recurring payload access."]}
     hist=root/"reports/historical/latest.json"
     if hist.exists():
         v=read(hist);report["historical_training_lane"]={"report":"reports/historical/latest.json","checked_at_utc":v["checked_at_utc"],"admitted_games":v["admitted_history_games"],"training_status":v["training"]["status"],"active":False}
