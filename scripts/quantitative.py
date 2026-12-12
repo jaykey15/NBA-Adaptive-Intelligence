@@ -107,6 +107,27 @@ def efficiency(root,packet_ref,g,cutoff,cfg):
             "packet_path":packet_ref["path"],"oldest_retrieval_utc":min(s["retrieved_at_utc"] for s in d["sources"].values()),
             "assumptions":"fixed SD=13 (unfitted); no injury or home bonus; descriptive contemporaneous packet baseline"},"available_unvalidated"
 
+def efficiency_hca(base_eff,g,cfg):
+    """Prospective HCA-adjusted efficiency shadow comparator; keeps raw `efficiency` unchanged for 30-game trial continuity."""
+    if base_eff is None:return None
+    ec=cfg.get("efficiency",{})
+    is_neutral=bool(g.get("neutral_site"))
+    hca=0.0 if is_neutral else float(ec.get("home_court_points",2.2))
+    sd=float(ec.get("hca_margin_sd",13.5))
+    shrink=float(ec.get("hca_probability_shrinkage",0.9))
+    hp=base_eff["home_score"]+hca/2.0
+    ap=base_eff["away_score"]-hca/2.0
+    m=hp-ap
+    raw_p=NormalDist().cdf(m/sd)
+    lo,hi=(0.12,0.88) if abs(m)>=15 else (0.18,0.82)
+    cal_p=min(hi,max(lo,0.5+shrink*(raw_p-0.5)))
+    return {"home_probability":cal_p,"raw_home_probability":raw_p,"margin":m,"neutral_margin":base_eff["margin"],
+            "home_court_points":hca,"total":hp+ap,"home_score":hp,"away_score":ap,"pace":base_eff["pace"],
+            "home_games":base_eff["home_games"],"away_games":base_eff["away_games"],
+            "packet_sha256":base_eff["packet_sha256"],"packet_path":base_eff["packet_path"],
+            "oldest_retrieval_utc":base_eff["oldest_retrieval_utc"],
+            "assumptions":f"non-neutral HCA=+{hca} pts, SD={sd}, shrinkage={shrink} toward 0.50; descriptive contemporaneous packet baseline"}
+
 def load_snapshot(root,snap_sha,cache=None):
     if not snap_sha:return None
     if cache is not None and snap_sha in cache:return cache[snap_sha]
@@ -309,11 +330,12 @@ def build(root,ledger,books,at,archive=False):
             past=past_results(ledger,at,gid);pr=index.get("packets",{}).get(gid)
             try:e,reason=efficiency(root,pr,g,at,cfg)
             except (ValueError,TypeError,KeyError,OSError) as exc:e,reason=None,"packet_rejected:"+str(exc)[:120]
+            eh=efficiency_hca(e,g,cfg)
             try:el,elo_reason=season_elo_baseline(root,pr,g,past,at,cfg,snapshot_cache)
             except (ValueError,TypeError,KeyError,OSError) as exc:el,elo_reason=None,"elo_rejected:"+str(exc)[:120]
             external=match_external(ext,g,at,ext_cfg) if ext is not None else None
             previews[gid]={"fixture":{k:g[k] for k in ("game_id","home_team","away_team","scheduled_tipoff_utc")},
-                           "models":{"elo":el,"efficiency":e,"clutch_publisher_benchmark":external},
+                           "models":{"elo":el,"efficiency":e,"efficiency_hca":eh,"clutch_publisher_benchmark":external},
                            "efficiency_status":reason,"elo_status":elo_reason,
                            "packet":pr,"history_result_ids":[r["game_id"] for r,_ in past],
                            "status":"unvalidated_preview"}
