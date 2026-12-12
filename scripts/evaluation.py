@@ -78,6 +78,7 @@ def baselines(ledger,p,snapshot_cache=None):
     cfg = None
     g = None
     elo = None
+    has_season_elo = False
     if use_quant:
         from records import read
         from warehouse import ROOT_URL
@@ -104,6 +105,7 @@ def baselines(ledger,p,snapshot_cache=None):
                 el_obj,el_status = season_elo_baseline(root_path,packet_ref,g,past_pairs,p["data_cutoff_utc"],cfg,snapshot_cache)
                 if el_status=="available_season_elo" and el_obj is not None:
                     elo = el_obj["home_probability"]
+                    has_season_elo = True
             except (ValueError,TypeError,KeyError,OSError):
                 elo = None
     if elo is None:
@@ -116,7 +118,7 @@ def baselines(ledger,p,snapshot_cache=None):
         pace = (home["pace"]+away["pace"])/2
         margin = (home["off_rating"]+away["def_rating"]-away["off_rating"]-home["def_rating"])*pace/200
         efficiency = NormalDist().cdf(margin/13)
-    elif use_quant and packet_ref is not None:
+    elif has_season_elo and packet_ref is not None:
         try:
             eff_obj,_ = packet_efficiency(Path(root),packet_ref,g,p["data_cutoff_utc"],cfg)
             efficiency = eff_obj["home_probability"] if eff_obj is not None else None

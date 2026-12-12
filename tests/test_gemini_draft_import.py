@@ -28,7 +28,7 @@ TIP = "2026-12-01T22:00:00Z"
 GID = "0022600341"
 
 
-def make_team_packet(team, tid, player_id, player_name):
+def make_team_packet(team, tid, player_id, player_name, last_date="2026-11-29"):
     return {
         "team": team,
         "derived_season_advanced": {
@@ -45,7 +45,7 @@ def make_team_packet(team, tid, player_id, player_name):
                 "def_rating_est": 109.4 if team == "MEM" else 118.6,
                 "net_rating_est": 5.8 if team == "MEM" else -8.8,
                 "pace_est": 99.2,
-                "last_date": "2026-11-29",
+                "last_date": last_date,
                 "efg_pct": 0.545,
                 "orb_pct": 0.295,
                 "opp_efg_pct": 0.515,
@@ -77,7 +77,7 @@ def make_team_packet(team, tid, player_id, player_name):
             "home": {"games": 11, "wins": 6, "net_rating_est": 4.2},
             "away": {"games": 11, "wins": 2, "net_rating_est": -9.1},
         },
-        "schedule_features": {"current_streak": 1, "last_game_date": "2026-11-29"},
+        "schedule_features": {"current_streak": 1, "last_game_date": last_date},
         "players_from_logs": [
             {"player_id": player_id, "player_name": player_name, "last5": {"games": 5, "min": 31.2, "pts": 20.4}}
         ],
@@ -160,16 +160,16 @@ class GeminiDraftCompilerTests(unittest.TestCase):
         )
         self.packet_sha = self.publish_packet()
 
-    def publish_packet(self, shot_gap=False):
+    def publish_packet(self, shot_gap=False, gid=GID, tip=TIP, at=AT, last_date="2026-11-29"):
         pkt = {
-            "game_id": GID,
+            "game_id": gid,
             "home_team": "MEM",
             "away_team": "MIL",
-            "scheduled_tipoff_utc": TIP,
-            "generated_at_utc": AT,
+            "scheduled_tipoff_utc": tip,
+            "generated_at_utc": at,
             "coverage_status": "partial",
-            "home": make_team_packet("MEM", 1610612763, "1642907", "Cameron Boozer"),
-            "away": make_team_packet("MIL", 1610612749, "1629639", "Tyler Herro"),
+            "home": make_team_packet("MEM", 1610612763, "1642907", "Cameron Boozer", last_date=last_date),
+            "away": make_team_packet("MIL", 1610612749, "1629639", "Tyler Herro", last_date=last_date),
             "fixture_context": {
                 "MEM": {"log_based": {"date_gap_to_fixture": 3, "b2b_date_proxy": False}},
                 "MIL": {"log_based": {"date_gap_to_fixture": 2, "b2b_date_proxy": False}},
@@ -177,26 +177,21 @@ class GeminiDraftCompilerTests(unittest.TestCase):
             "four_factor_matchup": {"MEM_offense": [], "MIL_offense": []},
             "injury_timeline": {"teams": {}},
             "recent_verified_results": [],
-            "sources": {s: {"retrieved_at_utc": AT} for s in CORE_SOURCES},
+            "sources": {s: {"retrieved_at_utc": at} for s in CORE_SOURCES},
         }
         if shot_gap:
             pkt["dual_source_quality"] = {"team_issues": {"MIL": ["offense shot coverage"]}, "blockers": []}
         raw = encode(pkt)
         sha = digest(raw)
-        p_file = self.root / "match_packets" / GID / f"{sha}.json"
+        p_file = self.root / "match_packets" / gid / f"{sha}.json"
         p_file.parent.mkdir(parents=True, exist_ok=True)
         p_file.write_bytes(raw)
         idx = self.root / "warehouse/index.json"
         idx.parent.mkdir(parents=True, exist_ok=True)
-        idx.write_bytes(
-            encode(
-                {
-                    "generated_at_utc": AT,
-                    "packets": {GID: {"path": p_file.relative_to(self.root).as_posix(), "sha256": sha}},
-                }
-            )
-        )
-        build_index(self.root, AT)
+        packets = read(idx).get("packets", {}) if idx.is_file() else {}
+        packets[gid] = {"path": p_file.relative_to(self.root).as_posix(), "sha256": sha}
+        idx.write_bytes(encode({"generated_at_utc": at, "packets": packets}))
+        build_index(self.root, at)
         return sha
 
     def sample_prediction_draft(self):
@@ -896,24 +891,64 @@ class GeminiDraftCompilerTests(unittest.TestCase):
         self.assertTrue((rev_bundle / "receipt.json").is_file())
 
     def test_auto_team_form_and_archived_h2h_direct_meeting_guard(self):
-        # Admit an earlier same-season direct meeting (0022600100: MEM @ MIL) before cutoff.
+        # Freeze and complete an earlier same-season direct meeting (0022600100: MIL @ MEM) before cutoff.
         prior_gid = "0022600100"
+        prior_at = "2026-11-29T00:00:00Z"
+        prior_cutoff = "2026-11-29T00:15:00Z"
+        prior_created = "2026-11-29T00:20:00Z"
+        prior_freeze = "2026-11-29T00:25:00Z"
+        prior_tip = "2026-11-29T01:00:00Z"
+        self.publish_packet(gid=prior_gid, tip=prior_tip, at=prior_at, last_date="2026-11-27")
+
+        prior_draft = self.sample_prediction_draft()
+        prior_draft.pop("execution_receipt", None)
+        pd = prior_draft["data"]
+        pd["game_id"] = prior_gid
+        pd["prediction_id"] = f"{prior_gid}-v202-initial"
+        pd["scheduled_tipoff_utc"] = prior_tip
+        pd["data_cutoff_utc"] = prior_cutoff
+        pd["prediction_created_at_utc"] = prior_created
+        pd["matchup_scope"]["game_id"] = prior_gid
+        pd["matchup_scope"]["scheduled_tipoff_utc"] = prior_tip
+        pd["research"]["audit"]["reviewed_at_utc"] = "2026-11-29T00:18:00Z"
+        pd["research"]["audit"]["checks"]["game_identity"]["locator"] = f"nba.com/game/{prior_gid}"
+        for ref in pd["source_references"]:
+            ref["retrieved_at_utc"] = "2026-11-29T00:10:00Z"
+            if ref["published_at_utc"] is not None:
+                ref["published_at_utc"] = "2026-11-29T00:00:00Z"
+            if ref["applies_to"] == GID:
+                ref["applies_to"] = prior_gid
+            if ref["source_id"] == "NBA_GAME":
+                ref["url"] = f"https://www.nba.com/game/mil-vs-mem-{prior_gid}"
+        for tm in pd["media_intelligence"]["teams"]:
+            for chk in tm["checks"]:
+                chk["checked_at_utc"] = "2026-11-29T00:12:00Z"
+            for pchk in tm["phase_checks"]:
+                pchk["checked_at_utc"] = "2026-11-29T00:12:00Z"
+
         ledger = Ledger(self.root, synthetic=False)
+        with patch("records.now", return_value=prior_freeze):
+            prior_req, prior_state, _ = compiler.compile_draft(
+                prior_draft, root=self.root, ledger=ledger.load(), stamp=prior_freeze
+            )
+            self.assertEqual(prior_state, "ready")
+            ledger.put("prediction", prior_req["data"])
+
         prior_result = {
             "game_id": prior_gid,
             "synthetic": False,
-            "home_team": "MIL",
-            "away_team": "MEM",
-            "actual_tipoff_utc": "2026-11-29T01:00:00Z",
+            "home_team": "MEM",
+            "away_team": "MIL",
+            "actual_tipoff_utc": "2026-11-29T01:02:00Z",
             "final_at_utc": "2026-11-29T03:20:00Z",
-            "final_score": {"home": 104, "away": 112},
-            "regulation_score": {"home": 104, "away": 112},
+            "final_score": {"home": 112, "away": 104},
+            "regulation_score": {"home": 112, "away": 104},
             "overtime_periods": 0,
             "period_scores": [
-                {"home": 25, "away": 28},
-                {"home": 26, "away": 29},
+                {"home": 28, "away": 25},
+                {"home": 29, "away": 26},
                 {"home": 27, "away": 27},
-                {"home": 26, "away": 28},
+                {"home": 28, "away": 26},
             ],
             "player_actuals": [],
             "final_lineups": {"home": None, "away": None},
@@ -923,7 +958,7 @@ class GeminiDraftCompilerTests(unittest.TestCase):
             "source_references": [
                 {
                     "source_id": "BOX0",
-                    "url": f"https://www.nba.com/game/mem-vs-mil-{prior_gid}/box-score",
+                    "url": f"https://www.nba.com/game/mil-vs-mem-{prior_gid}/box-score",
                     "title": "Prior H2H official box score",
                     "published_at_utc": None,
                     "retrieved_at_utc": "2026-11-29T03:25:00Z",
@@ -945,6 +980,9 @@ class GeminiDraftCompilerTests(unittest.TestCase):
         with patch("records.now", return_value="2026-11-29T03:30:00Z"):
             ledger.put("result", prior_result)
 
+        # Re-index at current game AT so GID brief is active.
+        self.packet_sha = self.publish_packet()
+
         draft = self.sample_prediction_draft()
         draft["data"]["team_form"] = "auto"
         draft_file = self.root / "jobs/import-requests/draft-0022600341-auto-h2h.json"
@@ -959,6 +997,8 @@ class GeminiDraftCompilerTests(unittest.TestCase):
         self.assertAlmostEqual(compiled["team_form"]["home"]["season"]["off_rating"], 115.2)
         self.assertAlmostEqual(compiled["team_form"]["home"]["last10"]["net_rating"], 2.1)
         self.assertAlmostEqual(compiled["team_form"]["away"]["last5"]["pace"], 98.4)
+        h2h_ref = next(r for r in compiled["source_references"] if r["source_id"] == f"H2H_{prior_gid}")
+        self.assertEqual(h2h_ref["grade"], "single_source")
         self.assertTrue(any(x["id"] == f"H2H_{prior_gid}" for x in compiled["evidence_trace"]["items"]))
 
         with patch("records.now", return_value=FREEZE):
@@ -974,8 +1014,7 @@ class GeminiDraftCompilerTests(unittest.TestCase):
     def test_limited_shot_coverage_auto_quarantine(self):
         self.packet_sha = self.publish_packet(shot_gap=True)
         draft = self.sample_prediction_draft()
-        with patch("records.now", return_value=FREEZE):
-            req, state, _ = compiler.compile_draft(draft, root=self.root, stamp=FREEZE)
+        with patch("records.now", return_value=FREEZE):\n            req, state, _ = compiler.compile_draft(draft, root=self.root, stamp=FREEZE)
         self.assertEqual(state, "ready")
         shot_mod = next(m for m in req["data"]["data_utilization"]["modules"] if m["module"] == "shot_zones")
         self.assertEqual(shot_mod["status"], "unavailable")

@@ -188,11 +188,11 @@ def ensure_archived_direct_meetings_linked(ledger, d):
             new_ref = {
                 "source_id": sid,
                 "url": f"{ROOT_URL}results/{prior_id}/data.json",
-                "title": f"本库已归档同赛季直接交锋官方终场结果 {prior_id}",
+                "title": f"本库已归档同赛季直接交锋结果记录 {prior_id}",
                 "published_at_utc": None,
                 "retrieved_at_utc": d["data_cutoff_utc"],
                 "applies_to": gid,
-                "grade": "official",
+                "grade": "single_source",
                 "covers": ["evidence_trace", "research"],
             }
             d.setdefault("source_references", []).append(new_ref)
@@ -560,8 +560,7 @@ def run(root=PROJECT, names=None):
     pending = []
     errors = []
 
-    for path in files:
-        require(FILENAME_RE.fullmatch(path.name), f"Invalid draft filename: {path.name}")
+    for path in files:\n        require(FILENAME_RE.fullmatch(path.name), f"Invalid draft filename: {path.name}")
         require(path.is_file() and not path.is_symlink(), f"Missing draft file: {path.name}")
         draft_sha = hashlib.sha256(path.read_bytes()).hexdigest()
         report_path = report_dir / path.name
