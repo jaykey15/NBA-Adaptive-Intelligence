@@ -20,11 +20,11 @@ from research import SECTIONS, narrative
 from research_brief import CORE_SOURCES, LIMITED_SHOT_LABEL, MODULES, build_index
 from warehouse import ROOT_URL, digest
 
-AT = "2026-12-12T20:00:00Z"
-CUTOFF = "2026-12-12T20:15:00Z"
-CREATED = "2026-12-12T20:20:00Z"
-FREEZE = "2026-12-12T20:25:00Z"
-TIP = "2026-12-12T22:00:00Z"
+AT = "2026-12-01T20:00:00Z"
+CUTOFF = "2026-12-01T20:15:00Z"
+CREATED = "2026-12-01T20:20:00Z"
+FREEZE = "2026-12-01T20:25:00Z"
+TIP = "2026-12-01T22:00:00Z"
 GID = "0022600341"
 
 
@@ -42,7 +42,7 @@ def make_team_packet(team, tid, player_id, player_name):
             "season": {
                 "games": 25,
                 "net_rating_est": 5.8 if team == "MEM" else -8.8,
-                "last_date": "2026-12-10",
+                "last_date": "2026-11-29",
                 "efg_pct": 0.545,
                 "orb_pct": 0.295,
                 "opp_efg_pct": 0.515,
@@ -58,7 +58,7 @@ def make_team_packet(team, tid, player_id, player_name):
             "home": {"games": 11, "wins": 6, "net_rating_est": 4.2},
             "away": {"games": 11, "wins": 2, "net_rating_est": -9.1},
         },
-        "schedule_features": {"current_streak": 1, "last_game_date": "2026-12-10"},
+        "schedule_features": {"current_streak": 1, "last_game_date": "2026-11-29"},
         "players_from_logs": [
             {"player_id": player_id, "player_name": player_name, "last5": {"games": 5, "min": 31.2, "pts": 20.4}}
         ],
@@ -120,10 +120,10 @@ class GeminiDraftCompilerTests(unittest.TestCase):
         ):
             (self.root / "config" / cfg).write_bytes((ROOT / "config" / cfg).read_bytes())
         (self.root / "config/warehouse.json").write_bytes(encode({"max_packet_age_hours": 36}))
-        (self.root / "schedules/2026-12-13.json").write_bytes(
+        (self.root / "schedules/2026-12-02.json").write_bytes(
             encode(
                 {
-                    "research_date": "2026-12-13",
+                    "research_date": "2026-12-02",
                     "retrieved_at_utc": AT,
                     "source_url": "https://www.nba.com/schedule",
                     "games": {
@@ -191,7 +191,7 @@ class GeminiDraftCompilerTests(unittest.TestCase):
                         "channel": c,
                         "status": "searched_no_relevant",
                         "query_or_page": f"https://www.nba.com/{t.lower()}",
-                        "checked_at_utc": "2026-12-12T20:12:00Z",
+                        "checked_at_utc": "2026-12-01T20:12:00Z",
                         "detail": "已检索公开入口，暂无直接赛前访谈。",
                     }
                     for c in channels
@@ -201,8 +201,8 @@ class GeminiDraftCompilerTests(unittest.TestCase):
                         "phase": p,
                         "status": "searched_no_relevant",
                         "query_or_page": f"https://www.nba.com/{t.lower()}/{p}",
-                        "checked_at_utc": "2026-12-12T20:12:00Z",
-                        "detail": "时段检索未见直接引语。",
+                        "checked_at_utc": "2026-12-01T20:12:00Z",
+                        "detail": "content_status=no_content; 时段检索未见直接引语。",
                         "source_ids": [],
                     }
                     for p in phases
@@ -264,7 +264,7 @@ class GeminiDraftCompilerTests(unittest.TestCase):
                     "url": "auto",
                     "title": "Immutable warehouse match packet",
                     "published_at_utc": None,
-                    "retrieved_at_utc": "2026-12-12T20:10:00Z",
+                    "retrieved_at_utc": "2026-12-01T20:10:00Z",
                     "applies_to": GID,
                     "grade": "single_source",
                     "covers": ["research", "team_form", "schedule_context"],
@@ -274,7 +274,7 @@ class GeminiDraftCompilerTests(unittest.TestCase):
                     "url": "auto",
                     "title": "Immutable warehouse research brief",
                     "published_at_utc": None,
-                    "retrieved_at_utc": "2026-12-12T20:10:00Z",
+                    "retrieved_at_utc": "2026-12-01T20:10:00Z",
                     "applies_to": GID,
                     "grade": "single_source",
                     "covers": ["data_utilization"],
@@ -284,7 +284,7 @@ class GeminiDraftCompilerTests(unittest.TestCase):
                     "url": f"https://www.nba.com/game/mil-vs-mem-{GID}",
                     "title": "NBA official game page",
                     "published_at_utc": None,
-                    "retrieved_at_utc": "2026-12-12T20:11:00Z",
+                    "retrieved_at_utc": "2026-12-01T20:11:00Z",
                     "applies_to": GID,
                     "grade": "official",
                     "covers": ["scheduled_tipoff_utc", "venue", "matchup_scope"],
@@ -294,7 +294,7 @@ class GeminiDraftCompilerTests(unittest.TestCase):
                     "url": "https://www.nba.com/team/1610612763/roster",
                     "title": "MEM official team roster",
                     "published_at_utc": None,
-                    "retrieved_at_utc": "2026-12-12T20:11:00Z",
+                    "retrieved_at_utc": "2026-12-01T20:11:00Z",
                     "applies_to": "MEM",
                     "grade": "official",
                     "covers": ["matchup_scope", "player_projections"],
@@ -304,17 +304,17 @@ class GeminiDraftCompilerTests(unittest.TestCase):
                     "url": "https://www.nba.com/team/1610612749/roster",
                     "title": "MIL official team roster",
                     "published_at_utc": None,
-                    "retrieved_at_utc": "2026-12-12T20:11:00Z",
+                    "retrieved_at_utc": "2026-12-01T20:11:00Z",
                     "applies_to": "MIL",
                     "grade": "official",
                     "covers": ["matchup_scope", "player_projections"],
                 },
                 {
                     "source_id": "INJ",
-                    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-12_03_00PM.pdf",
+                    "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-01_03_00PM.pdf",
                     "title": "NBA official injury report PDF",
-                    "published_at_utc": "2026-12-12T20:00:00Z",
-                    "retrieved_at_utc": "2026-12-12T20:12:00Z",
+                    "published_at_utc": "2026-12-01T20:00:00Z",
+                    "retrieved_at_utc": "2026-12-01T20:12:00Z",
                     "applies_to": GID,
                     "grade": "official",
                     "covers": ["injury_status", "matchup_scope"],
@@ -429,7 +429,7 @@ class GeminiDraftCompilerTests(unittest.TestCase):
                 "sections": {k: f"{k} section analysis" for k in SECTIONS},
                 "audit": {
                     "reviewer": "gemini-4-neon",
-                    "reviewed_at_utc": "2026-12-12T20:18:00Z",
+                    "reviewed_at_utc": "2026-12-01T20:18:00Z",
                     "checks": {
                         "game_identity": {
                             "classification": "official_fact",
@@ -450,7 +450,7 @@ class GeminiDraftCompilerTests(unittest.TestCase):
                             "finding": "核实当日官方伤病PDF发布时间早于截止",
                             "status": "confirmed",
                             "source_ids": ["INJ"],
-                            "locator": "Injury-Report_2026-12-12_03_00PM.pdf",
+                            "locator": "Injury-Report_2026-12-01_03_00PM.pdf",
                         },
                         "metric_definitions": {
                             "classification": "third_party",
@@ -539,7 +539,7 @@ class GeminiDraftCompilerTests(unittest.TestCase):
                         "player_id": "1629639",
                         "source_id": "MIL_ROSTER",
                         "source_kind": "team_roster",
-                        "locator": "MIL roster Tyler Herro",
+                        "locator": "MIL roster Tyler Herro 1629639",
                     },
                 ],
                 "limitations": "仅列本场结构化引用球员，首发名单待临场确认。",
@@ -586,7 +586,7 @@ class GeminiDraftCompilerTests(unittest.TestCase):
             "role_transition": {"teams": roles, "summary": "双方七类角色无直接追踪变更证据，按unknown留痕。"},
         }
         exec_receipt = {
-            "checked_at_utc": "2026-12-12T20:19:00Z",
+            "checked_at_utc": "2026-12-01T20:19:00Z",
             "stages": {
                 stage: (
                     {
@@ -597,14 +597,14 @@ class GeminiDraftCompilerTests(unittest.TestCase):
                             {
                                 "team": "MEM",
                                 "query_or_page": "https://www.nba.com/mem",
-                                "checked_at_utc": "2026-12-12T20:12:00Z",
+                                "checked_at_utc": "2026-12-01T20:12:00Z",
                                 "outcome": "searched_no_relevant",
                                 "detail": "未见直接采访",
                             },
                             {
                                 "team": "MIL",
                                 "query_or_page": "https://www.nba.com/mil",
-                                "checked_at_utc": "2026-12-12T20:12:00Z",
+                                "checked_at_utc": "2026-12-01T20:12:00Z",
                                 "outcome": "searched_no_relevant",
                                 "detail": "未见直接采访",
                             },
@@ -642,16 +642,16 @@ class GeminiDraftCompilerTests(unittest.TestCase):
 
     def test_end_to_end_compile_via_import_requests_and_ignore_retries(self):
         # Retry trigger files under jobs/import-requests/ must be ignored by draft discovery.
-        (self.root / "jobs/import-requests/retry-20261212-20.json").write_bytes(
-            encode({"reason": "transient retry", "utc_hour": "2026-12-12T20"})
+        (self.root / "jobs/import-requests/retry-20261201-20.json").write_bytes(
+            encode({"reason": "transient retry", "utc_hour": "2026-12-01T20"})
         )
         draft = self.sample_prediction_draft()
         draft_file = self.root / "jobs/import-requests/draft-0022600341-v202-initial.json"
         draft_file.write_bytes(encode(draft))
 
         with patch.dict(os.environ, {"REQUEST_FILE": "", "DRAFT_FILE": ""}), patch(
-            "compile_gemini_draft.now", return_value=FREEZE
-        ), redirect_stdout(io.StringIO()):
+            "records.now", return_value=FREEZE
+        ), patch("compile_gemini_draft.now", return_value=FREEZE), redirect_stdout(io.StringIO()):
             errors = compiler.run(self.root)
         self.assertEqual(errors, [])
 
@@ -660,6 +660,7 @@ class GeminiDraftCompilerTests(unittest.TestCase):
         compiled = read(inbox_file)["data"]
         self.assertEqual(compiled["analysis_markdown"], narrative(compiled))
         self.assertIn(self.packet_sha, compiled["research"]["sections"]["team_strength"])
+        self.assertIn("1642907", compiled["matchup_scope"]["players"][0]["locator"])
         self.assertEqual(
             compiled["source_references"][0]["url"],
             f"{ROOT_URL}match_packets/{GID}/{self.packet_sha}.json",
@@ -673,8 +674,8 @@ class GeminiDraftCompilerTests(unittest.TestCase):
 
         # Re-running on identical draft is idempotent; ordinary inbox REQUEST_FILE skips draft compiler cleanly.
         with patch.dict(os.environ, {"REQUEST_FILE": "existing-inbox-only.json", "DRAFT_FILE": ""}), patch(
-            "compile_gemini_draft.now", return_value=FREEZE
-        ):
+            "records.now", return_value=FREEZE
+        ), patch("compile_gemini_draft.now", return_value=FREEZE):
             self.assertEqual(compiler.run(self.root), [])
 
         # Admit an official result and compile a postgame review draft with auto numeric_result.
@@ -683,8 +684,8 @@ class GeminiDraftCompilerTests(unittest.TestCase):
             "synthetic": False,
             "home_team": "MEM",
             "away_team": "MIL",
-            "actual_tipoff_utc": "2026-12-12T22:02:00Z",
-            "final_at_utc": "2026-12-13T00:25:00Z",
+            "actual_tipoff_utc": "2026-12-01T22:02:00Z",
+            "final_at_utc": "2026-12-02T00:25:00Z",
             "final_score": {"home": 115, "away": 108},
             "regulation_score": {"home": 115, "away": 108},
             "overtime_periods": 0,
@@ -707,7 +708,7 @@ class GeminiDraftCompilerTests(unittest.TestCase):
                     "url": f"https://www.nba.com/game/mil-vs-mem-{GID}/box-score",
                     "title": "NBA official final box score",
                     "published_at_utc": None,
-                    "retrieved_at_utc": "2026-12-13T00:30:00Z",
+                    "retrieved_at_utc": "2026-12-02T00:30:00Z",
                     "applies_to": GID,
                     "grade": "official",
                     "covers": [
@@ -723,7 +724,7 @@ class GeminiDraftCompilerTests(unittest.TestCase):
             ],
         }
         compiler.sync_missing_data("result", result_doc)
-        with patch("records.now", return_value="2026-12-13T00:35:00Z"):
+        with patch("records.now", return_value="2026-12-02T00:35:00Z"):
             ledger.put("result", result_doc)
 
         post_channels = ("official_team", "league_media", "beat_reporting", "player_media")
@@ -733,14 +734,14 @@ class GeminiDraftCompilerTests(unittest.TestCase):
             "data": {
                 "game_id": GID,
                 "prediction_id": f"{GID}-v202-initial",
-                "reviewed_at_utc": "2026-12-13T02:40:00Z",
+                "reviewed_at_utc": "2026-12-02T02:40:00Z",
                 "source_references": [
                     {
                         "source_id": "BOX",
                         "url": f"https://www.nba.com/game/mil-vs-mem-{GID}/box-score",
                         "title": "NBA official final box score",
                         "published_at_utc": None,
-                        "retrieved_at_utc": "2026-12-13T02:35:00Z",
+                        "retrieved_at_utc": "2026-12-02T02:35:00Z",
                         "applies_to": GID,
                         "grade": "official",
                         "covers": ["assessment", "evidence_review", "role_transition_review"],
@@ -793,7 +794,7 @@ class GeminiDraftCompilerTests(unittest.TestCase):
                                     "channel": c,
                                     "status": "searched_no_relevant",
                                     "query_or_page": f"https://www.nba.com/{t.lower()}/postgame",
-                                    "checked_at_utc": "2026-12-13T02:36:00Z",
+                                    "checked_at_utc": "2026-12-02T02:36:00Z",
                                     "detail": "未见直接赛后发布会实录。",
                                 }
                                 for c in post_channels
@@ -803,8 +804,8 @@ class GeminiDraftCompilerTests(unittest.TestCase):
                                     "phase": p,
                                     "status": "searched_no_relevant",
                                     "query_or_page": f"https://www.nba.com/{t.lower()}/{p}",
-                                    "checked_at_utc": "2026-12-13T02:36:00Z",
-                                    "detail": "检索未见直接讲话。",
+                                    "checked_at_utc": "2026-12-02T02:36:00Z",
+                                    "detail": "content_status=no_content; 检索未见直接讲话。",
                                     "source_ids": [],
                                 }
                                 for p in post_phases
@@ -864,21 +865,22 @@ class GeminiDraftCompilerTests(unittest.TestCase):
                 },
             },
         }
-        rev_req, rev_state, _ = compiler.compile_draft(
-            review_draft, root=self.root, ledger=ledger.load(), stamp="2026-12-13T02:45:00Z"
-        )
-        self.assertEqual(rev_state, "ready")
-        e1_check = rev_req["data"]["evidence_review"]["checks"][0]
-        self.assertEqual(e1_check["numeric_result"], {"status": "met", "actual": 115})
-        self.assertIn("/final_score/home", e1_check["actual_result_paths"])
-        with patch("records.now", return_value="2026-12-13T02:45:00Z"):
+        with patch("records.now", return_value="2026-12-02T02:45:00Z"):
+            rev_req, rev_state, _ = compiler.compile_draft(
+                review_draft, root=self.root, ledger=ledger.load(), stamp="2026-12-02T02:45:00Z"
+            )
+            self.assertEqual(rev_state, "ready")
+            e1_check = rev_req["data"]["evidence_review"]["checks"][0]
+            self.assertEqual(e1_check["numeric_result"], {"status": "met", "actual": 115})
+            self.assertIn("/final_score/home", e1_check["actual_result_paths"])
             rev_bundle = ledger.put("review", rev_req["data"])
         self.assertTrue((rev_bundle / "receipt.json").is_file())
 
     def test_limited_shot_coverage_auto_quarantine(self):
         self.packet_sha = self.publish_packet(shot_gap=True)
         draft = self.sample_prediction_draft()
-        req, state, _ = compiler.compile_draft(draft, root=self.root, stamp=FREEZE)
+        with patch("records.now", return_value=FREEZE):
+            req, state, _ = compiler.compile_draft(draft, root=self.root, stamp=FREEZE)
         self.assertEqual(state, "ready")
         shot_mod = next(m for m in req["data"]["data_utilization"]["modules"] if m["module"] == "shot_zones")
         self.assertEqual(shot_mod["status"], "unavailable")
@@ -892,7 +894,9 @@ class GeminiDraftCompilerTests(unittest.TestCase):
         bad["data"]["projected_total"] = 999
         bad_path = self.root / "jobs/import-requests/draft-bad-total.json"
         bad_path.write_bytes(encode(bad))
-        with patch("compile_gemini_draft.now", return_value=FREEZE), redirect_stdout(io.StringIO()):
+        with patch("records.now", return_value=FREEZE), patch(
+            "compile_gemini_draft.now", return_value=FREEZE
+        ), redirect_stdout(io.StringIO()):
             self.assertEqual(compiler.run(self.root, ["draft-bad-total.json"]), ["draft-bad-total.json"])
         self.assertFalse((self.root / "inbox/draft-bad-total.json").exists())
         self.assertEqual(read(self.root / "reports/imports/gemini-drafts/draft-bad-total.json")["status"], "failed")
@@ -901,7 +905,9 @@ class GeminiDraftCompilerTests(unittest.TestCase):
         bad_rcpt["execution_receipt"]["stages"]["06_media_intelligence"]["status"] = "completed"
         rcpt_path = self.root / "jobs/import-requests/draft-bad-receipt.json"
         rcpt_path.write_bytes(encode(bad_rcpt))
-        with patch("compile_gemini_draft.now", return_value=FREEZE), redirect_stdout(io.StringIO()):
+        with patch("records.now", return_value=FREEZE), patch(
+            "compile_gemini_draft.now", return_value=FREEZE
+        ), redirect_stdout(io.StringIO()):
             self.assertEqual(compiler.run(self.root, ["draft-bad-receipt.json"]), ["draft-bad-receipt.json"])
         self.assertFalse((self.root / "inbox/draft-bad-receipt.json").exists())
 

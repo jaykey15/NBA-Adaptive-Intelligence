@@ -146,6 +146,20 @@ def normalize_data_utilization(d, packet, brief):
     du["modules"] = compiled_modules
 
 
+def normalize_matchup_scope_locators(d):
+    scope = d.get("matchup_scope")
+    if not isinstance(scope, dict) or not isinstance(scope.get("players"), list):
+        return
+    for row in scope["players"]:
+        if not isinstance(row, dict):
+            continue
+        loc = row.get("locator")
+        pid = row.get("player_id")
+        if isinstance(loc, str) and loc.strip() and isinstance(pid, str) and pid.isdigit():
+            if not re.search(r"(?<![0-9])" + re.escape(pid) + r"(?![0-9])", loc):
+                row["locator"] = f"{loc.strip()} (player_id={pid})"
+
+
 def compile_prediction(root, ledger, d):
     policy = read(root / "config/policy.json") if (root / "config/policy.json").is_file() else POLICY
     d.setdefault("synthetic", bool(ledger.synthetic))
@@ -153,6 +167,8 @@ def compile_prediction(root, ledger, d):
     d.setdefault("system_version", policy["system_version"])
     d.setdefault("rule_version", policy["rule_version"])
     d.setdefault("model_name", f"NBA-AI-production-v{policy['system_version']}")
+
+    normalize_matchup_scope_locators(d)
 
     if not ledger.synthetic and (root / "config/research_pipeline.json").exists():
         sha, packet, brief = resolve_packet_and_brief(root, d)
