@@ -22,10 +22,11 @@ class QuantTests(unittest.TestCase):
         return {"game_id":"0020000001","synthetic":False,"actual_tipoff_utc":"2026-11-24T00:00:00Z","final_at_utc":"2026-11-24T03:00:00Z","home_team":"DEN","away_team":"DAL","final_score":{"home":100,"away":90},"overtime_periods":0,"team_stats":{"home":{},"away":{}},"player_actuals":[],"period_scores":[]}
     def log_pair(self,gid,day,home,away,h_pts=108,a_pts=100,neutral=False):
         def side(t,opp,pts,win,is_home):
+            ftm=pts-90
             return dict(game_id=gid,game_date=day,team_abbreviation=t,team_id=t,
                         matchup=t+(" @ " if neutral else " vs. " if is_home else " @ ")+opp,
                         wl="W" if win else "L",min=48,pts=pts,fgm=40,fga=82,fg3m=10,fg3a=30,
-                        ftm=pts-90,fta=22,oreb=10,dreb=32,tov=12)
+                        ftm=ftm,fta=max(22,ftm+4),oreb=10,dreb=32,tov=12)
         return [side(home,away,h_pts,h_pts>a_pts,True),side(away,home,a_pts,a_pts>h_pts,False)]
     def test_availability_not_game_date(self):
         r=self.record();l=SimpleNamespace(rows={"result":{r["game_id"]:(r,"2026-11-25T00:00:00Z")}})
