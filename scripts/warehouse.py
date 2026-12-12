@@ -80,7 +80,8 @@ def pair_games(rows,cutoff_day):
             matchup=str(x["matchup"]);home=" vs. " in matchup
             require(home or " @ " in matchup,"Unknown home/away")
             m=number(x.get("min"))
-            # NBA team logs use game minutes or aggregate player minutes.\n            if m is not None and m>=240: m/=5
+            # NBA team logs use game minutes or aggregate player minutes.
+            if m is not None and m>=240: m/=5
             require(m is not None and m>=48 and (m-48)%5==0,"Invalid game minutes")
             out.append(dict(game_id=gid,day=str(x["game_date"])[:10],team=team(x["team_abbreviation"]),opponent=team(y["team_abbreviation"]),
                             home=home,win=x["wl"]=="W",minutes=m,stats=c,opponent_stats=opp))
