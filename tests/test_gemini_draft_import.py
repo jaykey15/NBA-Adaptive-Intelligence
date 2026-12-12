@@ -1014,7 +1014,8 @@ class GeminiDraftCompilerTests(unittest.TestCase):
     def test_limited_shot_coverage_auto_quarantine(self):
         self.packet_sha = self.publish_packet(shot_gap=True)
         draft = self.sample_prediction_draft()
-        with patch("records.now", return_value=FREEZE):\n            req, state, _ = compiler.compile_draft(draft, root=self.root, stamp=FREEZE)
+        with patch("records.now", return_value=FREEZE):
+            req, state, _ = compiler.compile_draft(draft, root=self.root, stamp=FREEZE)
         self.assertEqual(state, "ready")
         shot_mod = next(m for m in req["data"]["data_utilization"]["modules"] if m["module"] == "shot_zones")
         self.assertEqual(shot_mod["status"], "unavailable")
