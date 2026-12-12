@@ -9,6 +9,7 @@ renders canonical analysis_markdown, and runs full formal validation before any 
 import argparse
 import copy
 import hashlib
+import json
 import os
 import re
 import sys
@@ -41,6 +42,10 @@ from research_brief import (
 from warehouse import ROOT_URL, digest, validate_packet_reference
 
 FILENAME_RE = re.compile(r"[a-zA-Z0-9_-]+\.json")
+
+
+def canonicalize_json_order(value):
+    return json.loads(encode(value).decode("utf-8"))
 
 
 def default_missing_reason(path):
@@ -201,8 +206,13 @@ def compile_prediction(root, ledger, d):
         if ba.get("distribution") in (None, "auto"):
             ba["distribution"] = blowout_distribution(ledger, d)
 
-    if "research" in d and d.get("analysis_markdown") in (None, "", "auto"):
-        d["analysis_markdown"] = narrative(d)
+    auto_narrative = "research" in d and d.get("analysis_markdown") in (None, "", "auto")
+    if auto_narrative:
+        # Placeholder keeps /analysis_markdown non-null while missing_data is synchronized;
+        # actual narrative is rendered after sort_keys canonicalization so dict iteration
+        # order matches disk readback byte-for-byte.
+        d["analysis_markdown"] = "auto"
+    return auto_narrative
 
 
 def compile_review(ledger, d):
@@ -346,14 +356,20 @@ def compile_draft(draft, root=PROJECT, ledger=None, stamp=None):
     at = stamp or now()
     d = copy.deepcopy(draft["data"])
 
+    auto_narrative = False
     if kind == "prediction":
-        compile_prediction(root, active_ledger, d)
+        auto_narrative = compile_prediction(root, active_ledger, d)
     elif kind == "review":
         compile_review(active_ledger, d)
     else:
         d.setdefault("synthetic", bool(active_ledger.synthetic))
 
     sync_missing_data(kind, d)
+    d = canonicalize_json_order(d)
+    if auto_narrative:
+        d["analysis_markdown"] = narrative(d)
+        d = canonicalize_json_order(d)
+
     state = validate_compiled(active_ledger, kind, d, at)
 
     exec_bundle = None
