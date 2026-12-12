@@ -61,12 +61,23 @@ def baselines(ledger,p,snapshot_cache=None):
                   if utc(stamp)<=cutoff and utc(r["final_at_utc"])<=cutoff and r["game_id"]!=p["game_id"])
     wins = sum(int(r["final_score"]["home"]>r["final_score"]["away"]) for _,__,r in past)
     h,a = p["home_team"],p["away_team"]
+    def legacy_ledger_elo():
+        ratings = defaultdict(lambda:1500.)
+        for _,__,r in past:
+            rh,ra = r["home_team"],r["away_team"]
+            y = int(r["final_score"]["home"]>r["final_score"]["away"])
+            expected = 1/(1+10**((ratings[ra]-ratings[rh]-60)/400))
+            update = 20*(y-expected)
+            ratings[rh] += update
+            ratings[ra] -= update
+        return 1/(1+10**((ratings[a]-ratings[h]-60)/400)) if h in ratings and a in ratings else None
     root = getattr(ledger,"root",None)
     use_quant = bool(root is not None and not getattr(ledger,"synthetic",False) and not p.get("synthetic")
                      and (Path(root)/"config/quantitative.json").is_file())
     packet_ref = None
     cfg = None
     g = None
+    elo = None
     if use_quant:
         from records import read
         from warehouse import ROOT_URL
@@ -87,22 +98,17 @@ def baselines(ledger,p,snapshot_cache=None):
                     packet_ref = {"path":rel,"sha256":sha}
                 break
         g = {k:p[k] for k in ("game_id","home_team","away_team","scheduled_tipoff_utc")}
-        past_pairs = [(r,ledger.rows["result"][gid][1]) for _,gid,r in past if not r.get("synthetic")]
-        try:
-            el_obj,_ = season_elo_baseline(root_path,packet_ref,g,past_pairs,p["data_cutoff_utc"],cfg,snapshot_cache)
-            elo = el_obj["home_probability"] if el_obj is not None else None
-        except (ValueError,TypeError,KeyError,OSError):
-            elo = None
-    else:
-        ratings = defaultdict(lambda:1500.)
-        for _,__,r in past:
-            rh,ra = r["home_team"],r["away_team"]
-            y = int(r["final_score"]["home"]>r["final_score"]["away"])
-            expected = 1/(1+10**((ratings[ra]-ratings[rh]-60)/400))
-            update = 20*(y-expected)
-            ratings[rh] += update
-            ratings[ra] -= update
-        elo = 1/(1+10**((ratings[a]-ratings[h]-60)/400)) if h in ratings and a in ratings else None
+        if packet_ref is not None:
+            past_pairs = [(r,ledger.rows["result"][gid][1]) for _,gid,r in past if not r.get("synthetic")]
+            try:
+                el_obj,el_status = season_elo_baseline(root_path,packet_ref,g,past_pairs,p["data_cutoff_utc"],cfg,snapshot_cache)
+                if el_status=="available_season_elo" and el_obj is not None:
+                    elo = el_obj["home_probability"]
+            except (ValueError,TypeError,KeyError,OSError):
+                elo = None
+    if elo is None:
+        # Preserve non-retroactive historical ledger Elo for pre-PR#44 snapshots lacking derived_season_elo.
+        elo = legacy_ledger_elo()
     form = p["team_form"]
     home,away = form["home"]["season"],form["away"]["season"]
     efficiency = None
