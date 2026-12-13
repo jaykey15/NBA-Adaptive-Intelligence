@@ -1,0 +1,837 @@
+{
+  "as_of_utc": "2026-12-13T22:12:34.597922Z",
+  "game_lock": {
+    "away_team": "MIN",
+    "game_id": "0022600364",
+    "home_team": "UTA",
+    "scheduled_tipoff_utc": "2026-12-15T02:00:00Z"
+  },
+  "match_packet": {
+    "generated_at_utc": "2026-12-13T22:11:40.900997Z",
+    "path": "match_packets/0022600364/26fc0ac8f0c528d56474c5a4b1c86ac68f17d86b8a0c97099d966885b276d1a6.json",
+    "sha256": "26fc0ac8f0c528d56474c5a4b1c86ac68f17d86b8a0c97099d966885b276d1a6",
+    "status": "repacked_existing_snapshot"
+  },
+  "note": "Only these two current teams. Historical opponents are labeled reference evidence, never current roster/strength. Verify official current roster and availability; cross-team research only by explicit question.",
+  "quantitative_shadow_current": [],
+  "research_brief": {
+    "freshness": {
+      "age_hours": 20.876,
+      "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
+      "oldest_input_utc": "2026-12-13T01:19:08.031026Z",
+      "status": "within_age_limit"
+    },
+    "full_packet_status": "within_age_limit",
+    "matchup_quality_issues": {},
+    "module_count": 9,
+    "packet": {
+      "generated_at_utc": "2026-12-13T22:11:40.900997Z",
+      "path": "match_packets/0022600364/26fc0ac8f0c528d56474c5a4b1c86ac68f17d86b8a0c97099d966885b276d1a6.json",
+      "sha256": "26fc0ac8f0c528d56474c5a4b1c86ac68f17d86b8a0c97099d966885b276d1a6",
+      "status": "repacked_existing_snapshot"
+    },
+    "path": "research_briefs/0022600364/26fc0ac8f0c528d56474c5a4b1c86ac68f17d86b8a0c97099d966885b276d1a6.json",
+    "populated_modules": 7,
+    "research_quality": "standard",
+    "sha256": "d4e07fbf0d6a0324abb6042edfeedfe69441b9d8c7bf83c5020495da348e7941"
+  },
+  "team_contexts": {
+    "MIN": {
+      "knowledge": [],
+      "prior_media": [
+        {
+          "game_id": "0022600325",
+          "note": "Historical media only; verify current affiliation and role.",
+          "prediction_id": "0022600325-v202-initial",
+          "recorded_at_utc": "2026-12-02T20:13:48.719596Z",
+          "source_references": [
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "corroborated",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "AP",
+              "title": "AP独立战报与赛事箱分",
+              "url": "https://www.cbssports.com/nba/gametracker/recap/NBA_20261201_MIN@POR/"
+            },
+            {
+              "applies_to": "0022600325",
+              "covers": [
+                "assessment",
+                "hypothesis_checks",
+                "scenario_checks",
+                "original_scenario_checks",
+                "errors",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-12-02T20:09:46.760Z",
+              "source_id": "NBA",
+              "title": "NBA比赛战报及分节、团队统计",
+              "url": "https://www.nba.com/game/0022600325?watchLive="
+            }
+          ],
+          "subject_team": "MIN",
+          "teams": [
+            {
+              "checks": [
+                {
+                  "channel": "official_team",
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "从球队入口定位已验证官方YouTube频道的Hyland视频标题，并核对联盟本场官方战报。",
+                  "query_or_page": "https://www.nba.com/game/min-vs-por-0022600325?teamName=timberwolves",
+                  "status": "found"
+                },
+                {
+                  "channel": "league_media",
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "实读联盟分节、替补得分、禁区得分和AP转载赛后战报。",
+                  "query_or_page": "https://www.nba.com/game/0022600325?watchLive=",
+                  "status": "found"
+                },
+                {
+                  "channel": "beat_reporting",
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "该独立战报为AP。按比赛日、比分、球员及Star Tribune/Canis Hoopus检索，无跟队同场可读采访。",
+                  "query_or_page": "https://www.cbssports.com/nba/gametracker/recap/NBA_20261201_MIN@POR/",
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "channel": "player_media",
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "已读到原球队频道发布项标题，视频网页正文/字幕不可读取。",
+                  "query_or_page": "https://www.youtube.com/watch?v=uTwfaE07jug",
+                  "status": "unavailable"
+                }
+              ],
+              "items": [
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "MIN_TEAM",
+                  "interpretation": "比赛或战报的可读内容，具体发表秒点未核，战术判断以比赛事件为准。",
+                  "observed_at_utc": "2026-12-02T20:09:46.760Z",
+                  "role": "team",
+                  "source_ids": [
+                    "NBA"
+                  ],
+                  "speaker": "NBA比赛战报",
+                  "statement_summary": "联盟本场战报及官方集锦确认客场获胜、第三节末领先和40分替补贡献。",
+                  "test_indicator": "和比赛数据、分节及回合核对。",
+                  "topic": "other"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "MIN_AP",
+                  "interpretation": "比赛或战报的可读内容，具体发表秒点未核，战术判断以比赛事件为准。",
+                  "observed_at_utc": "2026-12-02T20:09:46.760Z",
+                  "role": "reporter",
+                  "source_ids": [
+                    "AP"
+                  ],
+                  "speaker": "Associated Press",
+                  "statement_summary": "报道Kuminga20分、Gobert13分12篮板、Hyland替补16分和Shannon第三节超前抛投。",
+                  "test_indicator": "与官档对应球员及回合核查。",
+                  "topic": "other"
+                }
+              ],
+              "phase_checks": [
+                {
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "实际按球队、对手、比赛日及Chris Finch检索；未找到含可核时点的本场教练原话。",
+                  "phase": "postgame_coach",
+                  "query_or_page": "https://www.nba.com/timberwolves/",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "官方频道定位Bones Hyland，视频内容未取得，无可确认引语段。",
+                  "phase": "postgame_player",
+                  "query_or_page": "https://www.youtube.com/watch?v=uTwfaE07jug",
+                  "source_ids": [],
+                  "status": "unavailable"
+                },
+                {
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "联盟本场战报及官方集锦确认客场获胜、第三节末领先和40分替补贡献。",
+                  "phase": "postgame_team_news",
+                  "query_or_page": "https://www.nba.com/game/0022600325?watchLive=",
+                  "source_ids": [
+                    "NBA"
+                  ],
+                  "status": "found"
+                },
+                {
+                  "checked_at_utc": "2026-12-02T20:09:46.760Z",
+                  "detail": "读完AP本场独立战报，与联盟箱分核实；NBA页面的转载不另计独立来源。",
+                  "phase": "independent_reporting",
+                  "query_or_page": "https://www.cbssports.com/nba/gametracker/recap/NBA_20261201_MIN@POR/",
+                  "source_ids": [
+                    "AP"
+                  ],
+                  "status": "found"
+                }
+              ],
+              "summary": "从球队媒体入口和已验证球队频道找到 Hyland 本场采访，视频原页读取失败，仅可见频道及标题；未取得可核原话、时码。赛后联盟页和AP战报提供比赛事实；同场教练采访原话及明州跟队采访未找到。",
+              "team": "MIN"
+            }
+          ]
+        },
+        {
+          "game_id": "0022600311",
+          "note": "Historical media only; verify current affiliation and role.",
+          "prediction_id": "0022600311-v202-initial",
+          "recorded_at_utc": "2026-11-30T14:53:51.473488Z",
+          "source_references": [
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:13.000Z",
+              "source_id": "MIN_PRESS",
+              "title": "MIN PRESS比赛报道",
+              "url": "https://www.reuters.com/sports/basketball/ayo-dosunmu-erupts-34-points-timberwolves-roll-over-kings--flm-2026-11-30/"
+            },
+            {
+              "applies_to": "0022600311",
+              "covers": [
+                "assessment",
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T14:49:13.000Z",
+              "source_id": "MIN_TEAM",
+              "title": "MIN TEAM球队赛后原页面",
+              "url": "https://www.nba.com/timberwolves/game/0022600311-timberwolves-vs-kings-sacramento-ca-11-29-2026/event-details"
+            }
+          ],
+          "subject_team": "MIN",
+          "teams": [
+            {
+              "checks": [
+                {
+                  "channel": "official_team",
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "森林狼原始赛事页及媒体入口。",
+                  "query_or_page": "https://www.nba.com/timberwolves/game/0022600311-timberwolves-vs-kings-sacramento-ca-11-29-2026/event-details",
+                  "status": "found"
+                },
+                {
+                  "channel": "beat_reporting",
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "Reuters确认Ayo 34分与终场比分，用作交叉来源。",
+                  "query_or_page": "https://www.reuters.com/sports/basketball/ayo-dosunmu-erupts-34-points-timberwolves-roll-over-kings--flm-2026-11-30/",
+                  "status": "found"
+                },
+                {
+                  "channel": "player_media",
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "按球队、对手与日期查阅，未取得可以归因并核对时点的本场正文。",
+                  "query_or_page": "MIN vs SAC November 29 2026 postgame player",
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "channel": "league_media",
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "核对官方联盟比赛聚合页，赛后采访讲话正文另行记录。",
+                  "query_or_page": "https://www.nba.com/game/min-vs-sac-0022600311",
+                  "status": "found"
+                }
+              ],
+              "items": [
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "MIN_TEAM",
+                  "interpretation": "以原文确认报道内容，回合判断由正式PBP核查。",
+                  "observed_at_utc": "2026-11-30T14:49:13.000Z",
+                  "role": "team",
+                  "source_ids": [
+                    "MIN_TEAM"
+                  ],
+                  "speaker": "MIN",
+                  "statement_summary": "森林狼原始赛事页及媒体入口。",
+                  "test_indicator": "与终场比分及关键回合对照。",
+                  "topic": "other"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "MIN_PRESS",
+                  "interpretation": "以原文确认报道内容，回合判断由正式PBP核查。",
+                  "observed_at_utc": "2026-11-30T14:49:13.000Z",
+                  "role": "reporter",
+                  "source_ids": [
+                    "MIN_PRESS"
+                  ],
+                  "speaker": "赛后报道者",
+                  "statement_summary": "Reuters确认Ayo 34分与终场比分，用作交叉来源。",
+                  "test_indicator": "与终场比分及关键回合对照。",
+                  "topic": "other"
+                }
+              ],
+              "phase_checks": [
+                {
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "按球队、对手与日期查阅，未取得可以归因并核对时点的本场正文。",
+                  "phase": "postgame_coach",
+                  "query_or_page": "MIN vs SAC November 29 2026 postgame coach",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "按球队、对手与日期查阅，未取得可以归因并核对时点的本场正文。",
+                  "phase": "postgame_player",
+                  "query_or_page": "MIN vs SAC November 29 2026 postgame player",
+                  "source_ids": [],
+                  "status": "searched_no_relevant"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "森林狼原始赛事页及媒体入口。",
+                  "phase": "postgame_team_news",
+                  "query_or_page": "https://www.nba.com/timberwolves/game/0022600311-timberwolves-vs-kings-sacramento-ca-11-29-2026/event-details",
+                  "source_ids": [
+                    "MIN_TEAM"
+                  ],
+                  "status": "found"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T14:49:13.000Z",
+                  "detail": "Reuters确认Ayo 34分与终场比分，用作交叉来源。",
+                  "phase": "independent_reporting",
+                  "query_or_page": "https://www.reuters.com/sports/basketball/ayo-dosunmu-erupts-34-points-timberwolves-roll-over-kings--flm-2026-11-30/",
+                  "source_ids": [
+                    "MIN_PRESS"
+                  ],
+                  "status": "found"
+                }
+              ],
+              "summary": "MIN 逐场核对球队页、联盟、赛后报道、教练及球员页面；明确来源时点与录音文本缺口。",
+              "team": "MIN"
+            }
+          ]
+        }
+      ],
+      "prior_role_index": [
+        {
+          "game_id": "0022600325",
+          "prediction_id": "0022600325-v202-initial",
+          "review_path": "reviews/0022600325-v202-initial/data.json",
+          "reviewed_at_utc": "2026-12-02T20:13:48.719596Z",
+          "role_ids": [
+            "MIN_ROLE_1",
+            "MIN_ROLE_2",
+            "MIN_ROLE_3",
+            "MIN_ROLE_4",
+            "MIN_ROLE_5",
+            "MIN_ROLE_6",
+            "MIN_ROLE_7"
+          ],
+          "subject_team": "MIN"
+        },
+        {
+          "game_id": "0022600311",
+          "prediction_id": "0022600311-v202-initial",
+          "review_path": "reviews/0022600311-v202-initial/data.json",
+          "reviewed_at_utc": "2026-11-30T14:53:51.473488Z",
+          "role_ids": [
+            "MIN_ROLE_1",
+            "MIN_ROLE_2",
+            "MIN_ROLE_3",
+            "MIN_ROLE_4",
+            "MIN_ROLE_5",
+            "MIN_ROLE_6",
+            "MIN_ROLE_7"
+          ],
+          "subject_team": "MIN"
+        }
+      ],
+      "quantitative_shadow_prior_index": [],
+      "recent_results": [
+        {
+          "final_at_utc": "2026-12-02T07:36:35.481943Z",
+          "game_id": "0022600325",
+          "historical_opponent": "POR",
+          "historical_side": "away",
+          "result_path": "results/0022600325/data.json",
+          "score_against": 104,
+          "score_for": 113,
+          "subject_team": "MIN",
+          "team_stats": {
+            "def_rating": null,
+            "free_throw_rate": 0.23,
+            "net_rating": null,
+            "off_rating": null,
+            "pace": null,
+            "paint_points": null,
+            "rebound_rate": 0.5096153846153846,
+            "three_pct": 0.45454545454545453,
+            "turnover_rate": null
+          }
+        },
+        {
+          "final_at_utc": "2026-11-30T04:58:50.490715Z",
+          "game_id": "0022600311",
+          "historical_opponent": "SAC",
+          "historical_side": "away",
+          "result_path": "results/0022600311/data.json",
+          "score_against": 98,
+          "score_for": 116,
+          "subject_team": "MIN",
+          "team_stats": {
+            "def_rating": null,
+            "free_throw_rate": 0.23333333333333334,
+            "net_rating": null,
+            "off_rating": null,
+            "pace": null,
+            "paint_points": null,
+            "rebound_rate": 0.5,
+            "three_pct": 0.3333333333333333,
+            "turnover_rate": null
+          }
+        }
+      ],
+      "recent_review_index": [
+        {
+          "correct": 1,
+          "final_at_utc": "2026-12-02T07:36:35.481943Z",
+          "freeze_utc": "2026-12-02T03:52:38.981302Z",
+          "game_id": "0022600325",
+          "historical_opponents": [
+            "POR"
+          ],
+          "margin_error": 8,
+          "prediction_id": "0022600325-v202-initial",
+          "prediction_path": "predictions/0022600325-v202-initial/data.json",
+          "review_path": "reviews/0022600325-v202-initial/data.json",
+          "review_receipt_utc": "2026-12-02T20:13:48.719596Z",
+          "subject_team": "MIN",
+          "total_error": 6
+        },
+        {
+          "correct": 1,
+          "final_at_utc": "2026-11-30T04:58:50.490715Z",
+          "freeze_utc": "2026-11-30T00:49:43.094923Z",
+          "game_id": "0022600311",
+          "historical_opponents": [
+            "SAC"
+          ],
+          "margin_error": 8,
+          "prediction_id": "0022600311-v202-initial",
+          "prediction_path": "predictions/0022600311-v202-initial/data.json",
+          "review_path": "reviews/0022600311-v202-initial/data.json",
+          "review_receipt_utc": "2026-11-30T14:53:51.473488Z",
+          "subject_team": "MIN",
+          "total_error": 10
+        }
+      ],
+      "side": "away"
+    },
+    "UTA": {
+      "knowledge": [
+        {
+          "applicability": [
+            "Hardy继续执教且Nurkić、George、Peterson仍实际进轮换，先核对训练/伤病及真实分钟，避免借用不可用角色。",
+            "下一个可比对手按第一段Nurkić同场、首个替代中锋窗口及末节回场三段，逐段记录中路分球、切入/空位与持球独立路径；如能取得录像，对照对手换防与单纯投射波动。"
+          ],
+          "claim": "在Will Hardy执教、Nurkić出场约21.5分钟且George/Peterson同在轮换的1场观察中，Nurkić在首节11:25、10:57、10:02分别助Peterson、George、Peterson空切，第四节6:28再助Peterson空切，3:38助George外线。两次抽查的下场节点后爵士仍有George自主投射等替代路径，两队比分反映共同变化。爵士19/35三分是独立竞争解释；该样本无完整掩护、被夹击及回合数，不能确认相同换人有稳定正净效。",
+          "entry_id": "uta-20261129-nurkic-cutting-hub",
+          "game_id": "0022600304",
+          "invalidation_triggers": [
+            "核心三人缺阵或明显限时，执教者、轮换结构或主要攻防角色改变。",
+            "对手压迫传球点或换防令切入/分球不再兑现；相近条件下两场重复出现不同机制。"
+          ],
+          "missing_data": {
+            "/source_references/0/published_at_utc": "正式账本或官方归档无独立公开发布时间，记录实际读取时点。",
+            "/source_references/1/published_at_utc": "正式账本或官方归档无独立公开发布时间，记录实际读取时点。"
+          },
+          "observed_metrics": [
+            "Nurkić 21.483分钟、13助攻；UTA三分19/35",
+            "0022600304:11、:18、:28、:587均为Nurkić助攻的空切；:623助攻外线",
+            "0022600304:61、:376、:564为实际中锋换人；:381为Nurkić下场后George未记录助攻的三分"
+          ],
+          "prediction_id": "0022600304-v202-initial",
+          "recorded_at_utc": "2026-11-30T04:07:31.000Z",
+          "source_references": [
+            {
+              "applies_to": "0022600304",
+              "covers": [
+                "claim"
+              ],
+              "grade": "corroborated",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T04:07:31.000Z",
+              "source_id": "UTA_REVIEW",
+              "title": "本场已入库正式复盘与原有H1",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/6923fbdf206b3aff32337932a21b501f801e4cd6/reviews/0022600304-v202-initial/data.json"
+            },
+            {
+              "applies_to": "0022600304",
+              "covers": [
+                "claim"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T04:07:31.000Z",
+              "source_id": "UTA_PBP_0",
+              "title": "NBA官方2026-11-29爵士太阳回合归档分片",
+              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/6923fbdf206b3aff32337932a21b501f801e4cd6/live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl"
+            },
+            {
+              "applies_to": "0022600304",
+              "covers": [
+                "claim"
+              ],
+              "grade": "official",
+              "published_at_utc": "2026-11-30T01:25:00Z",
+              "retrieved_at_utc": "2026-11-30T04:07:31.000Z",
+              "source_id": "UTA_REPORT",
+              "title": "球队战报 The Jusuf Nurkić Effect，第54、58、61、64行，Hardy和George赛后表态",
+              "url": "https://www.nba.com/jazz/news/utah-jazz-112-phoenix-suns-105-key-takeaways"
+            }
+          ],
+          "status": "observation",
+          "subject": "UTA",
+          "subject_type": "teams",
+          "synthetic": false,
+          "team": "UTA",
+          "topic": "hardy_nurkic_cutting_hub",
+          "valid_until_utc": "2026-12-14T04:07:31.000Z"
+        }
+      ],
+      "prior_media": [
+        {
+          "game_id": "0022600304",
+          "note": "Historical media only; verify current affiliation and role.",
+          "prediction_id": "0022600304-v202-initial",
+          "recorded_at_utc": "2026-11-30T04:07:00.668428Z",
+          "source_references": [
+            {
+              "applies_to": "0022600304",
+              "covers": [
+                "evidence_review",
+                "role_transition_review",
+                "media_intelligence",
+                "assessment"
+              ],
+              "grade": "official",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
+              "source_id": "NBA",
+              "title": "NBA比赛终场和官方比赛聚合页",
+              "url": "https://www.nba.com/game/phx-vs-uta-0022600304"
+            },
+            {
+              "applies_to": "0022600304",
+              "covers": [
+                "media_intelligence",
+                "evidence_review",
+                "role_transition_review"
+              ],
+              "grade": "official",
+              "published_at_utc": "2026-11-30T01:25:00Z",
+              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
+              "source_id": "UTA_COACH",
+              "title": "Will Hardy 对应本场的原始页面或署名报道",
+              "url": "https://www.nba.com/jazz/news/utah-jazz-112-phoenix-suns-105-key-takeaways"
+            },
+            {
+              "applies_to": "0022600304",
+              "covers": [
+                "media_intelligence",
+                "evidence_review",
+                "role_transition_review"
+              ],
+              "grade": "official",
+              "published_at_utc": "2026-11-30T01:25:00Z",
+              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
+              "source_id": "UTA_PLAYER",
+              "title": "Keyonte George 对应本场的原始页面或署名报道",
+              "url": "https://www.nba.com/jazz/news/utah-jazz-112-phoenix-suns-105-key-takeaways"
+            },
+            {
+              "applies_to": "0022600304",
+              "covers": [
+                "media_intelligence",
+                "evidence_review",
+                "role_transition_review"
+              ],
+              "grade": "single_source",
+              "published_at_utc": null,
+              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
+              "source_id": "UTA_REPORT",
+              "title": "Reuters 对应本场的原始页面或署名报道",
+              "url": "https://www.reuters.com/sports/basketball/keyonte-george-jazz-snap-4-game-skid-beat-suns--flm-2026-11-30/"
+            },
+            {
+              "applies_to": "0022600304",
+              "covers": [
+                "media_intelligence",
+                "evidence_review",
+                "role_transition_review"
+              ],
+              "grade": "official",
+              "published_at_utc": "2026-11-30T01:25:00Z",
+              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
+              "source_id": "UTA_TEAM",
+              "title": "Eric Spyropoulos 对应本场的原始页面或署名报道",
+              "url": "https://www.nba.com/jazz/news/utah-jazz-112-phoenix-suns-105-key-takeaways"
+            }
+          ],
+          "subject_team": "UTA",
+          "teams": [
+            {
+              "checks": [
+                {
+                  "channel": "official_team",
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "球队战报写Nurkić早段带动空切和爵士第四节执行，页面第39行与第59行的Nurkić篮板13与12互相冲突，正式主记录及最终行12优先。",
+                  "query_or_page": "https://www.nba.com/jazz/news/utah-jazz-112-phoenix-suns-105-key-takeaways",
+                  "status": "found"
+                },
+                {
+                  "channel": "beat_reporting",
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "报道爵士结束四连败，个别球员数据以正式NBA归档为准。",
+                  "query_or_page": "https://www.reuters.com/sports/basketball/keyonte-george-jazz-snap-4-game-skid-beat-suns--flm-2026-11-30/",
+                  "status": "found"
+                },
+                {
+                  "channel": "player_media",
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "content_status=statement_read; 赛后提到Nurkić善于掩护，队友愿意借其发起。球队战报 The Jusuf Nurkić Effect 正文，实际回应时间未给分钟；只用作球员表态。",
+                  "query_or_page": "https://www.nba.com/jazz/news/utah-jazz-112-phoenix-suns-105-key-takeaways",
+                  "status": "found"
+                },
+                {
+                  "channel": "league_media",
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "核对NBA本场终场、独立球队新闻和联盟转引的边界。",
+                  "query_or_page": "https://www.nba.com/game/phx-vs-uta-0022600304",
+                  "status": "found"
+                }
+              ],
+              "items": [
+                {
+                  "application": "context_only",
+                  "event_time_status": "confirmed",
+                  "evidence_type": "attributed_reporting",
+                  "id": "UTA_COACH",
+                  "interpretation": "原文提供已归因的说明或事实线索；战术独立验证依赖实际回合。",
+                  "observed_at_utc": "2026-11-30T04:01:00.000Z",
+                  "role": "coach",
+                  "source_ids": [
+                    "UTA_COACH"
+                  ],
+                  "speaker": "Will Hardy",
+                  "statement_summary": "赛后称Nurkić的参与改善无球移动，第四节保持执行。球队战报段落 The Jusuf Nurkić Effect 及第四节，报道于18:25 MST发；实际逐回合#11/#18/#587可交叉支持现象。",
+                  "test_indicator": "对照正式NBA档案的相应比分、回合与实际轮换。",
+                  "topic": "tactics"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "confirmed",
+                  "evidence_type": "attributed_reporting",
+                  "id": "UTA_PLAYER",
+                  "interpretation": "原文提供已归因的说明或事实线索；战术独立验证依赖实际回合。",
+                  "observed_at_utc": "2026-11-30T04:01:00.000Z",
+                  "role": "player",
+                  "source_ids": [
+                    "UTA_PLAYER"
+                  ],
+                  "speaker": "Keyonte George",
+                  "statement_summary": "赛后提到Nurkić善于掩护，队友愿意借其发起。球队战报 The Jusuf Nurkić Effect 正文，实际回应时间未给分钟；只用作球员表态。",
+                  "test_indicator": "对照正式NBA档案的相应比分、回合与实际轮换。",
+                  "topic": "tactics"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "UTA_TEAM",
+                  "interpretation": "原文提供已归因的说明或事实线索；战术独立验证依赖实际回合。",
+                  "observed_at_utc": "2026-11-30T04:01:00.000Z",
+                  "role": "team",
+                  "source_ids": [
+                    "UTA_TEAM"
+                  ],
+                  "speaker": "Eric Spyropoulos",
+                  "statement_summary": "球队战报写Nurkić早段带动空切和爵士第四节执行，页面第39行与第59行的Nurkić篮板13与12互相冲突，正式主记录及最终行12优先。",
+                  "test_indicator": "对照正式NBA档案的相应比分、回合与实际轮换。",
+                  "topic": "other"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "attributed_reporting",
+                  "id": "UTA_REPORT",
+                  "interpretation": "原文提供已归因的说明或事实线索；战术独立验证依赖实际回合。",
+                  "observed_at_utc": "2026-11-30T04:01:00.000Z",
+                  "role": "reporter",
+                  "source_ids": [
+                    "UTA_REPORT"
+                  ],
+                  "speaker": "Reuters",
+                  "statement_summary": "报道爵士结束四连败，个别球员数据以正式NBA归档为准。",
+                  "test_indicator": "对照正式NBA档案的相应比分、回合与实际轮换。",
+                  "topic": "other"
+                },
+                {
+                  "application": "context_only",
+                  "event_time_status": "uncertain",
+                  "evidence_type": "official_action",
+                  "id": "UTA_NBA_FINAL",
+                  "interpretation": "原文提供已归因的说明或事实线索；战术独立验证依赖实际回合。",
+                  "observed_at_utc": "2026-11-30T04:01:00.000Z",
+                  "role": "team",
+                  "source_ids": [
+                    "NBA"
+                  ],
+                  "speaker": "NBA",
+                  "statement_summary": "正式终场 PHX 105，UTA 112",
+                  "test_indicator": "对照正式NBA档案的相应比分、回合与实际轮换。",
+                  "topic": "other"
+                }
+              ],
+              "phase_checks": [
+                {
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "content_status=statement_read; 赛后称Nurkić的参与改善无球移动，第四节保持执行。球队战报段落 The Jusuf Nurkić Effect 及第四节，报道于18:25 MST发；实际逐回合#11/#18/#587可交叉支持现象。",
+                  "phase": "postgame_coach",
+                  "query_or_page": "https://www.nba.com/jazz/news/utah-jazz-112-phoenix-suns-105-key-takeaways",
+                  "source_ids": [
+                    "UTA_COACH"
+                  ],
+                  "status": "found"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "content_status=statement_read; 赛后提到Nurkić善于掩护，队友愿意借其发起。球队战报 The Jusuf Nurkić Effect 正文，实际回应时间未给分钟；只用作球员表态。",
+                  "phase": "postgame_player",
+                  "query_or_page": "https://www.nba.com/jazz/news/utah-jazz-112-phoenix-suns-105-key-takeaways",
+                  "source_ids": [
+                    "UTA_PLAYER"
+                  ],
+                  "status": "found"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "球队战报写Nurkić早段带动空切和爵士第四节执行，页面第39行与第59行的Nurkić篮板13与12互相冲突，正式主记录及最终行12优先。",
+                  "phase": "postgame_team_news",
+                  "query_or_page": "https://www.nba.com/jazz/news/utah-jazz-112-phoenix-suns-105-key-takeaways",
+                  "source_ids": [
+                    "UTA_TEAM"
+                  ],
+                  "status": "found"
+                },
+                {
+                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
+                  "detail": "报道爵士结束四连败，个别球员数据以正式NBA归档为准。",
+                  "phase": "independent_reporting",
+                  "query_or_page": "https://www.reuters.com/sports/basketball/keyonte-george-jazz-snap-4-game-skid-beat-suns--flm-2026-11-30/",
+                  "source_ids": [
+                    "UTA_REPORT"
+                  ],
+                  "status": "found"
+                }
+              ],
+              "summary": "UTA 按比赛日期及双方核查教练、球员、球队及独立报道；有真实回合的结论另对照逐回合。",
+              "team": "UTA"
+            }
+          ]
+        }
+      ],
+      "prior_role_index": [
+        {
+          "game_id": "0022600304",
+          "prediction_id": "0022600304-v202-initial",
+          "review_path": "reviews/0022600304-v202-initial/data.json",
+          "reviewed_at_utc": "2026-11-30T04:07:00.668428Z",
+          "role_ids": [
+            "UTA_ROLE_1",
+            "UTA_ROLE_2",
+            "UTA_ROLE_3",
+            "UTA_ROLE_4",
+            "UTA_ROLE_5",
+            "UTA_ROLE_6",
+            "UTA_ROLE_7"
+          ],
+          "subject_team": "UTA"
+        }
+      ],
+      "quantitative_shadow_prior_index": [],
+      "recent_results": [
+        {
+          "final_at_utc": "2026-11-30T00:22:44.887Z",
+          "game_id": "0022600304",
+          "historical_opponent": "PHX",
+          "historical_side": "home",
+          "result_path": "results/0022600304/data.json",
+          "score_against": 105,
+          "score_for": 112,
+          "subject_team": "UTA",
+          "team_stats": {
+            "def_rating": null,
+            "free_throw_rate": 0.18823529411764706,
+            "net_rating": null,
+            "off_rating": null,
+            "pace": null,
+            "paint_points": 42,
+            "rebound_rate": null,
+            "three_pct": 0.5428571428571428,
+            "turnover_rate": null
+          }
+        }
+      ],
+      "recent_review_index": [
+        {
+          "correct": 0,
+          "final_at_utc": "2026-11-30T00:22:44.887Z",
+          "freeze_utc": "2026-11-29T20:12:50.265713Z",
+          "game_id": "0022600304",
+          "historical_opponents": [
+            "PHX"
+          ],
+          "margin_error": -10,
+          "prediction_id": "0022600304-v202-initial",
+          "prediction_path": "predictions/0022600304-v202-initial/data.json",
+          "review_path": "reviews/0022600304-v202-initial/data.json",
+          "review_receipt_utc": "2026-11-30T04:07:00.668428Z",
+          "subject_team": "UTA",
+          "total_error": 6
+        }
+      ],
+      "side": "home"
+    }
+  }
+}
