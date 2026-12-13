@@ -10,8 +10,8 @@
     "2026-12-13": {
       "coverage_stale": false,
       "initial_states": {
-        "due": 4,
-        "missed": 4
+        "due": 3,
+        "missed": 5
       },
       "schedule_count": 8
     },
@@ -24,7 +24,7 @@
     }
   },
   "execution_quality": {
-    "as_of_utc": "2026-12-13T01:19:58.938390Z",
+    "as_of_utc": "2026-12-13T01:52:16.336240Z",
     "counts": {
       "confirmed_started": 30,
       "no_freeze": 14,
@@ -2552,7 +2552,7 @@
     },
     "version": "1.0"
   },
-  "generated_at_utc": "2026-12-13T01:19:58.938390Z",
+  "generated_at_utc": "2026-12-13T01:52:16.336240Z",
   "learning_coverage": {
     "archive_case_count": 22,
     "eligible_finished_versions": 22,
@@ -10874,17 +10874,17 @@
       "reason": "Requires separately frozen same-cutoff same-estimand independent comparator; formal full-game AI and regulation-equivalent shadow are not interchangeable.",
       "status": "not_established"
     },
-    "as_of_utc": "2026-12-13T01:19:58.938390Z",
+    "as_of_utc": "2026-12-13T01:52:16.336240Z",
     "coverage": {
       "confirmed_coverage_lower_bound": 0.0,
       "confirmed_eligible_finished_games": 0,
       "due_within_60m_games": 2,
       "note": "Rolling schedule subset, not complete season denominator; unresolved games are not misses or successes. See reliability for initial freeze status.",
-      "observed_started_games": 2,
+      "observed_started_games": 6,
       "result_backed_without_eligible_prediction": 0,
-      "scheduled_past_unverified_games": 3,
+      "scheduled_past_unverified_games": 0,
       "stale_or_unavailable_dates": [],
-      "started_unresolved_games": 2
+      "started_unresolved_games": 6
     },
     "formal": {
       "accuracy": {
@@ -11054,2456 +11054,8 @@
     }
   },
   "pregame_contexts": {
-    "0022600345": {
-      "as_of_utc": "2026-12-13T01:19:58.938390Z",
-      "game_lock": {
-        "away_team": "NYK",
-        "game_id": "0022600345",
-        "home_team": "MIA",
-        "scheduled_tipoff_utc": "2026-12-13T01:30:00Z"
-      },
-      "isolated_context_path": "reports/automation/matchups/0022600345.json",
-      "knowledge": [],
-      "knowledge_entry_ids": [],
-      "longitudinal_catalog": "reports/warehouse/longitudinal.json",
-      "match_packet": {
-        "generated_at_utc": "2026-12-13T01:19:29.990973Z",
-        "path": "match_packets/0022600345/89aff6cd1b84361216ffaae04fa0dac05912d4d79e7c3d890555d89e9d24738d.json",
-        "sha256": "89aff6cd1b84361216ffaae04fa0dac05912d4d79e7c3d890555d89e9d24738d",
-        "status": "partial"
-      },
-      "note": "Recheck current roster/injuries; past observations are not universal rules.",
-      "prior_media_intelligence": [
-        {
-          "game_id": "0022600307",
-          "note": "Historical attributed observations only; verify current roles, availability and tactics. Do not infer stable chemistry.",
-          "prediction_id": "0022600307-v202-initial",
-          "recorded_at_utc": "2026-11-30T14:49:01.717872Z",
-          "source_references": [
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "assessment",
-                "evidence_review",
-                "role_transition_review",
-                "media_intelligence"
-              ],
-              "grade": "single_source",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T14:46:56.000Z",
-              "source_id": "NYK_PRESS",
-              "title": "NYK PRESS比赛报道",
-              "url": "https://www.cbsnews.com/newyork/news/new-york-knicks-atlanta-hawks-jalen-johnson-nickeil-alexander-walker-karl-anthony-towns/"
-            }
-          ],
-          "teams": [
-            {
-              "checks": [
-                {
-                  "channel": "official_team",
-                  "checked_at_utc": "2026-11-30T14:46:56.000Z",
-                  "detail": "按球队、对手与日期查阅，未取得可以归因并核对时点的本场正文。",
-                  "query_or_page": "NYK vs ATL November 29 2026 postgame team news",
-                  "status": "searched_no_relevant"
-                },
-                {
-                  "channel": "beat_reporting",
-                  "checked_at_utc": "2026-11-30T14:46:56.000Z",
-                  "detail": "赛后独立记录ATL三节领先28及6:16领先30；不把落后追分当高杠杆收官。",
-                  "query_or_page": "https://www.cbsnews.com/newyork/news/new-york-knicks-atlanta-hawks-jalen-johnson-nickeil-alexander-walker-karl-anthony-towns/",
-                  "status": "found"
-                },
-                {
-                  "channel": "player_media",
-                  "checked_at_utc": "2026-11-30T14:46:56.000Z",
-                  "detail": "按球队、对手与日期查阅，未取得可以归因并核对时点的本场正文。",
-                  "query_or_page": "NYK vs ATL November 29 2026 postgame player",
-                  "status": "searched_no_relevant"
-                },
-                {
-                  "channel": "league_media",
-                  "checked_at_utc": "2026-11-30T14:46:56.000Z",
-                  "detail": "核对官方联盟比赛聚合页，赛后采访讲话正文另行记录。",
-                  "query_or_page": "https://www.nba.com/game/atl-vs-nyk-0022600307",
-                  "status": "found"
-                }
-              ],
-              "items": [
-                {
-                  "application": "context_only",
-                  "event_time_status": "uncertain",
-                  "evidence_type": "attributed_reporting",
-                  "id": "NYK_PRESS",
-                  "interpretation": "以原文确认报道内容，回合判断由正式PBP核查。",
-                  "observed_at_utc": "2026-11-30T14:46:56.000Z",
-                  "role": "reporter",
-                  "source_ids": [
-                    "NYK_PRESS"
-                  ],
-                  "speaker": "赛后报道者",
-                  "statement_summary": "赛后独立记录ATL三节领先28及6:16领先30；不把落后追分当高杠杆收官。",
-                  "test_indicator": "与终场比分及关键回合对照。",
-                  "topic": "other"
-                }
-              ],
-              "phase_checks": [
-                {
-                  "checked_at_utc": "2026-11-30T14:46:56.000Z",
-                  "detail": "按球队、对手与日期查阅，未取得可以归因并核对时点的本场正文。",
-                  "phase": "postgame_coach",
-                  "query_or_page": "NYK vs ATL November 29 2026 postgame coach",
-                  "source_ids": [],
-                  "status": "searched_no_relevant"
-                },
-                {
-                  "checked_at_utc": "2026-11-30T14:46:56.000Z",
-                  "detail": "按球队、对手与日期查阅，未取得可以归因并核对时点的本场正文。",
-                  "phase": "postgame_player",
-                  "query_or_page": "NYK vs ATL November 29 2026 postgame player",
-                  "source_ids": [],
-                  "status": "searched_no_relevant"
-                },
-                {
-                  "checked_at_utc": "2026-11-30T14:46:56.000Z",
-                  "detail": "按球队、对手与日期查阅，未取得可以归因并核对时点的本场正文。",
-                  "phase": "postgame_team_news",
-                  "query_or_page": "NYK vs ATL November 29 2026 postgame team news",
-                  "source_ids": [],
-                  "status": "searched_no_relevant"
-                },
-                {
-                  "checked_at_utc": "2026-11-30T14:46:56.000Z",
-                  "detail": "赛后独立记录ATL三节领先28及6:16领先30；不把落后追分当高杠杆收官。",
-                  "phase": "independent_reporting",
-                  "query_or_page": "https://www.cbsnews.com/newyork/news/new-york-knicks-atlanta-hawks-jalen-johnson-nickeil-alexander-walker-karl-anthony-towns/",
-                  "source_ids": [
-                    "NYK_PRESS"
-                  ],
-                  "status": "found"
-                }
-              ],
-              "summary": "NYK 逐场核对球队页、联盟、赛后报道、教练及球员页面；明确来源时点与录音文本缺口。",
-              "team": "NYK"
-            }
-          ]
-        },
-        {
-          "game_id": "0022600305",
-          "note": "Historical attributed observations only; verify current roles, availability and tactics. Do not infer stable chemistry.",
-          "prediction_id": "0022600305-v202-initial",
-          "recorded_at_utc": "2026-11-30T04:03:46.319016Z",
-          "source_references": [
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "media_intelligence",
-                "evidence_review",
-                "role_transition_review"
-              ],
-              "grade": "single_source",
-              "published_at_utc": "2026-11-29T23:37:28Z",
-              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
-              "source_id": "MIA_REPORT",
-              "title": "Reuters 对应本场的原始页面或署名报道",
-              "url": "https://www.reuters.com/sports/basketball/giannis-antetokounmpo-doesnt-start-then-leads-heat-past-cavaliers--flm-2026-11-29/"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "media_intelligence",
-                "evidence_review",
-                "role_transition_review"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
-              "source_id": "MIA_TEAM",
-              "title": "Couper Moorhead 对应本场的原始页面或署名报道",
-              "url": "https://www.nba.com/heat/news/coups-takeaways-clutch-win-cavaliers-mitchell-harden-antetokounmpo-thompson"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "evidence_review",
-                "role_transition_review",
-                "media_intelligence",
-                "assessment"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
-              "source_id": "NBA",
-              "title": "NBA比赛终场和官方比赛聚合页",
-              "url": "https://www.nba.com/game/mia-vs-cle-0022600305"
-            }
-          ],
-          "teams": [
-            {
-              "checks": [
-                {
-                  "channel": "official_team",
-                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
-                  "detail": "Heat本队战报明确Portis临时代替Giannis首发并报告早段穿插区域防守；仅作球队报道。",
-                  "query_or_page": "https://www.nba.com/heat/news/coups-takeaways-clutch-win-cavaliers-mitchell-harden-antetokounmpo-thompson",
-                  "status": "found"
-                },
-                {
-                  "channel": "beat_reporting",
-                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
-                  "detail": "三分有效和挑战由两次回看处理；领先118平到122–118的变化有官方序列支持。",
-                  "query_or_page": "https://www.reuters.com/sports/basketball/giannis-antetokounmpo-doesnt-start-then-leads-heat-past-cavaliers--flm-2026-11-29/",
-                  "status": "found"
-                },
-                {
-                  "channel": "player_media",
-                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
-                  "detail": "页面列出Giannis有关关键球经验的视频，未得到原话音轨或转录。",
-                  "query_or_page": "https://www.nba.com/heat/game/0022600305-heat-vs-cavaliers-cleveland-oh-11-29-2026/event-details",
-                  "status": "unavailable"
-                },
-                {
-                  "channel": "league_media",
-                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
-                  "detail": "核对NBA本场终场、独立球队新闻和联盟转引的边界。",
-                  "query_or_page": "https://www.nba.com/game/mia-vs-cle-0022600305",
-                  "status": "found"
-                }
-              ],
-              "items": [
-                {
-                  "application": "context_only",
-                  "event_time_status": "uncertain",
-                  "evidence_type": "attributed_reporting",
-                  "id": "MIA_TEAM",
-                  "interpretation": "原文提供已归因的说明或事实线索；战术独立验证依赖实际回合。",
-                  "observed_at_utc": "2026-11-30T04:01:00.000Z",
-                  "role": "team",
-                  "source_ids": [
-                    "MIA_TEAM"
-                  ],
-                  "speaker": "Couper Moorhead",
-                  "statement_summary": "Heat本队战报明确Portis临时代替Giannis首发并报告早段穿插区域防守；仅作球队报道。",
-                  "test_indicator": "对照正式NBA档案的相应比分、回合与实际轮换。",
-                  "topic": "other"
-                },
-                {
-                  "application": "context_only",
-                  "event_time_status": "uncertain",
-                  "evidence_type": "attributed_reporting",
-                  "id": "MIA_REPORT",
-                  "interpretation": "原文提供已归因的说明或事实线索；战术独立验证依赖实际回合。",
-                  "observed_at_utc": "2026-11-30T04:01:00.000Z",
-                  "role": "reporter",
-                  "source_ids": [
-                    "MIA_REPORT"
-                  ],
-                  "speaker": "Reuters",
-                  "statement_summary": "三分有效和挑战由两次回看处理；领先118平到122–118的变化有官方序列支持。",
-                  "test_indicator": "对照正式NBA档案的相应比分、回合与实际轮换。",
-                  "topic": "other"
-                },
-                {
-                  "application": "context_only",
-                  "event_time_status": "uncertain",
-                  "evidence_type": "official_action",
-                  "id": "MIA_NBA_FINAL",
-                  "interpretation": "原文提供已归因的说明或事实线索；战术独立验证依赖实际回合。",
-                  "observed_at_utc": "2026-11-30T04:01:00.000Z",
-                  "role": "team",
-                  "source_ids": [
-                    "NBA"
-                  ],
-                  "speaker": "NBA",
-                  "statement_summary": "正式终场 MIA 124，CLE 119",
-                  "test_indicator": "对照正式NBA档案的相应比分、回合与实际轮换。",
-                  "topic": "other"
-                }
-              ],
-              "phase_checks": [
-                {
-                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
-                  "detail": "按日期与双方定向检索，未读到该类别可另行指认的本场正文。",
-                  "phase": "postgame_coach",
-                  "query_or_page": "Miami Heat Cleveland Cavaliers November 29 2026 coach postgame",
-                  "source_ids": [],
-                  "status": "searched_no_relevant"
-                },
-                {
-                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
-                  "detail": "页面列出Giannis有关关键球经验的视频，未得到原话音轨或转录。",
-                  "phase": "postgame_player",
-                  "query_or_page": "https://www.nba.com/heat/game/0022600305-heat-vs-cavaliers-cleveland-oh-11-29-2026/event-details",
-                  "source_ids": [],
-                  "status": "unavailable"
-                },
-                {
-                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
-                  "detail": "Heat本队战报明确Portis临时代替Giannis首发并报告早段穿插区域防守；仅作球队报道。",
-                  "phase": "postgame_team_news",
-                  "query_or_page": "https://www.nba.com/heat/news/coups-takeaways-clutch-win-cavaliers-mitchell-harden-antetokounmpo-thompson",
-                  "source_ids": [
-                    "MIA_TEAM"
-                  ],
-                  "status": "found"
-                },
-                {
-                  "checked_at_utc": "2026-11-30T04:01:00.000Z",
-                  "detail": "三分有效和挑战由两次回看处理；领先118平到122–118的变化有官方序列支持。",
-                  "phase": "independent_reporting",
-                  "query_or_page": "https://www.reuters.com/sports/basketball/giannis-antetokounmpo-doesnt-start-then-leads-heat-past-cavaliers--flm-2026-11-29/",
-                  "source_ids": [
-                    "MIA_REPORT"
-                  ],
-                  "status": "found"
-                }
-              ],
-              "summary": "MIA 按比赛日期及双方核查教练、球员、球队及独立报道；有真实回合的结论另对照逐回合。",
-              "team": "MIA"
-            }
-          ]
-        }
-      ],
-      "prior_role_transitions": [
-        {
-          "checks": [
-            {
-              "actual_players": [
-                "Jalen Brunson"
-              ],
-              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。 对手轮换和比分状态在两窗可不同。",
-              "basis": "box_proxy",
-              "effect": "unknown",
-              "evidence_review_ids": [
-                "EV_PLAYERS",
-                "EV_NYK_INJ"
-              ],
-              "execution": "unknown",
-              "finding": "冻结要核查 首10阵地回合。Jalen Brunson 3 assists。限制 首拍顺序未逐项追踪。",
-              "lesson": "首10阵地回合",
-              "measurements": [
-                {
-                  "method": "box_proxy",
-                  "metric": "Jalen Brunson assists",
-                  "sample_definition": "正式球员行的箱分代理，与冻结角色定义分开。",
-                  "source_ids": [
-                    "RESULT"
-                  ],
-                  "unit": "assists",
-                  "value": 3,
-                  "window": "官方全场统计"
-                }
-              ],
-              "media_item_ids": [],
-              "role_id": "NYK_ROLE_1",
-              "source_ids": [
-                "RESULT"
-              ]
-            },
-            {
-              "actual_players": [
-                "Mikal Bridges"
-              ],
-              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。 对手轮换和比分状态在两窗可不同。",
-              "basis": "box_proxy",
-              "effect": "unknown",
-              "evidence_review_ids": [
-                "EV_PLAYERS",
-                "EV_NYK_INJ"
-              ],
-              "execution": "unknown",
-              "finding": "冻结要核查 分开Brunson在/不在。Mikal Bridges 5 assists。0022600307:309 Q2 PT00M56.60S Towns 2' Driving Layup (7 PTS) (Bridges 4 AST) （客65主51）。限制 助攻不能识别是否第二次发起。",
-              "lesson": "分开Brunson在/不在",
-              "measurements": [
-                {
-                  "method": "box_proxy",
-                  "metric": "Mikal Bridges assists",
-                  "sample_definition": "正式球员行的箱分代理，与冻结角色定义分开。",
-                  "source_ids": [
-                    "RESULT"
-                  ],
-                  "unit": "assists",
-                  "value": 5,
-                  "window": "官方全场统计"
-                }
-              ],
-              "media_item_ids": [],
-              "role_id": "NYK_ROLE_2",
-              "source_ids": [
-                "RESULT",
-                "PBP0"
-              ]
-            },
-            {
-              "actual_players": [
-                "Jalen Brunson"
-              ],
-              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。 对手轮换和比分状态在两窗可不同。",
-              "basis": "box_proxy",
-              "effect": "unknown",
-              "evidence_review_ids": [
-                "EV_PLAYERS",
-                "EV_NYK_INJ"
-              ],
-              "execution": "unknown",
-              "finding": "冻结要核查 Towns是否短接应。Jalen Brunson 3 assists。限制 无挡拆标签与覆盖类型分母。",
-              "lesson": "Towns是否短接应",
-              "measurements": [
-                {
-                  "method": "box_proxy",
-                  "metric": "Jalen Brunson assists",
-                  "sample_definition": "正式球员行的箱分代理，与冻结角色定义分开。",
-                  "source_ids": [
-                    "RESULT"
-                  ],
-                  "unit": "assists",
-                  "value": 3,
-                  "window": "官方全场统计"
-                }
-              ],
-              "media_item_ids": [],
-              "role_id": "NYK_ROLE_3",
-              "source_ids": [
-                "RESULT"
-              ]
-            },
-            {
-              "actual_players": [
-                "Karl-Anthony Towns"
-              ],
-              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。 对手轮换和比分状态在两窗可不同。",
-              "basis": "box_proxy",
-              "effect": "unknown",
-              "evidence_review_ids": [
-                "EV_PLAYERS",
-                "EV_NYK_INJ"
-              ],
-              "execution": "unknown",
-              "finding": "冻结要核查 面框、补篮、罚球分开。Karl-Anthony Towns 27 points。0022600307:60 Q1 PT07M20.00S Dadiet 1' Driving Layup (2 PTS) (Towns 1 AST) （客13主8）；0022600307:72 Q1 PT06M15.00S Brunson 5' Fadeaway Jumper (2 PTS) (Towns 2 AST) （客17主12）。限制 终结需与空切、补篮或转换分开。",
-              "lesson": "面框、补篮、罚球分开",
-              "measurements": [
-                {
-                  "method": "box_proxy",
-                  "metric": "Karl-Anthony Towns points",
-                  "sample_definition": "正式球员行的箱分代理，与冻结角色定义分开。",
-                  "source_ids": [
-                    "RESULT"
-                  ],
-                  "unit": "points",
-                  "value": 27,
-                  "window": "官方全场统计"
-                }
-              ],
-              "media_item_ids": [],
-              "role_id": "NYK_ROLE_4",
-              "source_ids": [
-                "RESULT",
-                "PBP0"
-              ]
-            },
-            {
-              "actual_players": [
-                "Landry Shamet"
-              ],
-              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。 对手轮换和比分状态在两窗可不同。",
-              "basis": "box_proxy",
-              "effect": "unknown",
-              "evidence_review_ids": [
-                "EV_PLAYERS",
-                "EV_NYK_INJ"
-              ],
-              "execution": "unknown",
-              "finding": "冻结要核查 跟踪是否切入。Landry Shamet 9 points。限制 仅明确文字的接应与空切可定位。",
-              "lesson": "跟踪是否切入",
-              "measurements": [
-                {
-                  "method": "box_proxy",
-                  "metric": "Landry Shamet points",
-                  "sample_definition": "正式球员行的箱分代理，与冻结角色定义分开。",
-                  "source_ids": [
-                    "RESULT"
-                  ],
-                  "unit": "points",
-                  "value": 9,
-                  "window": "官方全场统计"
-                }
-              ],
-              "media_item_ids": [],
-              "role_id": "NYK_ROLE_5",
-              "source_ids": [
-                "RESULT"
-              ]
-            },
-            {
-              "actual_players": [
-                "OG Anunoby"
-              ],
-              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。 对手轮换和比分状态在两窗可不同。",
-              "basis": "box_proxy",
-              "effect": "unknown",
-              "evidence_review_ids": [
-                "EV_PLAYERS",
-                "EV_NYK_INJ"
-              ],
-              "execution": "unknown",
-              "finding": "冻结要核查 真实领防和协防。OG Anunoby 5 rebounds。限制 篮板不等于直接防守对位。",
-              "lesson": "真实领防和协防",
-              "measurements": [
-                {
-                  "method": "box_proxy",
-                  "metric": "OG Anunoby rebounds",
-                  "sample_definition": "正式球员行的箱分代理，与冻结角色定义分开。",
-                  "source_ids": [
-                    "RESULT"
-                  ],
-                  "unit": "rebounds",
-                  "value": 5,
-                  "window": "官方全场统计"
-                }
-              ],
-              "media_item_ids": [],
-              "role_id": "NYK_ROLE_6",
-              "source_ids": [
-                "RESULT"
-              ]
-            },
-            {
-              "actual_players": [
-                "Miles McBride"
-              ],
-              "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。 对手轮换和比分状态在两窗可不同。",
-              "basis": "box_proxy",
-              "effect": "unknown",
-              "evidence_review_ids": [
-                "EV_PLAYERS",
-                "EV_NYK_INJ"
-              ],
-              "execution": "unknown",
-              "finding": "冻结要核查 记录后场板后的推进。Miles McBride 17.983 minutes。限制 分钟只表实际轮换暴露。",
-              "lesson": "记录后场板后的推进",
-              "measurements": [
-                {
-                  "method": "box_proxy",
-                  "metric": "Miles McBride minutes",
-                  "sample_definition": "正式球员行的箱分代理，与冻结角色定义分开。",
-                  "source_ids": [
-                    "RESULT"
-                  ],
-                  "unit": "minutes",
-                  "value": 17.983,
-                  "window": "官方全场统计"
-                }
-              ],
-              "media_item_ids": [],
-              "role_id": "NYK_ROLE_7",
-              "source_ids": [
-                "RESULT"
-              ]
-            }
-          ],
-          "game_id": "0022600307",
-          "note": "Historical role observations; recheck current roster, coach and context. No automatic causal or forecast weight.",
-          "postgame_sources": [
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "assessment",
-                "evidence_review",
-                "role_transition_review",
-                "media_intelligence"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T14:46:56.000Z",
-              "source_id": "PBP0",
-              "title": "官方回合档案分片",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/4d516175cd22cfb69e5d615209f17e6810f5fada/live/events/2026-11-30T03-48-32.887626Z-b77bc8a7d8effc10455d50ad.jsonl"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "assessment",
-                "evidence_review",
-                "role_transition_review",
-                "media_intelligence"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T14:46:56.000Z",
-              "source_id": "NBA",
-              "title": "NBA官方比赛状态及当场数据",
-              "url": "https://www.nba.com/game/atl-vs-nyk-0022600307"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "assessment",
-                "evidence_review",
-                "role_transition_review",
-                "media_intelligence"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T14:46:56.000Z",
-              "source_id": "RESULT",
-              "title": "正式结果与官方终场归档",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/4d516175cd22cfb69e5d615209f17e6810f5fada/results/0022600307/data.json"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "assessment",
-                "evidence_review",
-                "role_transition_review",
-                "media_intelligence"
-              ],
-              "grade": "corroborated",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T14:46:56.000Z",
-              "source_id": "FROZEN",
-              "title": "赛前冻结版本 2026-11-29T22:46:07.000Z",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/4d516175cd22cfb69e5d615209f17e6810f5fada/predictions/0022600307-v202-initial/data.json"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "assessment",
-                "evidence_review",
-                "role_transition_review",
-                "media_intelligence"
-              ],
-              "grade": "corroborated",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T14:46:56.000Z",
-              "source_id": "QUANT",
-              "title": "V1.8.0赛前量化文件，独立版本",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/4d516175cd22cfb69e5d615209f17e6810f5fada/warehouse/quant_forecasts/0022600307/e968fd4c4e8fbf11bec9cfee71f983966fcbc2bb7d1389cbdbc01827d1df2ab9.json"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "assessment",
-                "evidence_review",
-                "role_transition_review",
-                "media_intelligence"
-              ],
-              "grade": "corroborated",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T14:46:56.000Z",
-              "source_id": "QUANT_RC",
-              "title": "量化摘要与远端回执",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/4d516175cd22cfb69e5d615209f17e6810f5fada/warehouse/quant_forecasts/0022600307/e968fd4c4e8fbf11bec9cfee71f983966fcbc2bb7d1389cbdbc01827d1df2ab9.json"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "assessment",
-                "evidence_review",
-                "role_transition_review",
-                "media_intelligence"
-              ],
-              "grade": "corroborated",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T14:46:56.000Z",
-              "source_id": "SCHEDULE",
-              "title": "主队2026–27官方赛程",
-              "url": "https://www.nba.com/team/1610612752/schedule"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "assessment",
-                "evidence_review",
-                "role_transition_review",
-                "media_intelligence"
-              ],
-              "grade": "corroborated",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T14:46:56.000Z",
-              "source_id": "INDEX",
-              "title": "正式球队知识与历史复盘索引",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/4d516175cd22cfb69e5d615209f17e6810f5fada/reports/context_index.json"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "assessment",
-                "evidence_review",
-                "role_transition_review",
-                "media_intelligence"
-              ],
-              "grade": "corroborated",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T14:46:56.000Z",
-              "source_id": "PRE_RC",
-              "title": "原赛前执行回执，保留历史缺项",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/4d516175cd22cfb69e5d615209f17e6810f5fada/reports/automation/execution/0022600307/pregame/0022600307-v202-initial/20261129T224607000Z.json"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "assessment",
-                "evidence_review",
-                "role_transition_review",
-                "media_intelligence"
-              ],
-              "grade": "corroborated",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T14:46:56.000Z",
-              "source_id": "MARKET",
-              "title": "赛前实际公开市场归档，两平台无有效时点价格",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/4d516175cd22cfb69e5d615209f17e6810f5fada/reports/automation/0022600307-market-web-pregame-20261129T224607000Z-ed8d57b9.md"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "assessment",
-                "evidence_review",
-                "role_transition_review",
-                "media_intelligence"
-              ],
-              "grade": "single_source",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T14:46:56.000Z",
-              "source_id": "NYK_PRESS",
-              "title": "NYK PRESS比赛报道",
-              "url": "https://www.cbsnews.com/newyork/news/new-york-knicks-atlanta-hawks-jalen-johnson-nickeil-alexander-walker-karl-anthony-towns/"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "assessment",
-                "evidence_review",
-                "role_transition_review",
-                "media_intelligence"
-              ],
-              "grade": "single_source",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T14:46:56.000Z",
-              "source_id": "ATL_PRESS",
-              "title": "ATL PRESS比赛报道",
-              "url": "https://www.cbsnews.com/newyork/news/new-york-knicks-atlanta-hawks-jalen-johnson-nickeil-alexander-walker-karl-anthony-towns/"
-            }
-          ],
-          "prediction_id": "0022600307-v202-initial",
-          "pregame_sources": [
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "research",
-                "evidence_trace",
-                "game_id",
-                "scheduled_tipoff_utc",
-                "venue",
-                "schedule_context"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T22:46:07.000Z",
-              "source_id": "NBA",
-              "title": "NBA比赛页",
-              "url": "https://www.nba.com/game/atl-vs-nyk-0022600307"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "research",
-                "evidence_trace",
-                "team_form",
-                "schedule_context",
-                "role_transition"
-              ],
-              "grade": "single_source",
-              "published_at_utc": "2026-11-29T17:58:36.965148Z",
-              "retrieved_at_utc": "2026-11-29T22:46:07.000Z",
-              "source_id": "PACKET",
-              "title": "不可变比赛数据包",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/match_packets/0022600307/a771fdb93a609d13f18c283ed6cae400873e9da8676e38518c4bdff4bed78653.json"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "research",
-                "evidence_trace",
-                "data_utilization"
-              ],
-              "grade": "single_source",
-              "published_at_utc": "2026-11-29T17:58:36.965148Z",
-              "retrieved_at_utc": "2026-11-29T22:46:07.000Z",
-              "source_id": "BRIEF",
-              "title": "不可变研究锚点",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/research_briefs/0022600307/a771fdb93a609d13f18c283ed6cae400873e9da8676e38518c4bdff4bed78653.json"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "research",
-                "evidence_trace",
-                "injury_status",
-                "media_intelligence",
-                "role_transition",
-                "matchup_scope"
-              ],
-              "grade": "official",
-              "published_at_utc": "2026-11-29T22:00:00Z",
-              "retrieved_at_utc": "2026-11-29T22:46:07.000Z",
-              "source_id": "INJ",
-              "title": "赛前NBA正式伤停PDF",
-              "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_05_00PM.pdf"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "research",
-                "evidence_trace"
-              ],
-              "grade": "single_source",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T22:46:07.000Z",
-              "source_id": "CTX",
-              "title": "两队单场上下文",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "research",
-                "evidence_trace"
-              ],
-              "grade": "single_source",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T22:46:07.000Z",
-              "source_id": "QUANT",
-              "title": "同比赛统计量化预览",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_forecasts/0022600307/e968fd4c4e8fbf11bec9cfee71f983966fcbc2bb7d1389cbdbc01827d1df2ab9.json"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "research",
-                "evidence_trace"
-              ],
-              "grade": "single_source",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T22:46:07.000Z",
-              "source_id": "QREC",
-              "title": "同比赛量化远端回执",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_receipts/0022600307/e968fd4c4e8fbf11bec9cfee71f983966fcbc2bb7d1389cbdbc01827d1df2ab9.json"
-            },
-            {
-              "applies_to": "NYK",
-              "covers": [
-                "research",
-                "evidence_trace",
-                "matchup_scope",
-                "projected_lineups",
-                "schedule_context"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T22:46:07.000Z",
-              "source_id": "NYKR",
-              "title": "NYK 官方名单和最近赛程",
-              "url": "https://www.nba.com/team/1610612752/knicks/roster"
-            },
-            {
-              "applies_to": "ATL",
-              "covers": [
-                "research",
-                "evidence_trace",
-                "matchup_scope",
-                "projected_lineups",
-                "schedule_context"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T22:46:07.000Z",
-              "source_id": "ATLR",
-              "title": "ATL 官方名单和最近赛程",
-              "url": "https://www.nba.com/team/1610612737/hawks/roster"
-            },
-            {
-              "applies_to": "NYK",
-              "covers": [
-                "research",
-                "evidence_trace",
-                "media_intelligence",
-                "role_transition",
-                "schedule_context"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T22:46:07.000Z",
-              "source_id": "NYKREC",
-              "title": "NYK上场正式战报",
-              "url": "https://www.nba.com/heat/news/coups-takeaways-clutch-win-knicks-brunson-towns-antetokounmpo-adebayo-nba-cup"
-            },
-            {
-              "applies_to": "NYK",
-              "covers": [
-                "research",
-                "evidence_trace",
-                "media_intelligence",
-                "role_transition",
-                "schedule_context"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T22:46:07.000Z",
-              "source_id": "NYKBOOK",
-              "title": "NYK上场官方比分、球员或逐回合",
-              "url": "https://statsdmz.nba.com/pdfs/20261127/20261127_MIANYK_book.pdf"
-            },
-            {
-              "applies_to": "ATL",
-              "covers": [
-                "research",
-                "evidence_trace",
-                "media_intelligence",
-                "role_transition",
-                "schedule_context"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T22:46:07.000Z",
-              "source_id": "ATLREC",
-              "title": "ATL上场正式战报",
-              "url": "https://www.nba.com/celtics/news/gamerecap-keys-20261127-atlbos"
-            },
-            {
-              "applies_to": "ATL",
-              "covers": [
-                "research",
-                "evidence_trace",
-                "media_intelligence",
-                "role_transition",
-                "schedule_context"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T22:46:07.000Z",
-              "source_id": "ATLBOOK",
-              "title": "ATL上场官方比分、球员或逐回合",
-              "url": "https://www.nba.com/game/atl-vs-bos-0022600068/box-score"
-            }
-          ],
-          "reviewed_at_utc": "2026-11-30T14:49:01.717872Z",
-          "roles": [
-            {
-              "roles": [
-                {
-                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
-                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
-                  "baseline_players": [
-                    "Jalen Brunson"
-                  ],
-                  "baseline_window": "赛季及双方最新已结束比赛",
-                  "change_basis": "insufficient",
-                  "evidence_ids": [
-                    "EV_PLAYERS",
-                    "EV_NYK_INJ"
-                  ],
-                  "expected_players": [],
-                  "id": "NYK_ROLE_1",
-                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
-                  "measurements": [],
-                  "mechanism": "Brunson制造首个防守优势",
-                  "media_item_ids": [
-                    "NYK_INJ"
-                  ],
-                  "role": "primary_initiator",
-                  "source_ids": [
-                    "PACKET",
-                    "INJ"
-                  ],
-                  "status": "unknown",
-                  "verification": "首10阵地回合"
-                },
-                {
-                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
-                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
-                  "baseline_players": [
-                    "Mikal Bridges"
-                  ],
-                  "baseline_window": "赛季及双方最新已结束比赛",
-                  "change_basis": "insufficient",
-                  "evidence_ids": [
-                    "EV_PLAYERS",
-                    "EV_NYK_INJ"
-                  ],
-                  "expected_players": [],
-                  "id": "NYK_ROLE_2",
-                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
-                  "measurements": [],
-                  "mechanism": "Bridges接第二侧打中距离",
-                  "media_item_ids": [
-                    "NYK_INJ"
-                  ],
-                  "role": "secondary_initiator",
-                  "source_ids": [
-                    "PACKET",
-                    "INJ"
-                  ],
-                  "status": "unknown",
-                  "verification": "分开Brunson在/不在"
-                },
-                {
-                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
-                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
-                  "baseline_players": [
-                    "Jalen Brunson"
-                  ],
-                  "baseline_window": "赛季及双方最新已结束比赛",
-                  "change_basis": "insufficient",
-                  "evidence_ids": [
-                    "EV_PLAYERS",
-                    "EV_NYK_INJ"
-                  ],
-                  "expected_players": [],
-                  "id": "NYK_ROLE_3",
-                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
-                  "measurements": [],
-                  "mechanism": "Brunson与Towns高掩护",
-                  "media_item_ids": [
-                    "NYK_INJ"
-                  ],
-                  "role": "pick_roll_handler",
-                  "source_ids": [
-                    "PACKET",
-                    "INJ"
-                  ],
-                  "status": "unknown",
-                  "verification": "Towns是否短接应"
-                },
-                {
-                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
-                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
-                  "baseline_players": [
-                    "Karl-Anthony Towns"
-                  ],
-                  "baseline_window": "赛季及双方最新已结束比赛",
-                  "change_basis": "insufficient",
-                  "evidence_ids": [
-                    "EV_PLAYERS",
-                    "EV_NYK_INJ"
-                  ],
-                  "expected_players": [],
-                  "id": "NYK_ROLE_4",
-                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
-                  "measurements": [],
-                  "mechanism": "Towns罚球线接应和翻身",
-                  "media_item_ids": [
-                    "NYK_INJ"
-                  ],
-                  "role": "primary_finisher",
-                  "source_ids": [
-                    "PACKET",
-                    "INJ"
-                  ],
-                  "status": "unknown",
-                  "verification": "面框、补篮、罚球分开"
-                },
-                {
-                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
-                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
-                  "baseline_players": [
-                    "Landry Shamet"
-                  ],
-                  "baseline_window": "赛季及双方最新已结束比赛",
-                  "change_basis": "insufficient",
-                  "evidence_ids": [
-                    "EV_PLAYERS",
-                    "EV_NYK_INJ"
-                  ],
-                  "expected_players": [],
-                  "id": "NYK_ROLE_5",
-                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
-                  "measurements": [],
-                  "mechanism": "Shamet弱侧启动",
-                  "media_item_ids": [
-                    "NYK_INJ"
-                  ],
-                  "role": "off_ball",
-                  "source_ids": [
-                    "PACKET",
-                    "INJ"
-                  ],
-                  "status": "unknown",
-                  "verification": "跟踪是否切入"
-                },
-                {
-                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
-                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
-                  "baseline_players": [
-                    "OG Anunoby"
-                  ],
-                  "baseline_window": "赛季及双方最新已结束比赛",
-                  "change_basis": "insufficient",
-                  "evidence_ids": [
-                    "EV_PLAYERS",
-                    "EV_NYK_INJ"
-                  ],
-                  "expected_players": [],
-                  "id": "NYK_ROLE_6",
-                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
-                  "measurements": [],
-                  "mechanism": "Anunoby对Johnson换防",
-                  "media_item_ids": [
-                    "NYK_INJ"
-                  ],
-                  "role": "defensive_assignment",
-                  "source_ids": [
-                    "PACKET",
-                    "INJ"
-                  ],
-                  "status": "unknown",
-                  "verification": "真实领防和协防"
-                },
-                {
-                  "alternative_explanation": "实际对位、协防策略和上场条件可产生同样的表面数据。",
-                  "baseline_basis": "先验候选为近况、出场与战术解释，暂无直接tracking。",
-                  "baseline_players": [
-                    "Miles McBride"
-                  ],
-                  "baseline_window": "赛季及双方最新已结束比赛",
-                  "change_basis": "insufficient",
-                  "evidence_ids": [
-                    "EV_PLAYERS",
-                    "EV_NYK_INJ"
-                  ],
-                  "expected_players": [],
-                  "id": "NYK_ROLE_7",
-                  "matchup_effect": "用于建立赛前可证伪的攻防观察条件。",
-                  "measurements": [],
-                  "mechanism": "McBride补Hart转换组织",
-                  "media_item_ids": [
-                    "NYK_INJ"
-                  ],
-                  "role": "development_priority",
-                  "source_ids": [
-                    "PACKET",
-                    "INJ"
-                  ],
-                  "status": "unknown",
-                  "verification": "记录后场板后的推进"
-                }
-              ],
-              "summary": "Brunson制造首个防守优势；实际球权角色需由逐回合核对。",
-              "team": "NYK"
-            }
-          ]
-        },
-        {
-          "checks": [
-            {
-              "actual_players": [
-                "Giannis Antetokounmpo"
-              ],
-              "alternative_explanation": "组合质量、对手策略或犯规节奏同样能改变观察到的球员角色。 同队其他持球手、对手实际五人及比分段并不恒定。",
-              "basis": "box_proxy",
-              "effect": "unknown",
-              "evidence_review_ids": [
-                "EV_PLAYERS",
-                "EV_MIA_INJ"
-              ],
-              "execution": "unknown",
-              "finding": "原检验：分开转换推进与半场发起次数。Giannis Antetokounmpo 4 assists；实测具体动作 Conwell 24' 3PT Jump Shot (3 PTS) (Antetokounmpo 1 AST)（Q1 05:44.00 0022600305:90）、Portis Jr. 25' 3PT Jump Shot (8 PTS) (Antetokounmpo 2 AST)（Q1 01:45.00 0022600305:163）。首个发起频次与触球顺序未标注；助攻仅作完整赛果代理。",
-              "lesson": "分开转换推进与半场发起次数",
-              "measurements": [
-                {
-                  "method": "box_proxy",
-                  "metric": "Giannis Antetokounmpo assists",
-                  "sample_definition": "同队同名的正式球员行；该统计是代理，未标注冻结职责整个样本。",
-                  "source_ids": [
-                    "RESULT"
-                  ],
-                  "unit": "assists",
-                  "value": 4,
-                  "window": "官方终场全场"
-                }
-              ],
-              "media_item_ids": [],
-              "role_id": "MIA_ROLE_1",
-              "source_ids": [
-                "RESULT",
-                "PBP"
-              ]
-            },
-            {
-              "actual_players": [
-                "Bam Adebayo"
-              ],
-              "alternative_explanation": "组合质量、对手策略或犯规节奏同样能改变观察到的球员角色。 同队其他持球手、对手实际五人及比分段并不恒定。",
-              "basis": "box_proxy",
-              "effect": "unknown",
-              "evidence_review_ids": [
-                "EV_PLAYERS",
-                "EV_MIA_INJ"
-              ],
-              "execution": "unknown",
-              "finding": "原检验：统计Giannis在/下场时Bam发起。Bam Adebayo 3 assists；未取得该职责的可归因回合。检验二次推进需要第一拍之后的触球顺序；全场助攻不辨主次。",
-              "lesson": "统计Giannis在/下场时Bam发起",
-              "measurements": [
-                {
-                  "method": "box_proxy",
-                  "metric": "Bam Adebayo assists",
-                  "sample_definition": "同队同名的正式球员行；该统计是代理，未标注冻结职责整个样本。",
-                  "source_ids": [
-                    "RESULT"
-                  ],
-                  "unit": "assists",
-                  "value": 3,
-                  "window": "官方终场全场"
-                }
-              ],
-              "media_item_ids": [],
-              "role_id": "MIA_ROLE_2",
-              "source_ids": [
-                "RESULT"
-              ]
-            },
-            {
-              "actual_players": [
-                "Davion Mitchell"
-              ],
-              "alternative_explanation": "组合质量、对手策略或犯规节奏同样能改变观察到的球员角色。 同队其他持球手、对手实际五人及比分段并不恒定。",
-              "basis": "box_proxy",
-              "effect": "unknown",
-              "evidence_review_ids": [
-                "EV_PLAYERS",
-                "EV_MIA_INJ"
-              ],
-              "execution": "unknown",
-              "finding": "原检验：用逐回合验证两人是否实际发动。Davion Mitchell 9 assists；未取得该职责的可归因回合。现有NBA文字事件不能区分挡拆发动与一般推进；待按覆盖录像核对。",
-              "lesson": "用逐回合验证两人是否实际发动",
-              "measurements": [
-                {
-                  "method": "box_proxy",
-                  "metric": "Davion Mitchell assists",
-                  "sample_definition": "同队同名的正式球员行；该统计是代理，未标注冻结职责整个样本。",
-                  "source_ids": [
-                    "RESULT"
-                  ],
-                  "unit": "assists",
-                  "value": 9,
-                  "window": "官方终场全场"
-                }
-              ],
-              "media_item_ids": [],
-              "role_id": "MIA_ROLE_3",
-              "source_ids": [
-                "RESULT"
-              ]
-            },
-            {
-              "actual_players": [
-                "Giannis Antetokounmpo"
-              ],
-              "alternative_explanation": "组合质量、对手策略或犯规节奏同样能改变观察到的球员角色。 同队其他持球手、对手实际五人及比分段并不恒定。",
-              "basis": "box_proxy",
-              "effect": "unknown",
-              "evidence_review_ids": [
-                "EV_PLAYERS",
-                "EV_MIA_INJ"
-              ],
-              "execution": "unknown",
-              "finding": "原检验：区分上篮、造罚球、传出及进攻犯规。Giannis Antetokounmpo 36 points；实测具体动作 Antetokounmpo 1' Driving Layup (2 PTS) (Larsson 1 AST)（Q1 07:32.00 0022600305:66）、Antetokounmpo 2' Driving Layup (4 PTS)（Q1 06:25.00 0022600305:79）。得分确认产量；需要区分顺下、转换、空切和机会球。",
-              "lesson": "区分上篮、造罚球、传出及进攻犯规",
-              "measurements": [
-                {
-                  "method": "box_proxy",
-                  "metric": "Giannis Antetokounmpo points",
-                  "sample_definition": "同队同名的正式球员行；该统计是代理，未标注冻结职责整个样本。",
-                  "source_ids": [
-                    "RESULT"
-                  ],
-                  "unit": "points",
-                  "value": 36,
-                  "window": "官方终场全场"
-                }
-              ],
-              "media_item_ids": [],
-              "role_id": "MIA_ROLE_4",
-              "source_ids": [
-                "RESULT",
-                "PBP"
-              ]
-            },
-            {
-              "actual_players": [
-                "Klay Thompson"
-              ],
-              "alternative_explanation": "组合质量、对手策略或犯规节奏同样能改变观察到的球员角色。 同队其他持球手、对手实际五人及比分段并不恒定。",
-              "basis": "box_proxy",
-              "effect": "unknown",
-              "evidence_review_ids": [
-                "EV_PLAYERS",
-                "EV_MIA_INJ"
-              ],
-              "execution": "unknown",
-              "finding": "原检验：跟踪Klay和替补射手接球位置。Klay Thompson 17 points；实测具体动作 Thompson 25' 3PT Jump Shot (15 PTS) (Mitchell 8 AST)（Q4 02:23.00 0022600305:678）。仅明确文字标注的切入或定点样本，得分不等同于无人防守。",
-              "lesson": "跟踪Klay和替补射手接球位置",
-              "measurements": [
-                {
-                  "method": "box_proxy",
-                  "metric": "Klay Thompson points",
-                  "sample_definition": "同队同名的正式球员行；该统计是代理，未标注冻结职责整个样本。",
-                  "source_ids": [
-                    "RESULT"
-                  ],
-                  "unit": "points",
-                  "value": 17,
-                  "window": "官方终场全场"
-                }
-              ],
-              "media_item_ids": [],
-              "role_id": "MIA_ROLE_5",
-              "source_ids": [
-                "RESULT",
-                "PBP"
-              ]
-            },
-            {
-              "actual_players": [
-                "Andrew Wiggins"
-              ],
-              "alternative_explanation": "组合质量、对手策略或犯规节奏同样能改变观察到的球员角色。 同队其他持球手、对手实际五人及比分段并不恒定。",
-              "basis": "box_proxy",
-              "effect": "unknown",
-              "evidence_review_ids": [
-                "EV_PLAYERS",
-                "EV_MIA_INJ"
-              ],
-              "execution": "unknown",
-              "finding": "原检验：区分领防及真实防守对位。Andrew Wiggins 2 rebounds；实测具体动作 Wiggins BLOCK (1 BLK)（Q2 11:14.00 0022600305:192）、A. Wiggins BLOCK (1 BLK)（Q2 11:14.00 0022600305:194）。防守对位、协防角及责任交换未知；篮板不等于直接对位成功。",
-              "lesson": "区分领防及真实防守对位",
-              "measurements": [
-                {
-                  "method": "box_proxy",
-                  "metric": "Andrew Wiggins rebounds",
-                  "sample_definition": "同队同名的正式球员行；该统计是代理，未标注冻结职责整个样本。",
-                  "source_ids": [
-                    "RESULT"
-                  ],
-                  "unit": "rebounds",
-                  "value": 2,
-                  "window": "官方终场全场"
-                }
-              ],
-              "media_item_ids": [],
-              "role_id": "MIA_ROLE_6",
-              "source_ids": [
-                "RESULT",
-                "PBP"
-              ]
-            },
-            {
-              "actual_players": [
-                "Pelle Larsson"
-              ],
-              "alternative_explanation": "组合质量、对手策略或犯规节奏同样能改变观察到的球员角色。 同队其他持球手、对手实际五人及比分段并不恒定。",
-              "basis": "box_proxy",
-              "effect": "unknown",
-              "evidence_review_ids": [
-                "EV_PLAYERS",
-                "EV_MIA_INJ"
-              ],
-              "execution": "unknown",
-              "finding": "原检验：核对上场时间与底线参与，区分设计与随机事件。Pelle Larsson 30.35 minutes；未取得该职责的可归因回合。分钟只说明实际暴露窗，不能证明教练的发展优先级。",
-              "lesson": "核对上场时间与底线参与，区分设计与随机事件",
-              "measurements": [
-                {
-                  "method": "box_proxy",
-                  "metric": "Pelle Larsson minutes",
-                  "sample_definition": "同队同名的正式球员行；该统计是代理，未标注冻结职责整个样本。",
-                  "source_ids": [
-                    "RESULT"
-                  ],
-                  "unit": "minutes",
-                  "value": 30.35,
-                  "window": "官方终场全场"
-                }
-              ],
-              "media_item_ids": [],
-              "role_id": "MIA_ROLE_7",
-              "source_ids": [
-                "RESULT"
-              ]
-            }
-          ],
-          "game_id": "0022600305",
-          "note": "Historical role observations; recheck current roster, coach and context. No automatic causal or forecast weight.",
-          "postgame_sources": [
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "evidence_review",
-                "role_transition_review",
-                "assessment"
-              ],
-              "grade": "corroborated",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
-              "source_id": "FROZEN",
-              "title": "主分支完整冻结及原始版本 2026-11-29T18:43:46.000Z",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/da2d477a945984dcdc9e52227e53aec0c884c73e/predictions/0022600305-v202-initial/data.json"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "evidence_review",
-                "role_transition_review",
-                "assessment"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
-              "source_id": "RESULT",
-              "title": "已核验官方赛果、分节和球员数据 2026-11-30T00:41:21.721003Z",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/da2d477a945984dcdc9e52227e53aec0c884c73e/results/0022600305/data.json"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "evidence_review",
-                "role_transition_review",
-                "assessment"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
-              "source_id": "PBP",
-              "title": "NBA官方归档逐回合及替换记录",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/da2d477a945984dcdc9e52227e53aec0c884c73e/live/events/2026-11-30T00-41-37.651766Z-8b8d83ac1afcd6dddca833d4.jsonl"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "evidence_review",
-                "role_transition_review"
-              ],
-              "grade": "corroborated",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
-              "source_id": "BASE",
-              "title": "V1.8.0实际赛前量化文件 2026-11-29T18:32:47.794065Z",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/da2d477a945984dcdc9e52227e53aec0c884c73e/warehouse/quant_forecasts/0022600305/3379596ff07af6f8564e5cff1e2db42d2febe992e54b144274d500d2801052b8.json"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "evidence_review",
-                "role_transition_review"
-              ],
-              "grade": "corroborated",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
-              "source_id": "BASE_RECEIPT",
-              "title": "V1.8.0回执 2026-11-29T18:33:14.769000Z",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/da2d477a945984dcdc9e52227e53aec0c884c73e/warehouse/quant_receipts/0022600305/3379596ff07af6f8564e5cff1e2db42d2febe992e54b144274d500d2801052b8.json"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "evidence_review",
-                "role_transition_review",
-                "media_intelligence",
-                "assessment"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
-              "source_id": "NBA",
-              "title": "NBA比赛终场和官方比赛聚合页",
-              "url": "https://www.nba.com/game/mia-vs-cle-0022600305"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "evidence_review",
-                "role_transition_review"
-              ],
-              "grade": "corroborated",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
-              "source_id": "INDEX",
-              "title": "当前双方正式知识与复盘索引",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/da2d477a945984dcdc9e52227e53aec0c884c73e/reports/context_index.json"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "media_intelligence",
-                "evidence_review",
-                "role_transition_review"
-              ],
-              "grade": "single_source",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
-              "source_id": "CLE_REPORT",
-              "title": "Cavaliers Nation 对应本场的原始页面或署名报道",
-              "url": "https://cavaliersnation.com/2026/11/29/why-kenny-atkinson-played-meleek-thomas-the-entire-fourth-quarter/"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "media_intelligence",
-                "evidence_review",
-                "role_transition_review"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
-              "source_id": "MIA_TEAM",
-              "title": "Couper Moorhead 对应本场的原始页面或署名报道",
-              "url": "https://www.nba.com/heat/news/coups-takeaways-clutch-win-cavaliers-mitchell-harden-antetokounmpo-thompson"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "media_intelligence",
-                "evidence_review",
-                "role_transition_review"
-              ],
-              "grade": "single_source",
-              "published_at_utc": "2026-11-29T23:37:28Z",
-              "retrieved_at_utc": "2026-11-30T04:01:00.000Z",
-              "source_id": "MIA_REPORT",
-              "title": "Reuters 对应本场的原始页面或署名报道",
-              "url": "https://www.reuters.com/sports/basketball/giannis-antetokounmpo-doesnt-start-then-leads-heat-past-cavaliers--flm-2026-11-29/"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "assessment",
-                "evidence_review"
-              ],
-              "grade": "corroborated",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T04:03:22.000Z",
-              "source_id": "EXEC_ORIG",
-              "title": "原赛前执行回执和缺口记录",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/da2d477a945984dcdc9e52227e53aec0c884c73e/reports/automation/execution/0022600305/pregame/0022600305-v202-initial/20261129T184346000Z.json"
-            }
-          ],
-          "prediction_id": "0022600305-v202-initial",
-          "pregame_sources": [
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "research",
-                "evidence_trace",
-                "game_id",
-                "scheduled_tipoff_utc",
-                "venue",
-                "schedule_context"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T18:43:46.000Z",
-              "source_id": "NBA",
-              "title": "NBA赛程卡与比赛ID",
-              "url": "https://www.nba.com/game/mia-vs-cle-0022600305"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "research",
-                "evidence_trace",
-                "team_form",
-                "schedule_context",
-                "role_transition"
-              ],
-              "grade": "single_source",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T18:43:46.000Z",
-              "source_id": "PACKET",
-              "title": "本场不可变数据包",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/match_packets/0022600305/39a81e8d2b3383ddca199bc804ebc5af7e51c05df89e524d44810bfe8962cf97.json"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "research",
-                "evidence_trace",
-                "data_utilization"
-              ],
-              "grade": "single_source",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T18:43:46.000Z",
-              "source_id": "BRIEF",
-              "title": "本场研究简报及全部锚值",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/research_briefs/0022600305/39a81e8d2b3383ddca199bc804ebc5af7e51c05df89e524d44810bfe8962cf97.json"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "research",
-                "evidence_trace",
-                "injury_status",
-                "media_intelligence",
-                "role_transition",
-                "matchup_scope"
-              ],
-              "grade": "official",
-              "published_at_utc": "2026-11-29T18:30:00Z",
-              "retrieved_at_utc": "2026-11-29T18:43:46.000Z",
-              "source_id": "INJ",
-              "title": "NBA伤病报告，第一页MIA@CLE",
-              "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-11-29_01_30PM.pdf"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "research",
-                "evidence_trace",
-                "matchup_scope",
-                "projected_lineups"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T18:43:46.000Z",
-              "source_id": "CLE_ROSTER",
-              "title": "骑士NBA名单",
-              "url": "https://www.nba.com/team/1610612739/cavaliers/roster"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "research",
-                "evidence_trace",
-                "matchup_scope",
-                "projected_lineups"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T18:43:46.000Z",
-              "source_id": "MIA_ROSTER",
-              "title": "热火NBA名单",
-              "url": "https://www.nba.com/team/1610612748/heat/roster"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "research",
-                "evidence_trace",
-                "media_intelligence",
-                "schedule_context"
-              ],
-              "grade": "official",
-              "published_at_utc": "2026-11-29T12:52:00Z",
-              "retrieved_at_utc": "2026-11-29T18:43:46.000Z",
-              "source_id": "CLE_PRE",
-              "title": "骑士当日赛前预览：比赛信息、上场与伤病",
-              "url": "https://www.nba.com/cavaliers/news/preview-miacle-261129"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "research",
-                "evidence_trace",
-                "media_intelligence",
-                "schedule_context"
-              ],
-              "grade": "official",
-              "published_at_utc": "2026-11-28T03:37:00Z",
-              "retrieved_at_utc": "2026-11-29T18:43:46.000Z",
-              "source_id": "MIA_REC",
-              "title": "热火官方战报：第三节中段至第四节最后9.8秒",
-              "url": "https://www.nba.com/heat/news/coups-takeaways-clutch-win-knicks-brunson-towns-antetokounmpo-adebayo-nba-cup"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "research",
-                "evidence_trace",
-                "schedule_context"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T18:43:46.000Z",
-              "source_id": "CLE_LAST",
-              "title": "骑士上场箱分及分节",
-              "url": "https://www.nba.com/cavaliers/game/0022600057-cavaliers-vs-knicks-new-york-ny-11-25-2026/box-score"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "research",
-                "evidence_trace",
-                "schedule_context"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T18:43:46.000Z",
-              "source_id": "MIA_LAST",
-              "title": "热火上场阵容与箱分",
-              "url": "https://www.nba.com/heat/game/0022600064-heat-vs-knicks-new-york-ny-11-27-2026/box-score"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "research",
-                "evidence_trace"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T18:43:46.000Z",
-              "source_id": "CLE_PBP",
-              "title": "骑士上场官方比赛册：第1节10:57、第4节9:59及6:47",
-              "url": "https://statsdmz.nba.com/pdfs/20261125/20261125_CLENYK_book.pdf"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "research",
-                "evidence_trace"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T18:43:46.000Z",
-              "source_id": "MIA_PBP",
-              "title": "热火上场官方比赛册：第4节末Larsson切入和罚球",
-              "url": "https://statsdmz.nba.com/pdfs/20261127/20261127_MIANYK_book.pdf"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "research",
-                "evidence_trace"
-              ],
-              "grade": "single_source",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T18:43:46.000Z",
-              "source_id": "CTX",
-              "title": "主分支跨场知识索引，MIA/CLE",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/reports/context_index.json"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "research",
-                "evidence_trace"
-              ],
-              "grade": "single_source",
-              "published_at_utc": "2026-11-29T18:33:14.769Z",
-              "retrieved_at_utc": "2026-11-29T18:43:46.000Z",
-              "source_id": "QUANT",
-              "title": "1.8.0 efficiency 独立研究快照",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_forecasts/0022600305/3379596ff07af6f8564e5cff1e2db42d2febe992e54b144274d500d2801052b8.json"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "research",
-                "evidence_trace"
-              ],
-              "grade": "single_source",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T18:43:46.000Z",
-              "source_id": "QREC",
-              "title": "同场同包 efficiency 远端回执",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/main/warehouse/quant_receipts/0022600305/3379596ff07af6f8564e5cff1e2db42d2febe992e54b144274d500d2801052b8.json"
-            }
-          ],
-          "reviewed_at_utc": "2026-11-30T04:03:46.319016Z",
-          "roles": [
-            {
-              "roles": [
-                {
-                  "alternative_explanation": "组合质量、对手策略或犯规节奏同样能改变观察到的球员角色。",
-                  "baseline_basis": "当场官方可用名单及PACKET球员/阵容汇总，未取得直接角色频次。",
-                  "baseline_players": [
-                    "Giannis Antetokounmpo"
-                  ],
-                  "baseline_window": "同赛季聚合及各队最近一场已完比赛",
-                  "change_basis": "insufficient",
-                  "evidence_ids": [
-                    "EV_PLAYERS",
-                    "EV_MIA_INJ"
-                  ],
-                  "expected_players": [],
-                  "id": "MIA_ROLE_1",
-                  "matchup_effect": "先抢推进或用错位迫使Allen走出深位",
-                  "measurements": [],
-                  "mechanism": "先抢推进或用错位迫使Allen走出深位",
-                  "media_item_ids": [
-                    "MIA_INJ"
-                  ],
-                  "role": "primary_initiator",
-                  "source_ids": [
-                    "PACKET",
-                    "INJ"
-                  ],
-                  "status": "unknown",
-                  "verification": "分开转换推进与半场发起次数"
-                },
-                {
-                  "alternative_explanation": "组合质量、对手策略或犯规节奏同样能改变观察到的球员角色。",
-                  "baseline_basis": "当场官方可用名单及PACKET球员/阵容汇总，未取得直接角色频次。",
-                  "baseline_players": [
-                    "Bam Adebayo"
-                  ],
-                  "baseline_window": "同赛季聚合及各队最近一场已完比赛",
-                  "change_basis": "insufficient",
-                  "evidence_ids": [
-                    "EV_PLAYERS",
-                    "EV_MIA_INJ"
-                  ],
-                  "expected_players": [],
-                  "id": "MIA_ROLE_2",
-                  "matchup_effect": "前场转换停下后Bam肘区以及背筐作第二进攻点",
-                  "measurements": [],
-                  "mechanism": "前场转换停下后Bam肘区以及背筐作第二进攻点",
-                  "media_item_ids": [
-                    "MIA_INJ"
-                  ],
-                  "role": "secondary_initiator",
-                  "source_ids": [
-                    "PACKET",
-                    "INJ"
-                  ],
-                  "status": "unknown",
-                  "verification": "统计Giannis在/下场时Bam发起"
-                },
-                {
-                  "alternative_explanation": "组合质量、对手策略或犯规节奏同样能改变观察到的球员角色。",
-                  "baseline_basis": "当场官方可用名单及PACKET球员/阵容汇总，未取得直接角色频次。",
-                  "baseline_players": [
-                    "Davion Mitchell"
-                  ],
-                  "baseline_window": "同赛季聚合及各队最近一场已完比赛",
-                  "change_basis": "insufficient",
-                  "evidence_ids": [
-                    "EV_PLAYERS",
-                    "EV_MIA_INJ"
-                  ],
-                  "expected_players": [],
-                  "id": "MIA_ROLE_3",
-                  "matchup_effect": "Bam掩护后Davion传给顺下，破解CLE外线延误",
-                  "measurements": [],
-                  "mechanism": "Bam掩护后Davion传给顺下，破解CLE外线延误",
-                  "media_item_ids": [
-                    "MIA_INJ"
-                  ],
-                  "role": "pick_roll_handler",
-                  "source_ids": [
-                    "PACKET",
-                    "INJ"
-                  ],
-                  "status": "unknown",
-                  "verification": "用逐回合验证两人是否实际发动"
-                },
-                {
-                  "alternative_explanation": "组合质量、对手策略或犯规节奏同样能改变观察到的球员角色。",
-                  "baseline_basis": "当场官方可用名单及PACKET球员/阵容汇总，未取得直接角色频次。",
-                  "baseline_players": [
-                    "Giannis Antetokounmpo"
-                  ],
-                  "baseline_window": "同赛季聚合及各队最近一场已完比赛",
-                  "change_basis": "insufficient",
-                  "evidence_ids": [
-                    "EV_PLAYERS",
-                    "EV_MIA_INJ"
-                  ],
-                  "expected_players": [],
-                  "id": "MIA_ROLE_4",
-                  "matchup_effect": "若CLE缺弱侧Mobley，第一回合直接冲筐",
-                  "measurements": [],
-                  "mechanism": "若CLE缺弱侧Mobley，第一回合直接冲筐",
-                  "media_item_ids": [
-                    "MIA_INJ"
-                  ],
-                  "role": "primary_finisher",
-                  "source_ids": [
-                    "PACKET",
-                    "INJ"
-                  ],
-                  "status": "unknown",
-                  "verification": "区分上篮、造罚球、传出及进攻犯规"
-                },
-                {
-                  "alternative_explanation": "组合质量、对手策略或犯规节奏同样能改变观察到的球员角色。",
-                  "baseline_basis": "当场官方可用名单及PACKET球员/阵容汇总，未取得直接角色频次。",
-                  "baseline_players": [
-                    "Klay Thompson"
-                  ],
-                  "baseline_window": "同赛季聚合及各队最近一场已完比赛",
-                  "change_basis": "insufficient",
-                  "evidence_ids": [
-                    "EV_PLAYERS",
-                    "EV_MIA_INJ"
-                  ],
-                  "expected_players": [],
-                  "id": "MIA_ROLE_5",
-                  "matchup_effect": "弱侧移动投射让Watson难同时回收",
-                  "measurements": [],
-                  "mechanism": "弱侧移动投射让Watson难同时回收",
-                  "media_item_ids": [
-                    "MIA_INJ"
-                  ],
-                  "role": "off_ball",
-                  "source_ids": [
-                    "PACKET",
-                    "INJ"
-                  ],
-                  "status": "unknown",
-                  "verification": "跟踪Klay和替补射手接球位置"
-                },
-                {
-                  "alternative_explanation": "组合质量、对手策略或犯规节奏同样能改变观察到的球员角色。",
-                  "baseline_basis": "当场官方可用名单及PACKET球员/阵容汇总，未取得直接角色频次。",
-                  "baseline_players": [
-                    "Andrew Wiggins"
-                  ],
-                  "baseline_window": "同赛季聚合及各队最近一场已完比赛",
-                  "change_basis": "insufficient",
-                  "evidence_ids": [
-                    "EV_PLAYERS",
-                    "EV_MIA_INJ"
-                  ],
-                  "expected_players": [],
-                  "id": "MIA_ROLE_6",
-                  "matchup_effect": "领防一名骑士后卫及换防；热火若联防不能只按名义人盯人",
-                  "measurements": [],
-                  "mechanism": "领防一名骑士后卫及换防；热火若联防不能只按名义人盯人",
-                  "media_item_ids": [
-                    "MIA_INJ"
-                  ],
-                  "role": "defensive_assignment",
-                  "source_ids": [
-                    "PACKET",
-                    "INJ"
-                  ],
-                  "status": "unknown",
-                  "verification": "区分领防及真实防守对位"
-                },
-                {
-                  "alternative_explanation": "组合质量、对手策略或犯规节奏同样能改变观察到的球员角色。",
-                  "baseline_basis": "当场官方可用名单及PACKET球员/阵容汇总，未取得直接角色频次。",
-                  "baseline_players": [
-                    "Pelle Larsson"
-                  ],
-                  "baseline_window": "同赛季聚合及各队最近一场已完比赛",
-                  "change_basis": "insufficient",
-                  "evidence_ids": [
-                    "EV_PLAYERS",
-                    "EV_MIA_INJ"
-                  ],
-                  "expected_players": [],
-                  "id": "MIA_ROLE_7",
-                  "matchup_effect": "借衔接、底线切入和区域轮转帮助抢回合",
-                  "measurements": [],
-                  "mechanism": "借衔接、底线切入和区域轮转帮助抢回合",
-                  "media_item_ids": [
-                    "MIA_INJ"
-                  ],
-                  "role": "development_priority",
-                  "source_ids": [
-                    "PACKET",
-                    "INJ"
-                  ],
-                  "status": "unknown",
-                  "verification": "核对上场时间与底线参与，区分设计与随机事件"
-                }
-              ],
-              "summary": "Giannis与Bam保持核心预估，观察Davion、Larsson及Wiggins各自职责。",
-              "team": "MIA"
-            }
-          ]
-        }
-      ],
-      "quantitative_shadow_current": [],
-      "quantitative_shadow_prior_feedback": [],
-      "recent_verified_games": [
-        {
-          "away_team": "ATL",
-          "final_at_utc": "2026-11-30T03:48:13.818297Z",
-          "final_score": {
-            "away": 132,
-            "home": 108
-          },
-          "final_time_bounds": {
-            "lower_event_revision": "c8a3e1fa362894e8a9fcd67c",
-            "lower_utc": "2026-11-30T00:40:55.316Z",
-            "observation_id": "f5b7df37eb4f5dd12ad8a192",
-            "terminal_event_revision": "5959709725f1b1f482a39583",
-            "tipoff_event_revision": "b955a5696928bfd5fc7ff6eb",
-            "upper_utc": "2026-11-30T03:48:13.818297Z"
-          },
-          "game_id": "0022600307",
-          "home_team": "NYK",
-          "period_scores": [
-            {
-              "away": 37,
-              "home": 22
-            },
-            {
-              "away": 34,
-              "home": 30
-            },
-            {
-              "away": 32,
-              "home": 23
-            },
-            {
-              "away": 29,
-              "home": 33
-            }
-          ],
-          "result_recorded_at_utc": "2026-11-30T03:48:51.437371Z",
-          "scope": "verified single-game observation; not a general team rule",
-          "source_references": [
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "final_score",
-                "regulation_score",
-                "period_scores",
-                "overtime_periods",
-                "player_actuals",
-                "team_stats",
-                "final_at_utc",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T03:48:13.818297Z",
-              "source_id": "archive_final_box",
-              "title": "NBA Final box archived observation f5b7df37eb4f5dd12ad8a192; final_at_utc is verified upper bound, not buzzer time",
-              "url": "https://www.nba.com/game/atl-vs-nyk-0022600307/box-score"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "final_score",
-                "period_scores",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T03:48:16.671231Z",
-              "source_id": "archive_final_pbp",
-              "title": "NBA period-end cumulative score; terminal revision 5959709725f1b1f482a39583",
-              "url": "https://www.nba.com/game/atl-vs-nyk-0022600307/play-by-play"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "actual_tipoff_utc",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T00:41:30.679386Z",
-              "source_id": "archive_opening",
-              "title": "NBA exact opening jump archived revision b955a5696928bfd5fc7ff6eb",
-              "url": "https://www.nba.com/game/atl-vs-nyk-0022600307/play-by-play"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T00:41:30.679386Z",
-              "source_id": "archive_lower",
-              "title": "Last timestamped archived in-game action revision c8a3e1fa362894e8a9fcd67c",
-              "url": "https://www.nba.com/game/atl-vs-nyk-0022600307/play-by-play"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "player_actuals"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T00:41:28.060140Z",
-              "source_id": "archive_player_identity_0",
-              "title": "NBA player identity by stable person ID in archived observation e7655b4bf7a1f0db6f2105de",
-              "url": "https://www.nba.com/game/atl-vs-nyk-0022600307/box-score"
-            }
-          ],
-          "team_stats": {
-            "away": {
-              "def_rating": null,
-              "free_throw_rate": 0.24731182795698925,
-              "net_rating": null,
-              "off_rating": null,
-              "pace": null,
-              "paint_points": null,
-              "rebound_rate": 0.6021505376344086,
-              "three_pct": 0.4634146341463415,
-              "turnover_rate": null
-            },
-            "home": {
-              "def_rating": null,
-              "free_throw_rate": 0.24731182795698925,
-              "net_rating": null,
-              "off_rating": null,
-              "pace": null,
-              "paint_points": null,
-              "rebound_rate": 0.3978494623655914,
-              "three_pct": 0.28205128205128205,
-              "turnover_rate": null
-            }
-          }
-        },
-        {
-          "away_team": "MIA",
-          "final_at_utc": "2026-11-30T00:41:21.721003Z",
-          "final_score": {
-            "away": 124,
-            "home": 119
-          },
-          "final_time_bounds": {
-            "lower_event_revision": "b4882825e1564f037f930080",
-            "lower_utc": "2026-11-29T22:38:08.123Z",
-            "observation_id": "837890c5f49054d81b4b410f",
-            "terminal_event_revision": "1cdf6ac97395b6212df778fe",
-            "tipoff_event_revision": "fc279dc85de1c51f300db1d2",
-            "upper_utc": "2026-11-30T00:41:21.721003Z"
-          },
-          "game_id": "0022600305",
-          "home_team": "CLE",
-          "period_scores": [
-            {
-              "away": 36,
-              "home": 29
-            },
-            {
-              "away": 20,
-              "home": 29
-            },
-            {
-              "away": 32,
-              "home": 20
-            },
-            {
-              "away": 36,
-              "home": 41
-            }
-          ],
-          "result_recorded_at_utc": "2026-11-30T00:42:00.296394Z",
-          "scope": "verified single-game observation; not a general team rule",
-          "source_references": [
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "final_score",
-                "regulation_score",
-                "period_scores",
-                "overtime_periods",
-                "player_actuals",
-                "team_stats",
-                "final_at_utc",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T00:41:21.721003Z",
-              "source_id": "archive_final_box",
-              "title": "NBA Final box archived observation 837890c5f49054d81b4b410f; final_at_utc is verified upper bound, not buzzer time",
-              "url": "https://www.nba.com/game/mia-vs-cle-0022600305/box-score"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "final_score",
-                "period_scores",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T00:41:24.379002Z",
-              "source_id": "archive_final_pbp",
-              "title": "NBA period-end cumulative score; terminal revision 1cdf6ac97395b6212df778fe",
-              "url": "https://www.nba.com/game/mia-vs-cle-0022600305/play-by-play"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "actual_tipoff_utc",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T22:39:05.448646Z",
-              "source_id": "archive_opening",
-              "title": "NBA exact opening jump archived revision fc279dc85de1c51f300db1d2",
-              "url": "https://www.nba.com/game/mia-vs-cle-0022600305/play-by-play"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T22:39:05.448646Z",
-              "source_id": "archive_lower",
-              "title": "Last timestamped archived in-game action revision b4882825e1564f037f930080",
-              "url": "https://www.nba.com/game/mia-vs-cle-0022600305/play-by-play"
-            },
-            {
-              "applies_to": "0022600305",
-              "covers": [
-                "player_actuals"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T22:39:03.155134Z",
-              "source_id": "archive_player_identity_0",
-              "title": "NBA player identity by stable person ID in archived observation f13cb77f6b6a138f38d128f9",
-              "url": "https://www.nba.com/game/mia-vs-cle-0022600305/box-score"
-            }
-          ],
-          "team_stats": {
-            "away": {
-              "def_rating": null,
-              "free_throw_rate": 0.37037037037037035,
-              "net_rating": null,
-              "off_rating": null,
-              "pace": null,
-              "paint_points": null,
-              "rebound_rate": 0.547945205479452,
-              "three_pct": 0.45161290322580644,
-              "turnover_rate": null
-            },
-            "home": {
-              "def_rating": null,
-              "free_throw_rate": 0.3218390804597701,
-              "net_rating": null,
-              "off_rating": null,
-              "pace": null,
-              "paint_points": null,
-              "rebound_rate": 0.4520547945205479,
-              "three_pct": 0.3870967741935484,
-              "turnover_rate": null
-            }
-          }
-        }
-      ],
-      "research_brief": {
-        "freshness": {
-          "age_hours": 0.01,
-          "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
-          "oldest_input_utc": "2026-12-13T00:22:43.373587Z",
-          "status": "within_age_limit"
-        },
-        "full_packet_status": "within_age_limit",
-        "matchup_quality_issues": {},
-        "module_count": 9,
-        "packet": {
-          "generated_at_utc": "2026-12-13T00:22:58.059204Z",
-          "path": "match_packets/0022600345/1905a6e15b65798b3b29a792b3f10e66c5a7cfec56682ebf23371257af886587.json",
-          "sha256": "1905a6e15b65798b3b29a792b3f10e66c5a7cfec56682ebf23371257af886587",
-          "status": "partial"
-        },
-        "path": "research_briefs/0022600345/1905a6e15b65798b3b29a792b3f10e66c5a7cfec56682ebf23371257af886587.json",
-        "populated_modules": 7,
-        "research_quality": "standard",
-        "sha256": "3e560a7f28656a688dffa9dbd9512829f3d38f230f7c5655655d486cf1e434d5"
-      },
-      "review_learning_cases": [
-        {
-          "game_id": "0022600307",
-          "latest_reviewed_version": {
-            "correct": 0,
-            "dimension_verdicts": {
-              "injuries": "mixed",
-              "margin": "missed",
-              "players": "mixed",
-              "pressure": "mixed",
-              "quarters": "mixed",
-              "score": "missed",
-              "tactics": "mixed",
-              "total": "missed",
-              "winner": "missed"
-            },
-            "error_codes": [
-              "E14",
-              "E15"
-            ],
-            "evidence_verdict_counts": {
-              "mixed": 13,
-              "unknown": 1
-            },
-            "final_at_utc": "2026-11-30T03:48:13.818297Z",
-            "freeze_utc": "2026-11-29T22:46:38.273459Z",
-            "game_id": "0022600307",
-            "hypothesis_verdicts": {
-              "H1": "mixed",
-              "H2": "mixed"
-            },
-            "knowledge_entry_ids": [],
-            "margin_error": 26,
-            "prediction_id": "0022600307-v202-initial",
-            "prediction_path": "predictions/0022600307-v202-initial/data.json",
-            "result_path": "results/0022600307/data.json",
-            "result_receipt_utc": "2026-11-30T03:48:51.437371Z",
-            "review_path": "reviews/0022600307-v202-initial/data.json",
-            "review_receipt_utc": "2026-11-30T14:49:01.717872Z",
-            "status": "reviewed",
-            "status_note": "Single-game review, not a validated causal rule.",
-            "supported_findings": {},
-            "teams": [
-              "NYK",
-              "ATL"
-            ],
-            "total_error": -24,
-            "unresolved_or_failed_findings": {
-              "injuries": "Hart无正式出场行。Anunoby回到当场轮换，32.2分钟10分5板，McBride替补约18分钟13分。Atlanta原CJ McCollum缺阵，Flemings负责部分组织，末段助Johnson并共7助，4分。",
-              "margin": "冻结 +2，实际 -24，有符号误差 +26。",
-              "players": "Jalen Brunson 分钟 31.217（原区间33–42，外），分 20（原区间19–35，内），板 2（原区间2–7，内），助 3（原区间4–11，外）；Karl-Anthony Towns 分钟 33.483（原区间29–39，内），分 27（原区间14–28，内），板 11（原区间7–15，内），助 4（原区间2–8，内）；OG Anunoby 分钟 32.2（原区间23–35，内），分 10（原区间6–18，内），板 5（原区间3–9，内），助 1（原区间0–5，内）；Jalen Johnson 分钟 28.683（原区间31–41，外），分 26（原区间16–32，内），板 12（原区间7–15，内），助 7（原区间3–10，内）；Nickeil Alexander-Walker 分钟 27.083（原区间28–39，外），分 19（原区间12–26，内），板 2（原区间2–8，内），助 2（原区间2–9，内）；Onyeka Okongwu 分钟 27.467（原区间27–37，内），分 11（原区间7–19，内），板 8（原区间5–14，内），助 5（原区间0–6，内）",
-              "pressure": "中值主胜2，实际客胜24，领先从首节建立。；NYK 28.21%，触发，Towns仍27分，外围拖累并存。；ATL球员前板19比13，更高分母份额；缺精确二次进攻阵容分段。；Johnson 28.683分钟达到限制预设；26分7助攻且首个离场仍扩优势，不支持负荷低即失去产量。；Flemings 4分未触发，7助攻另证角色。；缺正式同口径回合数。 终场主减客 -24；预定扩张、常态及爆冷条件依冻结判沿，未知项不补概率。历史市场 Polymarket未核报价时点，Predict.fun 未找到同场可验证市场；均无可用于回算的比赛时点价格。",
-              "quarters": "Q1 冻结28–26，开局Brunson和Johnson起手，实际主客 22–37；Q2 冻结27–27，替补五号位、低位接应，实际主客 30–34；Q3 冻结27–27，双方转向第二发起，实际主客 23–32；Q4 冻结27–27，末节卡位及罚球，实际主客 33–29",
-              "score": "NYK、ATL 冻结 109–107，实际 108–132；预测减实际 +1、-25。实际开球 2026-11-29T23:12:55.867Z，官方终场 2026-11-30T03:48:13.818297Z（归档保守上界），加时 0。",
-              "tactics": "NYK Towns确实高位转Dadiet切入（#60）和Brunson（#72），Bridges二节给Towns突破（#309），第三节Towns找到Anunoby空切（#353）。可执行连接不等于强侧稳定：Brunson第一次离场Q1 3:07到Q2 7:39，NYK 15–18，分差扩大，而主队首节已22–37。NYK全场28.21%三分，Towns27分及外线传球并未抹去对手外线、篮板和早段领先。\nATL Johnson首拍给Okongwu外线（#17），跟Okongwu双向短传（#265），推进时送Wiggins跑动空接（#299），也在Q3先后找到Alexander-Walker和Daniels（#355/#367）。Johnson初离场Q1 2:22至Q2 6:02，ATL 24–15，替补窗口仍扩净分。ATL球员前板19比13，46.34%三分，不能将分差单归Hart缺阵或单个抢板。第四节并非小分差收官，NYK较高单节得分含落后状态。\n按双方、当前人员与替补发起在知识索引查阅，未取得足以直接迁移的正式知情条目。 查纽约正式赛季赛程，自季前至本场首次找到与ATL的该季常规赛对阵。本场页面列2026年4月30日季后赛，属于上一赛季。上一季样本的人员/战术不可直接替代。 NYK预览只赢2，最后输24，差26。下次以是否仍缺Hart为组，标记NYK先发与替补卡位，比较ATL Johnson离场时首拍，以及双方空位投射实际质量。",
-              "total": "冻结 216，实际 240，误差 -24。",
-              "winner": "NYK主胜 57.00%；实际胜方 ATL；主胜Brier 0.3249。"
-            }
-          },
-          "other_reviewed_versions": []
-        },
-        {
-          "game_id": "0022600305",
-          "latest_reviewed_version": {
-            "correct": 0,
-            "dimension_verdicts": {
-              "injuries": "mixed",
-              "margin": "missed",
-              "players": "mixed",
-              "pressure": "mixed",
-              "quarters": "mixed",
-              "score": "missed",
-              "tactics": "mixed",
-              "total": "missed",
-              "winner": "missed"
-            },
-            "error_codes": [
-              "E14",
-              "E15"
-            ],
-            "evidence_verdict_counts": {
-              "mixed": 13,
-              "unknown": 1
-            },
-            "final_at_utc": "2026-11-30T00:41:21.721003Z",
-            "freeze_utc": "2026-11-29T18:45:30.307709Z",
-            "game_id": "0022600305",
-            "hypothesis_verdicts": {
-              "H1": "mixed",
-              "H2": "mixed",
-              "H3": "unknown"
-            },
-            "knowledge_entry_ids": [],
-            "margin_error": 9,
-            "prediction_id": "0022600305-v202-initial",
-            "prediction_path": "predictions/0022600305-v202-initial/data.json",
-            "result_path": "results/0022600305/data.json",
-            "result_receipt_utc": "2026-11-30T00:42:00.296394Z",
-            "review_path": "reviews/0022600305-v202-initial/data.json",
-            "review_receipt_utc": "2026-11-30T04:03:46.319016Z",
-            "status": "reviewed",
-            "status_note": "Single-game review, not a validated causal rule.",
-            "supported_findings": {},
-            "teams": [
-              "CLE",
-              "MIA"
-            ],
-            "total_error": -13,
-            "unresolved_or_failed_findings": {
-              "injuries": "Mobley仍缺阵；Allen打32.767分钟，Bryant12.383分钟且有补篮实例。Giannis热身后跟腱不适改从替补上场，32.383分钟36分，出场身份变化与影响打错需分开。Wiggins21.817分钟低于25分钟下界；无证据归因为伤势。冻结只称Giannis可用，无已合格临场修订，实际消息发布先后不能直接证明遗漏。 CLE公开NBA箱分实际开局有Tyson而非Merrill；MIA Portis替Giannis。两项变化与分钟因果另行保留。",
-              "margin": "主减客冻结 +4，实际 -5，有符号误差 +9。",
-              "players": "Donovan Mitchell 分钟 35.217（冻结32–39，内），分 27（冻结22–35，内），板 4（冻结2–7，内），助 9（冻结3–8，外）；James Harden 分钟 34.4（冻结31–39，内），分 20（冻结17–30，内），板 4（冻结2–8，内），助 9（冻结5–12，内）；Jarrett Allen 分钟 32.767（冻结27–36，内），分 21（冻结8–17，外），板 11（冻结7–14，内），助 2（冻结1–4，内）；Peyton Watson 分钟 27.217（冻结25–35，内），分 11（冻结5–15，内），板 2（冻结3–8，外），助 1（冻结0–4，内）；Giannis Antetokounmpo 分钟 32.383（冻结30–38，内），分 36（冻结20–35，外），板 9（冻结8–17，内），助 4（冻结3–9，内）；Bam Adebayo 分钟 38.483（冻结30–39，内），分 19（冻结15–28，内），板 9（冻结6–12，内），助 3（冻结1–6，内）；Andrew Wiggins 分钟 21.817（冻结25–35，外），分 9（冻结7–20，内），板 2（冻结3–8，外），助 2（冻结1–5，内）；Klay Thompson 分钟 29.8（冻结22–33，内），分 17（冻结7–20，内），板 3（冻结1–6，内），助 1（冻结0–4，内）",
-              "pressure": "骑士前板达到10却负5分；第二节领先2分到第三节落后10分。；骑士38.71%，≤30%未触发。；骑士前板10；未确认Allen犯规约束引起换人。；Giannis 32.383分钟，低于30未触发；连续无法冲筐无证。；Larsson 12分含末节追平的三分，Conwell6分，未完整标注两人定点及空切得分是否达10，不能把总分直接等同触发项。；缺同口径回合估算，低于95或高于108未知。。膨胀/常态/逆转条件详见原始A–F回读；实际未达到10或20分阈值。冻结残差样本7场，尾部未获准输出概率，本次不补评分。 本场公开市场目录未见独立同场快照，冻结 market_snapshot 为空；无历史时点价格。",
-              "quarters": "Q1 冻结 29–28，核查Allen护筐与Giannis推进，实际 CLE 29–36 MIA；Q2 冻结 30–28，观察Allen休息后两队第一次衔接，实际 CLE 29–20 MIA；Q3 冻结 29–29，检验热火是否重复联防和中路停球，实际 CLE 20–32 MIA；Q4 冻结 29–28，比较Harden持球制造罚球及Miami二次发起，实际 CLE 41–36 MIA",
-              "score": "CLE/MIA 冻结 117/113，正式全场 119/124；预测减实际 -2/-11。实际开球 2026-11-29T20:42:02.115Z；已核验终场 2026-11-30T00:41:21.721003Z（归档保守上界；下界 2026-11-29T22:38:08.123Z）；无加时。",
-              "tactics": "骑士双后卫与Allen确实产生多条内外连接：开局Donovan传Allen空切扣篮（#8）；末节Allen传Meleek Thomas三分（#653），Thomas回传Allen篮下（#680）。Harden在1:05追成118平（#695），但接下来发边线球五秒违例（#711）。球队Q4得41分，区别于Q3只得20分；Atkinson第四节留用Meleek的报道可被换人和助攻序列部分交叉验证，不据此推定防守覆盖。\nMiami由Portis临时首发，Giannis Q1 8:47换上（#50）。骑士首次换下Allen（Q1 4:48，#115）后，Conwell送Giannis转换上篮（#121）、Wiggins助Gardner外线（#132），但第二节对应Allen休息段（#250至#295）骑士8比6赢下，不能归为稳定的禁区优势。Miami Q3 32比20，Q4 3:05 Larsson接Davion三分追平（#672），2:23 Thompson再追平（#678），0:37.2 Davion三分并经挑战确认，Giannis罚球将领先扩到4分。竞争解释包括Miami外线14/31、罚球26/30和单次吹罚；文字回合不辨认每次联防站位。\nKenny Atkinson与Erik Spoelstra的当场归因分别见骑士独立采访转述与Heat球队战报；逐回合支持人员执行，原始语音和完整防守标签仍有限。\nCLE 备用路径：Harden、Allen篮下已使用；CLE罚球出手率32.18%；球员前板10；缺阵后Allen保护与Bryant补篮有个别样本；保留Thomas Q4作为二次发起；防守对位质量待证。\nMIA 备用路径：Giannis突破和Bam内线已用；MIA罚球出手率37.04%，前板11；Spoelstra短暂联防为球队报道，实际防守频率未知；Davion、Larsson和Klay各有明确末节出手机会。",
-              "total": "冻结 230，实际 243，有符号误差 -13。",
-              "winner": "冻结主胜 59.00%，实际 MIA 胜；主队结果口径Brier 0.3481。"
-            }
-          },
-          "other_reviewed_versions": []
-        }
-      ],
-      "reviewed_cases": [
-        {
-          "errors": [
-            {
-              "code": "E14",
-              "finding": "NYK预览只赢2，最后输24，差26。下次以是否仍缺Hart为组，标记NYK先发与替补卡位，比较ATL Johnson离场时首拍，以及双方空位投射实际质量。",
-              "kind": "systematic_candidate",
-              "source_ids": [
-                "FROZEN",
-                "RESULT",
-                "PBP0"
-              ]
-            },
-            {
-              "code": "E15",
-              "finding": "核验V1.8.0赛前量化文件，计算 2026-11-29T22:39:14.319052Z，输入截止 2026-11-29T22:39:14.319052Z，回执 2026-11-29T22:39:37.097304Z，摘要 e968fd4c4e8fbf11bec9cfee71f983966fcbc2bb7d1389cbdbc01827d1df2ab9。同版本效率输出Pace 101.19、主/客PPP 1.0886/1.0727、比分 110.16/108.55、主胜 54.93%、主减客 +1.61；量化分差绝对误差 25.61。冻结AI 109/107，主胜 57.00%。冻结原有说明 主客场交叉估算回合101.92，主/客PPP 1.0682/1.0486。人工分差修正前后相同（0分），伤病与近况可能已进入窗口，未重复计入。复出的Anunoby与缺阵Hart、McCollum影响路径，未取得净分可加性依据；保留中心不调整。 人工基于同口径预览修正0，无法量化潜在同信息重复，且0分不能证明反证已处理。当前目录只有V1.8.0条目，未获V1.9.2.4当场配对，禁止用文件或赛后重算替代。 查纽约正式赛季赛程，自季前至本场首次找到与ATL的该季常规赛对阵。本场页面列2026年4月30日季后赛，属于上一赛季。上一季样本的人员/战术不可直接替代。",
-              "kind": "uncertain",
-              "source_ids": [
-                "RESULT",
-                "QUANT",
-                "QUANT_RC",
-                "SCHEDULE"
-              ]
-            }
-          ],
-          "game_id": "0022600307",
-          "prediction": "predictions/0022600307-v202-initial",
-          "prediction_id": "0022600307-v202-initial",
-          "review": "reviews/0022600307-v202-initial",
-          "tactics": {
-            "finding": "NYK Towns确实高位转Dadiet切入（#60）和Brunson（#72），Bridges二节给Towns突破（#309），第三节Towns找到Anunoby空切（#353）。可执行连接不等于强侧稳定：Brunson第一次离场Q1 3:07到Q2 7:39，NYK 15–18，分差扩大，而主队首节已22–37。NYK全场28.21%三分，Towns27分及外线传球并未抹去对手外线、篮板和早段领先。\nATL Johnson首拍给Okongwu外线（#17），跟Okongwu双向短传（#265），推进时送Wiggins跑动空接（#299），也在Q3先后找到Alexander-Walker和Daniels（#355/#367）。Johnson初离场Q1 2:22至Q2 6:02，ATL 24–15，替补窗口仍扩净分。ATL球员前板19比13，46.34%三分，不能将分差单归Hart缺阵或单个抢板。第四节并非小分差收官，NYK较高单节得分含落后状态。\n按双方、当前人员与替补发起在知识索引查阅，未取得足以直接迁移的正式知情条目。 查纽约正式赛季赛程，自季前至本场首次找到与ATL的该季常规赛对阵。本场页面列2026年4月30日季后赛，属于上一赛季。上一季样本的人员/战术不可直接替代。 NYK预览只赢2，最后输24，差26。下次以是否仍缺Hart为组，标记NYK先发与替补卡位，比较ATL Johnson离场时首拍，以及双方空位投射实际质量。",
-            "verdict": "mixed"
-          }
-        },
-        {
-          "errors": [
-            {
-              "code": "E14",
-              "finding": "-9分方向误差主要表现为低估迈阿密第三节净胜12和外线/罚球支撑；临场角色由预期首发变成替补，不过Giannis仍打32.383分钟。现有结论不能把角色可靠性、投篮波动和有效协防各拆成固定分值。",
-              "kind": "systematic_candidate",
-              "source_ids": [
-                "FROZEN",
-                "RESULT",
-                "PBP"
-              ]
-            },
-            {
-              "code": "E15",
-              "finding": "回读到独立冻结文件版本 1.8.0，计算与输入截止 2026-11-29T18:32:47.794065Z，远端回执 2026-11-29T18:33:14.769000Z，SHA 3379596ff07af6f8564e5cff1e2db42d2febe992e54b144274d500d2801052b8；实际量化Pace 102.85，主/客PPP 1.1387/1.1411，得分 117.11/117.37，主概率 49.22%。AI当场冻结 117/113，主胜 59.00%。原冻结同包效率中心：独立1.8.0为另一统计口径，差约4.11分。缺阵与近况仅用于条件情景和低信心，人工最终与同口径基准均+4，增量0；无量化反事实。冻结文字将V1.8.0描述成约主+4.11，但核验文件实际为主−0.25、主胜49.22%，原文字不用于配对。人工对同口径分差修正0；没有可入库的V1.9.2.4当场配对，不能用V1.8.0或Elo代替。",
-              "kind": "uncertain",
-              "source_ids": [
-                "FROZEN",
-                "BASE",
-                "BASE_RECEIPT",
-                "RESULT"
-              ]
-            }
-          ],
-          "game_id": "0022600305",
-          "prediction": "predictions/0022600305-v202-initial",
-          "prediction_id": "0022600305-v202-initial",
-          "review": "reviews/0022600305-v202-initial",
-          "tactics": {
-            "finding": "骑士双后卫与Allen确实产生多条内外连接：开局Donovan传Allen空切扣篮（#8）；末节Allen传Meleek Thomas三分（#653），Thomas回传Allen篮下（#680）。Harden在1:05追成118平（#695），但接下来发边线球五秒违例（#711）。球队Q4得41分，区别于Q3只得20分；Atkinson第四节留用Meleek的报道可被换人和助攻序列部分交叉验证，不据此推定防守覆盖。\nMiami由Portis临时首发，Giannis Q1 8:47换上（#50）。骑士首次换下Allen（Q1 4:48，#115）后，Conwell送Giannis转换上篮（#121）、Wiggins助Gardner外线（#132），但第二节对应Allen休息段（#250至#295）骑士8比6赢下，不能归为稳定的禁区优势。Miami Q3 32比20，Q4 3:05 Larsson接Davion三分追平（#672），2:23 Thompson再追平（#678），0:37.2 Davion三分并经挑战确认，Giannis罚球将领先扩到4分。竞争解释包括Miami外线14/31、罚球26/30和单次吹罚；文字回合不辨认每次联防站位。\nKenny Atkinson与Erik Spoelstra的当场归因分别见骑士独立采访转述与Heat球队战报；逐回合支持人员执行，原始语音和完整防守标签仍有限。\nCLE 备用路径：Harden、Allen篮下已使用；CLE罚球出手率32.18%；球员前板10；缺阵后Allen保护与Bryant补篮有个别样本；保留Thomas Q4作为二次发起；防守对位质量待证。\nMIA 备用路径：Giannis突破和Bam内线已用；MIA罚球出手率37.04%，前板11；Spoelstra短暂联防为球队报道，实际防守频率未知；Davion、Larsson和Klay各有明确末节出手机会。",
-            "verdict": "mixed"
-          }
-        }
-      ],
-      "source_audits": [],
-      "teams": [
-        "MIA",
-        "NYK"
-      ]
-    },
     "0022600346": {
-      "as_of_utc": "2026-12-13T01:19:58.938390Z",
+      "as_of_utc": "2026-12-13T01:52:16.336240Z",
       "game_lock": {
         "away_team": "MIN",
         "game_id": "0022600346",
@@ -17421,24 +14973,24 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 0.01,
+          "age_hours": 0.539,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
-          "oldest_input_utc": "2026-12-13T00:22:43.373587Z",
+          "oldest_input_utc": "2026-12-13T01:19:08.031026Z",
           "status": "within_age_limit"
         },
         "full_packet_status": "within_age_limit",
         "matchup_quality_issues": {},
         "module_count": 9,
         "packet": {
-          "generated_at_utc": "2026-12-13T00:22:58.059204Z",
-          "path": "match_packets/0022600346/a1bf6e18220cc77a113b32c73a1c0117e6a50f13d94938c025411b06388b029b.json",
-          "sha256": "a1bf6e18220cc77a113b32c73a1c0117e6a50f13d94938c025411b06388b029b",
+          "generated_at_utc": "2026-12-13T01:19:29.990973Z",
+          "path": "match_packets/0022600346/a20056d7ed004b2785271913eb6b161f124a85c6abbc8bbefa2743aabdb108c9.json",
+          "sha256": "a20056d7ed004b2785271913eb6b161f124a85c6abbc8bbefa2743aabdb108c9",
           "status": "partial"
         },
-        "path": "research_briefs/0022600346/a1bf6e18220cc77a113b32c73a1c0117e6a50f13d94938c025411b06388b029b.json",
+        "path": "research_briefs/0022600346/a20056d7ed004b2785271913eb6b161f124a85c6abbc8bbefa2743aabdb108c9.json",
         "populated_modules": 7,
         "research_quality": "standard",
-        "sha256": "22c10b8f6417806b7f5d62dcd22d7493d44a626d761140d3dec0cfcc9c80ed4d"
+        "sha256": "4d79e878987cb257763c4ef9a9a339f146865358b3b47e5486a4d81ca3228f84"
       },
       "review_learning_cases": [
         {
@@ -17739,7 +15291,7 @@
       ]
     },
     "0022600347": {
-      "as_of_utc": "2026-12-13T01:19:58.938390Z",
+      "as_of_utc": "2026-12-13T01:52:16.336240Z",
       "game_lock": {
         "away_team": "DEN",
         "game_id": "0022600347",
@@ -20546,24 +18098,24 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 0.01,
+          "age_hours": 0.539,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
-          "oldest_input_utc": "2026-12-13T00:22:43.373587Z",
+          "oldest_input_utc": "2026-12-13T01:19:08.031026Z",
           "status": "within_age_limit"
         },
         "full_packet_status": "within_age_limit",
         "matchup_quality_issues": {},
         "module_count": 9,
         "packet": {
-          "generated_at_utc": "2026-12-13T00:22:58.059204Z",
-          "path": "match_packets/0022600347/4587b19eeadddf74439870d23276416e5b5a30b4f2d67975132676dda7e05a8d.json",
-          "sha256": "4587b19eeadddf74439870d23276416e5b5a30b4f2d67975132676dda7e05a8d",
+          "generated_at_utc": "2026-12-13T01:19:29.990973Z",
+          "path": "match_packets/0022600347/cb52b00960bd74677f1cd5a5ae6ec536adb9702b32beac9b6df0d1bae6fa45ba.json",
+          "sha256": "cb52b00960bd74677f1cd5a5ae6ec536adb9702b32beac9b6df0d1bae6fa45ba",
           "status": "partial"
         },
-        "path": "research_briefs/0022600347/4587b19eeadddf74439870d23276416e5b5a30b4f2d67975132676dda7e05a8d.json",
+        "path": "research_briefs/0022600347/cb52b00960bd74677f1cd5a5ae6ec536adb9702b32beac9b6df0d1bae6fa45ba.json",
         "populated_modules": 7,
         "research_quality": "standard",
-        "sha256": "74263b6e3a628d80a12eb63ade35a94a2ff28df3fe332860b1a5561beedf15e1"
+        "sha256": "6e884ecb1f1df9de7d8134236764b7ed871cbe94ae3cd82931eae987aaffecb9"
       },
       "review_learning_cases": [
         {
@@ -20910,7 +18462,7 @@
       ]
     },
     "0022600348": {
-      "as_of_utc": "2026-12-13T01:19:58.938390Z",
+      "as_of_utc": "2026-12-13T01:52:16.336240Z",
       "game_lock": {
         "away_team": "ATL",
         "game_id": "0022600348",
@@ -24858,24 +22410,24 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 0.01,
+          "age_hours": 0.539,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
-          "oldest_input_utc": "2026-12-13T00:22:43.373587Z",
+          "oldest_input_utc": "2026-12-13T01:19:08.031026Z",
           "status": "within_age_limit"
         },
         "full_packet_status": "within_age_limit",
         "matchup_quality_issues": {},
         "module_count": 9,
         "packet": {
-          "generated_at_utc": "2026-12-13T00:22:58.059204Z",
-          "path": "match_packets/0022600348/921ae62e7c81405e389fe910cda3da2a10e7e6901f5c7d4b71df32d914597681.json",
-          "sha256": "921ae62e7c81405e389fe910cda3da2a10e7e6901f5c7d4b71df32d914597681",
+          "generated_at_utc": "2026-12-13T01:19:29.990973Z",
+          "path": "match_packets/0022600348/f54f3238c37dc24a7a1099d32c8e6eb94ff40e10f527b637222e1b9add561454.json",
+          "sha256": "f54f3238c37dc24a7a1099d32c8e6eb94ff40e10f527b637222e1b9add561454",
           "status": "partial"
         },
-        "path": "research_briefs/0022600348/921ae62e7c81405e389fe910cda3da2a10e7e6901f5c7d4b71df32d914597681.json",
+        "path": "research_briefs/0022600348/f54f3238c37dc24a7a1099d32c8e6eb94ff40e10f527b637222e1b9add561454.json",
         "populated_modules": 7,
         "research_quality": "standard",
-        "sha256": "8aee0722de2139b551cd251be931026bb286db7d493227088665c4cd3e94c790"
+        "sha256": "d54ff96324d3793791f1c1546c965d4a493e4d645e80b95b990dcc2d1434c529"
       },
       "review_learning_cases": [
         {
@@ -25213,7 +22765,7 @@
       ]
     },
     "0022600349": {
-      "as_of_utc": "2026-12-13T01:19:58.938390Z",
+      "as_of_utc": "2026-12-13T01:52:16.336240Z",
       "game_lock": {
         "away_team": "BOS",
         "game_id": "0022600349",
@@ -27711,9 +25263,9 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 0.01,
+          "age_hours": 0.539,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
-          "oldest_input_utc": "2026-12-13T00:22:43.373587Z",
+          "oldest_input_utc": "2026-12-13T01:19:08.031026Z",
           "status": "within_age_limit"
         },
         "full_packet_status": "within_age_limit",
@@ -27725,15 +25277,15 @@
         },
         "module_count": 9,
         "packet": {
-          "generated_at_utc": "2026-12-13T00:22:58.059204Z",
-          "path": "match_packets/0022600349/adfdeaa0465785b289e0635ad3fb791700d77b973dedd34c281d9eb79beaa288.json",
-          "sha256": "adfdeaa0465785b289e0635ad3fb791700d77b973dedd34c281d9eb79beaa288",
+          "generated_at_utc": "2026-12-13T01:19:29.990973Z",
+          "path": "match_packets/0022600349/431d0d180da9b6f90e9525cac0f8bbd1fe4ad662edacf476f1efe43ad44a99a0.json",
+          "sha256": "431d0d180da9b6f90e9525cac0f8bbd1fe4ad662edacf476f1efe43ad44a99a0",
           "status": "partial"
         },
-        "path": "research_briefs/0022600349/adfdeaa0465785b289e0635ad3fb791700d77b973dedd34c281d9eb79beaa288.json",
+        "path": "research_briefs/0022600349/431d0d180da9b6f90e9525cac0f8bbd1fe4ad662edacf476f1efe43ad44a99a0.json",
         "populated_modules": 6,
         "research_quality": "limited_shot_coverage",
-        "sha256": "76976e13a88d56c5fbea8ae381cfbaf5bcb7e87a5d350cd2370a9da058ac6a6c"
+        "sha256": "173ec84c1dd45c340e228c558fc7ae5e7fad18adfcd7f7f2cf9577d0256e0faf"
       },
       "review_learning_cases": [
         {
@@ -28128,7 +25680,7 @@
       ]
     },
     "0022600350": {
-      "as_of_utc": "2026-12-13T01:19:58.938390Z",
+      "as_of_utc": "2026-12-13T01:52:16.336240Z",
       "game_lock": {
         "away_team": "TOR",
         "game_id": "0022600350",
@@ -30418,24 +27970,24 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 0.01,
+          "age_hours": 0.539,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
-          "oldest_input_utc": "2026-12-13T00:22:43.373587Z",
+          "oldest_input_utc": "2026-12-13T01:19:08.031026Z",
           "status": "within_age_limit"
         },
         "full_packet_status": "within_age_limit",
         "matchup_quality_issues": {},
         "module_count": 9,
         "packet": {
-          "generated_at_utc": "2026-12-13T00:22:58.059204Z",
-          "path": "match_packets/0022600350/78473e67bd41b7ded4c5fbb6632d4993fc4b719983b2216b94c517cdab2f937c.json",
-          "sha256": "78473e67bd41b7ded4c5fbb6632d4993fc4b719983b2216b94c517cdab2f937c",
+          "generated_at_utc": "2026-12-13T01:19:29.990973Z",
+          "path": "match_packets/0022600350/6f8e58d4a4a051aeb1d535a4787b69fa44455d9c1376d45388def1c9b51e8aa4.json",
+          "sha256": "6f8e58d4a4a051aeb1d535a4787b69fa44455d9c1376d45388def1c9b51e8aa4",
           "status": "partial"
         },
-        "path": "research_briefs/0022600350/78473e67bd41b7ded4c5fbb6632d4993fc4b719983b2216b94c517cdab2f937c.json",
+        "path": "research_briefs/0022600350/6f8e58d4a4a051aeb1d535a4787b69fa44455d9c1376d45388def1c9b51e8aa4.json",
         "populated_modules": 7,
         "research_quality": "standard",
-        "sha256": "19070da4e49361221a07146b9ef2947f1c49e66802ef3698390bf91fc6006c24"
+        "sha256": "22272bb64795de5d39cc4ed6018931b41c2c61ca7648dcac6c7b2e9e576dcebc"
       },
       "review_learning_cases": [
         {
@@ -30638,7 +28190,7 @@
       ]
     },
     "0022600351": {
-      "as_of_utc": "2026-12-13T01:19:58.938390Z",
+      "as_of_utc": "2026-12-13T01:52:16.336240Z",
       "game_lock": {
         "away_team": "DET",
         "game_id": "0022600351",
@@ -33031,24 +30583,24 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 0.01,
+          "age_hours": 0.539,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
-          "oldest_input_utc": "2026-12-13T00:22:43.373587Z",
+          "oldest_input_utc": "2026-12-13T01:19:08.031026Z",
           "status": "within_age_limit"
         },
         "full_packet_status": "within_age_limit",
         "matchup_quality_issues": {},
         "module_count": 9,
         "packet": {
-          "generated_at_utc": "2026-12-13T00:22:58.059204Z",
-          "path": "match_packets/0022600351/031a50dd1a57bb6ef1e6f857fbc300216cec9536b3ffb5796f9c5211ada7f728.json",
-          "sha256": "031a50dd1a57bb6ef1e6f857fbc300216cec9536b3ffb5796f9c5211ada7f728",
+          "generated_at_utc": "2026-12-13T01:19:29.990973Z",
+          "path": "match_packets/0022600351/f8942208c6024cafae974fe1f9d4700d3d474224af0e74f91822bb28c5e3d6a5.json",
+          "sha256": "f8942208c6024cafae974fe1f9d4700d3d474224af0e74f91822bb28c5e3d6a5",
           "status": "partial"
         },
-        "path": "research_briefs/0022600351/031a50dd1a57bb6ef1e6f857fbc300216cec9536b3ffb5796f9c5211ada7f728.json",
+        "path": "research_briefs/0022600351/f8942208c6024cafae974fe1f9d4700d3d474224af0e74f91822bb28c5e3d6a5.json",
         "populated_modules": 7,
         "research_quality": "standard",
-        "sha256": "391de40d666afc66afbb9031b4abdf6769e07701d932998e5a41f63ac080b22a"
+        "sha256": "4966511f4fced024a050c77903734b489c08eaa2a8f350cb364076e012ec8c62"
       },
       "review_learning_cases": [
         {
@@ -33372,7 +30924,7 @@
       ]
     },
     "0022600352": {
-      "as_of_utc": "2026-12-13T01:19:58.938390Z",
+      "as_of_utc": "2026-12-13T01:52:16.336240Z",
       "game_lock": {
         "away_team": "HOU",
         "game_id": "0022600352",
@@ -35585,9 +33137,9 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 0.01,
+          "age_hours": 0.539,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
-          "oldest_input_utc": "2026-12-13T00:22:43.373587Z",
+          "oldest_input_utc": "2026-12-13T01:19:08.031026Z",
           "status": "within_age_limit"
         },
         "full_packet_status": "within_age_limit",
@@ -35599,15 +33151,15 @@
         },
         "module_count": 9,
         "packet": {
-          "generated_at_utc": "2026-12-13T00:22:58.059204Z",
-          "path": "match_packets/0022600352/81c1df707f6faac487f99d1410c22d5231b506b88b4f5ae50898b2679601019e.json",
-          "sha256": "81c1df707f6faac487f99d1410c22d5231b506b88b4f5ae50898b2679601019e",
+          "generated_at_utc": "2026-12-13T01:19:29.990973Z",
+          "path": "match_packets/0022600352/93aac92e5a1fa9682effb25672dd5a0ed423b9aa15121d44fc8a38f28a57fcde.json",
+          "sha256": "93aac92e5a1fa9682effb25672dd5a0ed423b9aa15121d44fc8a38f28a57fcde",
           "status": "partial"
         },
-        "path": "research_briefs/0022600352/81c1df707f6faac487f99d1410c22d5231b506b88b4f5ae50898b2679601019e.json",
+        "path": "research_briefs/0022600352/93aac92e5a1fa9682effb25672dd5a0ed423b9aa15121d44fc8a38f28a57fcde.json",
         "populated_modules": 6,
         "research_quality": "limited_shot_coverage",
-        "sha256": "1aa63adeb7623cf79253531052b3241e85072013a85024d393f148fa096ed2d2"
+        "sha256": "5fc64aa6378b75abeb56e615a96484f44e49dee4c4ef81b42f894f99e4f303c5"
       },
       "review_learning_cases": [
         {
@@ -35812,7 +33364,7 @@
       ]
     },
     "0022600353": {
-      "as_of_utc": "2026-12-13T01:19:58.938390Z",
+      "as_of_utc": "2026-12-13T01:52:16.336240Z",
       "game_lock": {
         "away_team": "LAC",
         "game_id": "0022600353",
@@ -38312,9 +35864,9 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 0.01,
+          "age_hours": 0.539,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
-          "oldest_input_utc": "2026-12-13T00:22:43.373587Z",
+          "oldest_input_utc": "2026-12-13T01:19:08.031026Z",
           "status": "within_age_limit"
         },
         "full_packet_status": "within_age_limit",
@@ -38326,15 +35878,15 @@
         },
         "module_count": 9,
         "packet": {
-          "generated_at_utc": "2026-12-13T00:22:58.059204Z",
-          "path": "match_packets/0022600353/d1ccf33556314c1ffbfb87336698b1e19c050b5577ebad0d5462b2ede1748c0a.json",
-          "sha256": "d1ccf33556314c1ffbfb87336698b1e19c050b5577ebad0d5462b2ede1748c0a",
+          "generated_at_utc": "2026-12-13T01:19:29.990973Z",
+          "path": "match_packets/0022600353/ff0d22cd525e098b73a3565a11c36e0697614778699730447923f03ed698627b.json",
+          "sha256": "ff0d22cd525e098b73a3565a11c36e0697614778699730447923f03ed698627b",
           "status": "partial"
         },
-        "path": "research_briefs/0022600353/d1ccf33556314c1ffbfb87336698b1e19c050b5577ebad0d5462b2ede1748c0a.json",
+        "path": "research_briefs/0022600353/ff0d22cd525e098b73a3565a11c36e0697614778699730447923f03ed698627b.json",
         "populated_modules": 6,
         "research_quality": "limited_shot_coverage",
-        "sha256": "6322c6ecd011c3d1d663aa013dc3109a01b87f9ac80523eef20918ff825b3cb7"
+        "sha256": "218c4b5647ede6ea0f709a59319afe5e6bf6a5c2a628f6447d7b299acbf75795"
       },
       "review_learning_cases": [
         {
@@ -38643,7 +36195,7 @@
       ]
     },
     "0022600354": {
-      "as_of_utc": "2026-12-13T01:19:58.938390Z",
+      "as_of_utc": "2026-12-13T01:52:16.336240Z",
       "game_lock": {
         "away_team": "NOP",
         "game_id": "0022600354",
@@ -41221,24 +38773,24 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 0.01,
+          "age_hours": 0.539,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
-          "oldest_input_utc": "2026-12-13T00:22:43.373587Z",
+          "oldest_input_utc": "2026-12-13T01:19:08.031026Z",
           "status": "within_age_limit"
         },
         "full_packet_status": "within_age_limit",
         "matchup_quality_issues": {},
         "module_count": 9,
         "packet": {
-          "generated_at_utc": "2026-12-13T00:22:58.059204Z",
-          "path": "match_packets/0022600354/88f60e6c785955f629ed71541bee4192cbc848a616aa2847b8385f8bdee9c3b5.json",
-          "sha256": "88f60e6c785955f629ed71541bee4192cbc848a616aa2847b8385f8bdee9c3b5",
+          "generated_at_utc": "2026-12-13T01:19:29.990973Z",
+          "path": "match_packets/0022600354/cb046adf1b5f09567bd9a07cad27efa05a4e0c67456d1b8222c02c0e922ecdc7.json",
+          "sha256": "cb046adf1b5f09567bd9a07cad27efa05a4e0c67456d1b8222c02c0e922ecdc7",
           "status": "partial"
         },
-        "path": "research_briefs/0022600354/88f60e6c785955f629ed71541bee4192cbc848a616aa2847b8385f8bdee9c3b5.json",
+        "path": "research_briefs/0022600354/cb046adf1b5f09567bd9a07cad27efa05a4e0c67456d1b8222c02c0e922ecdc7.json",
         "populated_modules": 7,
         "research_quality": "standard",
-        "sha256": "54a1e2c67f6aa2da4973bff46d22db147bedca12dbeb4dff7e6c4c6bede3bd86"
+        "sha256": "e85af9b10cdbc11543ffe6cb576bc464befb725b0e61afc20f216fdd67e8345b"
       },
       "review_learning_cases": [
         {
@@ -41546,7 +39098,7 @@
     }
   },
   "quantitative_shadow": {
-    "as_of_utc": "2026-12-13T01:19:58.938390Z",
+    "as_of_utc": "2026-12-13T01:52:16.336240Z",
     "fixture_scope": [
       "0022600064"
     ],
@@ -42386,7 +39938,7 @@
     "status": "verification_projection"
   },
   "supervision": {
-    "as_of_utc": "2026-12-13T01:19:58.938390Z",
+    "as_of_utc": "2026-12-13T01:52:16.336240Z",
     "items": [
       {
         "game_id": "0022600297",
@@ -42646,12 +40198,12 @@
     "0022600341-review": {
       "due_utc": "2026-12-12T22:00:00Z",
       "game_id": "0022600341",
-      "last_change_utc": "2026-12-12T00:37:35.840136Z",
+      "last_change_utc": "2026-12-13T01:50:50.806216Z",
       "phase": "review",
       "prediction_ids": [],
-      "reason": null,
+      "reason": "no eligible version to review",
       "result_available": false,
-      "state": "awaiting_final",
+      "state": "no_pregame_record",
       "tipoff_utc": "2026-12-12T22:00:00Z"
     },
     "0022600342-initial": {
@@ -42789,12 +40341,12 @@
     "0022600345-initial": {
       "due_utc": "2026-12-12T23:30:00Z",
       "game_id": "0022600345",
-      "last_change_utc": "2026-12-13T00:23:17.367730Z",
+      "last_change_utc": "2026-12-13T01:50:48.058335Z",
       "phase": "initial",
       "prediction_ids": [],
-      "reason": null,
+      "reason": "window closed without eligible freeze",
       "result_available": false,
-      "state": "due",
+      "state": "missed",
       "tipoff_utc": "2026-12-13T01:30:00Z"
     },
     "0022600345-injury": {
@@ -42811,12 +40363,12 @@
     "0022600345-lineup": {
       "due_utc": "2026-12-13T00:30:00Z",
       "game_id": "0022600345",
-      "last_change_utc": "2026-12-13T01:19:58.875674Z",
+      "last_change_utc": "2026-12-13T01:50:48.058335Z",
       "phase": "lineup",
       "prediction_ids": [],
-      "reason": null,
+      "reason": "window closed without eligible freeze",
       "result_available": false,
-      "state": "due",
+      "state": "missed",
       "tipoff_utc": "2026-12-13T01:30:00Z"
     },
     "0022600345-review": {
@@ -42888,23 +40440,23 @@
     "0022600347-injury": {
       "due_utc": "2026-12-13T00:30:00Z",
       "game_id": "0022600347",
-      "last_change_utc": "2026-12-13T01:19:58.875674Z",
+      "last_change_utc": "2026-12-13T01:50:48.058335Z",
       "phase": "injury",
       "prediction_ids": [],
-      "reason": null,
+      "reason": "window closed without eligible freeze",
       "result_available": false,
-      "state": "due",
+      "state": "missed",
       "tipoff_utc": "2026-12-13T02:30:00Z"
     },
     "0022600347-lineup": {
       "due_utc": "2026-12-13T01:30:00Z",
       "game_id": "0022600347",
-      "last_change_utc": "2026-12-12T00:37:35.840136Z",
+      "last_change_utc": "2026-12-13T01:50:48.058335Z",
       "phase": "lineup",
       "prediction_ids": [],
       "reason": null,
       "result_available": false,
-      "state": "scheduled",
+      "state": "due",
       "tipoff_utc": "2026-12-13T02:30:00Z"
     },
     "0022600347-review": {

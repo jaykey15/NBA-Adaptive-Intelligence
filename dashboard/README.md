@@ -20,12 +20,12 @@
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
-| MIL @ MEM | 06:00 | — | — | 67–43 | Half | — | not_archived |
-| CHA @ WAS | 08:00 | — | — | — | Scheduled | — | not_archived |
-| ORL @ PHI | 08:30 | — | — | — | Scheduled | — | not_archived |
-| GSW @ CLE | 09:00 | — | — | — | Scheduled | — | not_archived |
-| NYK @ MIA | 09:30 | — | — | — | Scheduled | — | not_archived |
-| MIN @ PHX | 10:00 | — | — | — | Scheduled | — | not_archived |
+| MIL @ MEM | 06:00 | — | — | 136–103 | Final | — | not_archived |
+| CHA @ WAS | 08:00 | — | — | 75–72 | Q4 12:00 | — | not_archived |
+| ORL @ PHI | 08:30 | — | — | 52–68 | Half | — | not_archived |
+| GSW @ CLE | 09:00 | — | — | 37–26 | Q2 10:46 | — | not_archived |
+| NYK @ MIA | 09:30 | — | — | 12–10 | Q1 6:30 | — | not_archived |
+| MIN @ PHX | 10:00 | — | — | 0–0 | pregame | — | not_archived |
 | DEN @ UTA | 10:30 | — | — | — | Scheduled | — | not_archived |
 | ATL @ POR | 11:00 | — | — | — | Scheduled | — | not_archived |
 
