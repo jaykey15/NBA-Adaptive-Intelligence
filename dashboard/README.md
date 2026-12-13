@@ -21,13 +21,13 @@
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
 | MIL @ MEM | 06:00 | — | — | 136–103 | Final | — | not_archived |
-| CHA @ WAS | 08:00 | — | — | 82–74 | Q4 8:30 | — | not_archived |
-| ORL @ PHI | 08:30 | — | — | 52–70 | Q3 10:54 | — | not_archived |
-| GSW @ CLE | 09:00 | — | — | 41–34 | Q2 7:08 | — | not_archived |
-| NYK @ MIA | 09:30 | — | — | 17–12 | Q1 4:12 | — | not_archived |
-| MIN @ PHX | 10:00 | — | — | 0–0 | pregame | — | not_archived |
-| DEN @ UTA | 10:30 | — | — | — | Scheduled | — | not_archived |
-| ATL @ POR | 11:00 | — | — | — | Scheduled | — | not_archived |
+| CHA @ WAS | 08:00 | — | — | 90–96 | Final | — | not_archived |
+| ORL @ PHI | 08:30 | — | — | 100–118 | Final | — | not_archived |
+| GSW @ CLE | 09:00 | — | — | 106–116 | Final | — | not_archived |
+| NYK @ MIA | 09:30 | — | — | 104–98 | Final | — | not_archived |
+| MIN @ PHX | 10:00 | — | — | 119–131 | Final | — | not_archived |
+| DEN @ UTA | 10:30 | — | — | 123–137 | Final | — | not_archived |
+| ATL @ POR | 11:00 | — | — | 114–121 | Final | — | not_archived |
 
 ## 2026-12-14 · 北京时间
 
