@@ -31,8 +31,8 @@
 | TOR @ OKC | 04:30 | — | — | 116–110 | Final | — | not_archived |
 | DET @ IND | 06:00 | — | — | 122–108 | Final | — | not_archived |
 | HOU @ CHI | 07:00 | — | — | 115–107 | Final | — | not_archived |
-| LAC @ SAS | 08:00 | — | — | 58–70 | Q3 6:35 | — | not_archived |
-| NOP @ SAC | 10:00 | — | — | — | Scheduled | — | not_archived |
+| LAC @ SAS | 08:00 | — | — | 73–81 | Q4 9:37 | — | not_archived |
+| NOP @ SAC | 10:00 | — | — | 0–0 | pregame | — | not_archived |
 
 ## 2026-12-15 · 北京时间
 
