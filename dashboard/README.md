@@ -28,10 +28,10 @@
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
 | BOS @ BKN | 04:00 | — | — | 105–115 | Final | — | not_archived |
-| TOR @ OKC | 04:30 | — | — | 109–103 | Q4 1:53 | — | not_archived |
-| DET @ IND | 06:00 | — | — | 53–45 | Q2 3:11 | — | not_archived |
-| HOU @ CHI | 07:00 | — | — | 0–0 | pregame | — | not_archived |
-| LAC @ SAS | 08:00 | — | — | — | Scheduled | — | not_archived |
+| TOR @ OKC | 04:30 | — | — | 116–110 | Final | — | not_archived |
+| DET @ IND | 06:00 | — | — | 122–108 | Final | — | not_archived |
+| HOU @ CHI | 07:00 | — | — | 115–107 | Final | — | not_archived |
+| LAC @ SAS | 08:00 | — | — | 58–70 | Q3 6:35 | — | not_archived |
 | NOP @ SAC | 10:00 | — | — | — | Scheduled | — | not_archived |
 
 ## 2026-12-15 · 北京时间
