@@ -32,10 +32,10 @@
 | MIA @ CHI | 09:00 | — | — | 120–125 | Final | — | not_archived |
 | MIL @ DAL | 09:00 | — | — | 119–104 | Final | — | not_archived |
 | GSW @ MEM | 09:00 | — | — | 135–129 | Final | — | not_archived |
-| NYK @ HOU | 09:30 | — | — | 89–96 | Q4 7:11 | — | not_archived |
-| ATL @ PHX | 10:00 | — | — | 94–79 | Q3 2:12 | — | not_archived |
-| MIN @ UTA | 10:00 | — | — | 74–82 | Q3 1:35 | — | not_archived |
-| NOP @ LAL | 11:00 | — | — | 40–35 | Q2 6:56 | — | not_archived |
+| NYK @ HOU | 09:30 | — | — | 107–113 | Final | — | not_archived |
+| ATL @ PHX | 10:00 | — | — | 124–106 | Final | — | not_archived |
+| MIN @ UTA | 10:00 | — | — | 115–119 | Final | — | not_archived |
+| NOP @ LAL | 11:00 | — | — | 111–103 | Final | — | not_archived |
 
 ## 2026-12-16 · 北京时间
 
