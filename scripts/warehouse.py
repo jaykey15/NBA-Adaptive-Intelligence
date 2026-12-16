@@ -387,6 +387,12 @@ def build(root=PROJECT,download=False,bootstrap=False):
         except (ArithmeticError,ValueError,KeyError,TypeError) as exc:
             snapshot[NAME] = {"status":"unavailable","error":type(exc).__name__}
             print("::warning::Opponent model unavailable. Check snapshot diagnostics.")
+        from form_signal import derive as derive_form, KEY
+        try:
+            snapshot[KEY] = derive_form(pairs,cutoff_day)
+        except (ArithmeticError,ValueError,KeyError,TypeError) as exc:
+            snapshot[KEY] = {"status":"unavailable","error":type(exc).__name__}
+            print("::warning::Form comparison unavailable. Check snapshot diagnostics.")
     snap_id=digest(encode(snapshot))
     save_once(root/"warehouse/snapshots"/(snap_id+".json"),snapshot)
     # Small readable per-team files with full provenance; never persist raw source rows.

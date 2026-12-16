@@ -4,6 +4,7 @@ from statistics import NormalDist, fmean
 from execution_quality import compare_existing_baselines
 from records import utc
 from opponent_strength import NAME
+from form_signal import MODELS
 
 
 def reference(margin):
@@ -47,6 +48,7 @@ def build(root, ledger, at):
             "equal_probability_brier":0.25,
         }
     return {"as_of_utc":at, "first_freeze_by_version":summary,
+            **{m:compare_existing_baselines(root,ledger,rows,at,model=m) for m in MODELS},
             NAME:compare_existing_baselines(root,ledger,rows,at,model=NAME),
             "efficiency":compare_existing_baselines(root,ledger,rows,at),
             "note":"Descriptive only. Normal CDF(margin/13) is a derived reference, not a separate freeze or fitted calibration. Negative deltas favor AI. No automatic rule changes."}

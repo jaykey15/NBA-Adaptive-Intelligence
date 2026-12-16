@@ -92,29 +92,37 @@ def derive(pairs, cutoff):
                       "scope":"Retrospective daily expanding window from current logs. Revision times unknown. No independent validation."}}
 
 
-def preview(root, ref, fixture, at, cfg, cache):
+def verified_snapshot(root, ref, fixture, at, cfg, cache, key):
     from quantitative import admitted_packet, load_snapshot
     from research_brief import full_packet_status
     packet,status = admitted_packet(root,ref,fixture,at,cfg)
     if packet is None:
-        return None,status
+        return None,None,status
     status = full_packet_status(packet,at,cfg["efficiency"]["max_source_age_hours"])
     if status != "within_age_limit":
-        return None,status
+        return None,None,status
     sha = packet.get("warehouse_snapshot_sha256")
     snap = load_snapshot(root,sha,cache)
-    if not snap or NAME not in snap:
-        return None,"awaiting_snapshot"
-    obj = snap[NAME]
+    if not snap or key not in snap:
+        return None,None,"awaiting_snapshot"
+    obj = snap[key]
     if obj["status"] != "research_only":
-        return None,obj["status"]
+        return None,None,obj["status"]
     day = utc(at).astimezone(ZoneInfo("America/New_York")).date().isoformat()
-    require(obj["name"] == NAME and obj["penalty"] == PENALTY and obj["margin_sd"] == SD
-            and obj["min_team_games"] == MIN_GAMES and snap["sources"] == packet["sources"]
+    require(snap["sources"] == packet["sources"]
             and obj["cutoff_exclusive"] == snap["date_only_log_cutoff_exclusive"] == packet["date_only_log_cutoff_exclusive"]
             and obj["last_day"] < obj["cutoff_exclusive"] <= day
             and utc(snap["created_at_utc"]) <= utc(packet["generated_at_utc"]) <= utc(at) < utc(fixture["scheduled_tipoff_utc"]),
             "Snapshot timing, version or provenance mismatch")
+    return obj,sha,"ok"
+
+
+def preview(root, ref, fixture, at, cfg, cache):
+    obj,sha,status = verified_snapshot(root,ref,fixture,at,cfg,cache,NAME)
+    if obj is None:
+        return None,status
+    require(obj["name"] == NAME and obj["penalty"] == PENALTY and obj["margin_sd"] == SD
+            and obj["min_team_games"] == MIN_GAMES,"Snapshot version mismatch")
     p = predict(obj["fit"],fixture["home_team"],fixture["away_team"],bool(fixture.get("neutral_site")))
     if not p:
         return None,"insufficient_history"

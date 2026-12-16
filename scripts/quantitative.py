@@ -317,6 +317,7 @@ def build(root,ledger,books,at,archive=False):
     rows=historical_features(ledger,at,cfg);training=train_report(rows,cfg)
     index=read(root/"warehouse/index.json") if (root/"warehouse/index.json").exists() else {}
     from opponent_strength import preview, NAME
+    from form_signal import KEY, preview as form_preview
     previews={};snapshot_cache={}
     ext_path=root/"reports/quantitative/external_benchmark.json"
     ext_cfg_path=root/"config/external_benchmark.json"
@@ -338,12 +339,19 @@ def build(root,ledger,books,at,archive=False):
                     ridge,ridge_status = preview(root,pr,g,at,cfg,snapshot_cache)
                 except (ArithmeticError,ValueError,TypeError,KeyError,OSError,AttributeError) as exc:
                     ridge_status = "rejected:"+str(exc)[:120]
+            form, form_status = {}, reason
+            if e is not None:
+                try:
+                    form,form_status = form_preview(root,pr,g,at,cfg,snapshot_cache)
+                except (ArithmeticError,ValueError,TypeError,KeyError,OSError,AttributeError) as exc:
+                    form_status = "rejected:"+str(exc)[:120]
             try:el,elo_reason=season_elo_baseline(root,pr,g,past,at,cfg,snapshot_cache)
             except (ValueError,TypeError,KeyError,OSError) as exc:el,elo_reason=None,"elo_rejected:"+str(exc)[:120]
             external=match_external(ext,g,at,ext_cfg) if ext is not None else None
             previews[gid]={"fixture":{k:g[k] for k in ("game_id","home_team","away_team","scheduled_tipoff_utc")},
                            "opponent_ridge_status":ridge_status,
-                           "models":{NAME:ridge,"elo":el,"efficiency":e,"efficiency_hca":eh,"clutch_publisher_benchmark":external},
+                           "form_status":form_status,
+                           "models":{**form,NAME:ridge,"elo":el,"efficiency":e,"efficiency_hca":eh,"clutch_publisher_benchmark":external},
                            "efficiency_status":reason,"elo_status":elo_reason,
                            "packet":pr,"history_result_ids":[r["game_id"] for r,_ in past],
                            "status":"unvalidated_preview"}
@@ -361,6 +369,9 @@ def build(root,ledger,books,at,archive=False):
         report["opponent_ridge_replay"] = {"snapshot_sha256":current,
             "status":obj.get("status"),"cutoff_exclusive":obj.get("cutoff_exclusive"),
             "venue_exclusions":obj.get("unresolved_venue"),"replay":obj.get("replay")}
+    if current in snapshot_cache and KEY in snapshot_cache[current]:
+        obj = snapshot_cache[current][KEY]
+        report[KEY] = {"snapshot_sha256":current,**{k:v for k,v in obj.items() if k!="profiles"}}
     hist=root/"reports/historical/latest.json"
     if hist.exists():
         v=read(hist);report["historical_training_lane"]={"report":"reports/historical/latest.json","checked_at_utc":v["checked_at_utc"],"admitted_games":v["admitted_history_games"],"training_status":v["training"]["status"],"active":False}
