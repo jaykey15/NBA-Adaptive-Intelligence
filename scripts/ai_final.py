@@ -156,7 +156,7 @@ def attach(root,handoff,quant,ledger):
         if c.get("coverage_stale"):
             data = {"status":"stale_schedule"}
         c["ai_research"] = {"game_id":gid,"latest_ai":final,"model_review":data,
-            "prior_comparisons":cases[:4],"instructions":"Read team_contexts first. Verify live sources and record an independent estimate before consulting model_review. AI alone submits final numbers. See prompts/ai-final.md."}
+            "prior_comparisons":cases[:4],"instructions":"For initial pregame work, start with the .first.json file. If already exposed to estimates, report null for the initial probability. AI alone submits final numbers. See prompts/ai-final.md."}
 
 def dashboard(handoff):
     data = handoff["ai_final"]
@@ -236,6 +236,10 @@ def dispatch_links(out):
             row["ai_task"] = {"context":f"reports/automation/matchups/{gid}.json",
                               "guide":"prompts/ai-final.md","completion":"eligible_freeze" if row["phase"]=="pregame" else "eligible_revision_or_verified_no_change",
                               "freeze_deadline_utc":row["scheduled_tipoff_utc"]}
+            if row["phase"]=="pregame":
+                task=row["ai_task"]
+                task["after_initial_context"]=task["context"]
+                task["context"]=f"reports/automation/matchups/{gid}.first.json"
         elif row["phase"]=="postgame":
             row["ai_task"] = {"guide":"prompts/ai-final.md","context":"reports/automation/handoff.json",
                               "game_id":gid,"completion":"verified_review"}

@@ -73,6 +73,12 @@ class FinalTests(unittest.TestCase):
         dispatch_links(out)
         self.assertIn(G["game_id"],out["batch"][0]["ai_task"]["context"])
 
+        task=out["batch"][0]["ai_task"]
+        self.assertTrue(task["context"].endswith(".first.json"))
+        out["batch"][0]["phase"]="pretip"
+        dispatch_links(out)
+        self.assertEqual(task["after_initial_context"],out["batch"][0]["ai_task"]["context"])
+
     def test_missed_transport_evidence(self):
         import tempfile
         from game_window_dispatch import select, outcome_path

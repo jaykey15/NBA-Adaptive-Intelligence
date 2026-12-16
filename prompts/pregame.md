@@ -10,7 +10,7 @@
 
 
 ## 强制单场信息隔离（所有新正式预测及影子挑战者）
-先锁定 game_id、home_team、away_team、scheduled_tipoff_utc、实际截点；必须与官方赛程、PACKET/BRIEF 完全一致。优先打开 `reports/automation/matchups/<game_id>.json`（由现有运行自动生成）；若尚未生成，仅按该 game_id 精确查索引的对应条目和 PACKET/BRIEF，不加载其他场次内容。每场独立工作区，切换比赛时丢弃上一场的临时数据、球队名、球员名、比分和证据编号；公共规则和来源可以复用，其他比赛事实不能复用为当前事实。主客队分别建表；两队历史对手只用于近期表现/赛程强度，明确原 game_id、原球队和时点。全联盟统计或外队规律仅在有明确用途时调用，不混入本场当前阵容。
+先锁定 game_id、home_team、away_team、scheduled_tipoff_utc、实际截点；必须与官方赛程、PACKET/BRIEF 完全一致。优先打开 `reports/automation/matchups/<game_id>.first.json`（由现有运行自动生成）；若尚未生成，仅按该 game_id 精确查索引的对应条目和 PACKET/BRIEF，不加载其他场次内容。每场独立工作区，切换比赛时丢弃上一场的临时数据、球队名、球员名、比分和证据编号；公共规则和来源可以复用，其他比赛事实不能复用为当前事实。主客队分别建表；两队历史对手只用于近期表现/赛程强度，明确原 game_id、原球队和时点。全联盟统计或外队规律仅在有明确用途时调用，不混入本场当前阵容。
 新预测必须填写 schema 的 `matchup_scope`：game_id、home_team、away_team、scheduled_tipoff_utc、roster_status（两队代码分别 complete/partial/unavailable）、players、limitations。players 只收录已核验当前归属的球员，每项 team、player（统一官方姓名）、source_id、source_kind（team_roster/game_roster/injury_report）、locator（标注本队NBA代码、官方姓名及原网页或报告行定位）；如来源明确给 NBA player_id，再填数字字符串并在 locator 记录原官方ID或球员链接，不能猜测。源需是实际读取的 NBA 官方对应球队 roster URL（含官方 team ID）、本场 game URL 或当前官方伤病报告实际 PDF（不使用索引页替代）；source_references 的 covers 包含 matchup_scope，applies_to 为本场 game_id、该队代码或 game_id:team，且源 ID 纳入 research.audit.checks.player_affiliation.source_ids。球队名单来源实际检索不超过24小时，伤病报告检索不超过6小时，同时遵守原始发布时效和截止；完整 roster 必须实际核验完整当日名单，不把部分伤病名单当完整阵容。旧统计、历史出场、另一队历史阵容不证明当前归属。
 所有当前结构化球员（伤病、预测、research.players、首发、轮换、expected_players）必须能在本场 matchup_scope.players 同队唯一对应，程序拒绝未核验名字、跨队重复身份和错误队伍来源。历史 baseline_players 仅历史背景。当前归属无法核验则不列入当前结构化球员，相关字段用既有 null/unknown 表示并说明；不因缺完整名单阻塞球队级研究，不将未知写成健康/可用。证据检查不自动证明网页真实性或AI正文语义，必须实际核对原文。两队都读取与核验后，先做交叉检查（主客方向、球员归属、指标日期、来源绑定），再生成本场判断和预测。禁止为通过校验编造名单或来源。
 
@@ -55,7 +55,7 @@ Q1首发对位、Q2衔接轮换、Q3调整、Q4体能及关键回合。给可观
 报告首行给胜率、预计比分、分差和总分，随后给十部分与来源；明确风险、置信程度及临场修订条件。使用 schemas/prediction-1.1.schema.json，事实指向 source_id；每个 null 附 JSON 路径和原因。将 `python scripts/nba.py render draft.json` 的正文（去掉输出换行）放入 analysis_markdown。提交独立 inbox 请求，等待成功状态并回读回执、Markdown、上下文索引。临场新证据使用新 prediction_id。
 
 ### 外部调度交接
-读取 reports/automation/matchups/<game_id>.json（双方独立工作记忆）；仅缺失时从 handoff 精确定位本场 pregame_contexts，禁止将全局交接正文带入本场。交接是缓存，需与当前 main 的本场索引条目和最新回执核对，过期时直接读取原始条目。在报告明确列出实际使用的知识 entry_id 和历史 game_id，若为空如实记录。覆盖全部赛程，不把执行时间不足或暂时网络故障当成数据不足弃判。
+读取 reports/automation/matchups/<game_id>.first.json（双方独立工作记忆）；仅缺失时从 handoff 精确定位本场 pregame_contexts，禁止将全局交接正文带入本场。交接是缓存，需与当前 main 的本场索引条目和最新回执核对，过期时直接读取原始条目。在报告明确列出实际使用的知识 entry_id 和历史 game_id，若为空如实记录。覆盖全部赛程，不把执行时间不足或暂时网络故障当成数据不足弃判。
 
 ## V1.3 强制赛前数据包
 预测前读取 `warehouse/index.json` 中本场 packets 条目，再读取对应 `match_packets/<game_id>/<sha256>.json`；核对球队、开球时间、生成时间、统计窗口、来源与覆盖状态。每份新正式预测必须在 source_references 中加入 source_id=PACKET，url 为该不可变文件的 GitHub blob/main 完整路径，covers 包含 research，retrieved_at_utc 为实际读取时间；research.sections.team_strength 必须明确写完整 SHA-256 和 coverage_status。不得把空数据包当作已经获得统计；若 degraded_no_approved_external_data，则明示该状态、逐项补充当前可核验数据及缺口。数据包超过36小时或缺失，触发仓库刷新并重试，不伪造回执。原有伤病、首发、球队身份及临场核验要求不变。按数据包四要素、球员日志、阵容及战术球员证据生成可观测假设。禁止使用单打等球员样本直接冒充全队战术效率。

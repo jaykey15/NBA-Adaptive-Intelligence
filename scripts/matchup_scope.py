@@ -111,7 +111,7 @@ def old_pair(x):
     return set(x.get("teams",[]))
 
 def case_stub(x):
-    return {k:x[k] for k in ("game_id","prediction_id","review","review_path","prediction_path","correct","margin_error","total_error","freeze_utc","final_at_utc","review_receipt_utc","error_codes","dimension_verdicts") if k in x}
+    return {k:x[k] for k in ("game_id","prediction_id","review","review_path","prediction_path","correct","margin_error","total_error","freeze_utc","final_at_utc","result_receipt_utc","review_receipt_utc","error_codes","dimension_verdicts") if k in x}
 
 def check_pointer(item,gid,folder):
     if item is None:return None
@@ -148,10 +148,47 @@ def isolated_context(gid,c):
             x=group["latest_reviewed_version"];pair=old_pair(x)
             if t not in pair or x["game_id"]==gid:continue
             cases.append({**case_stub(x),"subject_team":t,"historical_opponents":sorted(pair-{t})})
-        out["team_contexts"][t]={"side":"home" if t==h else "away","knowledge":[x for x in c["knowledge"] if x["team"]==t],"recent_results":hist,"prior_role_index":roles,"prior_media":media,"recent_review_index":cases,"quantitative_shadow_prior_index":[{"game_id":x["game_id"],"stage":x["stage"],"subject_team":t,"historical_opponents":sorted(set(x["teams"])-{t}),"feedback_path":"reports/quantitative/shadow/"+x["game_id"]+"/ai-feedback.md"} for x in c.get("quantitative_shadow_prior_feedback",[]) if t in x["teams"] and x["game_id"]!=gid]}
+        out["team_contexts"][t]={"side":"home" if t==h else "away","knowledge":[x for x in c["knowledge"] if x["team"]==t],"recent_results":hist,"prior_role_index":roles,"prior_media":media,"recent_review_index":cases,"review_checks":review_checks(cases,gid,c["as_of_utc"]),"quantitative_shadow_prior_index":[{"game_id":x["game_id"],"stage":x["stage"],"subject_team":t,"historical_opponents":sorted(set(x["teams"])-{t}),"feedback_path":"reports/quantitative/shadow/"+x["game_id"]+"/ai-feedback.md"} for x in c.get("quantitative_shadow_prior_feedback",[]) if t in x["teams"] and x["game_id"]!=gid]}
     if c.get("ai_research",{}).get("game_id")==gid:
         out["ai_research"]=c["ai_research"]
     return out
+
+def review_checks(cases,gid,at):
+    """Game-level review flags, never attribute a team's causal responsibility."""
+    from working_memory import recent, RECENT_CASE_DAYS
+    by_game={}
+    for x in cases:
+        old=x["game_id"]
+        if old==gid or not all(x.get(k) for k in ("final_at_utc","review_receipt_utc","result_receipt_utc")):
+            continue
+        if not (recent(x["final_at_utc"],at,RECENT_CASE_DAYS) and
+                utc(x["final_at_utc"])<=utc(x["result_receipt_utc"])<=utc(x["review_receipt_utc"])<=utc(at)):
+            continue
+        if old not in by_game or utc(x["review_receipt_utc"])>utc(by_game[old]["review_receipt_utc"]):
+            by_game[old]=x
+    codes={}
+    dims={}
+    for old,x in sorted(by_game.items()):
+        for code in sorted(set(x.get("error_codes",[]))):
+            codes.setdefault(code,[]).append(old)
+        for dim,v in sorted(x.get("dimension_verdicts",{}).items()):
+            dims.setdefault(dim,{}).setdefault(v,[]).append(old)
+    return {"games":sorted(by_game),
+            "repeated_codes":{k:v for k,v in codes.items() if len(v)>=2},
+            "repeated_misses":{k:v for k,v in dims.items() if len(v.get("missed",[]))>=2},
+            "scope":"Selected recent reviewed games involving this team. Check supported and mixed cases too. No automatic adjustment."}
+
+
+def first_look(context):
+    """Allowlist to keep current model estimates and prior current-game AI out."""
+    out={k:context[k] for k in ("game_lock","as_of_utc","match_packet","research_brief","note")}
+    out["team_contexts"]={team:{k:row[k] for k in
+        ("side","knowledge","recent_results","prior_role_index","prior_media","recent_review_index","review_checks")}
+        for team,row in context["team_contexts"].items()}
+    out["stage"]="before_model_review"
+    out["instructions"]="Verify live evidence first. If already exposed to current estimates, report null for initial_home_probability."
+    return out
+
 
 def publish(root,report):
     folder=root/"reports/automation/matchups";folder.mkdir(parents=True,exist_ok=True)
@@ -159,9 +196,14 @@ def publish(root,report):
     for gid,c in report["pregame_contexts"].items():
         require(re.fullmatch(r"[0-9]{10}",gid),"Matchup scope: invalid game path")
         path=folder/(gid+".json")
-        path.write_bytes(encode(isolated_context(gid,c)))
+        context=isolated_context(gid,c)
+        path.write_bytes(encode(context))
+        initial=folder/(gid+".first.json")
+        initial.write_bytes(encode(first_look(context)))
+        keep.add(initial)
+        c["first_look_path"]=initial.relative_to(root).as_posix()
         c["isolated_context_path"]=path.relative_to(root).as_posix()
         keep.add(path)
     # Derived working context only; immutable predictions/results/packet history untouched.
     for path in folder.glob("*.json"):
-        if path not in keep and re.fullmatch(r"[0-9]{10}",path.stem):path.unlink()
+        if path not in keep and re.fullmatch(r"[0-9]{10}(?:[.]first)?",path.stem):path.unlink()

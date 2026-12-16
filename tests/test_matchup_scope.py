@@ -56,5 +56,26 @@ class ScopeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"other game pointer"):isolated_context(G["game_id"],q)
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);report={"pregame_contexts":{G["game_id"]:c}}
+            c["ai_research"]={"game_id":G["game_id"],"latest_ai":"hidden","model_review":"hidden"}
+            c["quantitative_shadow_current"]=[{"game_id":G["game_id"],"model":"hidden"}]
             publish(root,report);p=root/c["isolated_context_path"];self.assertTrue(p.exists())
+            initial=root/c["first_look_path"]
+            self.assertNotIn("hidden",initial.read_text(encoding="utf8"))
+            self.assertIn("hidden",p.read_text(encoding="utf8"))
+            self.assertIn("review_checks",initial.read_text(encoding="utf8"))
             publish(root,{"pregame_contexts":{}});self.assertFalse(p.exists())
+
+            self.assertFalse(initial.exists())
+
+    def test_review_checks_only_distinct_known_games(self):
+        from matchup_scope import review_checks
+        def case(g,v="missed",**kwargs):
+            row=dict(game_id=g,final_at_utc="2026-11-26T00:00:00Z",result_receipt_utc="2026-11-26T01:00:00Z",
+                     review_receipt_utc=AT,error_codes=["E02","E02"],dimension_verdicts={"total":v})
+            return dict(row,**kwargs)
+        rows=[case("a"),case("a"),case("current"),case("b",review_receipt_utc=G["scheduled_tipoff_utc"]),
+              case("c",final_at_utc="2026-09-01T00:00:00Z"),case("d",result_receipt_utc=None)]
+        self.assertFalse(review_checks(rows,"current",AT)["repeated_codes"])
+        checks=review_checks(rows+[case("e"),case("f","supported"),case("g","unknown")],"current",AT)
+        self.assertEqual(checks["repeated_codes"]["E02"],["a","e","f","g"])
+        self.assertEqual(checks["repeated_misses"]["total"],{"missed":["a","e"],"supported":["f"],"unknown":["g"]})

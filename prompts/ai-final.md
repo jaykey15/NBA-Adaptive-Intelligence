@@ -4,8 +4,8 @@
 
 ## 赛前与临场
 
-1. 核对当前 UTC、实际开球状态和对阵，打开 reports/automation/matchups/比赛ID.json。先读 game_lock、team_contexts、match_packet、research_brief，查双方最近复盘的错误代码、反例及知识的时效。历史人员不能当作今日阵容。
-2. 按原研究规则联网核对官方名单、出场限制、采访和对位。先形成独立估计，再查 ai_research.model_review。若之前已经看到模型，初判字段填 null。初判属自报，未独立冻结。缺少统一材料时按原流程读取当场合格资料，不延误冻结。
+1. 核对当前 UTC、实际开球状态和对阵，初版先打开 reports/automation/matchups/比赛ID.first.json，临场直接用同目录的 比赛ID.json。先读 game_lock、team_contexts、match_packet、research_brief，查双方最近复盘的错误代码、反例及知识的时效。历史人员不能当作今日阵容。阅读每队 review_checks，对照 recent_review_index 的原始复盘路径，核对重复错误与相同维度的支持、混合或未知案例。仅代表所列近期比赛，不能归因于某一队或自动改分。
+2. 按原研究规则联网核对官方名单、出场限制、采访和对位。初版先形成独立估计，再打开同目录的 比赛ID.json，核对两份资料的 game_lock、as_of_utc 和包哈希，确认一致后查 ai_research.model_review。若资料已更新，重新核查并将初判置空。临场修订也将初判置空。若之前已经看到模型，初判字段填 null。初判属自报，未独立冻结。缺少统一材料时按原流程读取当场合格资料，不延误冻结。
 3. 核对时间、数据包哈希和主客方向。同包模型可能共用数据，禁止按票数判断。若方向不同，指出哪条新证据能区分这些解释。轮换情景只在核实出场条件后解释，不能把模拟缺席当作事实。检查 prior_comparisons 对应的历史复盘是否仍适用。没有适用经验时如实记录。
 4. 在 research.sections.prediction 正文最后另起一行，写 AI_DECISION_V1、一个空格和单行 JSON。保留原正文、反证和证据映射，重新 render。下例只说明格式，替换全部示例内容，严禁照填。
 
