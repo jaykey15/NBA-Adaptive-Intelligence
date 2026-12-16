@@ -73,5 +73,5 @@ def health(run, books, active, latest, queues, cfg, api_configured=False):
             "active_observation_health":freshness,"queue_counts":dict(counts),
             "research_executor":"optional_api_configured" if api_configured else "external_ai_required",
             "api_configuration_verified_by_call":any(x.get("state")=="frozen" for x in run.get("api_outcomes",[])),
-            "needs_attention":bool(run.get("stale_dates") or any(v["status"]!="fresh" for v in freshness.values()) or counts["awaiting_verified_result"] or counts["missed"]),
+            "needs_attention":bool(run.get("packet_recovery",{}).get("status") in ("cooldown","blocked","disabled","unavailable") or run.get("stale_dates") or any(v["status"]!="fresh" for v in freshness.values()) or counts["awaiting_verified_result"] or counts["missed"]),
             "note":"Snapshot only; compare heartbeat with current UTC independently. Cron is best effort, not a realtime SLA."}

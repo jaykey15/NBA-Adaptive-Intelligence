@@ -58,11 +58,12 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install -r requirements.txt -r requirements-warehouse.txt
       - run: python -m unittest discover -s tests -q
       - name: Read, reconcile and batch archive
         id: archive
         env:
+          NBA_PACKET_RECOVERY: "1"
           BURST_MINUTES: ${{ inputs.burst_minutes || 0 }}
           RUN_HISTORICAL_PROBE: ${{ inputs.historical_probe || false }}
           # No paid model credentials are passed to this workflow.

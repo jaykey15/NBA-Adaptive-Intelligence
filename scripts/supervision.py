@@ -38,7 +38,7 @@ def load_audit(root,path,cfg,gid,phase,pid,teams,record,recorded,t):
             if x.get("verdict") not in VERDICTS or not nonblank(x.get("finding")):return None
             if x["verdict"]!="not_examined" and not nonblank(x.get("evidence_locator")):return None
             if x["verdict"] in DEFECTS and not nonblank(x.get("repair")):return None
-        d["_path"]=str(path.relative_to(root));return d
+        d["_path"]=path.relative_to(root).as_posix();return d
     except (ValueError,TypeError,KeyError,AttributeError,OSError,IndexError):return None
 
 def valid_recheck(root,d,first,gid,phase,pid):
