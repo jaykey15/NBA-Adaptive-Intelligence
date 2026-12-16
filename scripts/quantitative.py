@@ -6,6 +6,7 @@ from pathlib import Path
 from statistics import NormalDist, fmean
 from records import PROJECT, Ledger, read, encode, now, utc, require
 from evaluation import loss, paired_delta
+from rotation_absence import KEY as ROTATION, preview as rotation_preview
 
 def digest(raw):return hashlib.sha256(raw).hexdigest()
 
@@ -288,6 +289,8 @@ def prospective(root,ledger,books,at,cfg,previews):
         d={"version":cfg["version"],"game_id":gid,"home_team":g["home_team"],"away_team":g["away_team"],
            "scheduled_tipoff_utc":g["scheduled_tipoff_utc"],"created_at_utc":at,"data_cutoff_utc":at,"models":v["models"],
            "packet":v.get("packet"),"history_result_ids":v["history_result_ids"],"mode":"research_only"}
+        if v.get(ROTATION):
+            d[ROTATION] = v[ROTATION]
         save(base/gid/(digest(encode(d))+".json"),d,True)
     cards=defaultdict(list);counts=Counter()
     for path in sorted(base.glob("*/*.json")):
@@ -345,12 +348,19 @@ def build(root,ledger,books,at,archive=False):
                     form,form_status = form_preview(root,pr,g,at,cfg,snapshot_cache)
                 except (ArithmeticError,ValueError,TypeError,KeyError,OSError,AttributeError) as exc:
                     form_status = "rejected:"+str(exc)[:120]
+            rotations, rotation_status = None,reason
+            if e is not None:
+                try:
+                    rotations,rotation_status = rotation_preview(root,pr,g,at,cfg,snapshot_cache)
+                except (ArithmeticError,ValueError,TypeError,KeyError,OSError,AttributeError) as exc:
+                    rotation_status = "rejected:"+str(exc)[:120]
             try:el,elo_reason=season_elo_baseline(root,pr,g,past,at,cfg,snapshot_cache)
             except (ValueError,TypeError,KeyError,OSError) as exc:el,elo_reason=None,"elo_rejected:"+str(exc)[:120]
             external=match_external(ext,g,at,ext_cfg) if ext is not None else None
             previews[gid]={"fixture":{k:g[k] for k in ("game_id","home_team","away_team","scheduled_tipoff_utc")},
                            "opponent_ridge_status":ridge_status,
                            "form_status":form_status,
+                           ROTATION:rotations,"rotation_status":rotation_status,
                            "models":{**form,NAME:ridge,"elo":el,"efficiency":e,"efficiency_hca":eh,"clutch_publisher_benchmark":external},
                            "efficiency_status":reason,"elo_status":elo_reason,
                            "packet":pr,"history_result_ids":[r["game_id"] for r,_ in past],
@@ -372,6 +382,9 @@ def build(root,ledger,books,at,archive=False):
     if current in snapshot_cache and KEY in snapshot_cache[current]:
         obj = snapshot_cache[current][KEY]
         report[KEY] = {"snapshot_sha256":current,**{k:v for k,v in obj.items() if k!="profiles"}}
+    if current in snapshot_cache and ROTATION in snapshot_cache[current]:
+        obj = snapshot_cache[current][ROTATION]
+        report[ROTATION] = {"snapshot_sha256":current,**{k:v for k,v in obj.items() if k!="teams"}}
     hist=root/"reports/historical/latest.json"
     if hist.exists():
         v=read(hist);report["historical_training_lane"]={"report":"reports/historical/latest.json","checked_at_utc":v["checked_at_utc"],"admitted_games":v["admitted_history_games"],"training_status":v["training"]["status"],"active":False}
