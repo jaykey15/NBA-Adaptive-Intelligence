@@ -316,6 +316,7 @@ def build(root,ledger,books,at,archive=False):
     mart=game_mart(ledger,at);save(root/"reports/quantitative/game_mart.json",mart)
     rows=historical_features(ledger,at,cfg);training=train_report(rows,cfg)
     index=read(root/"warehouse/index.json") if (root/"warehouse/index.json").exists() else {}
+    from opponent_strength import preview, NAME
     previews={};snapshot_cache={}
     ext_path=root/"reports/quantitative/external_benchmark.json"
     ext_cfg_path=root/"config/external_benchmark.json"
@@ -331,11 +332,18 @@ def build(root,ledger,books,at,archive=False):
             try:e,reason=efficiency(root,pr,g,at,cfg)
             except (ValueError,TypeError,KeyError,OSError) as exc:e,reason=None,"packet_rejected:"+str(exc)[:120]
             eh=efficiency_hca(e,g,cfg)
+            ridge, ridge_status = None, reason
+            if e is not None:
+                try:
+                    ridge,ridge_status = preview(root,pr,g,at,cfg,snapshot_cache)
+                except (ArithmeticError,ValueError,TypeError,KeyError,OSError,AttributeError) as exc:
+                    ridge_status = "rejected:"+str(exc)[:120]
             try:el,elo_reason=season_elo_baseline(root,pr,g,past,at,cfg,snapshot_cache)
             except (ValueError,TypeError,KeyError,OSError) as exc:el,elo_reason=None,"elo_rejected:"+str(exc)[:120]
             external=match_external(ext,g,at,ext_cfg) if ext is not None else None
             previews[gid]={"fixture":{k:g[k] for k in ("game_id","home_team","away_team","scheduled_tipoff_utc")},
-                           "models":{"elo":el,"efficiency":e,"efficiency_hca":eh,"clutch_publisher_benchmark":external},
+                           "opponent_ridge_status":ridge_status,
+                           "models":{NAME:ridge,"elo":el,"efficiency":e,"efficiency_hca":eh,"clutch_publisher_benchmark":external},
                            "efficiency_status":reason,"elo_status":elo_reason,
                            "packet":pr,"history_result_ids":[r["game_id"] for r,_ in past],
                            "status":"unvalidated_preview"}
@@ -346,6 +354,13 @@ def build(root,ledger,books,at,archive=False):
             "training":training,"upcoming_previews":previews,"prospective":pro,"operations":coverage(root,ledger,at,cfg),"free_source_status":source,
             "limitations":["No production AI rule changes or automatic model selection.","Aggregate snapshot not used for historical training. Fixed baseline parameters uncalibrated.",
                            "Elo uses full pre-cutoff warehouse season game logs plus post-cutoff admitted official results when a fresh packet is available; falls back to admitted results otherwise.","Third-party approval required before recurring payload access."]}
+    # Only expose a replay belonging to the active warehouse snapshot.
+    current = Path(index.get("snapshot") or "").stem
+    if current in snapshot_cache and NAME in snapshot_cache[current]:
+        obj = snapshot_cache[current][NAME]
+        report["opponent_ridge_replay"] = {"snapshot_sha256":current,
+            "status":obj.get("status"),"cutoff_exclusive":obj.get("cutoff_exclusive"),
+            "venue_exclusions":obj.get("unresolved_venue"),"replay":obj.get("replay")}
     hist=root/"reports/historical/latest.json"
     if hist.exists():
         v=read(hist);report["historical_training_lane"]={"report":"reports/historical/latest.json","checked_at_utc":v["checked_at_utc"],"admitted_games":v["admitted_history_games"],"training_status":v["training"]["status"],"active":False}

@@ -380,6 +380,13 @@ def build(root=PROJECT,download=False,bootstrap=False):
     snapshot["scope"]="initial_attributed_research_summary" if bootstrap else "public_third_party_factual_derived_research" if dual_receipt is not None and dual_config.get("usage_mode")=="private_factual_research" else "approved_sources"
     if dual_receipt is not None:snapshot["dual_source_quality"]=dual_receipt
     if bootstrap:snapshot["license_notice"]=reg["initial_snapshot"]
+    if dual_receipt is not None and not bootstrap and pairs:
+        from opponent_strength import derive, NAME
+        try:
+            snapshot[NAME] = derive(pairs,cutoff_day)
+        except (ArithmeticError,ValueError,KeyError,TypeError) as exc:
+            snapshot[NAME] = {"status":"unavailable","error":type(exc).__name__}
+            print("::warning::Opponent model unavailable. Check snapshot diagnostics.")
     snap_id=digest(encode(snapshot))
     save_once(root/"warehouse/snapshots"/(snap_id+".json"),snapshot)
     # Small readable per-team files with full provenance; never persist raw source rows.
