@@ -24,3 +24,13 @@ efficiency 只用独立发布且赛前回读的同数据包基准，保留未能
 - 总分估计为联盟截距加双方总分效应。两组系数分别使用岭回归，惩罚系数 10，截距不惩罚。胜率采用分差除以 13 后的标准正态累积概率，尺度尚未校准。
 - 在 reports/quantitative/latest.json 查 opponent_ridge_replay。raw 对双方场均得分和对手场均失分取均值。raw_plus_fitted_home_edge 在同一分差基准上加模型估计的主场项。三组用相同比赛和相同概率转换。差异不能单独归因于对手修正，因为收缩估计也发生了变化。
 - upcoming_previews 下的 models.opponent_ridge_v1 为预览。赛前实际归档并回读后才纳入 prospective。新模型和 AI 的比较在 reports/automation/handoff.json 下的 rolling_comparison.opponent_ridge_v1。只有同包且时间合格的结果可以计分，单列完全相同截止时间的子集。负差值表示 AI 误差较小。样本不足不自动晋级。
+
+## 近期状态与三分命中率
+
+form_experiment_v1 用同一批含加时终场比分测试近期表现能否改善预测。每队至少有 10 场历史，按美东比赛日先预测整日再更新。主客身份无法确认的比赛只进入不区分场地的历史均值。三组均取本队得分和对方失分的均值，不加主场项，按分差标准差 13 分换算胜率。窗口和权重在回放前固定，未用本轮成绩选参。
+
+1. season_points_v1 只用赛季场均得失分。
+2. recent_points_v1 用赛季均值的 75% 加近 5 场均值的 25%。赛季均值包含近 5 场。
+3. recent_three_reset_v1 只改变近 5 场这部分，保留三分出手次数，把命中率换成该队赛季累计命中率。防守端对该队所遇对手的三分数据做相同处理。此差异反映命中率假设的影响，不能区分运气、投篮质量和人员变化。
+
+reports/quantitative/latest.json 下 form_experiment_v1.replay.metrics 中，recent_minus_season 衡量近期加权的变化，reset_minus_recent 衡量三分修正的变化。负值表示误差下降。按比赛日期分组重采样 1000 次得到描述性 95% 区间，未消除跨日球队相关性。当前下载的记录可能经过修订。与其他模型比较前须核对比赛集合。三组预览进入原有独立冻结流程，正式 AI 与各组的赛前同包比较见 handoff.rolling_comparison。历史不补录，不自动调权。
