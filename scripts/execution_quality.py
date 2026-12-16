@@ -250,7 +250,7 @@ def cohort_slots(root,books,at,cfg):
         gaps=[d for d in gaps if d<=last_day]
     return slots,gaps
 
-def compare_existing_baselines(root,ledger,rows,at):
+def compare_existing_baselines(root,ledger,rows,at,model="efficiency"):
     """Reuse actual independently archived predictions; no model or historical backfill.
     Same immutable statistics packet, baseline cutoff no later than AI, both pretip.
     Not an equal-information experiment or proof of causal AI increment.
@@ -276,8 +276,8 @@ def compare_existing_baselines(root,ledger,rows,at):
             receipt=read(rp);sha=hashlib.sha256(path.read_bytes()).hexdigest()
             if sha!=path.stem or receipt["forecast_sha256"]!=sha or receipt["source_path"]!=path.relative_to(root).as_posix():
                 counts["invalid_baseline_receipt"]+=1;continue
-            v=q["models"].get("efficiency")
-            if not v:counts["efficiency_unavailable"]+=1;continue
+            v=q["models"].get(model)
+            if not v:counts[model+"_unavailable"]+=1;continue
             if not (q["game_id"]==gid and (q["home_team"],q["away_team"])==(p["home_team"],p["away_team"])==(r["home_team"],r["away_team"]) and
                 ts(q["data_cutoff_utc"])<=ts(q["created_at_utc"])<=ts(receipt["remote_readback_at_utc"])<tip and
                 ts(q["data_cutoff_utc"])<=ts(p["data_cutoff_utc"])<=ts(freeze)<tip):
