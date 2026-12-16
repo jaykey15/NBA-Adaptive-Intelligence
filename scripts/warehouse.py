@@ -393,6 +393,12 @@ def build(root=PROJECT,download=False,bootstrap=False):
         except (ArithmeticError,ValueError,KeyError,TypeError) as exc:
             snapshot[KEY] = {"status":"unavailable","error":type(exc).__name__}
             print("::warning::Form comparison unavailable. Check snapshot diagnostics.")
+        from rotation_absence import derive as rotation, KEY as ROTATION
+        try:
+            snapshot[ROTATION] = rotation(root,ledger,pairs,data["player_log"],cutoff_day)
+        except (ArithmeticError,ValueError,KeyError,TypeError,OSError,AttributeError) as exc:
+            snapshot[ROTATION] = {"status":"unavailable","error":type(exc).__name__}
+            print("::warning::Rotation comparison unavailable. Check snapshot diagnostics.")
     snap_id=digest(encode(snapshot))
     save_once(root/"warehouse/snapshots"/(snap_id+".json"),snapshot)
     # Small readable per-team files with full provenance; never persist raw source rows.
