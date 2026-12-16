@@ -111,7 +111,7 @@ def old_pair(x):
     return set(x.get("teams",[]))
 
 def case_stub(x):
-    return {k:x[k] for k in ("game_id","prediction_id","review","review_path","prediction_path","correct","margin_error","total_error","freeze_utc","final_at_utc","review_receipt_utc") if k in x}
+    return {k:x[k] for k in ("game_id","prediction_id","review","review_path","prediction_path","correct","margin_error","total_error","freeze_utc","final_at_utc","review_receipt_utc","error_codes","dimension_verdicts") if k in x}
 
 def check_pointer(item,gid,folder):
     if item is None:return None
@@ -149,6 +149,8 @@ def isolated_context(gid,c):
             if t not in pair or x["game_id"]==gid:continue
             cases.append({**case_stub(x),"subject_team":t,"historical_opponents":sorted(pair-{t})})
         out["team_contexts"][t]={"side":"home" if t==h else "away","knowledge":[x for x in c["knowledge"] if x["team"]==t],"recent_results":hist,"prior_role_index":roles,"prior_media":media,"recent_review_index":cases,"quantitative_shadow_prior_index":[{"game_id":x["game_id"],"stage":x["stage"],"subject_team":t,"historical_opponents":sorted(set(x["teams"])-{t}),"feedback_path":"reports/quantitative/shadow/"+x["game_id"]+"/ai-feedback.md"} for x in c.get("quantitative_shadow_prior_feedback",[]) if t in x["teams"] and x["game_id"]!=gid]}
+    if c.get("ai_research",{}).get("game_id")==gid:
+        out["ai_research"]=c["ai_research"]
     return out
 
 def publish(root,report):

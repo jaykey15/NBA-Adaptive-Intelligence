@@ -45,6 +45,16 @@ def publish(root,books,ledger,latest,forecasts):
     from analytics import summarize
     from providers import STAMP
     from live_readiness import readiness,current_checkpoint
+    from longitudinal import refresh_packets,catalog
+    refresh_packets(root,ledger,STAMP())
+    catalog(root,ledger,books,STAMP())
+    from research_brief import build_index
+    build_index(root,STAMP())
+
+    quant={}
+    if (root/"config/quantitative.json").exists():
+        from quantitative import build as build_quantitative
+        quant=build_quantitative(root,ledger,books,STAMP(),archive=True)
     report_at=STAMP()
     cfg=existing(root/"config/operations.json",{"stale_seconds":300})
     obs={o["observation_id"]:o for o in rows(root/"live/observations")}
@@ -58,13 +68,22 @@ def publish(root,books,ledger,latest,forecasts):
     handoff=build_handoff(root,books,ledger,obs,forecasts,report_at)
     from supervision import review_quality
     audit_items=handoff.get("supervision",{}).get("items",[])
-    pages=[]
+    from ai_final import attach, dashboard
+    try:
+        attach(root,handoff,quant,ledger)
+        header, ai_md = dashboard(handoff)
+    except (ValueError,KeyError,TypeError,AttributeError,OSError,IndexError) as exc:
+        print("::warning::AI decision report unavailable: "+type(exc).__name__)
+        header, ai_md = "<p>AI 决策报告生成失败</p>",["AI 决策报告生成失败"]
+        handoff["ai_report_error"]=type(exc).__name__
+    pages=[header]
     def display(value):
         return "—" if value is None else str(value).replace("|","／").replace("\n"," ")
-    md=["# NBA 比赛研究", "", "比分均按主队在前。静态快照并非实时比分；读取时必须另行核验当前比赛钟与源端时间。", "",
+    md=["# NBA 比赛研究", "", "下方赛中明细按主队在前。静态快照并非实时比分；读取时必须另行核验当前比赛钟与源端时间。", "",
         f"正式完赛样本 {performance['sample_games']} 场 · 胜负准确率 {display(performance['metrics']['accuracy']['value'])} · Brier {display(performance['metrics']['brier']['value'])}。",
         "", "[累计成绩](../reports/latest.md) · [赛中独立评价](../live/evaluation/latest.json) · [最新采集时间与异常](../reports/automation/latest.json)"]
 
+    md[2:2]=ai_md
     def cell(x):
         return escape("待核实" if x is None else str(x))
     for day,b in sorted(books.items()):
@@ -124,25 +143,16 @@ def publish(root,books,ledger,latest,forecasts):
                     "质量提示":s["quality"],"复盘质量":s["review_quality"],"研究任务":s["jobs"],"重点球员":s["players"],"最近异常及证据":s["alerts"],"报告生成时的时效状态":s["live_readiness_at_report"],"历史赛中预测检查点（非当前概率）":s["latest_live_forecast"]}
             import json
             pages.append("<dl>"+"".join("<dt>"+cell(k)+"</dt><dd><pre>"+cell(json.dumps(v,ensure_ascii=False,indent=2) if isinstance(v,(list,dict)) else v)+"</pre></dd>" for k,v in values.items())+"</dl></details>")
-    body="<!doctype html><html lang='zh'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>NBA 每日研究</title><style>body{max-width:60rem;margin:2rem auto;padding:0 1rem;font:16px/1.55 system-ui;color:#152536}summary,h1{font-weight:700}details{border-top:1px solid #bbc6d0;padding:.6rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}dt{color:#37637a}dd{margin-left:1rem}</style><h1>NBA 每日研究</h1>"
+    body="<!doctype html><html lang='zh'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>NBA 每日研究</title><style>body{max-width:60rem;margin:2rem auto;padding:0 1rem;font:16px/1.55 system-ui;color:#152536}summary,h1{font-weight:700}details{border-top:1px solid #bbc6d0;padding:.6rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}dt{color:#37637a}dd{margin-left:1rem}#ai-final{background:#f3f7fa;border-radius:16px;padding:1rem;margin:1rem 0}#ai-final summary{cursor:pointer;color:#154b5e}#ai-final summary span{display:inline-block;min-width:15rem;color:#19344a}#ai-final .coverage{background:#12374b;color:white;padding:.8rem;border-radius:8px}#ai-final details{border-color:#d5e1e7;overflow-wrap:anywhere}#ai-final h2{margin:0}</style><h1>NBA 每日研究</h1>"
     body+=f"<p>静态快照 UTC {cell(report_at)}，读取时请重新核验即时比分和时钟。</p><p>正式完赛样本 {performance['sample_games']} 场。赛中评价按比赛分组。</p>"+"".join(pages)+"</html>"
     path=root/"dashboard/index.html"
     path.parent.mkdir(exist_ok=True)
     path.write_text(body,encoding="utf-8")
-    from longitudinal import refresh_packets,catalog
-    refresh_packets(root,ledger,STAMP())
-    catalog(root,ledger,books,STAMP())
-    from research_brief import build_index
-    build_index(root,STAMP())
-
     from matchup_scope import publish as publish_matchups
     publish_matchups(root,handoff)
     save(root/"reports/automation/handoff.json",handoff)
     from reliability import publish as publish_reliability
     publish_reliability(root,ledger,books,STAMP())
-    if (root/"config/quantitative.json").exists():
-        from quantitative import build as build_quantitative
-        build_quantitative(root,ledger,books,STAMP(),archive=True)
     if (root/"config/market_benchmark.json").exists():
         from market_benchmark import prospective as build_market_benchmark
         build_market_benchmark(root,ledger,STAMP())

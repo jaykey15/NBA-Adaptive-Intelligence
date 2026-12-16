@@ -153,7 +153,19 @@ def select(root,ledger,books,at,previous,requests=None):
         versions=versions_before(gid,actual)
         started=bool(result) or g.get("status_code") in (2,3) or until<=timedelta(0)
         if versions:state(gid,"pregame","frozen",prediction_ids=[p["prediction_id"] for p,_ in versions])
-        elif started:state(gid,"pregame","missed")
+        elif started:
+            key = gid+":pregame:"+tip
+            prior = sent.get(key)
+            receipts = []
+            if prior:
+                for item in prior.get("history",[])+[prior]:
+                    rec = outcome(root,key,item,t,tip)
+                    if rec:
+                        receipts.append(rec["status"])
+            state(gid,"pregame","missed",prior_dispatch_record=bool(prior),
+                  last_dispatch_utc=prior.get("dispatched_at_utc") if prior else None,dispatch_attempts=prior.get("attempt",1) if prior else 0,
+                  outcomes=receipts,transport_status=("no_matching_dispatch" if not prior else
+                  "outcome_without_freeze" if receipts else "no_outcome_or_freeze"))
         elif until>timedelta(minutes=initial_minutes):state(gid,"pregame","scheduled")
         if started:
             if not versions:state(gid,"pretip","not_applicable_no_initial")
@@ -248,9 +260,13 @@ def main():
     paths=[PROJECT/"schedules"/((day+timedelta(days=i)).isoformat()+".json") for i in (-1,0,1)]
     led=Ledger(PROJECT).load();require(not led.synthetic,"real ledger required")
     out=select(PROJECT,led,[read(x) for x in paths if x.exists()],at,prev)
+    from ai_final import dispatch_links
+    dispatch_links(out)
     report={"generated_at_utc":at,"capacity":out["capacity"],"reconciliation":out["reconciliation"],
             "delivery_candidates":len(out["batch"]),"repair_delivery_candidates":len(out.get("repair_batch",[])),"note":"Candidate delivery is not completion; actual freeze and review ledger remains authoritative."}
     for key, item in out["reconciliation"]["phases"].items():
+        if item.get("prior_dispatch_record") and item["status"]=="missed":
+            print(f"::warning::Dispatched without eligible freeze: {key}")
         if item["phase"] == "pregame" and item["status"] in ("blocked_source","retry_exhausted","insufficient_retry_time"):
             print(f"::warning::Initial freeze still missing for {key}: {item['status']}")
     if a.report:

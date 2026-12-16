@@ -26,3 +26,7 @@ cp "$tmp/batch.json" "$tmp/dispatch/jobs/chatgpt-dispatch.json"
 git -C "$tmp/dispatch" add jobs/chatgpt-dispatch.json
 git -C "$tmp/dispatch" -c user.name='NBA research dispatch' -c user.email='github-actions[bot]@users.noreply.github.com' commit -qm "Dispatch due NBA research batch from run $GITHUB_RUN_ID"
 git -C "$tmp/dispatch" push origin "HEAD:refs/heads/$branch"
+git -C "$tmp/dispatch" fetch -q --no-tags origin "refs/heads/$branch"
+# A successful transport is not a research receipt.
+git -C "$tmp/dispatch" show FETCH_HEAD:jobs/chatgpt-dispatch.json | cmp - "$tmp/batch.json"
+echo "Remote batch verified. Awaiting external AI and eligible receipts."
