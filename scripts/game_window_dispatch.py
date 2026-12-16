@@ -250,6 +250,9 @@ def main():
     out=select(PROJECT,led,[read(x) for x in paths if x.exists()],at,prev)
     report={"generated_at_utc":at,"capacity":out["capacity"],"reconciliation":out["reconciliation"],
             "delivery_candidates":len(out["batch"]),"repair_delivery_candidates":len(out.get("repair_batch",[])),"note":"Candidate delivery is not completion; actual freeze and review ledger remains authoritative."}
+    for key, item in out["reconciliation"]["phases"].items():
+        if item["phase"] == "pregame" and item["status"] in ("blocked_source","retry_exhausted","insufficient_retry_time"):
+            print(f"::warning::Initial freeze still missing for {key}: {item['status']}")
     if a.report:
         a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_bytes(encode(report))
     print("Dispatch reconciliation: "+json.dumps(report,ensure_ascii=False,sort_keys=True))

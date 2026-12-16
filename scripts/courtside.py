@@ -310,6 +310,15 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
             path=root/"jobs"/(day+".json")
             save(path,jobs(b["games"],instant(STAMP()),list(ledger.rows["prediction"].values()),ledger.rows["review"],
                            finals,existing(path,{}),decisions(root),verified_finals=set(ledger.rows["result"]),verified_results=ledger.rows["result"]))
+    recovery = {"status":"off"}
+    if os.getenv("NBA_PACKET_RECOVERY") == "1" and not schedule_copy:
+        from packet_recovery import recover
+        excluded = finals | {p["game_id"] for p,_ in preds if not p.get("synthetic")
+                             and p.get("research",{}).get("variant","production")=="production"}
+        recovery = recover(root,books,excluded,STAMP())
+        if recovery["status"] in ("blocked","cooldown","disabled","unavailable"):
+            errors.append("Stale pregame sources: "+recovery["status"])
+            print("::warning::Stale pregame sources. See packet_recovery in latest.json")
     from court_report import publish
     publish(root,books,ledger,latest,fcs+newfc)
     run={"api_outcomes":outcomes,"checked_at_utc":STAMP(),"run_id":os.getenv("GITHUB_RUN_ID"),"games_by_date":{k:len(v["games"]) if "source_url" in v else None for k,v in books.items()},
@@ -317,6 +326,7 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
          "new_forecasts":len(newfc),"issues":errors,"schedule_urls_attempted":[e["source_url"] for e in envelopes if e]}
     from operations_health import health
     queues=[existing(root/"jobs"/(day+".json"),{}) for day in books]
+    run["packet_recovery"]=recovery
     run["trigger"]=os.getenv("GITHUB_EVENT_NAME","local")
     run["health"]=health(run,books,active,latest,queues,cfg,api_configured=bool(cfg.get("enable_paid_api",False) and os.getenv("NBA_RESEARCH_MODEL") and os.getenv("OPENAI_API_KEY")))
     save(root/"reports/automation/latest.json",run)

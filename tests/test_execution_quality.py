@@ -75,7 +75,7 @@ class PairedOperationalComparisonTests(unittest.TestCase):
             led=SimpleNamespace(rows={"prediction":{pid:(pred,"2026-11-28T22:40:00Z")},"result":{gid:(result,"2026-11-29T02:00:00Z")}})
             q={"game_id":gid,"home_team":"NYK","away_team":"MIA","created_at_utc":"2026-11-28T22:10:00Z","data_cutoff_utc":"2026-11-28T22:10:00Z","models":{"efficiency":{"packet_sha256":packet,"margin":8,"total":230,"home_probability":.55}}}
             raw=json.dumps(q).encode();sha=hashlib.sha256(raw).hexdigest();p=root/"warehouse/quant_forecasts"/gid/(sha+".json");p.parent.mkdir(parents=True);p.write_bytes(raw)
-            rp=root/"warehouse/quant_receipts"/gid/p.name;rp.parent.mkdir(parents=True);receipt={"forecast_sha256":sha,"source_path":str(p.relative_to(root)),"remote_readback_at_utc":"2026-11-28T22:20:00Z"};rp.write_text(json.dumps(receipt))
+            rp=root/"warehouse/quant_receipts"/gid/p.name;rp.parent.mkdir(parents=True);receipt={"forecast_sha256":sha,"source_path":p.relative_to(root).as_posix(),"remote_readback_at_utc":"2026-11-28T22:20:00Z"};rp.write_text(json.dumps(receipt))
             rows=[{"game_id":gid,"verified_result":True,"pregame":[{"prediction_id":pid}]}]
             x=compare_existing_baselines(root,led,rows,"2026-11-29T03:00:00Z")
             self.assertEqual(x["same_packet_baseline_no_later_cutoff"]["n"],1)

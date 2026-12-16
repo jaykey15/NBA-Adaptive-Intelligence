@@ -217,7 +217,7 @@ def audit_record(root,phase,gid,rid,docs,teams,at,cutoff,cache):
     if not candidates:return {"status":"missing_receipt","stages":dict.fromkeys(STAGES[phase],"not_executed"),"repair_stages":list(STAGES[phase]),"unsupported_completion_claims":0,"attempt_coverage":0.0}
     when,p,d=max(candidates,key=lambda x:(x[0],str(x[1])))
     out=receipt(root,d,phase,gid,rid,docs,teams,at,cutoff,cache)
-    out["receipt_path"]=str(p.relative_to(root))
+    out["receipt_path"]=p.relative_to(root).as_posix()
     # Keep earlier attempts immutable and visible; don't hide unsupported claims by appending a correction.
     out["receipt_attempts"]=len(candidates)
     out["prior_unsupported_completion_claims"]=sum(receipt(root,x,phase,gid,rid,docs,teams,at,cutoff,cache)["unsupported_completion_claims"] for _,q,x in candidates if q!=p)
@@ -274,7 +274,7 @@ def compare_existing_baselines(root,ledger,rows,at):
         try:
             q=read(path);rp=root/"warehouse/quant_receipts"/gid/path.name
             receipt=read(rp);sha=hashlib.sha256(path.read_bytes()).hexdigest()
-            if sha!=path.stem or receipt["forecast_sha256"]!=sha or receipt["source_path"]!=str(path.relative_to(root)):
+            if sha!=path.stem or receipt["forecast_sha256"]!=sha or receipt["source_path"]!=path.relative_to(root).as_posix():
                 counts["invalid_baseline_receipt"]+=1;continue
             v=q["models"].get("efficiency")
             if not v:counts["efficiency_unavailable"]+=1;continue
@@ -291,7 +291,7 @@ def compare_existing_baselines(root,ledger,rows,at):
                 counts["missing_numeric_fields"]+=1;continue
             ae=(abs(ai[0]-(h-a)),abs(ai[1]-(h+a)),(ai[2]-y)**2)
             be=(abs(base[0]-(h-a)),abs(base[1]-(h+a)),(base[2]-y)**2)
-            pairs.append({"game_id":gid,"prediction_id":pid,"baseline_path":str(path.relative_to(root)),
+            pairs.append({"game_id":gid,"prediction_id":pid,"baseline_path":path.relative_to(root).as_posix(),
                 "ai_cutoff_utc":p["data_cutoff_utc"],"baseline_cutoff_utc":q["data_cutoff_utc"],"same_cutoff":ts(q["data_cutoff_utc"])==ts(p["data_cutoff_utc"]),
                 "ai_errors":dict(zip(("margin_mae","total_mae","brier"),ae)),"baseline_errors":dict(zip(("margin_mae","total_mae","brier"),be))})
         except (OSError,ValueError,KeyError,TypeError,AttributeError):

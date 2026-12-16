@@ -1,4 +1,6 @@
-# NBA Adaptive Intelligence · V1.1
+# NBA Adaptive Intelligence · V2.0.2
+
+运行检查见 [赛前数据恢复和同场对照](docs/forecast-recovery.md)。正式版本以 SYSTEM_STATE.json 为准。
 
 联网 AI 负责当场研究，Git 私有仓库保存有版本的研究记录，Python 校验时间和证据、生成报告并统计误差。第一阶段的交付目标是一场比赛从赛前冻结到赛后复盘，再到下一场能读回经验。最新正式记录数见 SYSTEM_STATE.json。
 
