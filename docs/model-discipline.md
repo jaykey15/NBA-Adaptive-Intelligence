@@ -4,6 +4,53 @@ Status: uncalibrated prior. Historical frozen sample is ~21-22 games and
 performed worse than a coin flip (Brier 0.2636); no parameter below is
 fitted or validated. Probabilities are research references only.
 
+## Three-layer structure (overview)
+
+The prediction system is three layers chained together, not a single
+formula competing with the market on accuracy:
+
+1. **Model probability** — the margin formula and probability conversion
+   below produce a model win probability from repository data (NetRtg,
+   pace, injury, rest). This is the system's own view.
+2. **Market comparison** — multi-book odds comparison, slow line-movement
+   tracking and divergence review (see "Market comparison" below) put the
+   model view next to the market consensus. A large divergence triggers a
+   mandatory input review; it is a prompt to check for missing
+   information, not evidence the market is wrong.
+3. **Freeze and review** — predictions freeze at T-120 (120 minutes
+   before tipoff) and are stored in the repository; after the game the
+   result is reviewed (Brier / log loss vs market and baselines) so the
+   frozen sample grows toward the 100+ games needed before any parameter
+   calibration claim (see "Sample discipline").
+
+Positioning: research system for model-vs-market divergence and
+mispricing review, paper only, no trading. It does not claim to beat
+closing market odds on raw accuracy (see backtest baseline below).
+
+## Margin formula and probability conversion
+
+Expected home margin:
+
+    mu = 0.85 * (home NetRtg - away NetRtg) * avg_pace / 100
+         + home_court (2.2; 0.0 neutral site)
+         + injury_adjustment
+         + rest_adjustment (back-to-back: -1.0 for the B2B team)
+
+- `avg_pace` is the mean of the two teams' pace; NetRtg/pace come from
+  the warehouse core snapshot.
+- `injury_adjustment` follows the injury rules below (only absences not
+  already absorbed in the season baseline, single-team cap 3.0 points).
+- `rest_adjustment`: a team on a back-to-back (second game in ~24h)
+  takes -1.0 points; if both are on a B2B the adjustments cancel.
+
+Home win probability:
+
+    p = 0.50 + 0.90 * (Phi(mu / 13.5) - 0.50), clipped to [0.18, 0.82]
+
+where Phi is the standard normal CDF and 13.5 is the margin SD in
+points. The 0.90 shrinkage applies to the probability (toward 0.50)
+after the CDF, not to the NetRtg term.
+
 ## Probability conversion (use repository discipline, not ad-hoc)
 - Home-court adjustment: +2.2 points (0.0 neutral site).
 - Margin SD: 13.5 points.
@@ -11,6 +58,42 @@ fitted or validated. Probabilities are research references only.
 - Truncation: final probability clipped to [0.18, 0.82].
 - Do not use SD=12 / HCA=2.5 / unshrunk conversions; they are
   systematically more extreme than this discipline.
+
+## Backtest baseline (2026-12-19, walk-forward)
+
+Walk-forward backtest on repository team_log data: each game uses only
+prior games (rolling NetRtg/pace, same-day games updated as a batch, no
+look-ahead). Main sample n=240 (both teams >=10 prior games,
+2026-11-09 to 2026-12-17). Neither variant includes injury or rest
+terms; the comparison isolates the probability-conversion discipline.
+
+| Model | Hit rate | Brier | Log loss |
+|---|---|---|---|
+| Old conversion (SD 12 / HCA 2.5, unshrunk) | 62.9% | 0.2373 | 0.6792 |
+| Current discipline (SD 13.5 / HCA 2.2 / 0.90 shrink / clip) | 64.2% | 0.2294 | 0.6502 |
+| Coin flip | 49.6% | 0.2500 | 0.6931 |
+| Home-win prior | 50.4% | 0.2510 | 0.6952 |
+
+- Current-minus-old Brier difference -0.0079, bootstrap 95% CI
+  [-0.0135, -0.0017] (excludes 0); same conclusion at >=5 prior games
+  (n=319: 0.2223 vs 0.2290). Margin MAE 11.38 points.
+- Calibration is still overconfident (favorites overestimated), just
+  much less than the old conversion. Parameter scans all point toward
+  "still not conservative enough", but tuning on n=240 is overfitting;
+  parameters are not changed on this evidence.
+- Market reference: no per-game historical odds exist in the repository
+  for this season; prior-season closing odds in the market archive give
+  Brier ~0.193-0.197 and ~69.8% hit rate (opening ~0.198-0.202).
+  Different-season samples, magnitude reference only: the model trails
+  the market by roughly 0.03 Brier / 5-6 hit-rate points, mainly from
+  information the market already prices (SOS, injuries, starters).
+- Injury term is NOT backtested: the injury feed was connected
+  2026-12-19 and only a current snapshot exists; there are no
+  historical pre-game injury records, and backfilling today's list into
+  past games would be look-ahead bias. The injury adjustment, 3-point
+  cap and status factors are unvalidated until frozen predictions with
+  injury inputs accumulate. Rest/back-to-back was likewise excluded
+  from this backtest.
 
 ## Injury adjustment
 - Supplemental `expected_absence_cost_points` is an incremental estimate
