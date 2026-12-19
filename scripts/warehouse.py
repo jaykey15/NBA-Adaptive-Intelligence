@@ -278,7 +278,16 @@ def fetch_supplemental(data,manifest,missing):
     context=None
     try:
         from context_feed import fetch_context
-        context,context_meta,context_missing=fetch_context(data.get("injury",[]))
+        previous_history=None
+        try:
+            idx=read(PROJECT/"warehouse/index.json")
+            prev=read(PROJECT/idx["supplemental_snapshot"])
+            previous_history={k:(v or {}).get("history") for k,v in
+                ((prev.get("context") or {}).get("market_compare") or {}).items()}
+        except Exception:
+            previous_history=None
+        context,context_meta,context_missing=fetch_context(
+            data.get("injury",[]),previous_market_history=previous_history)
         manifest["context_feed"]=context_meta
         for k,v in context_missing.items():missing.setdefault("context_"+k,v)
     except Exception as exc:
