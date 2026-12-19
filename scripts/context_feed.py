@@ -97,8 +97,16 @@ def fetch_player_weights(timeout=25):
     return weights
 
 
-STATUS_FACTOR = {"Out": 1.0, "Day-To-Day": 0.5}
+# Explicit status factors (audit P1): Available must cost 0, unknown
+# statuses are NOT silently charged at 0.5 -- they are listed separately.
+STATUS_FACTOR = {"out": 1.0, "doubtful": 0.85, "questionable": 0.5,
+                 "day-to-day": 0.5, "day to day": 0.5, "probable": 0.15,
+                 "available": 0.0, "active": 0.0}
 TEAM_IMPACT_CAP = 8.0
+
+
+def status_factor(status):
+    return STATUS_FACTOR.get(str(status or "").strip().lower())
 
 
 def injury_impact(injury_rows, weights):
@@ -110,6 +118,7 @@ def injury_impact(injury_rows, weights):
     silently treated as zero-impact stars.
     """
     teams = {}
+    seen = {}
     for row in injury_rows or []:
         abbrev = team_abbrev(row.get("team"))
         name = str(row.get("report_player_name") or "").strip()
@@ -117,12 +126,22 @@ def injury_impact(injury_rows, weights):
         if not abbrev or not name:
             continue
         weight = (weights or {}).get(name.lower())
-        factor = STATUS_FACTOR.get(status, 0.5)
-        entry = {"player_name": name, "status": status,
+        factor = status_factor(status)
+        entry = {"player_name": name, "status": status, "status_factor": factor,
                  "impact_points": weight["impact_points"] if weight else None,
                  "mpg": weight["mpg"] if weight else None,
                  "ppg": weight["ppg"] if weight else None,
-                 "expected_cost": round(weight["impact_points"] * factor, 2) if weight else None}
+                 "expected_cost": round(weight["impact_points"] * factor, 2)
+                 if weight and factor is not None else None}
+        # Dedupe repeated rows for the same player: keep the highest
+        # status factor so duplicates never double-count toward the cap.
+        key = (abbrev, name.lower())
+        prev = seen.get(key)
+        if prev is not None and (prev["status_factor"] or -1) >= (factor if factor is not None else -1):
+            continue
+        if prev is not None:
+            teams[abbrev].remove(prev)
+        seen[key] = entry
         teams.setdefault(abbrev, []).append(entry)
     out = {}
     for abbrev, entries in teams.items():
@@ -132,6 +151,8 @@ def injury_impact(injury_rows, weights):
                        "cap_points": TEAM_IMPACT_CAP,
                        "unweighted_players": [e["player_name"] for e in entries
                                               if e["impact_points"] is None],
+                       "unknown_status_players": [e["player_name"] for e in entries
+                                                  if e["status_factor"] is None],
                        "players": entries,
                        "method": "ESPN mpg/ppg heuristic impact x status factor "
                                  "(Out 1.0, Day-To-Day 0.5), team cap 8; incremental "
@@ -203,12 +224,25 @@ def _scoreboard_events(day):
 
 def schedule_context(events, tipoff_utc):
     """Rest features per team from actual tipoff times before a fixture."""
-    tip = datetime.fromisoformat(tipoff_utc.replace("Z", "+00:00"))
+    try:
+        tip = datetime.fromisoformat(str(tipoff_utc).replace("Z", "+00:00"))
+    except (TypeError, ValueError, AttributeError):
+        return {}
+    events = [e for e in (events or []) if isinstance(e, dict)
+              and e.get("home_team") and e.get("away_team") and e.get("tipoff_utc")]
     out = {}
     for abbrev in {e["home_team"] for e in events} | {e["away_team"] for e in events}:
-        prior = sorted(e["tipoff_utc"] for e in events
-                       if abbrev in (e["home_team"], e["away_team"])
-                       and datetime.fromisoformat(e["tipoff_utc"].replace("Z", "+00:00")) < tip)
+        prior = []
+        for e in events:
+            if abbrev not in (e["home_team"], e["away_team"]):
+                continue
+            try:
+                when = datetime.fromisoformat(str(e["tipoff_utc"]).replace("Z", "+00:00"))
+            except (TypeError, ValueError, AttributeError):
+                continue
+            if when < tip:
+                prior.append(e["tipoff_utc"])
+        prior.sort()
         if not prior:
             continue
         last = datetime.fromisoformat(prior[-1].replace("Z", "+00:00"))
@@ -328,19 +362,42 @@ def fetch_context(injury_rows, days_back=10, days_forward=3, timeout=20):
 
 
 def packet_context(context, game):
-    """Slice the context for one fixture; rest computed vs its tipoff."""
-    if not context:
+    """Slice the context for one fixture; rest computed vs its tipoff.
+
+    Malformed tipoff/odds must degrade to missing fields, never raise
+    and abort the whole warehouse build (audit P1).
+    """
+    if not context or not isinstance(game, dict):
         return None
-    home, away = game["home_team"], game["away_team"]
-    rest = schedule_context(context.get("_events") or [], game["scheduled_tipoff_utc"])
+    home, away = game.get("home_team"), game.get("away_team")
+    if not home or not away:
+        return None
+    try:
+        rest = schedule_context(context.get("_events") or [],
+                                game.get("scheduled_tipoff_utc"))
+    except Exception:
+        rest = {}
     teams = {}
     for abbrev in (home, away):
         entry = dict((context.get("teams") or {}).get(abbrev) or {})
         if abbrev in rest:
             entry["schedule_rest"] = rest[abbrev]
         teams[abbrev] = entry or None
+    odds = (context.get("odds") or {}).get(away + "@" + home)
+    odds_note = None
+    if odds:
+        # Odds are keyed by matchup only; verify they belong to THIS
+        # fixture's tipoff, not another date's same matchup.
+        try:
+            odds_tip = datetime.fromisoformat(str(odds.get("tipoff_utc")).replace("Z", "+00:00"))
+            game_tip = datetime.fromisoformat(str(game.get("scheduled_tipoff_utc")).replace("Z", "+00:00"))
+            if abs((odds_tip - game_tip).total_seconds()) > 6 * 3600:
+                odds, odds_note = None, "odds_tipoff_mismatch_dropped"
+        except (TypeError, ValueError, AttributeError):
+            odds, odds_note = None, "odds_tipoff_unverifiable_dropped"
     return {"teams": teams,
-            "market_odds": (context.get("odds") or {}).get(away + "@" + home),
+            "market_odds": odds,
+            "market_odds_note": odds_note,
             "generated_at_utc": context.get("generated_at_utc"),
             "note": "Supplemental context; missing fields are unavailable, not zero. "
                     "Odds are a paper benchmark only."}

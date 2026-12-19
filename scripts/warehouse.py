@@ -284,16 +284,34 @@ def fetch_supplemental(data,manifest,missing):
     except Exception as exc:
         missing["context_feed"]="context_feed_failed: "+str(exc)[:160]
     return context
+def _context_is_empty(context):
+    return not context or not (context.get("teams") or context.get("odds"))
+
+
 def publish_supplemental(root,injury_rows,context,manifest,missing,at):
     """Persist injury/context as an immutable snapshot independent of packets.
 
     Previously supplements only rode on newly built match packets, so when
     the core refresh was blocked or no future fixture existed they were
     fetched and silently dropped, leaving index injury missing forever.
+
+    Audit P1: an empty context must not overwrite a good snapshot or move
+    the index pointer to it; sources_available/unavailable stay disjoint
+    and recovered missing keys are cleared.
     """
-    if not injury_rows and not context:return None
+    if not injury_rows and _context_is_empty(context):return None
+    index_file=root/"warehouse/index.json"
+    idx=read(index_file) if index_file.exists() else {}
+    carried=None
+    if _context_is_empty(context) and idx.get("supplemental_snapshot"):
+        prev_path=root/idx["supplemental_snapshot"]
+        if prev_path.exists() and prev_path.stem==digest(prev_path.read_bytes()):
+            prev=read(prev_path)
+            if not _context_is_empty(prev.get("context")):
+                context=prev["context"];carried=idx["supplemental_snapshot"]
     record={"version":"1.3.0","generated_at_utc":at,
             "injury_rows":injury_rows or [],"context":context,
+            "context_carried_forward_from":carried,
             "sources":{k:manifest[k] for k in ("injury","context_feed") if k in manifest},
             "missing_sources":{k:v for k,v in missing.items() if k=="injury" or k.startswith("context")},
             "scope":"Current supplemental snapshot only; unlisted player is not proof of availability."}
@@ -301,23 +319,38 @@ def publish_supplemental(root,injury_rows,context,manifest,missing,at):
     path=root/"warehouse/supplemental"/(key+".json")
     save_once(path,record)
     rel=path.relative_to(root).as_posix()
-    index_file=root/"warehouse/index.json"
     if index_file.exists():
-        idx=read(index_file)
         idx["supplemental_snapshot"]=rel
         idx["supplemental_generated_at_utc"]=at
-        available=list(idx.get("sources_available",[]))
-        for k in ("injury","context_feed"):
-            if k in manifest and k not in available:available.append(k)
-        idx["sources_available"]=available
         unavailable=dict(idx.get("sources_unavailable",{}))
         if injury_rows:unavailable.pop("injury",None)
         elif "injury" in missing:unavailable["injury"]=missing["injury"]
+        if not _context_is_empty(context) and not carried:
+            for k in [k for k in unavailable if k.startswith("context")]:
+                if k not in missing:unavailable.pop(k,None)
         for k,v in missing.items():
             if k.startswith("context"):unavailable[k]=v
+        available=[k for k in idx.get("sources_available",[]) if k not in unavailable]
+        for k in ("injury","context_feed"):
+            if k in manifest and k not in available and k not in unavailable:available.append(k)
+        if injury_rows and "injury" not in available:available.append("injury")
+        if not _context_is_empty(context) and "context_feed" not in available and "context_feed" not in unavailable:
+            available.append("context_feed")
+        idx["sources_available"]=available
         idx["sources_unavailable"]=unavailable
         index_file.write_bytes(encode(idx))
     return rel
+
+
+def safe_publish_supplemental(root,injury_rows,context,manifest,missing,at):
+    """Supplemental publishing must never block or mask the core build."""
+    try:
+        return publish_supplemental(root,injury_rows,context,manifest,missing,at)
+    except Exception as exc:
+        print("::warning::Supplemental snapshot publish failed (non-blocking): "+str(exc)[:180])
+        return None
+
+
 def validate_packet_reference(root,p,stamp):
     """Mandatory for new production forecasts after warehouse bootstrap; old records remain immutable."""
     if not (root/"warehouse/index.json").exists():return
@@ -377,7 +410,7 @@ def build(root=PROJECT,download=False,bootstrap=False):
             # Supplements are independent of the core gate: fetch and persist
             # them even though no new packet will be built this run.
             supplemental_context=fetch_supplemental(data,manifest,missing) if download else None
-            publish_supplemental(root,data.get("injury",[]),supplemental_context,manifest,missing,now())
+            safe_publish_supplemental(root,data.get("injury",[]),supplemental_context,manifest,missing,now())
             source_attempt(root,reg,manifest,missing,now(),"retained_previous_incomplete_or_blocked_refresh")
             if previous.get("team_paths"):return refresh_packets(root,Ledger(root).load(),now()) or previous
             raise
@@ -408,7 +441,7 @@ def build(root=PROJECT,download=False,bootstrap=False):
         require(all(k in data for k in ("team_log","player_log","team_advanced","team_fourfactors","player_advanced","lineups","shots")),"Core bootstrap source failed; do not publish empty replacement")
     elif previous.get("team_paths") and not all(k in data for k in ("team_log","player_log","team_advanced","team_fourfactors","player_advanced","lineups","shots")):
         # Do not replace a populated baseline with an incomplete or unauthorized refresh.
-        publish_supplemental(root,data.get("injury",[]),context,manifest,missing,now())
+        safe_publish_supplemental(root,data.get("injury",[]),context,manifest,missing,now())
         source_attempt(root,reg,manifest,missing,now(),"retained_previous_incomplete_or_blocked_refresh")
         print("::warning::Core fresh inputs incomplete; preserving original source dates and repacking missing fixtures. Data refresh NOT successful.")
         return refresh_packets(root,Ledger(root).load(),now()) or previous
@@ -505,7 +538,7 @@ def build(root=PROJECT,download=False,bootstrap=False):
         index["mode"]="initial_attributed_research_summary"
         index["limitations"]="One-time derived summaries under publisher's stated license; recurring upstream rights unresolved. No raw-data mirror, gambling use or claim of NBA consent. Original source dates apply."
     (root/"warehouse/index.json").write_bytes(encode(index))
-    publish_supplemental(root,data.get("injury",[]),context,manifest,missing,at)
+    safe_publish_supplemental(root,data.get("injury",[]),context,manifest,missing,at)
     print(json.dumps({"generated_at":at,"packets":len(packets),"sources_available":len(manifest),"sources_unavailable":len(missing),"paired_games":len(pairs)//2,"snapshot":snap_id}))
     return index
 if __name__=="__main__":
