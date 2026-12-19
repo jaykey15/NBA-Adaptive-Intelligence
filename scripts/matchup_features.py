@@ -7,9 +7,13 @@ defense, rim frequency vs rim defense, turnover pressure, rebounding
 clash, pace, and coach rotation concentration.
 
 Backtest (2026-12-19, walk-forward, see docs/model-discipline.md):
-adding these as a margin adjustment showed no robust gain across
-seasons, so they are descriptive review context only and must NOT be
-added to mu automatically.
+adding the full set as a margin adjustment showed no robust gain
+across seasons. Compromise adopted: only the three-point clash term
+(the one feature that helped consistently, by a small amount, across
+seasons) enters mu at small weight, capped at +/-0.5 points and
+labelled uncalibrated. All other clash/rotation features remain
+descriptive review context (observation only) and must NOT be added
+to mu until re-validated on a larger frozen sample.
 """
 
 def _num(x):
@@ -83,6 +87,25 @@ def team_style(profile):
     style.update(_rotation(profile))
     return style
 
+# Three-point clash -> mu: small weight, hard cap. fg3_clash is in
+# units of (3P frequency x opponent 3P% deviation from 0.36) x100,
+# home perspective; typical |value| ~1-2, extremes ~3. Coefficient
+# 0.20 points per unit is a shrunk, uncalibrated prior (the full
+# matchup set showed no robust cross-season gain; only this term
+# helped consistently and slightly), capped so it can never move mu
+# by more than half a point.
+FG3_CLASH_COEF = 0.20
+FG3_CLASH_CAP = 0.5
+
+def fg3_clash_adjustment(features):
+    """Mu adjustment (points, home perspective) from fg3_clash.
+
+    None when fg3_clash is unavailable (missing is not zero)."""
+    v = (features or {}).get("fg3_clash")
+    if v is None:
+        return None
+    return max(-FG3_CLASH_CAP, min(FG3_CLASH_CAP, FG3_CLASH_COEF * v))
+
 def _diff(a, b):
     return a - b if a is not None and b is not None else None
 
@@ -117,8 +140,12 @@ def matchup_features(home_profile, away_profile):
     }
     return {
         "home_style": h, "away_style": a, "features": features,
-        "note": ("Descriptive style-clash context for divergence review only. "
-                 "Walk-forward backtest 2026-12-19 found no robust margin "
-                 "gain across seasons; do not add to mu automatically. "
-                 "Missing fields are unavailable, not zero."),
+        "mu_adjustment_fg3_clash": fg3_clash_adjustment(features),
+        "note": ("Only mu_adjustment_fg3_clash (0.20 x fg3_clash, capped "
+                 "+/-0.5 points, uncalibrated) enters mu. All other "
+                 "style-clash/rotation features are descriptive divergence-"
+                 "review context under observation; walk-forward backtest "
+                 "2026-12-19 found no robust cross-season margin gain for "
+                 "the full set, so do not add them to mu. Missing fields "
+                 "are unavailable, not zero."),
     }
