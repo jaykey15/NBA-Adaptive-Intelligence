@@ -1,7 +1,8 @@
 import sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from matchup_features import matchup_features, team_style
+from matchup_features import (fg3_clash_adjustment, matchup_features,
+                              team_style)
 
 def profile(fg3_freq, opp_fg3_pct, rim_freq, opp_rim_pct, tov, forced,
             oreb, dreb, pace, mins):
@@ -37,12 +38,23 @@ class MatchupFeaturesTest(unittest.TestCase):
         self.assertGreater(f["rebound_clash"], 0)
         self.assertEqual(f["pace_diff"], 6)
         self.assertGreater(f["rotation_players_diff"], 0)
-        self.assertIn("do not add to mu", out["note"])
+        self.assertIn("do not add them to mu", out["note"])
+        # fg3 clash enters mu small-weight and capped.
+        self.assertGreater(out["mu_adjustment_fg3_clash"], 0)
+        self.assertLessEqual(out["mu_adjustment_fg3_clash"], 0.5)
 
     def test_missing_is_none_not_zero(self):
         out = matchup_features({}, {})
         self.assertTrue(all(v is None for v in out["features"].values()))
         self.assertIsNone(team_style({})["fg3_frequency"])
+        self.assertIsNone(out["mu_adjustment_fg3_clash"])
+
+    def test_fg3_adjustment_weight_and_cap(self):
+        self.assertAlmostEqual(fg3_clash_adjustment({"fg3_clash": 1.0}), 0.20)
+        self.assertEqual(fg3_clash_adjustment({"fg3_clash": 10.0}), 0.5)
+        self.assertEqual(fg3_clash_adjustment({"fg3_clash": -10.0}), -0.5)
+        self.assertIsNone(fg3_clash_adjustment({"fg3_clash": None}))
+        self.assertIsNone(fg3_clash_adjustment({}))
 
 if __name__ == "__main__":
     unittest.main()
