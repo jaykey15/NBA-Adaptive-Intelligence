@@ -24,16 +24,16 @@
 |---|---|---:|---|---|---|---:|---|
 | OKC @ CHA | 08:00 | — | — | 121–109 | Final | — | not_archived |
 | NYK @ WAS | 08:00 | — | — | 108–105 | Final | — | not_archived |
-| GSW @ TOR | 08:00 | — | — | 113–112 | Q4 :08.6 | — | not_archived |
-| UTA @ BOS | 08:30 | — | — | 142–120 | Q4 2:19 | — | not_archived |
-| ORL @ BKN | 08:30 | — | — | 81–83 | Q4 5:19 | — | not_archived |
-| CLE @ DET | 08:30 | — | — | 104–91 | Q4 5:44 | — | not_archived |
-| LAC @ MIA | 09:00 | — | — | 86–69 | Q3 2:35 | — | not_archived |
-| HOU @ MEM | 09:00 | — | — | 72–91 | Q3 3:38 | — | not_archived |
-| PHX @ MIL | 09:00 | — | — | 77–89 | Q4 11:44 | — | not_archived |
-| LAL @ MIN | 09:00 | — | — | 87–88 | Q3 3:48 | — | not_archived |
-| SAC @ NOP | 09:00 | — | — | 81–87 | Q3 :33.9 | — | not_archived |
-| CHI @ SAS | 09:00 | — | — | 70–69 | Q3 2:59 | — | not_archived |
+| GSW @ TOR | 08:00 | — | — | 115–112 | Final | — | not_archived |
+| UTA @ BOS | 08:30 | — | — | 144–129 | Final | — | not_archived |
+| ORL @ BKN | 08:30 | — | — | 97–101 | Final | — | not_archived |
+| CLE @ DET | 08:30 | — | — | 118–109 | Final | — | not_archived |
+| LAC @ MIA | 09:00 | — | — | 117–106 | Final | — | not_archived |
+| HOU @ MEM | 09:00 | — | — | 104–131 | Final | — | not_archived |
+| PHX @ MIL | 09:00 | — | — | 113–119 | Final | — | not_archived |
+| LAL @ MIN | 09:00 | — | — | 116–131 | Final | — | not_archived |
+| SAC @ NOP | 09:00 | — | — | 112–123 | END Q4 | — | not_archived |
+| CHI @ SAS | 09:00 | — | — | 107–110 | Q4 :07.7 | — | not_archived |
 
 ## 2026-12-20 · 北京时间
 
