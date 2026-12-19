@@ -261,6 +261,63 @@ def packet_file(root,packet):
     path=root/"match_packets"/packet["game_id"]/(key+".json")
     save_once(path,packet)
     return {"path":path.relative_to(root).as_posix(),"sha256":key,"generated_at_utc":packet["generated_at_utc"],"status":packet["coverage_status"]}
+def fetch_supplemental(data,manifest,missing):
+    """Fetch injury + context supplements; each fails independently into missing.
+
+    These are not part of the seven core layers, so a blocked core refresh
+    must not discard them: callers publish them via publish_supplemental
+    even when no new match packet is built.
+    """
+    if "injury" not in data:
+        try:
+            from injury_feed import fetch as fetch_injuries
+            rows,meta=fetch_injuries()
+            data["injury"]=rows;manifest["injury"]=meta;missing.pop("injury",None)
+        except Exception as exc:
+            missing["injury"]="espn_injury_snapshot_failed: "+str(exc)[:160]
+    context=None
+    try:
+        from context_feed import fetch_context
+        context,context_meta,context_missing=fetch_context(data.get("injury",[]))
+        manifest["context_feed"]=context_meta
+        for k,v in context_missing.items():missing.setdefault("context_"+k,v)
+    except Exception as exc:
+        missing["context_feed"]="context_feed_failed: "+str(exc)[:160]
+    return context
+def publish_supplemental(root,injury_rows,context,manifest,missing,at):
+    """Persist injury/context as an immutable snapshot independent of packets.
+
+    Previously supplements only rode on newly built match packets, so when
+    the core refresh was blocked or no future fixture existed they were
+    fetched and silently dropped, leaving index injury missing forever.
+    """
+    if not injury_rows and not context:return None
+    record={"version":"1.3.0","generated_at_utc":at,
+            "injury_rows":injury_rows or [],"context":context,
+            "sources":{k:manifest[k] for k in ("injury","context_feed") if k in manifest},
+            "missing_sources":{k:v for k,v in missing.items() if k=="injury" or k.startswith("context")},
+            "scope":"Current supplemental snapshot only; unlisted player is not proof of availability."}
+    key=digest(encode(record))
+    path=root/"warehouse/supplemental"/(key+".json")
+    save_once(path,record)
+    rel=path.relative_to(root).as_posix()
+    index_file=root/"warehouse/index.json"
+    if index_file.exists():
+        idx=read(index_file)
+        idx["supplemental_snapshot"]=rel
+        idx["supplemental_generated_at_utc"]=at
+        available=list(idx.get("sources_available",[]))
+        for k in ("injury","context_feed"):
+            if k in manifest and k not in available:available.append(k)
+        idx["sources_available"]=available
+        unavailable=dict(idx.get("sources_unavailable",{}))
+        if injury_rows:unavailable.pop("injury",None)
+        elif "injury" in missing:unavailable["injury"]=missing["injury"]
+        for k,v in missing.items():
+            if k.startswith("context"):unavailable[k]=v
+        idx["sources_unavailable"]=unavailable
+        index_file.write_bytes(encode(idx))
+    return rel
 def validate_packet_reference(root,p,stamp):
     """Mandatory for new production forecasts after warehouse bootstrap; old records remain immutable."""
     if not (root/"warehouse/index.json").exists():return
@@ -317,7 +374,11 @@ def build(root=PROJECT,download=False,bootstrap=False):
             data,dual_profiles,manifest,dual_receipt,dual_at,dual_cutoff=assemble(root,dual_config,"production")
         except Exception as exc:
             missing={k:"dual_source_refresh_blocked: "+str(exc)[:160] for k in reg["assets"]}
-            source_attempt(root,reg,{},missing,now(),"retained_previous_incomplete_or_blocked_refresh")
+            # Supplements are independent of the core gate: fetch and persist
+            # them even though no new packet will be built this run.
+            supplemental_context=fetch_supplemental(data,manifest,missing) if download else None
+            publish_supplemental(root,data.get("injury",[]),supplemental_context,manifest,missing,now())
+            source_attempt(root,reg,manifest,missing,now(),"retained_previous_incomplete_or_blocked_refresh")
             if previous.get("team_paths"):return refresh_packets(root,Ledger(root).load(),now()) or previous
             raise
         for k in tuple(reg["assets"]):
@@ -340,33 +401,14 @@ def build(root=PROJECT,download=False,bootstrap=False):
         for key,rows,meta,error in pool.map(fetch,selected.items()):
             if error:missing[key]=error
             else:data[key]=rows;manifest[key]=meta
-    if download and "injury" not in data:
-        # Injury is not part of the dual-source core layers and the legacy
-        # asset stays permission pending; use the ESPN snapshot instead.
-        # Non-blocking: failure keeps the explicit missing marker.
-        try:
-            from injury_feed import fetch as fetch_injuries
-            rows,meta=fetch_injuries()
-            data["injury"]=rows;manifest["injury"]=meta;missing.pop("injury",None)
-        except Exception as exc:
-            missing["injury"]="espn_injury_snapshot_failed: "+str(exc)[:160]
-    context=None
-    if download:
-        # Supplemental context (player weights, lineups, rest, odds benchmark).
-        # Non-blocking per source; failures land in missing, never in the gate.
-        try:
-            from context_feed import fetch_context
-            context,context_meta,context_missing=fetch_context(data.get("injury",[]))
-            manifest["context_feed"]=context_meta
-            for k,v in context_missing.items():missing.setdefault("context_"+k,v)
-        except Exception as exc:
-            missing["context_feed"]="context_feed_failed: "+str(exc)[:160]
+    context=fetch_supplemental(data,manifest,missing) if download else None
     from longitudinal import source_attempt,refresh_packets
     source_attempt(root,reg,manifest,missing,now(),"inputs_retrieved" if manifest else "no_permitted_fresh_inputs")
     if bootstrap:
         require(all(k in data for k in ("team_log","player_log","team_advanced","team_fourfactors","player_advanced","lineups","shots")),"Core bootstrap source failed; do not publish empty replacement")
     elif previous.get("team_paths") and not all(k in data for k in ("team_log","player_log","team_advanced","team_fourfactors","player_advanced","lineups","shots")):
         # Do not replace a populated baseline with an incomplete or unauthorized refresh.
+        publish_supplemental(root,data.get("injury",[]),context,manifest,missing,now())
         source_attempt(root,reg,manifest,missing,now(),"retained_previous_incomplete_or_blocked_refresh")
         print("::warning::Core fresh inputs incomplete; preserving original source dates and repacking missing fixtures. Data refresh NOT successful.")
         return refresh_packets(root,Ledger(root).load(),now()) or previous
@@ -463,6 +505,7 @@ def build(root=PROJECT,download=False,bootstrap=False):
         index["mode"]="initial_attributed_research_summary"
         index["limitations"]="One-time derived summaries under publisher's stated license; recurring upstream rights unresolved. No raw-data mirror, gambling use or claim of NBA consent. Original source dates apply."
     (root/"warehouse/index.json").write_bytes(encode(index))
+    publish_supplemental(root,data.get("injury",[]),context,manifest,missing,at)
     print(json.dumps({"generated_at":at,"packets":len(packets),"sources_available":len(manifest),"sources_unavailable":len(missing),"paired_games":len(pairs)//2,"snapshot":snap_id}))
     return index
 if __name__=="__main__":

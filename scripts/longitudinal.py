@@ -22,6 +22,16 @@ def refresh_packets(root,ledger,at):
     snap=read(path)
     manifest=snap["sources"]
     require(all(instant(s["retrieved_at_utc"])<=instant(at) for s in manifest.values()),"Future snapshot source")
+    # Supplemental injury/context snapshot is published independently of
+    # packets; attach it when repacking so a blocked core refresh still
+    # delivers current injury rows to future fixtures.
+    supplemental={}
+    if idx.get("supplemental_snapshot"):
+        spath=root/idx["supplemental_snapshot"]
+        if spath.exists() and spath.stem==digest(spath.read_bytes()):
+            supplemental=read(spath)
+    injury_rows=supplemental.get("injury_rows") or []
+    context=supplemental.get("context")
     packets=idx["packets"];changed=False
     # Remove invalid active pointers, not immutable files or historical receipts.
     for gid,item in list(packets.items()):
@@ -39,11 +49,18 @@ def refresh_packets(root,ledger,at):
             if gid in packets:
                 oldpath=root/packets[gid]["path"];old=read(oldpath)
                 require(oldpath.stem==digest(oldpath.read_bytes()),"Old packet integrity mismatch")
-                if not old.get("degraded_web_fallback") and (old["scheduled_tipoff_utc"],old["home_team"],old["away_team"])==(g["scheduled_tipoff_utc"],g["home_team"],g["away_team"]):continue
-            pkt=prepare_packet(g,snap["profiles"],manifest,at,snap["missing_sources"],ledger,snap["date_only_log_cutoff_exclusive"],[])
+                has_supplement=bool((old.get("injury_timeline") or {}).get("teams")) or bool(old.get("context"))
+                if not old.get("degraded_web_fallback") and (old["scheduled_tipoff_utc"],old["home_team"],old["away_team"])==(g["scheduled_tipoff_utc"],g["home_team"],g["away_team"]) and (has_supplement or not (injury_rows or context)):continue
+            missing=dict(snap["missing_sources"])
+            if injury_rows:missing.pop("injury",None)
+            pkt=prepare_packet(g,snap["profiles"],manifest,at,missing,ledger,snap["date_only_log_cutoff_exclusive"],injury_rows)
+            if context is not None:
+                from context_feed import packet_context
+                pkt["context"]=packet_context(context,g)
+            if supplemental:pkt["supplemental_snapshot_sha256"]=idx["supplemental_snapshot"].split("/")[-1][:-5]
             pkt["warehouse_snapshot_sha256"]=path.stem
             pkt["coverage_status"]="repacked_existing_snapshot" if manifest else "degraded_no_approved_external_data"
-            pkt["snapshot_reuse"]={"snapshot_created_at_utc":snap["created_at_utc"],"scope":snap["scope"],"note":"No new stats or injury feed; original retrieval dates apply."}
+            pkt["snapshot_reuse"]={"snapshot_created_at_utc":snap["created_at_utc"],"scope":snap["scope"],"note":"Stats from existing snapshot, original retrieval dates apply; injury/context from supplemental snapshot when present."}
             if "dual_source_quality" in snap:pkt["dual_source_quality"]=snap["dual_source_quality"]
             if "license_notice" in snap:pkt["license_notice"]=snap["license_notice"]
             packets[gid]=packet_file(root,pkt);changed=True
