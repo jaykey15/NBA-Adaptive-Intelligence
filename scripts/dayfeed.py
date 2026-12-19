@@ -63,7 +63,7 @@ def daily(feed,target,zone):
             arena=comp.get("venue",{})
             status=comp.get("status",event.get("status",{})).get("type",{})
             games.append({"gameId":gid,"espn_event_id":str(comp["id"]),"gameDateTimeUTC":comp["date"],"homeTeam":{"teamTricode":h},"awayTeam":{"teamTricode":a},
-                          "gameStatus":{"pre":1,"in":2,"post":3}.get(status.get("state")),
+                          "gameStatus":(3 if status.get("state")=="post" and status.get("completed") and not any(x in (str(status.get("name",""))+" "+str(status.get("description",""))).lower() for x in ("postpon","cancel","suspend")) else {"pre":1,"in":2}.get(status.get("state"))),
                           "gameStatusText":status.get("description"),"arenaName":node.get("arenaName") or arena.get("fullName"),
                           "isNeutral":comp.get("neutralSite"),"gameLabel":node.get("gameLabel") or node.get("gameLabelText") or node.get("gameSubtype") or next((n["headline"] for n in comp.get("notes",[]) if n.get("headline")),None)})
             used.add((a,h))

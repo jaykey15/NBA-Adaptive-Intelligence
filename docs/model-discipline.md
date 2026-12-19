@@ -194,3 +194,51 @@ single-feature test; do not tune clash coefficients on the current
 sample. Like an alpha factor, a current-season-only gain (n=242)
 without cross-season stability is treated as likely overfit noise,
 not evidence to scale up.
+
+## Shortboard review 2026-12-19 (SOS / calibration / archive / freshness)
+
+### SOS adjustment: tested, NOT adopted
+SRS-style opponent adjustment (r = m + W*r on pre-game data only,
+walk-forward, both teams >=10 prior games) was backtested against the
+baseline above. Replication sample n=242: baseline hit 64.5%,
+Brier 0.2283; full SRS hit 59.9%, Brier 0.2326; damped/blended
+variants all worse in both halves. Paired bootstrap: delta Brier
++0.0042, 95% CI [-0.0010, +0.0096], P(better)=5.6%. Prior full
+seasons (n=1071 each) were neutral-to-negative. Early-season opponent
+strength estimates are noisier than the signal. Conclusion: no SOS
+term in mu; the "no validated SOS field" todo is closed as
+tested-and-rejected. Divergence review still eyeballs schedule
+manually. (Existing opponent_ridge_v1 snapshot stays research-only.)
+
+### Calibration: keep parameters, accumulate sample
+Platt/isotonic on the 240-game backtest, time-split out-of-sample:
+Platt Brier improvement -0.0037/+0.0001/rolling -0.0011 (weak,
+sign-unstable); isotonic overfits (hit rate -3pp, log loss explodes)
+and must not be used. Shrinkage and SD are not separately
+identifiable. Calibration direction flips by season phase (early
+season overconfident, late season underconfident in prior seasons),
+so a global refit now would likely be reversed by mid-season.
+Decision: keep shrinkage 0.90 / SD 13.5. Revisit at ~500 frozen
+games, preferring shrinkage that decays with games played over a
+global Platt/isotonic map.
+
+### Injury archive for future backtest
+Injury term still cannot be backtested (no historical pre-game
+records; backfilling is look-ahead). From 2026-12-19 every
+supplemental snapshot is immutable under warehouse/supplemental/
+and indexed in warehouse/index.json `supplemental_history`
+(path, generated_at_utc, sha256, injury row count, original
+context_generated_at_utc, carried-forward pointer). Fetch failures
+append a tombstone entry (path=null) so "no data" is distinguishable
+from "no injuries". scripts/supplemental_archive.py provides as-of
+selection for future injury backtests once enough frozen sample
+accumulates.
+
+### Snapshot freshness
+packet context now carries context_age_hours_at_tipoff and
+freshness_warning (>12h recheck injury/odds, >36h stale). The 36h
+attach gate remains. Warehouse runs 16:25/17:25 CST only, so the
+04:50 batch uses a ~11.5h-old supplemental snapshot; adding a
+03:25 CST warehouse cron (UTC '25 19 * * *', optionally '25 21'
+for late games) requires editing .github/workflows/warehouse.yml,
+which the Muse GitHub App cannot do -- owner must edit via web UI.

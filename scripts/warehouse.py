@@ -315,9 +315,20 @@ def publish_supplemental(root,injury_rows,context,manifest,missing,at):
     the index pointer to it; sources_available/unavailable stay disjoint
     and recovered missing keys are cleared.
     """
-    if not injury_rows and _context_is_empty(context):return None
     index_file=root/"warehouse/index.json"
     idx=read(index_file) if index_file.exists() else {}
+    if not injury_rows and _context_is_empty(context):
+        # Failure tombstone in the history index: backtests must be able
+        # to tell "fetch failed" from "no injuries that day".
+        if index_file.exists():
+            history=list(idx.get("supplemental_history") or [])
+            history.append({"path":None,"generated_at_utc":at,
+                            "status":"fetch_failed_no_snapshot",
+                            "missing_sources":{k:v for k,v in missing.items()
+                                               if k=="injury" or k.startswith("context")}})
+            idx["supplemental_history"]=history[-500:]
+            index_file.write_bytes(encode(idx))
+        return None
     carried=None
     if _context_is_empty(context) and idx.get("supplemental_snapshot"):
         prev_path=root/idx["supplemental_snapshot"]
@@ -326,6 +337,7 @@ def publish_supplemental(root,injury_rows,context,manifest,missing,at):
             if not _context_is_empty(prev.get("context")):
                 context=prev["context"];carried=idx["supplemental_snapshot"]
     record={"version":"1.3.0","generated_at_utc":at,
+            "context_generated_at_utc":(context or {}).get("generated_at_utc"),
             "injury_rows":injury_rows or [],"context":context,
             "context_carried_forward_from":carried,
             "sources":{k:manifest[k] for k in ("injury","context_feed") if k in manifest},
@@ -354,6 +366,18 @@ def publish_supplemental(root,injury_rows,context,manifest,missing,at):
             available.append("context_feed")
         idx["sources_available"]=available
         idx["sources_unavailable"]=unavailable
+        # Append-only archive index for future injury backtests: as-of
+        # selection by generated_at_utc without scanning hash files.
+        # context_generated_at_utc preserves the ORIGINAL context time
+        # when carried forward, so stale context cannot pass as fresh.
+        history=list(idx.get("supplemental_history") or [])
+        if not history or history[-1].get("path")!=rel:
+            history.append({"path":rel,"generated_at_utc":at,"sha256":key,
+                            "status":"published",
+                            "injury_rows":len(injury_rows or []),
+                            "context_generated_at_utc":record["context_generated_at_utc"],
+                            "context_carried_forward_from":carried})
+            idx["supplemental_history"]=history[-500:]
         index_file.write_bytes(encode(idx))
     return rel
 

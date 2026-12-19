@@ -40,8 +40,11 @@ def refresh_packets(root,ledger,at):
                 age_hours=None
             if age_hours is not None and 0<=age_hours<=36:
                 supplemental=candidate;supplemental_hash=spath.stem
+                idx.pop("supplemental_freshness_status",None)
+                idx["supplemental_age_hours"]=round(age_hours,1)
             else:
                 idx["supplemental_freshness_status"]="stale_or_unverifiable_not_attached"
+                idx["supplemental_age_hours"]=round(age_hours,1) if age_hours is not None else None
     injury_rows=supplemental.get("injury_rows") or []
     context=supplemental.get("context")
     packets=idx["packets"];changed=False
