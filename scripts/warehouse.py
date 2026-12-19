@@ -216,7 +216,9 @@ def injury_timeline(rows,g,at):
     """Preserve only timestamped reports for this fixture; missing report is not availability."""
     groups=defaultdict(list);invalid=0
     for r in rows:
-        if str(r.get("game_id")).zfill(10)!=g["game_id"]:continue
+        # Empty game_id marks a current team-level snapshot (e.g. ESPN);
+        # it matches by team below and is labeled via match_method.
+        if r.get("game_id") and str(r.get("game_id")).zfill(10)!=g["game_id"]:continue
         t=team(r.get("team"))
         if t not in (g["home_team"],g["away_team"]):
             # Some source tables carry team names instead of abbreviations; match against fixture team IDs elsewhere.
@@ -338,6 +340,16 @@ def build(root=PROJECT,download=False,bootstrap=False):
         for key,rows,meta,error in pool.map(fetch,selected.items()):
             if error:missing[key]=error
             else:data[key]=rows;manifest[key]=meta
+    if download and "injury" not in data:
+        # Injury is not part of the dual-source core layers and the legacy
+        # asset stays permission pending; use the ESPN snapshot instead.
+        # Non-blocking: failure keeps the explicit missing marker.
+        try:
+            from injury_feed import fetch as fetch_injuries
+            rows,meta=fetch_injuries()
+            data["injury"]=rows;manifest["injury"]=meta;missing.pop("injury",None)
+        except Exception as exc:
+            missing["injury"]="espn_injury_snapshot_failed: "+str(exc)[:160]
     from longitudinal import source_attempt,refresh_packets
     source_attempt(root,reg,manifest,missing,now(),"inputs_retrieved" if manifest else "no_permitted_fresh_inputs")
     if bootstrap:
