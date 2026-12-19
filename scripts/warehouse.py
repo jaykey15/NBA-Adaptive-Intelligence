@@ -350,6 +350,17 @@ def build(root=PROJECT,download=False,bootstrap=False):
             data["injury"]=rows;manifest["injury"]=meta;missing.pop("injury",None)
         except Exception as exc:
             missing["injury"]="espn_injury_snapshot_failed: "+str(exc)[:160]
+    context=None
+    if download:
+        # Supplemental context (player weights, lineups, rest, odds benchmark).
+        # Non-blocking per source; failures land in missing, never in the gate.
+        try:
+            from context_feed import fetch_context
+            context,context_meta,context_missing=fetch_context(data.get("injury",[]))
+            manifest["context_feed"]=context_meta
+            for k,v in context_missing.items():missing.setdefault("context_"+k,v)
+        except Exception as exc:
+            missing["context_feed"]="context_feed_failed: "+str(exc)[:160]
     from longitudinal import source_attempt,refresh_packets
     source_attempt(root,reg,manifest,missing,now(),"inputs_retrieved" if manifest else "no_permitted_fresh_inputs")
     if bootstrap:
@@ -434,6 +445,9 @@ def build(root=PROJECT,download=False,bootstrap=False):
             fixture_day=instant(g["scheduled_tipoff_utc"]).astimezone(ZoneInfo("America/New_York")).date().isoformat()
             pkt["fixture_context"]={t:{"log_based":schedule_features(pairs,t,fixture_day),"free_result_based":schedule_features(free_rows,t,fixture_day) if free_rows else None} for t in (g["home_team"],g["away_team"])}
             pkt["free_results_source"]=free_state
+            if context is not None:
+                from context_feed import packet_context
+                pkt["context"]=packet_context(context,g)
             pkt["warehouse_snapshot_sha256"]=snap_id
             if dual_receipt is not None:pkt["dual_source_quality"]=dual_receipt
             if bootstrap:

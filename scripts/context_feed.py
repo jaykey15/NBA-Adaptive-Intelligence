@@ -1,0 +1,346 @@
+"""Pregame context supplements: player weights, lineups, rest, market odds.
+
+The warehouse packet already carries team efficiency, the ESPN injury
+snapshot (injury_feed) and a date-proxy rest split. This module adds the
+context that was previously estimated by hand:
+
+- Player importance weights from ESPN season per-athlete statistics
+  (minutes and scoring), so an absence costs points by data, not by
+  ad-hoc tiers. The impact formula is a documented heuristic, not a
+  fitted model: impact = min(6, max(0, mpg-12)/24*2 + ppg/10).
+- Expected/confirmed starters and play probability from the public
+  RotoWire lineups page. The pct-play bands (0/25/50/75/100) double as
+  the Questionable/Probable proxy ESPN lacks: 50 ~ questionable,
+  75 ~ probable. It is a proxy, not the official report.
+- Schedule rest from ESPN scoreboard tipoff times (actual hours, not
+  calendar-date proxy): rest hours, back-to-back, games in last 4/7 days.
+- Market benchmark odds from ESPN summary pickcenter (DraftKings):
+  spread, total and de-vigged moneyline implied probability. Stored as
+  a paper-research benchmark only; no trading integration.
+
+Every source is fetched independently and non-blocking: a failure is
+recorded in the returned ``missing`` map and never blocks the packet.
+Derived fields only; no raw source rows are persisted.
+"""
+import hashlib, json, re, urllib.request
+from datetime import datetime, timedelta, timezone
+
+UA = {"User-Agent": "NBA-Research-Warehouse/1.3"}
+STATS_URL = ("https://site.api.espn.com/apis/common/v3/sports/basketball/nba/"
+             "statistics/byathlete?region=us&lang=en&contentorigin=espn&page=1&limit=400")
+SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
+SUMMARY_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event="
+LINEUPS_URL = "https://www.rotowire.com/basketball/nba-lineups.php"
+
+# ESPN/RotoWire abbreviations -> warehouse abbreviations.
+ABBREV = {"GS": "GSW", "NO": "NOP", "NY": "NYK", "SA": "SAS", "WSH": "WAS",
+          "PHO": "PHX", "BRK": "BKN", "UTAH": "UTA"}
+
+
+def team_abbrev(x):
+    x = str(x or "").strip().upper()
+    return ABBREV.get(x, x)
+
+
+def _get(url, timeout=20, limit=8 * 1024 * 1024):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as response:
+        raw = response.read(limit + 1)
+    if len(raw) > limit:
+        raise ValueError("Payload exceeds bounded size: " + url)
+    return raw
+
+
+def _get_json(url, timeout=20):
+    return json.loads(_get(url, timeout).decode("utf-8"))
+
+
+def impact_points(mpg, ppg):
+    """Heuristic absence cost in points; documented, not fitted."""
+    try:
+        mpg, ppg = float(mpg), float(ppg)
+    except (TypeError, ValueError):
+        return None
+    return round(min(6.0, max(0.0, mpg - 12.0) / 24.0 * 2.0 + ppg / 10.0), 2)
+
+
+def parse_player_weights(payload):
+    """name -> {mpg, ppg, games, impact_points} from ESPN byathlete stats."""
+    names = {}
+    for cat in payload.get("categories", []):
+        names[cat.get("name")] = cat.get("names", [])
+    out = {}
+    for entry in payload.get("athletes", []):
+        name = ((entry.get("athlete") or {}).get("displayName") or "").strip()
+        if not name:
+            continue
+        vals = {}
+        for cat in entry.get("categories", []):
+            for key, value in zip(names.get(cat.get("name"), []), cat.get("values", [])):
+                vals[key] = value
+        mpg, ppg = vals.get("avgMinutes"), vals.get("avgPoints")
+        impact = impact_points(mpg, ppg)
+        if impact is None:
+            continue
+        out[name.lower()] = {"player_name": name, "mpg": round(float(mpg), 1),
+                             "ppg": round(float(ppg), 1),
+                             "games_played": vals.get("gamesPlayed"),
+                             "impact_points": impact}
+    return out
+
+
+def fetch_player_weights(timeout=25):
+    payload = _get_json(STATS_URL, timeout)
+    weights = parse_player_weights(payload)
+    if len(weights) < 100:
+        raise ValueError("Player weights payload too small: %d" % len(weights))
+    return weights
+
+
+STATUS_FACTOR = {"Out": 1.0, "Day-To-Day": 0.5}
+TEAM_IMPACT_CAP = 8.0
+
+
+def injury_impact(injury_rows, weights):
+    """Per-team expected absence cost using data weights, capped.
+
+    Season NetRtg already reflects long-term absences, so this is an
+    incremental estimate for the executor to apply with judgement, not
+    an automatic point adjustment. Unknown players are listed, not
+    silently treated as zero-impact stars.
+    """
+    teams = {}
+    for row in injury_rows or []:
+        abbrev = team_abbrev(row.get("team"))
+        name = str(row.get("report_player_name") or "").strip()
+        status = str(row.get("current_status") or "").strip()
+        if not abbrev or not name:
+            continue
+        weight = (weights or {}).get(name.lower())
+        factor = STATUS_FACTOR.get(status, 0.5)
+        entry = {"player_name": name, "status": status,
+                 "impact_points": weight["impact_points"] if weight else None,
+                 "mpg": weight["mpg"] if weight else None,
+                 "ppg": weight["ppg"] if weight else None,
+                 "expected_cost": round(weight["impact_points"] * factor, 2) if weight else None}
+        teams.setdefault(abbrev, []).append(entry)
+    out = {}
+    for abbrev, entries in teams.items():
+        entries.sort(key=lambda e: -(e["expected_cost"] or 0))
+        total = min(TEAM_IMPACT_CAP, sum(e["expected_cost"] or 0 for e in entries))
+        out[abbrev] = {"expected_absence_cost_points": round(total, 2),
+                       "cap_points": TEAM_IMPACT_CAP,
+                       "unweighted_players": [e["player_name"] for e in entries
+                                              if e["impact_points"] is None],
+                       "players": entries,
+                       "method": "ESPN mpg/ppg heuristic impact x status factor "
+                                 "(Out 1.0, Day-To-Day 0.5), team cap 8; incremental "
+                                 "to season NetRtg, not automatic adjustment"}
+    return out
+
+
+_LINEUP_TEAM = re.compile(r'lineup__abbr">([A-Z]{2,4})<')
+_LINEUP_LIST = re.compile(r'<ul class="lineup__list is-(visit|home)">(.*?)</ul>', re.S)
+_LINEUP_STATUS = re.compile(r'lineup__status is-(\w+)"[^>]*>.*?(Confirmed|Expected) Lineup', re.S)
+_LINEUP_PLAYER = re.compile(
+    r'lineup__player is-pct-play-(\d+)"[^>]*>\s*<div class="lineup__pos"[^>]*>([^<]+)</div>\s*'
+    r'<a title="([^"]+)"', re.S)
+
+
+def parse_lineups(html):
+    """RotoWire lineups page -> {abbrev: {status, starters:[...]}}.
+
+    pct_play is RotoWire's play-probability band; 50/75 are the
+    questionable/probable proxy. Only the first five listed players per
+    team are the expected starters.
+    """
+    teams = _LINEUP_TEAM.findall(html)
+    lists = _LINEUP_LIST.findall(html)
+    out = {}
+    # Page order: per game, visit team then home team, matching list order.
+    for abbrev, (side, block) in zip(teams, lists):
+        status_match = _LINEUP_STATUS.search(block)
+        # pct-play-0 rows are ruled-out players listed below the starters.
+        starters = [{"position": pos.strip(), "player_name": name.strip(),
+                     "pct_play": int(pct)} for pct, pos, name in _LINEUP_PLAYER.findall(block)
+                    if int(pct) > 0][:5]
+        if not starters:
+            continue
+        out[team_abbrev(abbrev)] = {
+            "lineup_status": (status_match.group(2).lower() if status_match else "unknown"),
+            "starters": starters,
+            "questionable_proxy": [s["player_name"] for s in starters if s["pct_play"] == 50],
+            "probable_proxy": [s["player_name"] for s in starters if s["pct_play"] == 75],
+            "source": "rotowire_lineups_public_page",
+            "note": "pct_play bands are a proxy, not the official injury report"}
+    return out
+
+
+def fetch_lineups(timeout=20):
+    html = _get(LINEUPS_URL, timeout).decode("utf-8", "ignore")
+    lineups = parse_lineups(html)
+    if len(lineups) < 4:
+        raise ValueError("Lineups payload too small: %d teams" % len(lineups))
+    return lineups
+
+
+def _scoreboard_events(day):
+    payload = _get_json(SCOREBOARD_URL + "?dates=" + day.strftime("%Y%m%d") + "&limit=100")
+    events = []
+    for ev in payload.get("events", []):
+        comp = (ev.get("competitions") or [{}])[0]
+        sides = {}
+        for c in comp.get("competitors", []):
+            abbrev = team_abbrev((c.get("team") or {}).get("abbreviation"))
+            if abbrev:
+                sides[c.get("homeAway")] = abbrev
+        if sides.get("home") and sides.get("away") and ev.get("date"):
+            events.append({"event_id": str(ev.get("id") or ""), "tipoff_utc": ev["date"],
+                           "home_team": sides["home"], "away_team": sides["away"],
+                           "state": ((ev.get("status") or {}).get("type") or {}).get("state", "")})
+    return events
+
+
+def schedule_context(events, tipoff_utc):
+    """Rest features per team from actual tipoff times before a fixture."""
+    tip = datetime.fromisoformat(tipoff_utc.replace("Z", "+00:00"))
+    out = {}
+    for abbrev in {e["home_team"] for e in events} | {e["away_team"] for e in events}:
+        prior = sorted(e["tipoff_utc"] for e in events
+                       if abbrev in (e["home_team"], e["away_team"])
+                       and datetime.fromisoformat(e["tipoff_utc"].replace("Z", "+00:00")) < tip)
+        if not prior:
+            continue
+        last = datetime.fromisoformat(prior[-1].replace("Z", "+00:00"))
+        rest_hours = (tip - last).total_seconds() / 3600.0
+        out[abbrev] = {
+            "last_tipoff_utc": prior[-1],
+            "rest_hours": round(rest_hours, 1),
+            "back_to_back": rest_hours < 30,
+            "games_last_4_days": sum(
+                (tip - datetime.fromisoformat(p.replace("Z", "+00:00"))).days < 4 for p in prior),
+            "games_last_7_days": sum(
+                (tip - datetime.fromisoformat(p.replace("Z", "+00:00"))).days < 7 for p in prior),
+            "method": "ESPN scoreboard tipoff times; rest is tip-to-tip hours"}
+    return out
+
+
+def _implied(moneyline):
+    try:
+        ml = float(moneyline)
+    except (TypeError, ValueError):
+        return None
+    return (-ml / (-ml + 100.0)) if ml < 0 else (100.0 / (ml + 100.0))
+
+
+def parse_odds(summary, home_team, away_team):
+    """DraftKings pickcenter -> spread/total/de-vigged implied probability."""
+    for book in summary.get("pickcenter") or []:
+        home_ml = (book.get("homeTeamOdds") or {}).get("moneyLine")
+        away_ml = (book.get("awayTeamOdds") or {}).get("moneyLine")
+        home_imp, away_imp = _implied(home_ml), _implied(away_ml)
+        if home_imp is None or away_imp is None:
+            continue
+        total_imp = home_imp + away_imp
+        return {"provider": (book.get("provider") or {}).get("name", ""),
+                "details": book.get("details", ""),
+                "spread_home": book.get("spread"),
+                "over_under": book.get("overUnder"),
+                "home_moneyline": home_ml, "away_moneyline": away_ml,
+                "home_implied_probability_devigged": round(home_imp / total_imp, 4),
+                "away_implied_probability_devigged": round(away_imp / total_imp, 4),
+                "home_team": home_team, "away_team": away_team,
+                "scope": "paper_research_benchmark_only_no_trading"}
+    return None
+
+
+def fetch_context(injury_rows, days_back=10, days_forward=3, timeout=20):
+    """Fetch all supplements; each source fails independently.
+
+    Returns (context, manifest_entry, missing). Context teams are keyed
+    by warehouse abbreviation; odds are keyed "AWAY@HOME" plus tipoff.
+    """
+    now = datetime.now(timezone.utc)
+    context = {"teams": {}, "odds": {}, "generated_at_utc": now.isoformat().replace("+00:00", "Z")}
+    missing = {}
+    sources = []
+
+    weights = {}
+    try:
+        weights = fetch_player_weights(timeout)
+        sources.append("espn_player_statistics")
+    except Exception as exc:
+        missing["player_weights"] = "espn_player_statistics_failed: " + str(exc)[:140]
+    if weights:
+        for abbrev, impact in injury_impact(injury_rows, weights).items():
+            context["teams"].setdefault(abbrev, {})["injury_impact"] = impact
+    elif injury_rows:
+        missing["injury_impact"] = "player weights unavailable; injury rows unweighted"
+
+    try:
+        for abbrev, lineup in fetch_lineups(timeout).items():
+            context["teams"].setdefault(abbrev, {})["lineup"] = lineup
+        sources.append("rotowire_lineups")
+    except Exception as exc:
+        missing["lineups"] = "rotowire_lineups_failed: " + str(exc)[:140]
+
+    events = []
+    try:
+        for offset in range(-days_back, days_forward + 1):
+            events.extend(_scoreboard_events(now + timedelta(days=offset)))
+        if not events:
+            raise ValueError("No scoreboard events")
+        sources.append("espn_scoreboard")
+    except Exception as exc:
+        missing["schedule_rest"] = "espn_scoreboard_failed: " + str(exc)[:140]
+    context["_events"] = events
+
+    odds_ok = 0
+    for ev in events:
+        tip = datetime.fromisoformat(ev["tipoff_utc"].replace("Z", "+00:00"))
+        if tip < now or tip > now + timedelta(days=days_forward):
+            continue
+        try:
+            odds = parse_odds(_get_json(SUMMARY_URL + ev["event_id"], timeout),
+                              ev["home_team"], ev["away_team"])
+        except Exception:
+            odds = None
+        if odds:
+            odds["tipoff_utc"] = ev["tipoff_utc"]
+            context["odds"][ev["away_team"] + "@" + ev["home_team"]] = odds
+            odds_ok += 1
+    if odds_ok:
+        sources.append("espn_pickcenter_odds")
+    else:
+        missing["market_odds"] = "espn_pickcenter_no_odds_for_upcoming_events"
+
+    manifest = {"url": SCOREBOARD_URL, "source": "espn+rotowire",
+                "retrieved_at_utc": context["generated_at_utc"],
+                "sources": sources,
+                "teams": len(context["teams"]), "odds_matchups": len(context["odds"]),
+                "attribution": "ESPN public endpoints and RotoWire public lineups page; derived fields only",
+                "rights_status": "public_endpoint_private_research",
+                "permission_reference": None,
+                "sha256": hashlib.sha256(json.dumps(
+                    {k: v for k, v in context.items() if k != "_events"},
+                    sort_keys=True).encode()).hexdigest()}
+    return context, manifest, missing
+
+
+def packet_context(context, game):
+    """Slice the context for one fixture; rest computed vs its tipoff."""
+    if not context:
+        return None
+    home, away = game["home_team"], game["away_team"]
+    rest = schedule_context(context.get("_events") or [], game["scheduled_tipoff_utc"])
+    teams = {}
+    for abbrev in (home, away):
+        entry = dict((context.get("teams") or {}).get(abbrev) or {})
+        if abbrev in rest:
+            entry["schedule_rest"] = rest[abbrev]
+        teams[abbrev] = entry or None
+    return {"teams": teams,
+            "market_odds": (context.get("odds") or {}).get(away + "@" + home),
+            "generated_at_utc": context.get("generated_at_utc"),
+            "note": "Supplemental context; missing fields are unavailable, not zero. "
+                    "Odds are a paper benchmark only."}
