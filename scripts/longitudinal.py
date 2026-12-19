@@ -26,10 +26,22 @@ def refresh_packets(root,ledger,at):
     # packets; attach it when repacking so a blocked core refresh still
     # delivers current injury rows to future fixtures.
     supplemental={}
+    supplemental_hash=None
     if idx.get("supplemental_snapshot"):
         spath=root/idx["supplemental_snapshot"]
         if spath.exists() and spath.stem==digest(spath.read_bytes()):
-            supplemental=read(spath)
+            candidate=read(spath)
+            # Freshness gate (audit P1): a stale supplemental snapshot must
+            # not masquerade as current injury/odds. 36h matches the
+            # quantitative max_source_age_hours discipline.
+            try:
+                age_hours=(instant(at)-instant(candidate.get("generated_at_utc"))).total_seconds()/3600
+            except Exception:
+                age_hours=None
+            if age_hours is not None and 0<=age_hours<=36:
+                supplemental=candidate;supplemental_hash=spath.stem
+            else:
+                idx["supplemental_freshness_status"]="stale_or_unverifiable_not_attached"
     injury_rows=supplemental.get("injury_rows") or []
     context=supplemental.get("context")
     packets=idx["packets"];changed=False
@@ -49,15 +61,25 @@ def refresh_packets(root,ledger,at):
             if gid in packets:
                 oldpath=root/packets[gid]["path"];old=read(oldpath)
                 require(oldpath.stem==digest(oldpath.read_bytes()),"Old packet integrity mismatch")
-                has_supplement=bool((old.get("injury_timeline") or {}).get("teams")) or bool(old.get("context"))
-                if not old.get("degraded_web_fallback") and (old["scheduled_tipoff_utc"],old["home_team"],old["away_team"])==(g["scheduled_tipoff_utc"],g["home_team"],g["away_team"]) and (has_supplement or not (injury_rows or context)):continue
+                # Repack when the supplemental snapshot changed (audit P1:
+                # previously any existing supplement froze the packet
+                # forever). No fresh supplement => keep the old packet
+                # rather than downgrading it.
+                same_identity=(old["scheduled_tipoff_utc"],old["home_team"],old["away_team"])==(g["scheduled_tipoff_utc"],g["home_team"],g["away_team"])
+                if not old.get("degraded_web_fallback") and same_identity and (not supplemental_hash or old.get("supplemental_snapshot_sha256")==supplemental_hash):continue
             missing=dict(snap["missing_sources"])
             if injury_rows:missing.pop("injury",None)
+            if context:
+                for k in [k for k in missing if k.startswith("context")]:missing.pop(k,None)
             pkt=prepare_packet(g,snap["profiles"],manifest,at,missing,ledger,snap["date_only_log_cutoff_exclusive"],injury_rows)
             if context is not None:
-                from context_feed import packet_context
-                pkt["context"]=packet_context(context,g)
-            if supplemental:pkt["supplemental_snapshot_sha256"]=idx["supplemental_snapshot"].split("/")[-1][:-5]
+                try:
+                    from context_feed import packet_context
+                    pkt["context"]=packet_context(context,g)
+                except Exception:
+                    pkt["context"]=None
+                    pkt["missing_sources"]["context_feed"]="packet_context_failed_non_blocking"
+            if supplemental_hash:pkt["supplemental_snapshot_sha256"]=supplemental_hash
             pkt["warehouse_snapshot_sha256"]=path.stem
             pkt["coverage_status"]="repacked_existing_snapshot" if manifest else "degraded_no_approved_external_data"
             pkt["snapshot_reuse"]={"snapshot_created_at_utc":snap["created_at_utc"],"scope":snap["scope"],"note":"Stats from existing snapshot, original retrieval dates apply; injury/context from supplemental snapshot when present."}
