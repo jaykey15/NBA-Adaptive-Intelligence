@@ -32,8 +32,8 @@
 | HOU @ MEM | 09:00 | — | — | 104–131 | Final | — | not_archived |
 | PHX @ MIL | 09:00 | — | — | 113–119 | Final | — | not_archived |
 | LAL @ MIN | 09:00 | — | — | 116–131 | Final | — | not_archived |
-| SAC @ NOP | 09:00 | — | — | 112–123 | END Q4 | — | not_archived |
-| CHI @ SAS | 09:00 | — | — | 107–110 | Q4 :07.7 | — | not_archived |
+| SAC @ NOP | 09:00 | — | — | 112–123 | Final | — | not_archived |
+| CHI @ SAS | 09:00 | — | — | 107–111 | Final | — | not_archived |
 
 ## 2026-12-20 · 北京时间
 
