@@ -49,3 +49,16 @@ in divergence reviews instead of inventing an adjustment.
 Stabilize frozen predictions + reviews to 100+ games before any
 parameter calibration claim. Report Brier/log loss vs market and
 simple baselines with sample size.
+
+## Market comparison, slow tracking, divergence review
+`scripts/market_compare.py` compares multiple books per game
+(Action Network public API books + ESPN pickcenter DraftKings):
+per-book de-vigged probabilities, median consensus, best home/away
+prices, spread/total ranges and dispersion. Odds snapshots ride the
+supplemental cadence (hours), so line movement is first-snapshot ->
+latest-snapshot slow tracking, not minute-level sharp-money
+detection. `divergence_review` flags model-vs-consensus gaps
+(>=8 probability points, >=4 spread points, or opposite favorite)
+and emits the review checklist above; divergence is a prompt to
+review inputs, not evidence the market is wrong. Paper research
+only, no trading.

@@ -288,14 +288,16 @@ def parse_odds(summary, home_team, away_team):
     return None
 
 
-def fetch_context(injury_rows, days_back=10, days_forward=3, timeout=20):
+def fetch_context(injury_rows, days_back=10, days_forward=3, timeout=20,
+                  previous_market_history=None):
     """Fetch all supplements; each source fails independently.
 
     Returns (context, manifest_entry, missing). Context teams are keyed
     by warehouse abbreviation; odds are keyed "AWAY@HOME" plus tipoff.
     """
     now = datetime.now(timezone.utc)
-    context = {"teams": {}, "odds": {}, "generated_at_utc": now.isoformat().replace("+00:00", "Z")}
+    context = {"teams": {}, "odds": {}, "market_compare": {},
+               "generated_at_utc": now.isoformat().replace("+00:00", "Z")}
     missing = {}
     sources = []
 
@@ -348,6 +350,51 @@ def fetch_context(injury_rows, days_back=10, days_forward=3, timeout=20):
     else:
         missing["market_odds"] = "espn_pickcenter_no_odds_for_upcoming_events"
 
+    # Multi-book comparison + slow line tracking (market_compare):
+    # Action Network books plus ESPN DraftKings as an extra book.
+    # History rides the supplemental snapshot cadence (hours).
+    try:
+        from market_compare import (compare_books, divergence_review,
+                                    fetch_action_network, line_movement)
+        action = fetch_action_network(now=now, timeout=timeout)
+        history_by_matchup = previous_market_history or {}
+        for matchup, entry in action.items():
+            books = list(entry["books"])
+            espn_odds = context["odds"].get(matchup)
+            if espn_odds:
+                books.append({
+                    "book": "espn_pickcenter_" + str(espn_odds.get("provider") or "draftkings").lower(),
+                    "source": "espn_pickcenter",
+                    "home_moneyline": espn_odds.get("home_moneyline"),
+                    "away_moneyline": espn_odds.get("away_moneyline"),
+                    "spread_home": espn_odds.get("spread_home"),
+                    "over_under": espn_odds.get("over_under"),
+                    "home_implied_probability_devigged":
+                        espn_odds.get("home_implied_probability_devigged"),
+                    "away_implied_probability_devigged":
+                        espn_odds.get("away_implied_probability_devigged")})
+            comparison = compare_books(books)
+            history = list(history_by_matchup.get(matchup) or [])
+            history.append({
+                "generated_at_utc": context["generated_at_utc"],
+                "consensus_home_probability_devigged":
+                    comparison["consensus_home_probability_devigged"],
+                "spread_home_median": comparison["spread_home_median"],
+                "total_median": comparison["total_median"]})
+            context["market_compare"][matchup] = {
+                "home_team": entry["home_team"], "away_team": entry["away_team"],
+                "tipoff_utc": entry["tipoff_utc"], "books": books,
+                "comparison": comparison,
+                "history": history[-48:],
+                "line_movement": line_movement(history),
+                "divergence_review_template": divergence_review(None, comparison)}
+        if context["market_compare"]:
+            sources.append("action_network_multi_book_odds")
+        else:
+            missing["market_compare"] = "action_network_no_matchups"
+    except Exception as exc:
+        missing["market_compare"] = "action_network_failed: " + str(exc)[:140]
+
     manifest = {"url": SCOREBOARD_URL, "source": "espn+rotowire",
                 "retrieved_at_utc": context["generated_at_utc"],
                 "sources": sources,
@@ -395,9 +442,21 @@ def packet_context(context, game):
                 odds, odds_note = None, "odds_tipoff_mismatch_dropped"
         except (TypeError, ValueError, AttributeError):
             odds, odds_note = None, "odds_tipoff_unverifiable_dropped"
+    market_compare = (context.get("market_compare") or {}).get(away + "@" + home)
+    if market_compare:
+        try:
+            mc_tip = datetime.fromisoformat(
+                str(market_compare.get("tipoff_utc")).replace("Z", "+00:00"))
+            game_tip = datetime.fromisoformat(
+                str(game.get("scheduled_tipoff_utc")).replace("Z", "+00:00"))
+            if abs((mc_tip - game_tip).total_seconds()) > 6 * 3600:
+                market_compare = None
+        except (TypeError, ValueError, AttributeError):
+            market_compare = None
     return {"teams": teams,
             "market_odds": odds,
             "market_odds_note": odds_note,
+            "market_compare": market_compare,
             "generated_at_utc": context.get("generated_at_utc"),
             "note": "Supplemental context; missing fields are unavailable, not zero. "
                     "Odds are a paper benchmark only."}
