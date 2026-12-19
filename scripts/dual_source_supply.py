@@ -153,7 +153,9 @@ def recent_schedule_receipt(root,data,cutoff,at,espn_fetcher=None):
             tip=instant(g["scheduled_tipoff_utc"])
             date=tip.astimezone(ZoneInfo("America/New_York")).date().isoformat()
             if date not in days:continue
-            id=g["game_id"];v=(date,g["home_team"],g["away_team"],g.get("status_code"))
+            id=g["game_id"];code=g.get("status_code")
+            if any(x in str(g.get("status_text","")).lower() for x in ("postpon","cancel","suspend")):code=None
+            v=(date,g["home_team"],g["away_team"],code)
             if id in official and official[id]!=v:conflicts.add(id)
             official[id]=v
     espn_verified=[];espn_covered=set();espn_errors=[]
@@ -171,7 +173,11 @@ def recent_schedule_receipt(root,data,cutoff,at,espn_fetcher=None):
                     if instant(comp["date"]).astimezone(ZoneInfo("America/New_York")).date().isoformat()!=day:continue
                     sides={c["homeAway"]:c["team"]["abbreviation"] for c in comp["competitors"]}
                     pair=tuple(ESPN_ALIASES.get(sides[s],sides[s]) for s in ("away","home"))
-                    states[pair]=comp.get("status",event.get("status",{})).get("type",{}).get("state")
+                    stype=comp.get("status",event.get("status",{})).get("type",{})
+                    # Postponed/cancelled can carry state=post; only a
+                    # completed final confirms finality.
+                    label=str(stype.get("name",""))+" "+str(stype.get("description",""))
+                    states[pair]="post" if stype.get("state")=="post" and stype.get("completed") and not any(x in label.lower() for x in ("postpon","cancel","suspend")) else stype.get("state")
                 except (KeyError,TypeError,ValueError,IndexError):
                     continue
             archived=[(gid,v) for gid,v in official.items() if v[0]==day]

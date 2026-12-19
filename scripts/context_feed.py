@@ -22,7 +22,7 @@ Every source is fetched independently and non-blocking: a failure is
 recorded in the returned ``missing`` map and never blocks the packet.
 Derived fields only; no raw source rows are persisted.
 """
-import hashlib, json, re, urllib.request
+import hashlib, json, re, unicodedata, urllib.request
 from datetime import datetime, timedelta, timezone
 
 UA = {"User-Agent": "NBA-Research-Warehouse/1.3"}
@@ -35,6 +35,15 @@ LINEUPS_URL = "https://www.rotowire.com/basketball/nba-lineups.php"
 # ESPN/RotoWire abbreviations -> warehouse abbreviations.
 ABBREV = {"GS": "GSW", "NO": "NOP", "NY": "NYK", "SA": "SAS", "WSH": "WAS",
           "PHO": "PHX", "BRK": "BKN", "UTAH": "UTA"}
+
+
+def normalize_name(name):
+    """Accent/punctuation-insensitive player key (Doncic vs Doncic-with-caron)."""
+    text = unicodedata.normalize("NFKD", str(name or ""))
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    text = re.sub(r"[^a-z0-9 ]", " ", text.lower())
+    parts = [p for p in text.split() if p not in ("jr", "sr", "ii", "iii", "iv")]
+    return " ".join(parts)
 
 
 def team_abbrev(x):
@@ -82,7 +91,7 @@ def parse_player_weights(payload):
         impact = impact_points(mpg, ppg)
         if impact is None:
             continue
-        out[name.lower()] = {"player_name": name, "mpg": round(float(mpg), 1),
+        out[normalize_name(name)] = {"player_name": name, "mpg": round(float(mpg), 1),
                              "ppg": round(float(ppg), 1),
                              "games_played": vals.get("gamesPlayed"),
                              "impact_points": impact}
@@ -125,7 +134,7 @@ def injury_impact(injury_rows, weights):
         status = str(row.get("current_status") or "").strip()
         if not abbrev or not name:
             continue
-        weight = (weights or {}).get(name.lower())
+        weight = (weights or {}).get(normalize_name(name))
         factor = status_factor(status)
         entry = {"player_name": name, "status": status, "status_factor": factor,
                  "impact_points": weight["impact_points"] if weight else None,
@@ -135,7 +144,7 @@ def injury_impact(injury_rows, weights):
                  if weight and factor is not None else None}
         # Dedupe repeated rows for the same player: keep the highest
         # status factor so duplicates never double-count toward the cap.
-        key = (abbrev, name.lower())
+        key = (abbrev, normalize_name(name))
         prev = seen.get(key)
         if prev is not None and (prev["status_factor"] or -1) >= (factor if factor is not None else -1):
             continue
@@ -177,8 +186,18 @@ def parse_lineups(html):
     """
     teams = _LINEUP_TEAM.findall(html)
     lists = _LINEUP_LIST.findall(html)
+    # Positional pairing is only safe when counts match and sides
+    # strictly alternate visit/home; otherwise every lineup after the
+    # mismatch would silently shift to the wrong team. Fail loudly
+    # (fetch_lineups records missing) instead of emitting wrong starters.
+    if len(teams) != len(lists) or not teams:
+        raise ValueError("Lineup team/list count mismatch: %d vs %d"
+                         % (len(teams), len(lists)))
+    if [side for side, _ in lists] != ["visit", "home"] * (len(lists) // 2) + (["visit"] if len(lists) % 2 else []):
+        raise ValueError("Lineup visit/home alternation broken")
+    if len({team_abbrev(t) for t in teams}) != len(teams):
+        raise ValueError("Duplicate lineup team abbreviation")
     out = {}
-    # Page order: per game, visit team then home team, matching list order.
     for abbrev, (side, block) in zip(teams, lists):
         status_match = _LINEUP_STATUS.search(block)
         # pct-play-0 rows are ruled-out players listed below the starters.
@@ -453,7 +472,25 @@ def packet_context(context, game):
                 market_compare = None
         except (TypeError, ValueError, AttributeError):
             market_compare = None
+    age_at_tipoff = None
+    freshness_warning = None
+    try:
+        generated = datetime.fromisoformat(
+            str(context.get("generated_at_utc")).replace("Z", "+00:00"))
+        game_tip = datetime.fromisoformat(
+            str(game.get("scheduled_tipoff_utc")).replace("Z", "+00:00"))
+        age_at_tipoff = round((game_tip - generated).total_seconds() / 3600.0, 1)
+        if age_at_tipoff > 36:
+            freshness_warning = "context_stale_over_36h_at_tipoff"
+        elif age_at_tipoff > 12:
+            freshness_warning = "context_over_12h_old_at_tipoff_recheck_injury_odds"
+        elif age_at_tipoff < 0:
+            freshness_warning = "context_generated_after_tipoff"
+    except (TypeError, ValueError, AttributeError):
+        freshness_warning = "context_age_unverifiable"
     return {"teams": teams,
+            "context_age_hours_at_tipoff": age_at_tipoff,
+            "freshness_warning": freshness_warning,
             "market_odds": odds,
             "market_odds_note": odds_note,
             "market_compare": market_compare,
