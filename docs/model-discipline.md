@@ -145,3 +145,30 @@ detection. `divergence_review` flags model-vs-consensus gaps
 and emits the review checklist above; divergence is a prompt to
 review inputs, not evidence the market is wrong. Paper research
 only, no trading.
+
+## Matchup / style-clash layer (descriptive only, 2026-12-19)
+
+Packets carry `matchup_features` (scripts/matchup_features.py): each
+team's style (three-point and rim frequency/accuracy from shot zones,
+FTA rate, turnover and forced-turnover rates, offensive/defensive
+rebounding, pace, coach rotation size and minute concentration from
+player logs) plus home-perspective clash terms (fg3_clash, rim_clash,
+fta_clash, tov_clash, rebound_clash, pace/rotation diffs). Use them in
+divergence review to explain *how* a matchup could break (e.g. a
+three-heavy team vs weak perimeter defense, short rotation vs pace).
+
+Backtest verdict: NO robust margin gain, so no automatic mu term.
+Walk-forward (rolling prior-games only, same-day batch update,
+both teams >=10 prior games, ridge on residual margin):
+- Current season to 2026-12-17 (n=242): baseline hit 64.5%,
+  Brier 0.2283 in this replication (official baseline 64.2% / 0.2294,
+  n=240); matchup+rotation trained on prior two seasons: hit 64.9%,
+  Brier 0.2245.
+- Prior-season holdout (train 2024-25, test 2025-26, n=1071):
+  baseline hit 69.6%, Brier 0.2049; matchup+rotation hit 69.9%,
+  Brier 0.2052 (worse). Within-season walk-forward likewise mixed
+  across seasons; only the three-point clash terms helped consistently
+  and by a small amount.
+Style is already largely priced into NetRtg and market odds. Revisit
+only with 100+ frozen games or a pre-registered single-feature test;
+do not tune clash coefficients on the current sample.
