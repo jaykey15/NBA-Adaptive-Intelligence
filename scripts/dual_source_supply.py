@@ -108,10 +108,33 @@ def manifest_for(data,receipts,config,mode):
         out[k]={"url":primary["source_url"],"source":"ramiro" if k=="lineups" else "billmill","retrieved_at_utc":min(x["retrieved_at_utc"] for x in rs),"sha256":primary["sha256"],"rows":len(data[k]),"attribution":primary["attribution"],"rights_status":primary.get("rights_status") if mode=="production" else "candidate_validation_only","permission_reference":primary.get("permission_reference"),"access_reference":primary.get("access_reference"),"upstream_scope":primary.get("upstream_scope"),"dependencies":{x["id"]:{f:x.get(f) for f in ("source_url","retrieved_at_utc","published_at_utc","sha256","rows","rights_status","access_reference","upstream_scope")} for x in rs}}
     return out
 
-def recent_schedule_receipt(root,data,cutoff,at):
+ESPN_SCOREBOARD="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?limit=100&dates="
+ESPN_ALIASES={"WSH":"WAS","UTAH":"UTA","NY":"NYK","SA":"SAS","GS":"GSW","NO":"NOP","PHO":"PHX"}
+
+def espn_scoreboard(day):
+    """Bounded ESPN dated scoreboard fetch; used only to verify archived fixtures."""
+    req=urllib.request.Request(ESPN_SCOREBOARD+day.replace("-",""),
+                               headers={"User-Agent":"NBA-Private-Factual-Research/2.0.2","Accept":"application/json"})
+    with urllib.request.urlopen(req,timeout=15) as response:
+        raw=response.read(2_000_001)
+    require(0<len(raw)<=2_000_000,"ESPN scoreboard size outside bounds")
+    events=json.loads(raw).get("events")
+    require(isinstance(events,list),"ESPN scoreboard events missing")
+    return events
+
+def recent_schedule_receipt(root,data,cutoff,at,espn_fetcher=None):
     """Check exact prior three US dates against existing official-sourced archived books.
     This is bounded recent coverage, not proof of independent season-wide completeness.
     Empty day only accepted if an explicit non-stale official book covers it.
+
+    Archived books are Beijing-day snapshots: if courtside was down after a
+    pre-tip snapshot, statuses stay non-final forever and this gate could
+    never pass again. When espn_fetcher is supplied, stale non-final archived
+    fixtures (and missing official page-day coverage for days whose fixtures
+    are archived) are verified against ESPN's dated scoreboard, matched by
+    away/home teams on the US date. ESPN only confirms finality of already
+    archived NBA game IDs; it never invents IDs or fixtures. Fetch failures
+    leave the blocker in place.
     """
     end=datetime.fromisoformat(cutoff).date()
     days=[(end-timedelta(days=n)).isoformat() for n in (3,2,1)]
@@ -133,6 +156,30 @@ def recent_schedule_receipt(root,data,cutoff,at):
             id=g["game_id"];v=(date,g["home_team"],g["away_team"],g.get("status_code"))
             if id in official and official[id]!=v:conflicts.add(id)
             official[id]=v
+    espn_verified=[];espn_covered=set();espn_errors=[]
+    if espn_fetcher is not None:
+        stale_days=sorted({v[0] for v in official.values() if v[3]!=3}|(set(days)-covered))
+        for day in stale_days:
+            try:
+                events=espn_fetcher(day)
+            except Exception as exc:
+                espn_errors.append(f"{day}: {type(exc).__name__}: {exc}"[:160]);continue
+            states={}
+            for event in events:
+                try:
+                    comp=event["competitions"][0]
+                    if instant(comp["date"]).astimezone(ZoneInfo("America/New_York")).date().isoformat()!=day:continue
+                    sides={c["homeAway"]:c["team"]["abbreviation"] for c in comp["competitors"]}
+                    pair=tuple(ESPN_ALIASES.get(sides[s],sides[s]) for s in ("away","home"))
+                    states[pair]=comp.get("status",event.get("status",{})).get("type",{}).get("state")
+                except (KeyError,TypeError,ValueError,IndexError):
+                    continue
+            archived=[(gid,v) for gid,v in official.items() if v[0]==day]
+            if archived and all((v[2],v[1]) in states for _,v in archived):
+                espn_covered.add(day);covered.add(day)
+            for gid,v in archived:
+                if v[3]!=3 and states.get((v[2],v[1]))=="post":
+                    official[gid]=(v[0],v[1],v[2],3);espn_verified.append(gid)
     log=defaultdict(set)
     for r in data["team_log"]:
         if r["game_date"] in days:log[r["game_id"]].add(r["team_abbreviation"])
@@ -140,7 +187,7 @@ def recent_schedule_receipt(root,data,cutoff,at):
     missing=sorted(g for g,v in finals.items() if log.get(g)!=v)
     unexpected=sorted(set(log)-set(finals))
     unresolved=sorted(g for g,v in official.items() if v[3]!=3)
-    return {"days":days,"official_page_days":sorted(covered),"official_final_games":len(finals),"matched":len(finals)-len(missing),"missing":missing,"unexpected":unexpected,"nonfinal":unresolved,"conflicts":sorted(conflicts),"passed":set(days)==covered and bool(finals) and not any((missing,unexpected,unresolved,conflicts)),"scope":"existing official-page-sourced schedule archive, prior three US dates; date-only log cutoff"}
+    return {"days":days,"official_page_days":sorted(covered),"espn_fallback_covered_days":sorted(espn_covered),"espn_verified_final_games":sorted(espn_verified),"espn_fallback_errors":espn_errors,"official_final_games":len(finals),"matched":len(finals)-len(missing),"missing":missing,"unexpected":unexpected,"nonfinal":unresolved,"conflicts":sorted(conflicts),"passed":set(days)==covered and bool(finals) and not any((missing,unexpected,unresolved,conflicts)),"scope":"existing official-page-sourced schedule archive, prior three US dates; stale archived statuses verified against ESPN dated scoreboard when supplied; date-only log cutoff"}
 
 def team_quality(profiles,config):
     issues={}
@@ -158,7 +205,7 @@ def team_quality(profiles,config):
 def assemble(root,config,mode):
     data,profiles,diag,receipts,at,cutoff=collect(root,config,mode)
     manifest=manifest_for(data,receipts,config,mode)
-    recent=recent_schedule_receipt(root,data,cutoff,at)
+    recent=recent_schedule_receipt(root,data,cutoff,at,espn_fetcher=espn_scoreboard)
     issues=team_quality(profiles,config)
     blockers=[]
     if not production_authorized(config,at):blockers.append("recurring_source_scope_unconfirmed")

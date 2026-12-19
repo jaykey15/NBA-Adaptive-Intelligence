@@ -170,8 +170,12 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
             except (KeyError,ValueError,TypeError,OSError) as exc:
                 errors.append(f"{day} NBA/ESPN reconciliation: {exc}")
     books={}
-    # Yesterday is retained for final/corrections across midnight.
-    for offset in (-1,0,1):
+    # Yesterday is retained for final/corrections across midnight. The two
+    # older days are refreshed too: after a courtside outage their books
+    # would otherwise keep pre-tip statuses forever, which blocks the
+    # warehouse recent-schedule coverage gate. Jobs are still only
+    # generated for yesterday/today/tomorrow below.
+    for offset in (-3,-2,-1,0,1):
         day=(today+timedelta(days=offset)).isoformat()
         books[day]=discover(root,day,cfg,stamp if schedule_copy else STAMP(),candidates(day),errors)
     ledger=Ledger(root)
@@ -296,8 +300,9 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
         batch(root/"live"/name,items,stop)
     finals=set(ledger.rows["result"])|{gid for gid,o in latest.items() if o["game_status"]==3}
     notices=decisions(root)
+    job_floor=(today-timedelta(days=1)).isoformat()
     for day,b in books.items():
-        if "source_url" not in b: continue
+        if day<job_floor or "source_url" not in b: continue
         path=root/"jobs"/(day+".json")
         queue=jobs(b["games"],at,preds,ledger.rows["review"],finals,existing(path,{}),notices,verified_finals=set(ledger.rows["result"]),verified_results=ledger.rows["result"])
         save(path,queue)
@@ -306,7 +311,7 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
     if outcomes:
         ledger.load()
         for day,b in books.items():
-            if "source_url" not in b: continue
+            if day<job_floor or "source_url" not in b: continue
             path=root/"jobs"/(day+".json")
             save(path,jobs(b["games"],instant(STAMP()),list(ledger.rows["prediction"].values()),ledger.rows["review"],
                            finals,existing(path,{}),decisions(root),verified_finals=set(ledger.rows["result"]),verified_results=ledger.rows["result"]))
@@ -321,11 +326,13 @@ def tick(root, cfg, feed, schedule_copy=None, probe=False):
             print("::warning::Stale pregame sources. See packet_recovery in latest.json")
     from court_report import publish
     publish(root,books,ledger,latest,fcs+newfc)
-    run={"api_outcomes":outcomes,"checked_at_utc":STAMP(),"run_id":os.getenv("GITHUB_RUN_ID"),"games_by_date":{k:len(v["games"]) if "source_url" in v else None for k,v in books.items()},
-         "stale_dates":[k for k,v in books.items() if v.get("coverage_stale")],"active_games":len(active),"new_observations":len(newobs),"new_events":len(newevents),
+    run={"api_outcomes":outcomes,"checked_at_utc":STAMP(),"run_id":os.getenv("GITHUB_RUN_ID"),"games_by_date":{k:len(v["games"]) if "source_url" in v else None for k,v in books.items() if k>=job_floor},
+         "archive_games_by_date":{k:len(v["games"]) if "source_url" in v else None for k,v in books.items() if k<job_floor},
+         "stale_dates":[k for k,v in books.items() if v.get("coverage_stale") and k>=job_floor],
+         "stale_archive_dates":[k for k,v in books.items() if v.get("coverage_stale") and k<job_floor],"active_games":len(active),"new_observations":len(newobs),"new_events":len(newevents),
          "new_forecasts":len(newfc),"issues":errors,"schedule_urls_attempted":[e["source_url"] for e in envelopes if e]}
     from operations_health import health
-    queues=[existing(root/"jobs"/(day+".json"),{}) for day in books]
+    queues=[existing(root/"jobs"/(day+".json"),{}) for day in books if day>=job_floor]
     run["packet_recovery"]=recovery
     run["trigger"]=os.getenv("GITHUB_EVENT_NAME","local")
     run["health"]=health(run,books,active,latest,queues,cfg,api_configured=bool(cfg.get("enable_paid_api",False) and os.getenv("NBA_RESEARCH_MODEL") and os.getenv("OPENAI_API_KEY")))
