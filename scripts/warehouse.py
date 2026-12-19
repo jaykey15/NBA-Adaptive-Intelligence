@@ -241,6 +241,13 @@ def injury_timeline(rows,g,at):
         result.setdefault(t,[]).append({"player_id":pid,"latest":seq[-1],"recent_reports":seq[-12:]})
     return {"teams":result,"unmatched_or_invalid_rows":invalid,"scope":"Historical source snapshot only; verify latest official report and complete roster separately."}
 
+def _matchup_features(h,a):
+    try:
+        from matchup_features import matchup_features
+        return matchup_features(h,a)
+    except Exception:
+        return None
+
 def prepare_packet(g,profiles,manifest,at,missing,ledger=None,cutoff_day=None,injuries=None):
     require(instant(at)<instant(g["scheduled_tipoff_utc"]),"Cannot prepare pregame packet after tipoff")
     h,a=profiles[g["home_team"]],profiles[g["away_team"]]
@@ -251,7 +258,7 @@ def prepare_packet(g,profiles,manifest,at,missing,ledger=None,cutoff_day=None,in
     return {"version":"1.3.0","game_id":g["game_id"],"home_team":h["team"],"away_team":a["team"],
       "scheduled_tipoff_utc":g["scheduled_tipoff_utc"],"generated_at_utc":at,"date_only_log_cutoff_exclusive":cutoff_day,"sources":manifest,
       "coverage_status":"partial" if manifest else "degraded_no_approved_external_data",
-      "missing_sources":missing,"home":h,"away":a,"four_factor_matchup":matchup(h,a),"recent_verified_results":prior,
+      "missing_sources":missing,"home":h,"away":a,"four_factor_matchup":matchup(h,a),"matchup_features":_matchup_features(h,a),"recent_verified_results":prior,
       "injury_timeline":injury_timeline(injuries or [],g,at),
       "matchup_requirements":{"venue":"Use designated home/away splits; exclude ambiguous venues.","rest":"Compare schedule dates and actual tip/end UTC; account for games not yet completed.","streak":"Assess opposition, margins, shooting and roster; no automatic reversal.","pairs":"Use four-cell contrast only as observational evidence; no automatic point bonus."},
       "injury_requirement":"Read current official injury report, verify full roster and starters; historical snapshots are not clearance to play.",

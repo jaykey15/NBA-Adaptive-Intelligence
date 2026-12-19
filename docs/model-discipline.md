@@ -35,6 +35,7 @@ Expected home margin:
          + home_court (2.2; 0.0 neutral site)
          + injury_adjustment
          + rest_adjustment (back-to-back: -1.0 for the B2B team)
+         + fg3_clash_adjustment (see matchup layer below)
 
 - `avg_pace` is the mean of the two teams' pace; NetRtg/pace come from
   the warehouse core snapshot.
@@ -42,6 +43,11 @@ Expected home margin:
   already absorbed in the season baseline, single-team cap 3.0 points).
 - `rest_adjustment`: a team on a back-to-back (second game in ~24h)
   takes -1.0 points; if both are on a B2B the adjustments cancel.
+- `fg3_clash_adjustment` = clip(0.20 * fg3_clash, -0.5, +0.5) points,
+  home perspective, from packet `matchup_features`
+  (`mu_adjustment_fg3_clash`); omitted (not zero-filled from missing
+  data) when fg3_clash is unavailable. Small-weight, capped,
+  UNCALIBRATED prior — see matchup layer below for evidence.
 
 Home win probability:
 
@@ -145,3 +151,46 @@ detection. `divergence_review` flags model-vs-consensus gaps
 and emits the review checklist above; divergence is a prompt to
 review inputs, not evidence the market is wrong. Paper research
 only, no trading.
+
+## Matchup / style-clash layer (fg3 clash small-weight in mu; rest observation only, 2026-12-19)
+
+Packets carry `matchup_features` (scripts/matchup_features.py): each
+team's style (three-point and rim frequency/accuracy from shot zones,
+FTA rate, turnover and forced-turnover rates, offensive/defensive
+rebounding, pace, coach rotation size and minute concentration from
+player logs) plus home-perspective clash terms (fg3_clash, rim_clash,
+fta_clash, tov_clash, rebound_clash, pace/rotation diffs). Use them in
+divergence review to explain *how* a matchup could break (e.g. a
+three-heavy team vs weak perimeter defense, short rotation vs pace).
+
+Backtest verdict: NO robust margin gain for the full feature set.
+Compromise adopted (owner decision 2026-12-19): the three-point
+clash term — the only feature that helped consistently across
+seasons, and only slightly — enters mu at small weight:
+fg3_clash_adjustment = clip(0.20 * fg3_clash, -0.5, +0.5) points.
+fg3_clash units are (3P frequency x opponent 3P% deviation from
+0.36) x100, home perspective, typical |value| ~1-2, so the term
+usually moves mu by ~0.2-0.4 points and never more than 0.5. The
+0.20 coefficient is a shrunk, uncalibrated prior, not a fitted
+optimum; do not raise it on current-season evidence alone. All
+other clash/rotation features remain descriptive observation only
+(no mu term) pending re-validation on 100+ frozen games.
+Walk-forward (rolling prior-games only, same-day batch update,
+both teams >=10 prior games, ridge on residual margin):
+- Current season to 2026-12-17 (n=242): baseline hit 64.5%,
+  Brier 0.2283 in this replication (official baseline 64.2% / 0.2294,
+  n=240); matchup+rotation trained on prior two seasons: hit 64.9%,
+  Brier 0.2245.
+- Prior-season holdout (train 2024-25, test 2025-26, n=1071):
+  baseline hit 69.6%, Brier 0.2049; matchup+rotation hit 69.9%,
+  Brier 0.2052 (worse). Within-season walk-forward likewise mixed
+  across seasons; only the three-point clash terms helped consistently
+  and by a small amount.
+Style is already largely priced into NetRtg and market odds, which
+is why the full set does not help and the fg3 term is kept small
+and capped. Revisit the observation-only features, and the fg3
+coefficient, only with 100+ frozen games or a pre-registered
+single-feature test; do not tune clash coefficients on the current
+sample. Like an alpha factor, a current-season-only gain (n=242)
+without cross-season stability is treated as likely overfit noise,
+not evidence to scale up.
