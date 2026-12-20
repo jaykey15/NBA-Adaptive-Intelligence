@@ -10,8 +10,8 @@
     "2026-12-20": {
       "coverage_stale": false,
       "initial_states": {
-        "due": 2,
-        "scheduled": 2
+        "due": 1,
+        "missed": 3
       },
       "schedule_count": 4
     },
@@ -24,7 +24,7 @@
     }
   },
   "execution_quality": {
-    "as_of_utc": "2026-12-19T22:39:07.823171Z",
+    "as_of_utc": "2026-12-20T01:27:29.574889Z",
     "counts": {
       "confirmed_started": 30,
       "no_freeze": 14,
@@ -2552,7 +2552,7 @@
     },
     "version": "1.0"
   },
-  "generated_at_utc": "2026-12-19T22:39:07.823171Z",
+  "generated_at_utc": "2026-12-20T01:27:29.574889Z",
   "learning_coverage": {
     "archive_case_count": 22,
     "eligible_finished_versions": 22,
@@ -10670,17 +10670,17 @@
       "reason": "Requires separately frozen same-cutoff same-estimand independent comparator; formal full-game AI and regulation-equivalent shadow are not interchangeable.",
       "status": "not_established"
     },
-    "as_of_utc": "2026-12-19T22:39:07.823171Z",
+    "as_of_utc": "2026-12-20T01:27:29.574889Z",
     "coverage": {
       "confirmed_coverage_lower_bound": 0.0,
       "confirmed_eligible_finished_games": 0,
       "due_within_60m_games": 1,
       "note": "Rolling schedule subset, not complete season denominator; unresolved games are not misses or successes. See reliability for initial freeze status.",
-      "observed_started_games": 12,
+      "observed_started_games": 15,
       "result_backed_without_eligible_prediction": 0,
       "scheduled_past_unverified_games": 0,
       "stale_or_unavailable_dates": [],
-      "started_unresolved_games": 12
+      "started_unresolved_games": 15
     },
     "formal": {
       "accuracy": {
@@ -10850,2669 +10850,8 @@
     }
   },
   "pregame_contexts": {
-    "0022600396": {
-      "as_of_utc": "2026-12-19T22:39:07.823171Z",
-      "game_lock": {
-        "away_team": "POR",
-        "game_id": "0022600396",
-        "home_team": "CHA",
-        "scheduled_tipoff_utc": "2026-12-19T23:00:00Z"
-      },
-      "isolated_context_path": "reports/automation/matchups/0022600396.json",
-      "knowledge": [],
-      "knowledge_entry_ids": [],
-      "longitudinal_catalog": "reports/warehouse/longitudinal.json",
-      "match_packet": {
-        "generated_at_utc": "2026-12-19T22:25:12.768014Z",
-        "path": "match_packets/0022600396/cc7fa07ce70d3e40949105406054d012faa9c7e47ff844e2b7095cbc18c81f5c.json",
-        "sha256": "cc7fa07ce70d3e40949105406054d012faa9c7e47ff844e2b7095cbc18c81f5c",
-        "status": "repacked_existing_snapshot"
-      },
-      "note": "Recheck current roster/injuries; past observations are not universal rules.",
-      "prior_media_intelligence": [],
-      "prior_role_transitions": [],
-      "quantitative_shadow_current": [],
-      "quantitative_shadow_prior_feedback": [],
-      "recent_verified_games": [
-        {
-          "away_team": "MIN",
-          "final_at_utc": "2026-12-02T07:36:35.481943Z",
-          "final_score": {
-            "away": 113,
-            "home": 104
-          },
-          "final_time_bounds": {
-            "lower_event_revision": "af7aa1721b050784b70875b2",
-            "lower_utc": "2026-12-02T04:36:22.388Z",
-            "observation_id": "f6cbb93d6a71f59aa9d0dc2e",
-            "terminal_event_revision": "48bcf1afbca6307b3f8e9142",
-            "tipoff_event_revision": "771eb48639086ab725687ebe",
-            "upper_utc": "2026-12-02T07:36:35.481943Z"
-          },
-          "game_id": "0022600325",
-          "home_team": "POR",
-          "period_scores": [
-            {
-              "away": 21,
-              "home": 29
-            },
-            {
-              "away": 38,
-              "home": 30
-            },
-            {
-              "away": 28,
-              "home": 27
-            },
-            {
-              "away": 26,
-              "home": 18
-            }
-          ],
-          "result_recorded_at_utc": "2026-12-02T07:36:52.086265Z",
-          "scope": "verified single-game observation; not a general team rule",
-          "source_references": [
-            {
-              "applies_to": "0022600325",
-              "covers": [
-                "final_score",
-                "regulation_score",
-                "period_scores",
-                "overtime_periods",
-                "player_actuals",
-                "team_stats",
-                "final_at_utc",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-12-02T07:36:35.481943Z",
-              "source_id": "archive_final_box",
-              "title": "NBA Final box archived observation f6cbb93d6a71f59aa9d0dc2e; final_at_utc is verified upper bound, not buzzer time",
-              "url": "https://www.nba.com/game/min-vs-por-0022600325/box-score"
-            },
-            {
-              "applies_to": "0022600325",
-              "covers": [
-                "final_score",
-                "period_scores",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-12-02T07:36:37.763463Z",
-              "source_id": "archive_final_pbp",
-              "title": "NBA period-end cumulative score; terminal revision 48bcf1afbca6307b3f8e9142",
-              "url": "https://www.nba.com/game/min-vs-por-0022600325/play-by-play"
-            },
-            {
-              "applies_to": "0022600325",
-              "covers": [
-                "actual_tipoff_utc",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-12-02T04:38:37.063529Z",
-              "source_id": "archive_opening",
-              "title": "NBA exact opening jump archived revision 771eb48639086ab725687ebe",
-              "url": "https://www.nba.com/game/min-vs-por-0022600325/play-by-play"
-            },
-            {
-              "applies_to": "0022600325",
-              "covers": [
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-12-02T04:38:37.063529Z",
-              "source_id": "archive_lower",
-              "title": "Last timestamped archived in-game action revision af7aa1721b050784b70875b2",
-              "url": "https://www.nba.com/game/min-vs-por-0022600325/play-by-play"
-            },
-            {
-              "applies_to": "0022600325",
-              "covers": [
-                "player_actuals"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-12-02T04:38:33.411351Z",
-              "source_id": "archive_player_identity_0",
-              "title": "NBA player identity by stable person ID in archived observation c6aa46d0185431058f91dca0",
-              "url": "https://www.nba.com/game/min-vs-por-0022600325/box-score"
-            }
-          ],
-          "team_stats": {
-            "away": {
-              "def_rating": null,
-              "free_throw_rate": 0.23,
-              "net_rating": null,
-              "off_rating": null,
-              "pace": null,
-              "paint_points": null,
-              "rebound_rate": 0.5096153846153846,
-              "three_pct": 0.45454545454545453,
-              "turnover_rate": null
-            },
-            "home": {
-              "def_rating": null,
-              "free_throw_rate": 0.2608695652173913,
-              "net_rating": null,
-              "off_rating": null,
-              "pace": null,
-              "paint_points": null,
-              "rebound_rate": 0.49038461538461536,
-              "three_pct": 0.21052631578947367,
-              "turnover_rate": null
-            }
-          }
-        },
-        {
-          "away_team": "NOP",
-          "final_at_utc": "2026-11-30T03:48:19.453227Z",
-          "final_score": {
-            "away": 109,
-            "home": 112
-          },
-          "final_time_bounds": {
-            "lower_event_revision": "b9a96d7e3b34127127c7df88",
-            "lower_utc": "2026-11-30T00:38:45.797Z",
-            "observation_id": "94bdb308b9b276f8d2881d58",
-            "terminal_event_revision": "2cf80e995df993d137387649",
-            "tipoff_event_revision": "23ac43cb0698bee45ea8a9e2",
-            "upper_utc": "2026-11-30T03:48:19.453227Z"
-          },
-          "game_id": "0022600309",
-          "home_team": "POR",
-          "period_scores": [
-            {
-              "away": 23,
-              "home": 25
-            },
-            {
-              "away": 31,
-              "home": 25
-            },
-            {
-              "away": 28,
-              "home": 25
-            },
-            {
-              "away": 27,
-              "home": 37
-            }
-          ],
-          "result_recorded_at_utc": "2026-11-30T03:49:04.246915Z",
-          "scope": "verified single-game observation; not a general team rule",
-          "source_references": [
-            {
-              "applies_to": "0022600309",
-              "covers": [
-                "final_score",
-                "regulation_score",
-                "period_scores",
-                "overtime_periods",
-                "player_actuals",
-                "team_stats",
-                "final_at_utc",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T03:48:19.453227Z",
-              "source_id": "archive_final_box",
-              "title": "NBA Final box archived observation 94bdb308b9b276f8d2881d58; final_at_utc is verified upper bound, not buzzer time",
-              "url": "https://www.nba.com/game/nop-vs-por-0022600309/box-score"
-            },
-            {
-              "applies_to": "0022600309",
-              "covers": [
-                "final_score",
-                "period_scores",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T03:48:22.321158Z",
-              "source_id": "archive_final_pbp",
-              "title": "NBA period-end cumulative score; terminal revision 2cf80e995df993d137387649",
-              "url": "https://www.nba.com/game/nop-vs-por-0022600309/play-by-play"
-            },
-            {
-              "applies_to": "0022600309",
-              "covers": [
-                "actual_tipoff_utc",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T00:41:34.706237Z",
-              "source_id": "archive_opening",
-              "title": "NBA exact opening jump archived revision 23ac43cb0698bee45ea8a9e2",
-              "url": "https://www.nba.com/game/nop-vs-por-0022600309/play-by-play"
-            },
-            {
-              "applies_to": "0022600309",
-              "covers": [
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T00:41:34.706237Z",
-              "source_id": "archive_lower",
-              "title": "Last timestamped archived in-game action revision b9a96d7e3b34127127c7df88",
-              "url": "https://www.nba.com/game/nop-vs-por-0022600309/play-by-play"
-            },
-            {
-              "applies_to": "0022600309",
-              "covers": [
-                "player_actuals"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T00:41:32.867195Z",
-              "source_id": "archive_player_identity_0",
-              "title": "NBA player identity by stable person ID in archived observation ed5f7959797504cda1a05e96",
-              "url": "https://www.nba.com/game/nop-vs-por-0022600309/box-score"
-            }
-          ],
-          "team_stats": {
-            "away": {
-              "def_rating": null,
-              "free_throw_rate": 0.45054945054945056,
-              "net_rating": null,
-              "off_rating": null,
-              "pace": null,
-              "paint_points": null,
-              "rebound_rate": 0.4673913043478261,
-              "three_pct": 0.3125,
-              "turnover_rate": null
-            },
-            "home": {
-              "def_rating": null,
-              "free_throw_rate": 0.3953488372093023,
-              "net_rating": null,
-              "off_rating": null,
-              "pace": null,
-              "paint_points": null,
-              "rebound_rate": 0.532608695652174,
-              "three_pct": 0.26666666666666666,
-              "turnover_rate": null
-            }
-          }
-        },
-        {
-          "away_team": "BKN",
-          "final_at_utc": "2026-11-29T02:59:14.389356Z",
-          "final_score": {
-            "away": 118,
-            "home": 116
-          },
-          "final_time_bounds": {
-            "lower_event_revision": "e25085502f8b40edfa4512b4",
-            "lower_utc": "2026-11-29T00:05:46.163Z",
-            "observation_id": "3a0ec74fc66909bebdfe2f69",
-            "terminal_event_revision": "3abacca14e703f711e8cfe9c",
-            "tipoff_event_revision": "40b727c2840f4d20237b63d9",
-            "upper_utc": "2026-11-29T02:59:14.389356Z"
-          },
-          "game_id": "0022600298",
-          "home_team": "CHA",
-          "period_scores": [
-            {
-              "away": 39,
-              "home": 21
-            },
-            {
-              "away": 34,
-              "home": 29
-            },
-            {
-              "away": 23,
-              "home": 38
-            },
-            {
-              "away": 22,
-              "home": 28
-            }
-          ],
-          "result_recorded_at_utc": "2026-11-29T02:59:32.195922Z",
-          "scope": "verified single-game observation; not a general team rule",
-          "source_references": [
-            {
-              "applies_to": "0022600298",
-              "covers": [
-                "final_score",
-                "regulation_score",
-                "period_scores",
-                "overtime_periods",
-                "player_actuals",
-                "team_stats",
-                "final_at_utc",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T02:59:14.389356Z",
-              "source_id": "archive_final_box",
-              "title": "NBA Final box archived observation 3a0ec74fc66909bebdfe2f69; final_at_utc is verified upper bound, not buzzer time",
-              "url": "https://www.nba.com/game/bkn-vs-cha-0022600298/box-score"
-            },
-            {
-              "applies_to": "0022600298",
-              "covers": [
-                "final_score",
-                "period_scores",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T02:59:16.658095Z",
-              "source_id": "archive_final_pbp",
-              "title": "NBA period-end cumulative score; terminal revision 3abacca14e703f711e8cfe9c",
-              "url": "https://www.nba.com/game/bkn-vs-cha-0022600298/play-by-play"
-            },
-            {
-              "applies_to": "0022600298",
-              "covers": [
-                "actual_tipoff_utc",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T00:09:10.605721Z",
-              "source_id": "archive_opening",
-              "title": "NBA exact opening jump archived revision 40b727c2840f4d20237b63d9",
-              "url": "https://www.nba.com/game/bkn-vs-cha-0022600298/play-by-play"
-            },
-            {
-              "applies_to": "0022600298",
-              "covers": [
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T00:09:10.605721Z",
-              "source_id": "archive_lower",
-              "title": "Last timestamped archived in-game action revision e25085502f8b40edfa4512b4",
-              "url": "https://www.nba.com/game/bkn-vs-cha-0022600298/play-by-play"
-            },
-            {
-              "applies_to": "0022600298",
-              "covers": [
-                "player_actuals"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T00:09:08.829783Z",
-              "source_id": "archive_player_identity_0",
-              "title": "NBA player identity by stable person ID in archived observation 728a357cc5cb383158992d86",
-              "url": "https://www.nba.com/game/bkn-vs-cha-0022600298/box-score"
-            }
-          ],
-          "team_stats": {
-            "away": {
-              "def_rating": null,
-              "free_throw_rate": 0.275,
-              "net_rating": null,
-              "off_rating": null,
-              "pace": null,
-              "paint_points": null,
-              "rebound_rate": 0.527027027027027,
-              "three_pct": 0.4358974358974359,
-              "turnover_rate": null
-            },
-            "home": {
-              "def_rating": null,
-              "free_throw_rate": 0.35714285714285715,
-              "net_rating": null,
-              "off_rating": null,
-              "pace": null,
-              "paint_points": null,
-              "rebound_rate": 0.47297297297297297,
-              "three_pct": 0.3055555555555556,
-              "turnover_rate": null
-            }
-          }
-        },
-        {
-          "away_team": "SAS",
-          "final_at_utc": "2026-11-26T07:24:14.838363Z",
-          "final_score": {
-            "away": 111,
-            "home": 116
-          },
-          "final_time_bounds": {
-            "lower_event_revision": "b17b9ec78884d3edf7c5bc11",
-            "lower_utc": "2026-11-26T04:05:08.522Z",
-            "observation_id": "2bd3c87d8bb270975e9f6d89",
-            "terminal_event_revision": "0718e1e7665b8e6cd1b28ac0",
-            "tipoff_event_revision": "edeef88c51f5e827f50292c2",
-            "upper_utc": "2026-11-26T07:24:14.838363Z"
-          },
-          "game_id": "0022600063",
-          "home_team": "POR",
-          "period_scores": [
-            {
-              "away": 35,
-              "home": 38
-            },
-            {
-              "away": 22,
-              "home": 22
-            },
-            {
-              "away": 30,
-              "home": 24
-            },
-            {
-              "away": 24,
-              "home": 32
-            }
-          ],
-          "result_recorded_at_utc": "2026-11-26T07:24:20.674813Z",
-          "scope": "verified single-game observation; not a general team rule",
-          "source_references": [
-            {
-              "applies_to": "0022600063",
-              "covers": [
-                "final_score",
-                "regulation_score",
-                "period_scores",
-                "overtime_periods",
-                "player_actuals",
-                "team_stats",
-                "final_at_utc",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-26T07:24:14.838363Z",
-              "source_id": "archive_final_box",
-              "title": "NBA Final box archived observation 2bd3c87d8bb270975e9f6d89; final_at_utc is verified upper bound, not buzzer time",
-              "url": "https://www.nba.com/game/sas-vs-por-0022600063/box-score"
-            },
-            {
-              "applies_to": "0022600063",
-              "covers": [
-                "final_score",
-                "period_scores",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-26T07:24:17.544126Z",
-              "source_id": "archive_final_pbp",
-              "title": "NBA period-end cumulative score; terminal revision 0718e1e7665b8e6cd1b28ac0",
-              "url": "https://www.nba.com/game/sas-vs-por-0022600063/play-by-play"
-            },
-            {
-              "applies_to": "0022600063",
-              "covers": [
-                "actual_tipoff_utc",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-26T04:06:14.735848Z",
-              "source_id": "archive_opening",
-              "title": "NBA exact opening jump archived revision edeef88c51f5e827f50292c2",
-              "url": "https://www.nba.com/game/sas-vs-por-0022600063/play-by-play"
-            },
-            {
-              "applies_to": "0022600063",
-              "covers": [
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-26T04:06:14.735848Z",
-              "source_id": "archive_lower",
-              "title": "Last timestamped archived in-game action revision b17b9ec78884d3edf7c5bc11",
-              "url": "https://www.nba.com/game/sas-vs-por-0022600063/play-by-play"
-            },
-            {
-              "applies_to": "0022600063",
-              "covers": [
-                "player_actuals"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-26T04:06:13.150824Z",
-              "source_id": "archive_player_identity_0",
-              "title": "NBA player identity by stable person ID in archived observation d0d89473711adfcf96cfd571",
-              "url": "https://www.nba.com/game/sas-vs-por-0022600063/box-score"
-            }
-          ],
-          "team_stats": {
-            "away": {
-              "def_rating": null,
-              "free_throw_rate": 0.32222222222222224,
-              "net_rating": null,
-              "off_rating": null,
-              "pace": null,
-              "paint_points": null,
-              "rebound_rate": 0.5238095238095238,
-              "three_pct": 0.2777777777777778,
-              "turnover_rate": null
-            },
-            "home": {
-              "def_rating": null,
-              "free_throw_rate": 0.32978723404255317,
-              "net_rating": null,
-              "off_rating": null,
-              "pace": null,
-              "paint_points": null,
-              "rebound_rate": 0.47619047619047616,
-              "three_pct": 0.38,
-              "turnover_rate": null
-            }
-          }
-        }
-      ],
-      "research_brief": {
-        "freshness": {
-          "age_hours": 0.227,
-          "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
-          "oldest_input_utc": "2026-12-19T22:24:22.819506Z",
-          "status": "within_age_limit"
-        },
-        "full_packet_status": "within_age_limit",
-        "matchup_quality_issues": {},
-        "module_count": 9,
-        "packet": {
-          "generated_at_utc": "2026-12-19T22:25:12.768014Z",
-          "path": "match_packets/0022600396/cc7fa07ce70d3e40949105406054d012faa9c7e47ff844e2b7095cbc18c81f5c.json",
-          "sha256": "cc7fa07ce70d3e40949105406054d012faa9c7e47ff844e2b7095cbc18c81f5c",
-          "status": "repacked_existing_snapshot"
-        },
-        "path": "research_briefs/0022600396/cc7fa07ce70d3e40949105406054d012faa9c7e47ff844e2b7095cbc18c81f5c.json",
-        "populated_modules": 8,
-        "research_quality": "standard",
-        "sha256": "38e8c3d6b832820ab47044ea164aa1baefe21014d30a871904526544aa11c7ee"
-      },
-      "review_learning_cases": [
-        {
-          "game_id": "0022600325",
-          "latest_reviewed_version": {
-            "correct": 1,
-            "dimension_verdicts": {
-              "injuries": "mixed",
-              "margin": "missed",
-              "players": "mixed",
-              "pressure": "mixed",
-              "quarters": "mixed",
-              "score": "mixed",
-              "tactics": "mixed",
-              "total": "mixed",
-              "winner": "supported"
-            },
-            "error_codes": [
-              "E14",
-              "E15"
-            ],
-            "evidence_verdict_counts": {
-              "mixed": 11,
-              "supported": 2,
-              "unknown": 1
-            },
-            "final_at_utc": "2026-12-02T07:36:35.481943Z",
-            "freeze_utc": "2026-12-02T03:52:38.981302Z",
-            "game_id": "0022600325",
-            "hypothesis_verdicts": {
-              "H1": "mixed",
-              "H2": "mixed"
-            },
-            "knowledge_entry_ids": [],
-            "margin_error": 8,
-            "prediction_id": "0022600325-v202-initial",
-            "prediction_path": "predictions/0022600325-v202-initial/data.json",
-            "result_path": "results/0022600325/data.json",
-            "result_receipt_utc": "2026-12-02T07:36:52.086265Z",
-            "review_path": "reviews/0022600325-v202-initial/data.json",
-            "review_receipt_utc": "2026-12-02T20:13:48.719596Z",
-            "status": "reviewed",
-            "status_note": "Single-game review, not a validated causal rule.",
-            "supported_findings": {
-              "winner": "赛前森林狼客胜54%，实际胜。取主队胜为事件，Brier=(0.46−0)²=0.2116；此场仅一条计分记录。"
-            },
-            "teams": [
-              "POR",
-              "MIN"
-            ],
-            "total_error": 6,
-            "unresolved_or_failed_findings": {
-              "injuries": "Avdija从冻结时的存疑进入实际出场，34:40，20分15板7助，较条件中心28分钟多6:40；#54 首节投进、#130助Clingan。本次未核到正式升级发布时点，不据赛后首发反写冻结。Lillard缺席。MIN的Ball、Edwards、DiVincenzo无出场，Beringer 17:32。",
-              "margin": "主减客冻结 −1、实际 −9，预测偏向主队8分。V1.8.0同包效率中心主减客−1.49，绝对误差7.51；AI为8.00，本场差0.49分，不外推模型优劣。",
-              "players": "17/24个球员区间命中。Ja Morant 分钟28.517（26–34，内）、分12（18–28，外）、板4（3–6，内）、助3（7–12，外）；Scoot Henderson 分钟28.183（28–35，内）、分11（12–23，外）、板3（2–6，内）、助2（3–8，外）；Donovan Clingan 分钟35.217（30–38，内）、分17（8–15，外）、板13（8–15，内）、助3（1–4，内）；Ayo Dosunmu 分钟36.517（32–39，内）、分6（16–30，外）、板4（3–7，内）、助0（4–9，外）；Rudy Gobert 分钟29.467（26–35，内）、分13（9–18，内）、板12（8–15，内）、助3（0–3，内）；Jonathan Kuminga 分钟34.517（28–36，内）、分20（11–22，内）、板7（4–9，内）、助4（1–5，内）",
-              "pressure": "三分 MIN 15/33（45.45%）对 POR 8/38（21.05%），净多21分。两分 MIN 28中、POR 31中，罚球命中12–18，各抵消6分，合计胜9分。Camara 6/10，其余POR合计2/28。PBP及公开箱分不足以分离空位质量、换防和命中波动。 开拓者开场领先，末节连失多种出手，明州赢9分。原临场核验留档中无此版本追加，未知可用状态精确释放时间，未回写。 备用路径分别记录：POR禁区60分（#590切入），Avdija 13罚10中，Clingan 4个前板、3帽（#392），Holiday 8助并在末节拆外压，真正教练意图未知。MIN禁区50分（#565空接），Kuminga 6罚4中，Beringer #230/#260补篮、3帽，Gobert #567护筐，Hyland第4节前3:08带出9分，未建立教练具体战术指令。二次进攻动作包含在两分/三分账内。 冻结市场字段未提供两平台可验证的比赛时点报价，本场不补算。",
-              "quarters": "同序主/客，第一节预测27–28、实际29–21（误差−2/+7）；第二节27–28、30–38（−3/−10）；第三节28–28、27–28（+1/0）；第四节29–28、18–26（+11/+2）。半场59平；第三节结束POR 86–87 MIN。最大单队单节误差是高估POR末节11分。",
-              "score": "冻结 POR 111–112 MIN，正式 POR 104–113 MIN，预测减实际 +7/−1。实际开球 2026-12-02T04:13:11.393Z，官方终场归档保守上界 2026-12-02T07:36:35.481943Z，无加时。回读唯一合格冻结 0022600325-v202-initial。",
-              "tactics": "公开箱分标注POR首发Morant、Cissoko、Avdija、Camara、Clingan。Micah Nori为球队主教练且球队本场发布他的采访，具体更换指令无法核实。 开拓者用三组传球进入纵深。第一节 #9 Morant给Clingan切入、#17早传给Camara转换三分；Gobert首休回场后，#123 Henderson、#130 Avdija仍分别喂Clingan空接。第三节 #392 Clingan封盖后，#396 Avdija助Clingan追平。两位中锋都在6:38换下（#410/#412），到4:34 POR由65–66至73–68，中间是Henderson助Camara三分#431和Avdija助其切入#439等。换人重叠、没有完整对位跟踪，不能把这段得分归因于任何一人缺席。\n公开箱分标注MIN首发Dosunmu、Shannon、McDaniels、Kuminga、Gobert。Chris Finch为列示主教练，未取得足以逐条归因其本场调整的采访或指令。 森林狼Dosunmu第一节5:26–2:09离场，MIN 5–6，Hyland先有坏传#88，再助McDaniels反击#95；第二节7:36–3:58同类离场却打出16–10，Beringer两次补篮#230/#260，Kuminga自攻加罚#246/#249，Pullin助队友两次#262/#266。第三节4:34 Dosunmu与Kuminga下，Hyland投传、Beringer补篮促反超；第四节起步Dosunmu已返场#529，不能将9–0全算为其离场效应。\nPOR末节从86–87打到86–96；外线不中#531/#546、压到24秒#551，攻筐和跟进补篮#561/#563也失手，Gobert #567封盖。Avdija 9:28替Holiday上场#574，8:51 Camara、Holiday换下Clingan和Potter #588/#589。8:32 Holiday助Henderson突破打破3:28得分荒#590，之后#605/#640帮助Avdija和Camara，#656 Avdija反助Camara。禁区60–50领先仍不足弥补外线差。\n第四节开始MIN 87–86领先，至8:52变96–86。Hyland三次助攻直接产生7分（#533 Lyles三分、#565 Gobert空接、#583 Lyles快下），另有自己前板后的补篮#579/#580。全场16分8助，Lyles 11分9板，替补40–25；Gobert #608补篮及#677接Kuminga空切抵消追分。外线领先和二次机会同时存在。",
-              "total": "冻结总分223，实际217，有符号误差+6。V1.8.0同包效率223.29，误差+6.29。"
-            }
-          },
-          "other_reviewed_versions": []
-        },
-        {
-          "game_id": "0022600309",
-          "latest_reviewed_version": {
-            "correct": 1,
-            "dimension_verdicts": {
-              "injuries": "mixed",
-              "margin": "missed",
-              "players": "mixed",
-              "pressure": "mixed",
-              "quarters": "mixed",
-              "score": "missed",
-              "tactics": "mixed",
-              "total": "missed",
-              "winner": "supported"
-            },
-            "error_codes": [
-              "E14",
-              "E15"
-            ],
-            "evidence_verdict_counts": {
-              "mixed": 13,
-              "unknown": 1
-            },
-            "final_at_utc": "2026-11-30T03:48:19.453227Z",
-            "freeze_utc": "2026-11-29T22:49:56.637291Z",
-            "game_id": "0022600309",
-            "hypothesis_verdicts": {
-              "H1": "mixed",
-              "H2": "mixed"
-            },
-            "knowledge_entry_ids": [],
-            "margin_error": 7,
-            "prediction_id": "0022600309-v202-initial",
-            "prediction_path": "predictions/0022600309-v202-initial/data.json",
-            "result_path": "results/0022600309/data.json",
-            "result_receipt_utc": "2026-11-30T03:49:04.246915Z",
-            "review_path": "reviews/0022600309-v202-initial/data.json",
-            "review_receipt_utc": "2026-11-30T14:51:37.188827Z",
-            "status": "reviewed",
-            "status_note": "Single-game review, not a validated causal rule.",
-            "supported_findings": {
-              "winner": "POR主胜 67.00%；实际胜方 POR；主胜Brier 0.1089。"
-            },
-            "teams": [
-              "POR",
-              "NOP"
-            ],
-            "total_error": 7,
-            "unresolved_or_failed_findings": {
-              "injuries": "Morant伤愈复出28.033分钟、24分10助攻，Henderson20分。Avdija第二节1:33冲筐与Queen接触后右股四头肌挫伤，1:28由Henderson换下并未回场，15.067分钟7分，Holiday下半场先发。Robert Williams III无正式实际行；另一侧Zion无实际行，Murphy34.7分钟、Queen超30分钟。",
-              "margin": "冻结 +10，实际 +3，有符号误差 +7。",
-              "players": "Deni Avdija 分钟 15.067（原区间31–41，外），分 7（原区间17–34，外），板 7（原区间5–14，内），助 0（原区间4–11，外）；Scoot Henderson 分钟 33.55（原区间22–34，内），分 20（原区间10–23，内），板 5（原区间2–8，内），助 4（原区间3–10，内）；Donovan Clingan 分钟 35.817（原区间25–38，内），分 11（原区间6–18，内），板 13（原区间7–17，内），助 2（原区间0–6，内）；Trey Murphy III 分钟 34.7（原区间31–42，内），分 30（原区间16–33，内），板 5（原区间3–12，内），助 3（原区间1–7，内）；Jeremiah Fears 分钟 37.067（原区间27–38，内），分 11（原区间10–23，内），板 2（原区间1–7，内），助 5（原区间3–10，内）；Derik Queen 分钟 30.617（原区间15–28，外），分 22（原区间6–18，外），板 12（原区间4–13，内），助 1（原区间1–6，内）",
-              "pressure": "POR方向命中，预估+10实际+3；Avdija伤退使计划轮换条件改变。；POR三分26.67%触发；末节仍可用冲筐和Holiday作第二点。；POR球员前板14比15，未在总量占先；二次得分效率需按窗口。；Murphy34.7分钟，未触发低于30。；Queen22分，触发；最后31.8秒两罚追平。；正式回合数未知，不能从四节分数判阈值。 终场主减客 +3；预定扩张、常态及爆冷条件依冻结判沿，未知项不补概率。历史市场 Polymarket未核报价时点，Predict.fun 未找到同场可验证市场；均无可用于回算的比赛时点价格。",
-              "quarters": "Q1 冻结30–27，观察Avdija首拍及Fears高位，实际主客 25–23；Q2 冻结30–27，Morant或Henderson首次换人，实际主客 25–31；Q3 冻结30–27，复核NOP中路与POR末端封框，实际主客 25–28；Q4 冻结29–28，比赛末段三分与二次得分，实际主客 37–27",
-              "score": "POR、NOP 冻结 119–109，实际 112–109；预测减实际 +7、0。实际开球 2026-11-29T23:12:30.673Z，官方终场 2026-11-30T03:48:19.453227Z（归档保守上界），加时 0。",
-              "tactics": "POR Avdija Q1首次离场3:05至1:00，POR比分17–15到23–17，窗口6–2；Murphy同停表被换下，不能拆作单人效果。Henderson先后传给Cissoko空接与推进三分（#358/#516），在第三节比分落后时起到接续，第四节Morant连续冲筐后，0:40.1和0:22两次给Holiday三分和抛投。开拓者三分26.67%，体现可用备份，但末节37分掩盖Q2、Q3均输6分的波动。 关键人员变化发生在第二节末：1:33 Avdija驱动丢球，Queen记抢断；随后Fears转换终结，1:28 Henderson换下Avdija。AP核验Portland公告称股四头肌挫伤，Holiday下半场先发。赛前的短休假说获得较长的意外观察窗，从半场50–54到第三节75–82的劣势与最后37–27的反转都应记录，不能只以终场支持持续稳定。\nNOP Queen Q2 8:07至5:57短休，NOP从31–37到37–41（6–4）。Q4 7:36回场后仍依靠Poole罚球、Murphy突破，2:43取得106–100，最后Queen两罚追108平。NOP未被切断内外替代，末段优势被Morant→Holiday压掉，留转换、外线浪费和Clingan回场几项竞争解释。未从文字确定夹击指令。\nPOR既有条目 por-20261126-perimeter-upset-observation 原对SAS，Avdija是33分主点；本场POR自己投冷26.67%，Morant与Holiday收官，不迁移旧的角色和命中率阈值到分差。 核对POR联盟球队赛程的季前至11月29日窗口，未定位本场前同赛季交锋；11月27日POR对GSW的复盘只用于替代发起对照，双方与本场不同。 下次把Morant与Holiday同场、小阵容板和Clingan返回分开做；对鹈鹕把Poole造犯规、Queen强侧、Murphy终结区分成独立备份，记录失败反例。 把短暂坐板凳与第二节意外伤退分层，末节Morant与Holiday有效不足以推断第三节薄弱窗口。",
-              "total": "冻结 228，实际 221，误差 +7。"
-            }
-          },
-          "other_reviewed_versions": []
-        },
-        {
-          "game_id": "0022600298",
-          "latest_reviewed_version": {
-            "correct": 0,
-            "dimension_verdicts": {
-              "injuries": "mixed",
-              "margin": "missed",
-              "players": "mixed",
-              "pressure": "mixed",
-              "quarters": "mixed",
-              "score": "mixed",
-              "tactics": "mixed",
-              "total": "mixed",
-              "winner": "missed"
-            },
-            "error_codes": [
-              "E14",
-              "E15"
-            ],
-            "evidence_verdict_counts": {
-              "missed": 5,
-              "mixed": 5,
-              "not_testable": 3,
-              "supported": 1,
-              "unknown": 4
-            },
-            "final_at_utc": "2026-11-29T02:59:14.389356Z",
-            "freeze_utc": "2026-11-28T22:40:28.894346Z",
-            "game_id": "0022600298",
-            "hypothesis_verdicts": {
-              "H1": "mixed",
-              "H2": "mixed",
-              "H3": "mixed"
-            },
-            "knowledge_entry_ids": [
-              "K-0022600298-reserve-connector-under-pressure"
-            ],
-            "margin_error": 7,
-            "prediction_id": "0022600298-v202-initial",
-            "prediction_path": "predictions/0022600298-v202-initial/data.json",
-            "result_path": "results/0022600298/data.json",
-            "result_receipt_utc": "2026-11-29T02:59:32.195922Z",
-            "review_path": "reviews/0022600298-v202-initial/data.json",
-            "review_receipt_utc": "2026-11-29T09:05:49.938889Z",
-            "status": "reviewed",
-            "status_note": "Single-game review, not a validated causal rule.",
-            "supported_findings": {},
-            "teams": [
-              "CHA",
-              "BKN"
-            ],
-            "total_error": -19,
-            "unresolved_or_failed_findings": {
-              "injuries": "迈克尔·波特23分、兰德尔28分，布朗26.233分钟9分5助攻，里德38.183分钟27分。出场可核，缺最后一分钟伤情及临场名单整体确认。",
-              "margin": "预测主队分差 +5，实际 -2，有符号误差 +7。",
-              "players": "Brandon Miller 分钟 32.617 (预计 30–39，内)、分 4 (预计 17–34，外)、板 1 (预计 2–8，外)、助 3 (预计 2–7，内)。Naz Reid 分钟 38.183 (预计 28–39，内)、分 27 (预计 12–26，外)、板 4 (预计 4–13，内)、助 2 (预计 1–6，内)。Moussa Diabaté 缺正式出场行，未以零计分。Coby White 分钟 31.133 (预计 23–36，内)、分 37 (预计 11–23，外)、板 3 (预计 1–6，内)、助 4 (预计 3–8，内)。Julius Randle 分钟 34.9 (预计 29–38，内)、分 28 (预计 17–31，内)、板 6 (预计 3–10，内)、助 3 (预计 2–8，内)。Michael Porter Jr. 分钟 36.7 (预计 27–38，内)、分 23 (预计 10–24，内)、板 7 (预计 3–10，内)、助 3 (预计 0–5，内)。Day'Ron Sharpe 分钟 28.617 (预计 22–35，内)、分 19 (预计 6–15，外)、板 12 (预计 5–13，内)、助 5 (预计 1–6，内)。Mikel Brown Jr. 分钟 26.233 (预计 0–30，内)、分 9 (预计 0–21，内)、板 0 (预计 0–6，内)、助 5 (预计 0–7，内)",
-              "pressure": "正常方向黄蜂+5，实为−2，篮网最大的进攻优势出现在上半场。；黄蜂30.56%未满足≤30%阈值。；无准入前板率或0–4英尺独立数据。；布朗26.233分钟并5助攻，第四节部分关键得分来自其和夏普配合；2罚不中不能反推出伤病限制。；波特23分、德明16分，空间贡献可见，弱侧持球分配未独立验证。；缺正式可比回合分母。",
-              "quarters": "Q1实际BKN39–21CHA，原文 CHA 27–27 BKN。先看兰德尔持球吸引协防后能否找到外弹射手。；Q2实际BKN34–29CHA，原文 CHA 27–24。观察篮网替补持球和黄蜂连续冲抢前板。；Q3实际BKN23–38CHA，原文 CHA 29–26。追踪篮网背靠背外线轮转及黄蜂挡拆后第二次进攻。；Q4实际BKN22–28CHA，原文 CHA 27–28。看黄蜂换防后能否护住篮板，篮网靠兰德尔打错位并寻求罚球。",
-              "score": "主CHA110→116（-6），客BKN105→118（-13），以预测减实际。",
-              "tactics": "篮网半场73–50，黄蜂第三节38–23、第四节28–22。Q4布朗给夏普接到三分和空切，篮网靠同一后卫—内线组合外拉或冲筐。黄蜂最后1:52怀特自创三分，12.9秒怀特转给里德切入追至2分。篮网53.5秒进攻违例，布朗24.3秒两罚不中。领先管理脆弱可见，背靠背体能机制仍与阵容/对手调度混杂。",
-              "total": "总分 215→234，有符号误差 -19。分开核对双方，避免抵消掩盖误差。",
-              "winner": "BKN 118–116 CHA。冻结主胜概率 65.10%，Brier 0.4238。冻结里面的同包描述性预览为主队 -1，人工净修正 +6 后主队 +5。本组未见冻结记录包含可独立计入的 V1.9.2.4 对照，不用赛后重算作配对。"
-            }
-          },
-          "other_reviewed_versions": []
-        }
-      ],
-      "reviewed_cases": [
-        {
-          "errors": [
-            {
-              "code": "E14",
-              "finding": "弱化了替补第一传的应变。Dosunmu 0助而Hyland 8助。历史MIN复盘的替补失分模式有真实证据，但本场第二节与末节反例显示角色组合和同时换人改变效果。",
-              "kind": "systematic_candidate",
-              "source_ids": [
-                "MIN_311",
-                "FROZEN",
-                "RESULT",
-                "PBP"
-              ]
-            },
-            {
-              "code": "E15",
-              "finding": "POR末节被高估11分。NBA/AP确认三分净影响21分，但单场无法分离防守迫使出手与自然命中起伏。V1.8.0同包也低估客胜幅度，V1.9.2.4独立配对仍缺。",
-              "kind": "uncertain",
-              "source_ids": [
-                "FROZEN",
-                "QUANT",
-                "QUANT_RC",
-                "AP",
-                "RESULT",
-                "PBP"
-              ]
-            }
-          ],
-          "game_id": "0022600325",
-          "prediction": "predictions/0022600325-v202-initial",
-          "prediction_id": "0022600325-v202-initial",
-          "review": "reviews/0022600325-v202-initial",
-          "tactics": {
-            "finding": "公开箱分标注POR首发Morant、Cissoko、Avdija、Camara、Clingan。Micah Nori为球队主教练且球队本场发布他的采访，具体更换指令无法核实。 开拓者用三组传球进入纵深。第一节 #9 Morant给Clingan切入、#17早传给Camara转换三分；Gobert首休回场后，#123 Henderson、#130 Avdija仍分别喂Clingan空接。第三节 #392 Clingan封盖后，#396 Avdija助Clingan追平。两位中锋都在6:38换下（#410/#412），到4:34 POR由65–66至73–68，中间是Henderson助Camara三分#431和Avdija助其切入#439等。换人重叠、没有完整对位跟踪，不能把这段得分归因于任何一人缺席。\n公开箱分标注MIN首发Dosunmu、Shannon、McDaniels、Kuminga、Gobert。Chris Finch为列示主教练，未取得足以逐条归因其本场调整的采访或指令。 森林狼Dosunmu第一节5:26–2:09离场，MIN 5–6，Hyland先有坏传#88，再助McDaniels反击#95；第二节7:36–3:58同类离场却打出16–10，Beringer两次补篮#230/#260，Kuminga自攻加罚#246/#249，Pullin助队友两次#262/#266。第三节4:34 Dosunmu与Kuminga下，Hyland投传、Beringer补篮促反超；第四节起步Dosunmu已返场#529，不能将9–0全算为其离场效应。\nPOR末节从86–87打到86–96；外线不中#531/#546、压到24秒#551，攻筐和跟进补篮#561/#563也失手，Gobert #567封盖。Avdija 9:28替Holiday上场#574，8:51 Camara、Holiday换下Clingan和Potter #588/#589。8:32 Holiday助Henderson突破打破3:28得分荒#590，之后#605/#640帮助Avdija和Camara，#656 Avdija反助Camara。禁区60–50领先仍不足弥补外线差。\n第四节开始MIN 87–86领先，至8:52变96–86。Hyland三次助攻直接产生7分（#533 Lyles三分、#565 Gobert空接、#583 Lyles快下），另有自己前板后的补篮#579/#580。全场16分8助，Lyles 11分9板，替补40–25；Gobert #608补篮及#677接Kuminga空切抵消追分。外线领先和二次机会同时存在。",
-            "verdict": "mixed"
-          }
-        },
-        {
-          "errors": [
-            {
-              "code": "E14",
-              "finding": "下次把Morant与Holiday同场、小阵容板和Clingan返回分开做；对鹈鹕把Poole造犯规、Queen强侧、Murphy终结区分成独立备份，记录失败反例。 把短暂坐板凳与第二节意外伤退分层，末节Morant与Holiday有效不足以推断第三节薄弱窗口。",
-              "kind": "systematic_candidate",
-              "source_ids": [
-                "FROZEN",
-                "RESULT",
-                "PBP0"
-              ]
-            },
-            {
-              "code": "E15",
-              "finding": "核验V1.8.0赛前量化文件，计算 2026-11-29T22:39:14.319052Z，输入截止 2026-11-29T22:39:14.319052Z，回执 2026-11-29T22:39:37.101379Z，摘要 2f13be18b0cdb1612e7227cc6a8bc10414c4fa47d32c4a71735be71c108becb2。同版本效率输出Pace 102.31、主/客PPP 1.1527/1.0813、比分 117.93/110.62、主胜 71.29%、主减客 +7.3；量化分差绝对误差 4.30。冻结AI 119/109，主胜 67.00%。冻结原有说明 主客场交叉估算回合101.51，主/客PPP 1.1751/1.0756。人工分差修正前后相同（0分），伤病与近况可能已进入窗口，未重复计入。Zion缺阵可能降低NO对罚球线及限制区施压，Morant有效推进可能让POR保持替补节奏；不能识别效果幅度，保留0人工分差增量。 人工基于同口径预览修正0，无法量化潜在同信息重复，且0分不能证明反证已处理。当前目录只有V1.8.0条目，未获V1.9.2.4当场配对，禁止用文件或赛后重算替代。 核对POR联盟球队赛程的季前至11月29日窗口，未定位本场前同赛季交锋；11月27日POR对GSW的复盘只用于替代发起对照，双方与本场不同。",
-              "kind": "uncertain",
-              "source_ids": [
-                "RESULT",
-                "QUANT",
-                "QUANT_RC",
-                "SCHEDULE"
-              ]
-            }
-          ],
-          "game_id": "0022600309",
-          "prediction": "predictions/0022600309-v202-initial",
-          "prediction_id": "0022600309-v202-initial",
-          "review": "reviews/0022600309-v202-initial",
-          "tactics": {
-            "finding": "POR Avdija Q1首次离场3:05至1:00，POR比分17–15到23–17，窗口6–2；Murphy同停表被换下，不能拆作单人效果。Henderson先后传给Cissoko空接与推进三分（#358/#516），在第三节比分落后时起到接续，第四节Morant连续冲筐后，0:40.1和0:22两次给Holiday三分和抛投。开拓者三分26.67%，体现可用备份，但末节37分掩盖Q2、Q3均输6分的波动。 关键人员变化发生在第二节末：1:33 Avdija驱动丢球，Queen记抢断；随后Fears转换终结，1:28 Henderson换下Avdija。AP核验Portland公告称股四头肌挫伤，Holiday下半场先发。赛前的短休假说获得较长的意外观察窗，从半场50–54到第三节75–82的劣势与最后37–27的反转都应记录，不能只以终场支持持续稳定。\nNOP Queen Q2 8:07至5:57短休，NOP从31–37到37–41（6–4）。Q4 7:36回场后仍依靠Poole罚球、Murphy突破，2:43取得106–100，最后Queen两罚追108平。NOP未被切断内外替代，末段优势被Morant→Holiday压掉，留转换、外线浪费和Clingan回场几项竞争解释。未从文字确定夹击指令。\nPOR既有条目 por-20261126-perimeter-upset-observation 原对SAS，Avdija是33分主点；本场POR自己投冷26.67%，Morant与Holiday收官，不迁移旧的角色和命中率阈值到分差。 核对POR联盟球队赛程的季前至11月29日窗口，未定位本场前同赛季交锋；11月27日POR对GSW的复盘只用于替代发起对照，双方与本场不同。 下次把Morant与Holiday同场、小阵容板和Clingan返回分开做；对鹈鹕把Poole造犯规、Queen强侧、Murphy终结区分成独立备份，记录失败反例。 把短暂坐板凳与第二节意外伤退分层，末节Morant与Holiday有效不足以推断第三节薄弱窗口。",
-            "verdict": "mixed"
-          }
-        },
-        {
-          "errors": [
-            {
-              "code": "E14",
-              "finding": "同包效率预览篮网+1，人工向黄蜂调6分导致方向由客转主。实际黄蜂下半场优势未抵消上半场的外线差；单场需检验领先管理条件，不能把客场背靠背直接定义成全场净优势。",
-              "kind": "systematic_candidate",
-              "source_ids": [
-                "FROZEN",
-                "RESULT",
-                "PBP"
-              ]
-            },
-            {
-              "code": "E15",
-              "finding": "局部回合能确认球与得分如何转移；完整阵容时序、首发起点和防守策略仍不足以单独判定因果。",
-              "kind": "uncertain",
-              "source_ids": [
-                "PBP",
-                "RESULT"
-              ]
-            }
-          ],
-          "game_id": "0022600298",
-          "prediction": "predictions/0022600298-v202-initial",
-          "prediction_id": "0022600298-v202-initial",
-          "review": "reviews/0022600298-v202-initial",
-          "tactics": {
-            "finding": "篮网半场73–50，黄蜂第三节38–23、第四节28–22。Q4布朗给夏普接到三分和空切，篮网靠同一后卫—内线组合外拉或冲筐。黄蜂最后1:52怀特自创三分，12.9秒怀特转给里德切入追至2分。篮网53.5秒进攻违例，布朗24.3秒两罚不中。领先管理脆弱可见，背靠背体能机制仍与阵容/对手调度混杂。",
-            "verdict": "mixed"
-          }
-        },
-        {
-          "errors": [
-            {
-              "code": "E02",
-              "finding": "Wembanyama/Fox临场状态不完整；Fox无正式出场行不等于可自行判定最终伤情。",
-              "kind": "unavailable_pregame",
-              "source_ids": [
-                "FROZEN",
-                "RESULT"
-              ]
-            },
-            {
-              "code": "E14",
-              "finding": "主客方向误判11分；三分压力路径触发，但单场不足以调整正式模型。",
-              "kind": "systematic_candidate",
-              "source_ids": [
-                "FROZEN",
-                "RESULT",
-                "BOX"
-              ]
-            },
-            {
-              "code": "E15",
-              "finding": "缺篮下、失误、回合及tracking，不能把爆冷归因具体护筐或角色机制。",
-              "kind": "uncertain",
-              "source_ids": [
-                "BOX",
-                "PBP"
-              ]
-            }
-          ],
-          "game_id": "0022600063",
-          "prediction": "predictions/0022600063-initial",
-          "prediction_id": "0022600063-initial",
-          "review": "reviews/0022600063-initial",
-          "tactics": {
-            "finding": "POR三分38.00%对SAS 27.78%，SAS总篮板率52.38%仍未转化为胜利；回合、内线得分、失误率和具体挡拆/护筐机制缺失。",
-            "verdict": "mixed"
-          }
-        }
-      ],
-      "source_audits": [],
-      "teams": [
-        "CHA",
-        "POR"
-      ]
-    },
-    "0022600397": {
-      "as_of_utc": "2026-12-19T22:39:07.823171Z",
-      "game_lock": {
-        "away_team": "ORL",
-        "game_id": "0022600397",
-        "home_team": "ATL",
-        "scheduled_tipoff_utc": "2026-12-20T00:00:00Z"
-      },
-      "isolated_context_path": "reports/automation/matchups/0022600397.json",
-      "knowledge": [
-        {
-          "applicability": [
-            "核验当前阵容和对手施压方式",
-            "下一场仅作为失误风险提示，不自动调分"
-          ],
-          "claim": "本场ORL出现20次失误，第二节14:32，最终86:104；冻结预测未量化失误路径并高估ORL得分22。仅为一次观察，不能据此建立长期弱点或教练因果。",
-          "entry_id": "orl-20261125-turnover-second-quarter-observation",
-          "game_id": "0022600052",
-          "invalidation_triggers": [
-            "后续同口径样本不支持",
-            "核心持球轮换变化",
-            "逐回合显示失误并非结构性"
-          ],
-          "missing_data": {
-            "/source_references/0/published_at_utc": "来源未提供可核验的精确UTC发布时间；不推定。",
-            "/source_references/1/published_at_utc": "来源未提供可核验的精确UTC发布时间；不推定。",
-            "/source_references/2/published_at_utc": "来源未提供可核验的精确UTC发布时间；不推定。",
-            "/source_references/3/published_at_utc": "来源未提供可核验的精确UTC发布时间；不推定。"
-          },
-          "observed_metrics": [
-            "ORL turnovers=20",
-            "Q2 score=14-32",
-            "ORL final points=86",
-            "projected ORL points=108"
-          ],
-          "prediction_id": "0022600052-v12-initial",
-          "recorded_at_utc": "2026-11-25T08:40:54.275Z",
-          "source_references": [
-            {
-              "applies_to": "0022600052",
-              "covers": [
-                "claim"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-25T02:51:16.490104Z",
-              "source_id": "BOX",
-              "title": "Archived NBA Final box observation",
-              "url": "https://www.nba.com/game/det-vs-orl-0022600052/box-score"
-            },
-            {
-              "applies_to": "0022600052",
-              "covers": [
-                "claim"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-25T08:40:54.275Z",
-              "source_id": "RESULT",
-              "title": "Admitted official result",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/dd979479b928705ebaba45342a2f81a3075f0789/results/0022600052/data.json"
-            },
-            {
-              "applies_to": "0022600052",
-              "covers": [
-                "claim"
-              ],
-              "grade": "single_source",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-25T08:40:54.275Z",
-              "source_id": "FROZEN",
-              "title": "Original immutable pregame prediction",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/dd979479b928705ebaba45342a2f81a3075f0789/predictions/0022600052-v12-initial/data.json"
-            },
-            {
-              "applies_to": "0022600052",
-              "covers": [
-                "claim"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-25T04:10:18Z",
-              "source_id": "ORL_OFFICIAL",
-              "title": "Orlando Magic official postgame report",
-              "url": "https://www.nba.com/magic/news/turnovers-poor-shooting-trouble-orlando-magic-in-nba-cup-loss-to-detroit-pistons-20261124"
-            }
-          ],
-          "status": "observation",
-          "subject": "ORL",
-          "subject_type": "teams",
-          "synthetic": false,
-          "team": "ORL",
-          "topic": "turnover_and_second_quarter_fragility",
-          "valid_until_utc": "2026-12-25T08:40:54.275Z"
-        }
-      ],
-      "knowledge_entry_ids": [
-        "orl-20261125-turnover-second-quarter-observation"
-      ],
-      "longitudinal_catalog": "reports/warehouse/longitudinal.json",
-      "match_packet": {
-        "generated_at_utc": "2026-12-19T22:25:12.768014Z",
-        "path": "match_packets/0022600397/2f9bc1e83fb8f3094598bf345a5e0691a5196743731eb3c7d83b7909f9b7b323.json",
-        "sha256": "2f9bc1e83fb8f3094598bf345a5e0691a5196743731eb3c7d83b7909f9b7b323",
-        "status": "repacked_existing_snapshot"
-      },
-      "note": "Recheck current roster/injuries; past observations are not universal rules.",
-      "prior_media_intelligence": [],
-      "prior_role_transitions": [],
-      "quantitative_shadow_current": [],
-      "quantitative_shadow_prior_feedback": [],
-      "recent_verified_games": [
-        {
-          "away_team": "ORL",
-          "final_at_utc": "2026-11-30T03:48:14.456017Z",
-          "final_score": {
-            "away": 108,
-            "home": 101
-          },
-          "final_time_bounds": {
-            "lower_event_revision": "32d4a512a23cee3d738845af",
-            "lower_utc": "2026-11-30T00:40:33.494Z",
-            "observation_id": "33cc042dcbcc66ff5b771a9b",
-            "terminal_event_revision": "fa57ad9d2884207dd462608b",
-            "tipoff_event_revision": "7d374a797c33cdcc4c94824d",
-            "upper_utc": "2026-11-30T03:48:14.456017Z"
-          },
-          "game_id": "0022600306",
-          "home_team": "DET",
-          "period_scores": [
-            {
-              "away": 29,
-              "home": 18
-            },
-            {
-              "away": 23,
-              "home": 34
-            },
-            {
-              "away": 29,
-              "home": 23
-            },
-            {
-              "away": 27,
-              "home": 26
-            }
-          ],
-          "result_recorded_at_utc": "2026-11-30T03:48:45.462146Z",
-          "scope": "verified single-game observation; not a general team rule",
-          "source_references": [
-            {
-              "applies_to": "0022600306",
-              "covers": [
-                "final_score",
-                "regulation_score",
-                "period_scores",
-                "overtime_periods",
-                "player_actuals",
-                "team_stats",
-                "final_at_utc",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T03:48:14.456017Z",
-              "source_id": "archive_final_box",
-              "title": "NBA Final box archived observation 33cc042dcbcc66ff5b771a9b; final_at_utc is verified upper bound, not buzzer time",
-              "url": "https://www.nba.com/game/orl-vs-det-0022600306/box-score"
-            },
-            {
-              "applies_to": "0022600306",
-              "covers": [
-                "final_score",
-                "period_scores",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T03:48:16.560916Z",
-              "source_id": "archive_final_pbp",
-              "title": "NBA period-end cumulative score; terminal revision fa57ad9d2884207dd462608b",
-              "url": "https://www.nba.com/game/orl-vs-det-0022600306/play-by-play"
-            },
-            {
-              "applies_to": "0022600306",
-              "covers": [
-                "actual_tipoff_utc",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T00:41:30.216696Z",
-              "source_id": "archive_opening",
-              "title": "NBA exact opening jump archived revision 7d374a797c33cdcc4c94824d",
-              "url": "https://www.nba.com/game/orl-vs-det-0022600306/play-by-play"
-            },
-            {
-              "applies_to": "0022600306",
-              "covers": [
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T00:41:30.216696Z",
-              "source_id": "archive_lower",
-              "title": "Last timestamped archived in-game action revision 32d4a512a23cee3d738845af",
-              "url": "https://www.nba.com/game/orl-vs-det-0022600306/play-by-play"
-            },
-            {
-              "applies_to": "0022600306",
-              "covers": [
-                "player_actuals"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T00:41:27.686298Z",
-              "source_id": "archive_player_identity_0",
-              "title": "NBA player identity by stable person ID in archived observation 15a50c49750661719e2f8315",
-              "url": "https://www.nba.com/game/orl-vs-det-0022600306/box-score"
-            }
-          ],
-          "team_stats": {
-            "away": {
-              "def_rating": null,
-              "free_throw_rate": 0.3375,
-              "net_rating": null,
-              "off_rating": null,
-              "pace": null,
-              "paint_points": null,
-              "rebound_rate": 0.6219512195121951,
-              "three_pct": 0.40625,
-              "turnover_rate": null
-            },
-            "home": {
-              "def_rating": null,
-              "free_throw_rate": 0.2,
-              "net_rating": null,
-              "off_rating": null,
-              "pace": null,
-              "paint_points": null,
-              "rebound_rate": 0.3780487804878049,
-              "three_pct": 0.3333333333333333,
-              "turnover_rate": null
-            }
-          }
-        },
-        {
-          "away_team": "ATL",
-          "final_at_utc": "2026-11-30T03:48:13.818297Z",
-          "final_score": {
-            "away": 132,
-            "home": 108
-          },
-          "final_time_bounds": {
-            "lower_event_revision": "c8a3e1fa362894e8a9fcd67c",
-            "lower_utc": "2026-11-30T00:40:55.316Z",
-            "observation_id": "f5b7df37eb4f5dd12ad8a192",
-            "terminal_event_revision": "5959709725f1b1f482a39583",
-            "tipoff_event_revision": "b955a5696928bfd5fc7ff6eb",
-            "upper_utc": "2026-11-30T03:48:13.818297Z"
-          },
-          "game_id": "0022600307",
-          "home_team": "NYK",
-          "period_scores": [
-            {
-              "away": 37,
-              "home": 22
-            },
-            {
-              "away": 34,
-              "home": 30
-            },
-            {
-              "away": 32,
-              "home": 23
-            },
-            {
-              "away": 29,
-              "home": 33
-            }
-          ],
-          "result_recorded_at_utc": "2026-11-30T03:48:51.437371Z",
-          "scope": "verified single-game observation; not a general team rule",
-          "source_references": [
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "final_score",
-                "regulation_score",
-                "period_scores",
-                "overtime_periods",
-                "player_actuals",
-                "team_stats",
-                "final_at_utc",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T03:48:13.818297Z",
-              "source_id": "archive_final_box",
-              "title": "NBA Final box archived observation f5b7df37eb4f5dd12ad8a192; final_at_utc is verified upper bound, not buzzer time",
-              "url": "https://www.nba.com/game/atl-vs-nyk-0022600307/box-score"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "final_score",
-                "period_scores",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T03:48:16.671231Z",
-              "source_id": "archive_final_pbp",
-              "title": "NBA period-end cumulative score; terminal revision 5959709725f1b1f482a39583",
-              "url": "https://www.nba.com/game/atl-vs-nyk-0022600307/play-by-play"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "actual_tipoff_utc",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T00:41:30.679386Z",
-              "source_id": "archive_opening",
-              "title": "NBA exact opening jump archived revision b955a5696928bfd5fc7ff6eb",
-              "url": "https://www.nba.com/game/atl-vs-nyk-0022600307/play-by-play"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T00:41:30.679386Z",
-              "source_id": "archive_lower",
-              "title": "Last timestamped archived in-game action revision c8a3e1fa362894e8a9fcd67c",
-              "url": "https://www.nba.com/game/atl-vs-nyk-0022600307/play-by-play"
-            },
-            {
-              "applies_to": "0022600307",
-              "covers": [
-                "player_actuals"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-30T00:41:28.060140Z",
-              "source_id": "archive_player_identity_0",
-              "title": "NBA player identity by stable person ID in archived observation e7655b4bf7a1f0db6f2105de",
-              "url": "https://www.nba.com/game/atl-vs-nyk-0022600307/box-score"
-            }
-          ],
-          "team_stats": {
-            "away": {
-              "def_rating": null,
-              "free_throw_rate": 0.24731182795698925,
-              "net_rating": null,
-              "off_rating": null,
-              "pace": null,
-              "paint_points": null,
-              "rebound_rate": 0.6021505376344086,
-              "three_pct": 0.4634146341463415,
-              "turnover_rate": null
-            },
-            "home": {
-              "def_rating": null,
-              "free_throw_rate": 0.24731182795698925,
-              "net_rating": null,
-              "off_rating": null,
-              "pace": null,
-              "paint_points": null,
-              "rebound_rate": 0.3978494623655914,
-              "three_pct": 0.28205128205128205,
-              "turnover_rate": null
-            }
-          }
-        },
-        {
-          "away_team": "ORL",
-          "final_at_utc": "2026-11-29T02:59:13.051737Z",
-          "final_score": {
-            "away": 116,
-            "home": 91
-          },
-          "final_time_bounds": {
-            "lower_event_revision": "67ce1c24f96a46829511f0aa",
-            "lower_utc": "2026-11-29T00:08:23.890Z",
-            "observation_id": "891435ce3df126570e2ba597",
-            "terminal_event_revision": "d00e9a4087cdd3341d1f552c",
-            "tipoff_event_revision": "96d72698d0283e5e9000a56f",
-            "upper_utc": "2026-11-29T02:59:13.051737Z"
-          },
-          "game_id": "0022600297",
-          "home_team": "WAS",
-          "period_scores": [
-            {
-              "away": 30,
-              "home": 21
-            },
-            {
-              "away": 38,
-              "home": 17
-            },
-            {
-              "away": 27,
-              "home": 30
-            },
-            {
-              "away": 21,
-              "home": 23
-            }
-          ],
-          "result_recorded_at_utc": "2026-11-29T02:59:29.451654Z",
-          "scope": "verified single-game observation; not a general team rule",
-          "source_references": [
-            {
-              "applies_to": "0022600297",
-              "covers": [
-                "final_score",
-                "regulation_score",
-                "period_scores",
-                "overtime_periods",
-                "player_actuals",
-                "team_stats",
-                "final_at_utc",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T02:59:13.051737Z",
-              "source_id": "archive_final_box",
-              "title": "NBA Final box archived observation 891435ce3df126570e2ba597; final_at_utc is verified upper bound, not buzzer time",
-              "url": "https://www.nba.com/game/orl-vs-was-0022600297/box-score"
-            },
-            {
-              "applies_to": "0022600297",
-              "covers": [
-                "final_score",
-                "period_scores",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T02:59:15.552015Z",
-              "source_id": "archive_final_pbp",
-              "title": "NBA period-end cumulative score; terminal revision d00e9a4087cdd3341d1f552c",
-              "url": "https://www.nba.com/game/orl-vs-was-0022600297/play-by-play"
-            },
-            {
-              "applies_to": "0022600297",
-              "covers": [
-                "actual_tipoff_utc",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-28T22:32:12.179493Z",
-              "source_id": "archive_opening",
-              "title": "NBA exact opening jump archived revision 96d72698d0283e5e9000a56f",
-              "url": "https://www.nba.com/game/orl-vs-was-0022600297/play-by-play"
-            },
-            {
-              "applies_to": "0022600297",
-              "covers": [
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T00:09:09.481792Z",
-              "source_id": "archive_lower",
-              "title": "Last timestamped archived in-game action revision 67ce1c24f96a46829511f0aa",
-              "url": "https://www.nba.com/game/orl-vs-was-0022600297/play-by-play"
-            },
-            {
-              "applies_to": "0022600297",
-              "covers": [
-                "player_actuals"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-28T22:32:10.575915Z",
-              "source_id": "archive_player_identity_0",
-              "title": "NBA player identity by stable person ID in archived observation 775501d69f2d9b06b78a095e",
-              "url": "https://www.nba.com/game/orl-vs-was-0022600297/box-score"
-            },
-            {
-              "applies_to": "0022600297",
-              "covers": [
-                "player_actuals"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T00:09:08.360365Z",
-              "source_id": "archive_player_identity_1",
-              "title": "NBA player identity by stable person ID in archived observation 3db9b2e428d97f0ef0e7e5ad",
-              "url": "https://www.nba.com/game/orl-vs-was-0022600297/box-score"
-            }
-          ],
-          "team_stats": {
-            "away": {
-              "def_rating": null,
-              "free_throw_rate": 0.19047619047619047,
-              "net_rating": null,
-              "off_rating": null,
-              "pace": null,
-              "paint_points": null,
-              "rebound_rate": 0.5842696629213483,
-              "three_pct": 0.47368421052631576,
-              "turnover_rate": null
-            },
-            "home": {
-              "def_rating": null,
-              "free_throw_rate": 0.35443037974683544,
-              "net_rating": null,
-              "off_rating": null,
-              "pace": null,
-              "paint_points": null,
-              "rebound_rate": 0.4157303370786517,
-              "three_pct": 0.3333333333333333,
-              "turnover_rate": null
-            }
-          }
-        },
-        {
-          "away_team": "DET",
-          "final_at_utc": "2026-11-25T02:51:16.490104Z",
-          "final_score": {
-            "away": 104,
-            "home": 86
-          },
-          "final_time_bounds": {
-            "lower_event_revision": "91accc6340c17c44e6eb9e96",
-            "lower_utc": "2026-11-25T01:54:55.380Z",
-            "observation_id": "0031f8dc0e8c2a1a9b3518e9",
-            "terminal_event_revision": "30d499f4763b8e7034d0f3e6",
-            "tipoff_event_revision": "626a99b5b73d5037a3b9affc",
-            "upper_utc": "2026-11-25T02:51:16.490104Z"
-          },
-          "game_id": "0022600052",
-          "home_team": "ORL",
-          "period_scores": [
-            {
-              "away": 16,
-              "home": 22
-            },
-            {
-              "away": 32,
-              "home": 14
-            },
-            {
-              "away": 25,
-              "home": 25
-            },
-            {
-              "away": 31,
-              "home": 25
-            }
-          ],
-          "result_recorded_at_utc": "2026-11-25T06:25:06.843867Z",
-          "scope": "verified single-game observation; not a general team rule",
-          "source_references": [
-            {
-              "applies_to": "0022600052",
-              "covers": [
-                "final_score",
-                "regulation_score",
-                "period_scores",
-                "overtime_periods",
-                "player_actuals",
-                "team_stats",
-                "final_at_utc",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-25T02:51:16.490104Z",
-              "source_id": "archive_final_box",
-              "title": "NBA Final box archived observation 0031f8dc0e8c2a1a9b3518e9; final_at_utc is verified upper bound, not buzzer time",
-              "url": "https://www.nba.com/game/det-vs-orl-0022600052/box-score"
-            },
-            {
-              "applies_to": "0022600052",
-              "covers": [
-                "final_score",
-                "period_scores",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-25T02:51:19.063058Z",
-              "source_id": "archive_final_pbp",
-              "title": "NBA period-end cumulative score; terminal revision 30d499f4763b8e7034d0f3e6",
-              "url": "https://www.nba.com/game/det-vs-orl-0022600052/play-by-play"
-            },
-            {
-              "applies_to": "0022600052",
-              "covers": [
-                "actual_tipoff_utc",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-25T00:49:59.145149Z",
-              "source_id": "archive_opening",
-              "title": "NBA exact opening jump archived revision 626a99b5b73d5037a3b9affc",
-              "url": "https://www.nba.com/game/det-vs-orl-0022600052/play-by-play"
-            },
-            {
-              "applies_to": "0022600052",
-              "covers": [
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-25T01:55:30.324861Z",
-              "source_id": "archive_lower",
-              "title": "Last timestamped archived in-game action revision 91accc6340c17c44e6eb9e96",
-              "url": "https://www.nba.com/game/det-vs-orl-0022600052/play-by-play"
-            },
-            {
-              "applies_to": "0022600052",
-              "covers": [
-                "player_actuals"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-25T00:49:58.324701Z",
-              "source_id": "archive_player_identity_0",
-              "title": "NBA player identity by stable person ID in archived observation 2f7d6b8fc2c0dbee56dbfb1d",
-              "url": "https://www.nba.com/game/det-vs-orl-0022600052/box-score"
-            },
-            {
-              "applies_to": "0022600052",
-              "covers": [
-                "player_actuals"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-25T01:55:29.152026Z",
-              "source_id": "archive_player_identity_1",
-              "title": "NBA player identity by stable person ID in archived observation b1feb021ecc9371069806daa",
-              "url": "https://www.nba.com/game/det-vs-orl-0022600052/box-score"
-            }
-          ],
-          "team_stats": {
-            "away": {
-              "def_rating": null,
-              "free_throw_rate": 0.189873417721519,
-              "net_rating": null,
-              "off_rating": null,
-              "pace": null,
-              "paint_points": null,
-              "rebound_rate": 0.5060240963855421,
-              "three_pct": 0.4166666666666667,
-              "turnover_rate": null
-            },
-            "home": {
-              "def_rating": null,
-              "free_throw_rate": 0.0963855421686747,
-              "net_rating": null,
-              "off_rating": null,
-              "pace": null,
-              "paint_points": null,
-              "rebound_rate": 0.4939759036144578,
-              "three_pct": 0.3333333333333333,
-              "turnover_rate": null
-            }
-          }
-        }
-      ],
-      "research_brief": {
-        "freshness": {
-          "age_hours": 0.227,
-          "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
-          "oldest_input_utc": "2026-12-19T22:24:22.819506Z",
-          "status": "within_age_limit"
-        },
-        "full_packet_status": "within_age_limit",
-        "matchup_quality_issues": {},
-        "module_count": 9,
-        "packet": {
-          "generated_at_utc": "2026-12-19T22:25:12.768014Z",
-          "path": "match_packets/0022600397/2f9bc1e83fb8f3094598bf345a5e0691a5196743731eb3c7d83b7909f9b7b323.json",
-          "sha256": "2f9bc1e83fb8f3094598bf345a5e0691a5196743731eb3c7d83b7909f9b7b323",
-          "status": "repacked_existing_snapshot"
-        },
-        "path": "research_briefs/0022600397/2f9bc1e83fb8f3094598bf345a5e0691a5196743731eb3c7d83b7909f9b7b323.json",
-        "populated_modules": 8,
-        "research_quality": "standard",
-        "sha256": "455b1518d5009187116e05669ef882fa10eb2e992fa8cf695fe9b5b710c956f1"
-      },
-      "review_learning_cases": [
-        {
-          "game_id": "0022600307",
-          "latest_reviewed_version": {
-            "correct": 0,
-            "dimension_verdicts": {
-              "injuries": "mixed",
-              "margin": "missed",
-              "players": "mixed",
-              "pressure": "mixed",
-              "quarters": "mixed",
-              "score": "missed",
-              "tactics": "mixed",
-              "total": "missed",
-              "winner": "missed"
-            },
-            "error_codes": [
-              "E14",
-              "E15"
-            ],
-            "evidence_verdict_counts": {
-              "mixed": 13,
-              "unknown": 1
-            },
-            "final_at_utc": "2026-11-30T03:48:13.818297Z",
-            "freeze_utc": "2026-11-29T22:46:38.273459Z",
-            "game_id": "0022600307",
-            "hypothesis_verdicts": {
-              "H1": "mixed",
-              "H2": "mixed"
-            },
-            "knowledge_entry_ids": [],
-            "margin_error": 26,
-            "prediction_id": "0022600307-v202-initial",
-            "prediction_path": "predictions/0022600307-v202-initial/data.json",
-            "result_path": "results/0022600307/data.json",
-            "result_receipt_utc": "2026-11-30T03:48:51.437371Z",
-            "review_path": "reviews/0022600307-v202-initial/data.json",
-            "review_receipt_utc": "2026-11-30T14:49:01.717872Z",
-            "status": "reviewed",
-            "status_note": "Single-game review, not a validated causal rule.",
-            "supported_findings": {},
-            "teams": [
-              "NYK",
-              "ATL"
-            ],
-            "total_error": -24,
-            "unresolved_or_failed_findings": {
-              "injuries": "Hart无正式出场行。Anunoby回到当场轮换，32.2分钟10分5板，McBride替补约18分钟13分。Atlanta原CJ McCollum缺阵，Flemings负责部分组织，末段助Johnson并共7助，4分。",
-              "margin": "冻结 +2，实际 -24，有符号误差 +26。",
-              "players": "Jalen Brunson 分钟 31.217（原区间33–42，外），分 20（原区间19–35，内），板 2（原区间2–7，内），助 3（原区间4–11，外）；Karl-Anthony Towns 分钟 33.483（原区间29–39，内），分 27（原区间14–28，内），板 11（原区间7–15，内），助 4（原区间2–8，内）；OG Anunoby 分钟 32.2（原区间23–35，内），分 10（原区间6–18，内），板 5（原区间3–9，内），助 1（原区间0–5，内）；Jalen Johnson 分钟 28.683（原区间31–41，外），分 26（原区间16–32，内），板 12（原区间7–15，内），助 7（原区间3–10，内）；Nickeil Alexander-Walker 分钟 27.083（原区间28–39，外），分 19（原区间12–26，内），板 2（原区间2–8，内），助 2（原区间2–9，内）；Onyeka Okongwu 分钟 27.467（原区间27–37，内），分 11（原区间7–19，内），板 8（原区间5–14，内），助 5（原区间0–6，内）",
-              "pressure": "中值主胜2，实际客胜24，领先从首节建立。；NYK 28.21%，触发，Towns仍27分，外围拖累并存。；ATL球员前板19比13，更高分母份额；缺精确二次进攻阵容分段。；Johnson 28.683分钟达到限制预设；26分7助攻且首个离场仍扩优势，不支持负荷低即失去产量。；Flemings 4分未触发，7助攻另证角色。；缺正式同口径回合数。 终场主减客 -24；预定扩张、常态及爆冷条件依冻结判沿，未知项不补概率。历史市场 Polymarket未核报价时点，Predict.fun 未找到同场可验证市场；均无可用于回算的比赛时点价格。",
-              "quarters": "Q1 冻结28–26，开局Brunson和Johnson起手，实际主客 22–37；Q2 冻结27–27，替补五号位、低位接应，实际主客 30–34；Q3 冻结27–27，双方转向第二发起，实际主客 23–32；Q4 冻结27–27，末节卡位及罚球，实际主客 33–29",
-              "score": "NYK、ATL 冻结 109–107，实际 108–132；预测减实际 +1、-25。实际开球 2026-11-29T23:12:55.867Z，官方终场 2026-11-30T03:48:13.818297Z（归档保守上界），加时 0。",
-              "tactics": "NYK Towns确实高位转Dadiet切入（#60）和Brunson（#72），Bridges二节给Towns突破（#309），第三节Towns找到Anunoby空切（#353）。可执行连接不等于强侧稳定：Brunson第一次离场Q1 3:07到Q2 7:39，NYK 15–18，分差扩大，而主队首节已22–37。NYK全场28.21%三分，Towns27分及外线传球并未抹去对手外线、篮板和早段领先。\nATL Johnson首拍给Okongwu外线（#17），跟Okongwu双向短传（#265），推进时送Wiggins跑动空接（#299），也在Q3先后找到Alexander-Walker和Daniels（#355/#367）。Johnson初离场Q1 2:22至Q2 6:02，ATL 24–15，替补窗口仍扩净分。ATL球员前板19比13，46.34%三分，不能将分差单归Hart缺阵或单个抢板。第四节并非小分差收官，NYK较高单节得分含落后状态。\n按双方、当前人员与替补发起在知识索引查阅，未取得足以直接迁移的正式知情条目。 查纽约正式赛季赛程，自季前至本场首次找到与ATL的该季常规赛对阵。本场页面列2026年4月30日季后赛，属于上一赛季。上一季样本的人员/战术不可直接替代。 NYK预览只赢2，最后输24，差26。下次以是否仍缺Hart为组，标记NYK先发与替补卡位，比较ATL Johnson离场时首拍，以及双方空位投射实际质量。",
-              "total": "冻结 216，实际 240，误差 -24。",
-              "winner": "NYK主胜 57.00%；实际胜方 ATL；主胜Brier 0.3249。"
-            }
-          },
-          "other_reviewed_versions": []
-        },
-        {
-          "game_id": "0022600306",
-          "latest_reviewed_version": {
-            "correct": 0,
-            "dimension_verdicts": {
-              "injuries": "mixed",
-              "margin": "missed",
-              "players": "mixed",
-              "pressure": "mixed",
-              "quarters": "mixed",
-              "score": "missed",
-              "tactics": "mixed",
-              "total": "missed",
-              "winner": "missed"
-            },
-            "error_codes": [
-              "E14",
-              "E15"
-            ],
-            "evidence_verdict_counts": {
-              "mixed": 13,
-              "unknown": 1
-            },
-            "final_at_utc": "2026-11-30T03:48:14.456017Z",
-            "freeze_utc": "2026-11-29T22:45:21.728696Z",
-            "game_id": "0022600306",
-            "hypothesis_verdicts": {
-              "H1": "mixed",
-              "H2": "mixed"
-            },
-            "knowledge_entry_ids": [],
-            "margin_error": 8,
-            "prediction_id": "0022600306-v202-initial",
-            "prediction_path": "predictions/0022600306-v202-initial/data.json",
-            "result_path": "results/0022600306/data.json",
-            "result_receipt_utc": "2026-11-30T03:48:45.462146Z",
-            "review_path": "reviews/0022600306-v202-initial/data.json",
-            "review_receipt_utc": "2026-11-30T14:47:51.365399Z",
-            "status": "reviewed",
-            "status_note": "Single-game review, not a validated causal rule.",
-            "supported_findings": {},
-            "teams": [
-              "DET",
-              "ORL"
-            ],
-            "total_error": 10,
-            "unresolved_or_failed_findings": {
-              "injuries": "Cunningham、Duren与Banchero无正式出场行。Jenkins9分4助攻，Reed16分，Joe23分；ORL Black实际有轮换并有首节传Wagner得分，Bitadze在开场空接中确认参与。替代路径与原核心角色分列。",
-              "margin": "冻结 +1，实际 -7，有符号误差 +8。",
-              "players": "Daniss Jenkins 分钟 34.15（原区间25–36，内），分 9（原区间9–22，内），板 4（原区间1–6，内），助 4（原区间3–9，内）；Ausar Thompson 分钟 35.617（原区间27–37，内），分 11（原区间9–20，内），板 7（原区间4–11，内），助 7（原区间2–7，内）；Paul Reed 分钟 28.383（原区间22–34，内），分 16（原区间5–17，内），板 4（原区间5–13，外），助 3（原区间0–5，内）；Franz Wagner 分钟 36.767（原区间29–39，内），分 31（原区间17–33，内），板 6（原区间3–10，内），助 7（原区间3–9，内）；Desmond Bane 分钟 33.883（原区间27–38，内），分 27（原区间9–24，外），板 6（原区间2–8，内），助 2（原区间2–8，内）；Wendell Carter Jr. 分钟 38.233（原区间23–34，外），分 11（原区间8–20，内），板 10（原区间5–13，内），助 2（原区间1–6，内）",
-              "pressure": "预设主队赢1实际输7，首节18–29。；DET三分33.33%，未触发≤30%。；ORL球员前板20比14，航线为前场续攻；原显著阈值没有量化。；Jenkins实际34.15分钟，未触发少于30。；Joe23、Holland16达到15分产量；两人替补职责需分开。；实际没有官方同口径回合分母。 终场主减客 -7；预定扩张、常态及爆冷条件依冻结判沿，未知项不补概率。历史市场 Polymarket未核报价时点，Predict.fun 未找到同场可验证市场；均无可用于回算的比赛时点价格。",
-              "quarters": "Q1 冻结28–27，检查Jenkins首拍与Bitadze先发，实际主客 18–29；Q2 冻结28–27，看Joe/Black及替补五号位，实际主客 34–23；Q3 冻结27–27，检验ORL退防和次传，实际主客 23–29；Q4 冻结27–28，分开末节前板、罚球与投射，实际主客 26–27",
-              "score": "DET、ORL 冻结 110–109，实际 101–108；预测减实际 +9、+1。实际开球 2026-11-29T23:10:47.698Z，官方终场 2026-11-30T03:48:14.456017Z（归档保守上界），加时 0。",
-              "tactics": "DET Jenkins首个离场 Q1 7:17–5:49，DET从4–10到4–13，未得分。归因受同停表Wagner离场及三次实际进攻选择影响。Jenkins回场后给Holland外线（#132），第三节助Green外线和切入（#385/#391）。Reed末节找到Huerter抛投（#635），Jenkins再助Joe三分追到98–101（#642），替代进攻能短段维持，首节18分与第三节只23限制了下限。\nORL Wagner开局连Bitadze空接（#19）及第二节连Carter空接（#207）。Q3 6:56–4:20离场窗口，ORL从59–64到63–67，小幅缩差，Wagner回场后先接Bitadze抛投，再送Vucevic、da Silva、Bane远投（#470/#487/#508），帮助ORL以81–75进入末节。末节Wagner突破、Bane接da Silva转换与罚球守住领先。双塔教练意图和防守站位仍需视频，球队战报引用Wagner称强调双大及前板。\n已核对正式旧复盘0022600052-v12-initial：只保留人员和起手机会，与本场场地、ORL双大和外线执行不同。 11月24日 NBA杯同赛季常规赛 0022600052，DET 104–86 ORL；Joe21、Jenkins15参与，说明替代者并非首次担任任务。该场地点在ORL，当前Wagner 31分和双大前板改变比赛，不能复用旧分差。 原冻结已引用该场正式历史复盘，应保留为已回读。 DET在末节最后一段曾98–101，却未靠次发起把分差抹平。ORL球员前板20，球队罚球27次比17次；相比分差，前板延续与Wagner回场改变更能定位。下次分别数DET替补第一拍及ORL交锋中两个中锋的前板路径。",
-              "total": "冻结 219，实际 209，误差 +10。",
-              "winner": "DET主胜 54.00%；实际胜方 ORL；主胜Brier 0.2916。"
-            }
-          },
-          "other_reviewed_versions": []
-        },
-        {
-          "game_id": "0022600297",
-          "latest_reviewed_version": {
-            "correct": 0,
-            "dimension_verdicts": {
-              "injuries": "missed",
-              "margin": "missed",
-              "players": "mixed",
-              "pressure": "mixed",
-              "quarters": "mixed",
-              "score": "mixed",
-              "tactics": "mixed",
-              "total": "mixed",
-              "winner": "missed"
-            },
-            "error_codes": [
-              "E02",
-              "E15"
-            ],
-            "evidence_verdict_counts": {
-              "missed": 4,
-              "mixed": 5,
-              "not_testable": 3,
-              "supported": 1,
-              "unknown": 8
-            },
-            "final_at_utc": "2026-11-29T02:59:13.051737Z",
-            "freeze_utc": "2026-11-28T20:15:58.429218Z",
-            "game_id": "0022600297",
-            "hypothesis_verdicts": {
-              "H1": "missed",
-              "H2": "mixed",
-              "H3": "missed"
-            },
-            "knowledge_entry_ids": [
-              "K-0022600297-core-availability-guardrail"
-            ],
-            "margin_error": 27,
-            "prediction_id": "0022600297-v202-initial",
-            "prediction_path": "predictions/0022600297-v202-initial/data.json",
-            "result_path": "results/0022600297/data.json",
-            "result_receipt_utc": "2026-11-29T02:59:29.451654Z",
-            "review_path": "reviews/0022600297-v202-initial/data.json",
-            "review_receipt_utc": "2026-11-29T09:04:45.627331Z",
-            "status": "reviewed",
-            "status_note": "Single-game review, not a validated causal rule.",
-            "supported_findings": {},
-            "teams": [
-              "WAS",
-              "ORL"
-            ],
-            "total_error": 15,
-            "unresolved_or_failed_findings": {
-              "injuries": "05:00 北京时间官方报告确认戴维斯因病缺阵、布莱克因背伤缺阵。原版预计戴维斯30–38分钟，临场任务账本标 missed，属于开球前可得但更新遗漏。杨31.4分钟19分7助攻，奇才没有实际执行预测依赖的杨—戴维斯组合。",
-              "margin": "预测主队分差 +2，实际 -25，有符号误差 +27。",
-              "players": "Anthony Davis 缺正式出场行，未以零计分。Trae Young 分钟 31.4 (预计 29–37，内)、分 19 (预计 10–23，内)、板 3 (预计 0–5，内)、助 7 (预计 7–13，内)。AJ Dybantsa 分钟 35.75 (预计 31–40，内)、分 16 (预计 15–25，内)、板 6 (预计 5–12，内)、助 3 (预计 3–8，内)。Kyshawn George 分钟 30.017 (预计 30–40，内)、分 13 (预计 13–24，内)、板 5 (预计 3–9，内)、助 4 (预计 2–7，内)。Franz Wagner 分钟 30.267 (预计 32–40，外)、分 23 (预计 19–30，内)、板 4 (预计 4–11，内)、助 6 (预计 4–10，内)。Desmond Bane 分钟 28.767 (预计 30–39，外)、分 7 (预计 15–26，外)、板 3 (预计 2–6，内)、助 5 (预计 3–7，内)。Jalen Suggs 分钟 28.267 (预计 25–38，内)、分 11 (预计 7–17，内)、板 8 (预计 2–8，内)、助 11 (预计 2–7，外)。Anthony Black 缺正式出场行，未以零计分",
-              "pressure": "实际缺阵不满足原正常条件，原奇才+2对实际−25。；奇才33.33%没有触及预设≤32%。；戴维斯未出场，无法检验魔术如何防其触球。；布莱克缺阵触发，但魔术第二节38分，风险未实现。；达席尔瓦22分、6三分，超过预设18分或4三分条件；不能从单场把外线手感全归因于牵制。；缺一致口径回合数。",
-              "quarters": "Q1实际ORL30–21WAS，原文 27–28: ORL early offense versus WAS initial rim cover. Monitor first eight seconds.；Q2实际ORL38–17WAS，原文 29–26: explore ORL without Wagner or Bane on ball and WAS bench length.；Q3实际ORL27–30WAS，原文 29–28: watch adjusted nail help, weak-side threes and Davis short rolls.；Q4实际ORL21–23WAS，原文 27–28: in a one-possession ending check turnovers, help calls, rebounds and late fouls.",
-              "score": "主WAS112→91（+21），客ORL110→116（-6），以预测减实际。",
-              "tactics": "奇才可在乔治接应和迪班萨切入之间互相创造（Q2 9:27及9:02），但缺少原模型依赖的杨—戴维斯组合。魔术在Q2开段用卡特二世给瓦格纳做内外接应，并由瓦格纳、萨格斯、贝恩连续给杰文·卡特创造远投。ORL 纵向接应和外线传导并存，半场68–38。达席尔瓦替补22分，五人配对限制和完整防守策略仍不可由文字回合确认。",
-              "total": "总分 222→207，有符号误差 +15。分开核对双方，避免抵消掩盖误差。",
-              "winner": "ORL 116–91 WAS。冻结主胜概率 56.20%，Brier 0.3158。冻结里面的场地效率基线为主队 -2，人工净修正 +4 后主队 +2。本组未见冻结记录包含可独立计入的 V1.9.2.4 对照，不用赛后重算作配对。"
-            }
-          },
-          "other_reviewed_versions": []
-        }
-      ],
-      "reviewed_cases": [
-        {
-          "errors": [
-            {
-              "code": "E14",
-              "finding": "NYK预览只赢2，最后输24，差26。下次以是否仍缺Hart为组，标记NYK先发与替补卡位，比较ATL Johnson离场时首拍，以及双方空位投射实际质量。",
-              "kind": "systematic_candidate",
-              "source_ids": [
-                "FROZEN",
-                "RESULT",
-                "PBP0"
-              ]
-            },
-            {
-              "code": "E15",
-              "finding": "核验V1.8.0赛前量化文件，计算 2026-11-29T22:39:14.319052Z，输入截止 2026-11-29T22:39:14.319052Z，回执 2026-11-29T22:39:37.097304Z，摘要 e968fd4c4e8fbf11bec9cfee71f983966fcbc2bb7d1389cbdbc01827d1df2ab9。同版本效率输出Pace 101.19、主/客PPP 1.0886/1.0727、比分 110.16/108.55、主胜 54.93%、主减客 +1.61；量化分差绝对误差 25.61。冻结AI 109/107，主胜 57.00%。冻结原有说明 主客场交叉估算回合101.92，主/客PPP 1.0682/1.0486。人工分差修正前后相同（0分），伤病与近况可能已进入窗口，未重复计入。复出的Anunoby与缺阵Hart、McCollum影响路径，未取得净分可加性依据；保留中心不调整。 人工基于同口径预览修正0，无法量化潜在同信息重复，且0分不能证明反证已处理。当前目录只有V1.8.0条目，未获V1.9.2.4当场配对，禁止用文件或赛后重算替代。 查纽约正式赛季赛程，自季前至本场首次找到与ATL的该季常规赛对阵。本场页面列2026年4月30日季后赛，属于上一赛季。上一季样本的人员/战术不可直接替代。",
-              "kind": "uncertain",
-              "source_ids": [
-                "RESULT",
-                "QUANT",
-                "QUANT_RC",
-                "SCHEDULE"
-              ]
-            }
-          ],
-          "game_id": "0022600307",
-          "prediction": "predictions/0022600307-v202-initial",
-          "prediction_id": "0022600307-v202-initial",
-          "review": "reviews/0022600307-v202-initial",
-          "tactics": {
-            "finding": "NYK Towns确实高位转Dadiet切入（#60）和Brunson（#72），Bridges二节给Towns突破（#309），第三节Towns找到Anunoby空切（#353）。可执行连接不等于强侧稳定：Brunson第一次离场Q1 3:07到Q2 7:39，NYK 15–18，分差扩大，而主队首节已22–37。NYK全场28.21%三分，Towns27分及外线传球并未抹去对手外线、篮板和早段领先。\nATL Johnson首拍给Okongwu外线（#17），跟Okongwu双向短传（#265），推进时送Wiggins跑动空接（#299），也在Q3先后找到Alexander-Walker和Daniels（#355/#367）。Johnson初离场Q1 2:22至Q2 6:02，ATL 24–15，替补窗口仍扩净分。ATL球员前板19比13，46.34%三分，不能将分差单归Hart缺阵或单个抢板。第四节并非小分差收官，NYK较高单节得分含落后状态。\n按双方、当前人员与替补发起在知识索引查阅，未取得足以直接迁移的正式知情条目。 查纽约正式赛季赛程，自季前至本场首次找到与ATL的该季常规赛对阵。本场页面列2026年4月30日季后赛，属于上一赛季。上一季样本的人员/战术不可直接替代。 NYK预览只赢2，最后输24，差26。下次以是否仍缺Hart为组，标记NYK先发与替补卡位，比较ATL Johnson离场时首拍，以及双方空位投射实际质量。",
-            "verdict": "mixed"
-          }
-        },
-        {
-          "errors": [
-            {
-              "code": "E14",
-              "finding": "DET在末节最后一段曾98–101，却未靠次发起把分差抹平。ORL球员前板20，球队罚球27次比17次；相比分差，前板延续与Wagner回场改变更能定位。下次分别数DET替补第一拍及ORL交锋中两个中锋的前板路径。",
-              "kind": "systematic_candidate",
-              "source_ids": [
-                "FROZEN",
-                "RESULT",
-                "PBP0"
-              ]
-            },
-            {
-              "code": "E15",
-              "finding": "核验V1.8.0赛前量化文件，计算 2026-11-29T22:39:14.319052Z，输入截止 2026-11-29T22:39:14.319052Z，回执 2026-11-29T22:39:37.095203Z，摘要 9690cdb110bc48c9c9c942f1a63811efcd753efb656581f4b2dd3d7d7d2ff65c。同版本效率输出Pace 99.32、主/客PPP 1.1179/1.0711、比分 111.03/106.39、主胜 63.96%、主减客 +4.65；量化分差绝对误差 11.65。冻结AI 110/109，主胜 54.00%。冻结原有说明 主客场交叉估算回合99.17，主/客PPP 1.1132/1.0953。人工分差修正前后相同（0分），伤病与近况可能已进入窗口，未重复计入。若魔术在首段严格减少失误，可以中和Detroit转换倾向，程度无法校准。 人工基于同口径预览修正0，无法量化潜在同信息重复，且0分不能证明反证已处理。当前目录只有V1.8.0条目，未获V1.9.2.4当场配对，禁止用文件或赛后重算替代。 11月24日 NBA杯同赛季常规赛 0022600052，DET 104–86 ORL；Joe21、Jenkins15参与，说明替代者并非首次担任任务。该场地点在ORL，当前Wagner 31分和双大前板改变比赛，不能复用旧分差。 原冻结已引用该场正式历史复盘，应保留为已回读。",
-              "kind": "uncertain",
-              "source_ids": [
-                "RESULT",
-                "QUANT",
-                "QUANT_RC",
-                "SCHEDULE"
-              ]
-            }
-          ],
-          "game_id": "0022600306",
-          "prediction": "predictions/0022600306-v202-initial",
-          "prediction_id": "0022600306-v202-initial",
-          "review": "reviews/0022600306-v202-initial",
-          "tactics": {
-            "finding": "DET Jenkins首个离场 Q1 7:17–5:49，DET从4–10到4–13，未得分。归因受同停表Wagner离场及三次实际进攻选择影响。Jenkins回场后给Holland外线（#132），第三节助Green外线和切入（#385/#391）。Reed末节找到Huerter抛投（#635），Jenkins再助Joe三分追到98–101（#642），替代进攻能短段维持，首节18分与第三节只23限制了下限。\nORL Wagner开局连Bitadze空接（#19）及第二节连Carter空接（#207）。Q3 6:56–4:20离场窗口，ORL从59–64到63–67，小幅缩差，Wagner回场后先接Bitadze抛投，再送Vucevic、da Silva、Bane远投（#470/#487/#508），帮助ORL以81–75进入末节。末节Wagner突破、Bane接da Silva转换与罚球守住领先。双塔教练意图和防守站位仍需视频，球队战报引用Wagner称强调双大及前板。\n已核对正式旧复盘0022600052-v12-initial：只保留人员和起手机会，与本场场地、ORL双大和外线执行不同。 11月24日 NBA杯同赛季常规赛 0022600052，DET 104–86 ORL；Joe21、Jenkins15参与，说明替代者并非首次担任任务。该场地点在ORL，当前Wagner 31分和双大前板改变比赛，不能复用旧分差。 原冻结已引用该场正式历史复盘，应保留为已回读。 DET在末节最后一段曾98–101，却未靠次发起把分差抹平。ORL球员前板20，球队罚球27次比17次；相比分差，前板延续与Wagner回场改变更能定位。下次分别数DET替补第一拍及ORL交锋中两个中锋的前板路径。",
-            "verdict": "mixed"
-          }
-        },
-        {
-          "errors": [
-            {
-              "code": "E02",
-              "finding": "NBA 在预计开球前一小时已确认戴维斯缺阵，赛前初版使用旧报告，临场未追加。冻结的+4修正含内线压力和首侧护框假设，不能事后以固定扣分声称已预测正确。",
-              "kind": "available_but_missed",
-              "source_ids": [
-                "FROZEN",
-                "RESULT",
-                "PBP",
-                "INJ_UPDATE"
-              ]
-            },
-            {
-              "code": "E15",
-              "finding": "局部回合能确认球与得分如何转移；完整阵容时序、首发起点和防守策略仍不足以单独判定因果。",
-              "kind": "uncertain",
-              "source_ids": [
-                "PBP",
-                "RESULT"
-              ]
-            }
-          ],
-          "game_id": "0022600297",
-          "prediction": "predictions/0022600297-v202-initial",
-          "prediction_id": "0022600297-v202-initial",
-          "review": "reviews/0022600297-v202-initial",
-          "tactics": {
-            "finding": "奇才可在乔治接应和迪班萨切入之间互相创造（Q2 9:27及9:02），但缺少原模型依赖的杨—戴维斯组合。魔术在Q2开段用卡特二世给瓦格纳做内外接应，并由瓦格纳、萨格斯、贝恩连续给杰文·卡特创造远投。ORL 纵向接应和外线传导并存，半场68–38。达席尔瓦替补22分，五人配对限制和完整防守策略仍不可由文字回合确认。",
-            "verdict": "mixed"
-          }
-        },
-        {
-          "errors": [
-            {
-              "code": "E01",
-              "finding": "Cunningham由probable变为未出场且没有临场冻结；现有证据未锁定状态变化何时公开，不能倒推为赛前已知遗漏。",
-              "kind": "unavailable_pregame",
-              "source_ids": [
-                "FROZEN",
-                "BOX",
-                "DET_AP"
-              ]
-            },
-            {
-              "code": "E02",
-              "finding": "冻结时双方首发为空，实际也未在正式result中确认完整首发；轮换职责无法逐项比较。",
-              "kind": "unavailable_pregame",
-              "source_ids": [
-                "FROZEN",
-                "RESULT"
-              ]
-            },
-            {
-              "code": "E06",
-              "finding": "总分高估30，且未把ORL失误风险纳入基础总分；需在更多前瞻样本验证失误与低效修正。",
-              "kind": "systematic_candidate",
-              "source_ids": [
-                "FROZEN",
-                "BOX",
-                "ORL_OFFICIAL"
-              ]
-            },
-            {
-              "code": "E13",
-              "finding": "缺少临场伤病、完整首发和统一回合口径，数据门禁允许了较宽区间但点估计仍过高。",
-              "kind": "systematic_candidate",
-              "source_ids": [
-                "FROZEN",
-                "RESULT"
-              ]
-            },
-            {
-              "code": "E14",
-              "finding": "分差方向正确但低估14，总分高估30；不能因一场立即改权重，应进入前瞻配对验证。",
-              "kind": "systematic_candidate",
-              "source_ids": [
-                "FROZEN",
-                "RESULT"
-              ]
-            }
-          ],
-          "game_id": "0022600052",
-          "prediction": "predictions/0022600052-v12-initial",
-          "prediction_id": "0022600052-v12-initial",
-          "review": "reviews/0022600052-v12-initial",
-          "tactics": {
-            "finding": "ORL 34/83投篮、20失误，DET 39/79且三分15/36；官方球队赛报与独立报道支持失误和低效同时出现，但冻结分析未量化该路径，因果仍未知。",
-            "verdict": "mixed"
-          }
-        }
-      ],
-      "source_audits": [],
-      "teams": [
-        "ATL",
-        "ORL"
-      ]
-    },
-    "0022600398": {
-      "as_of_utc": "2026-12-19T22:39:07.823171Z",
-      "game_lock": {
-        "away_team": "CHI",
-        "game_id": "0022600398",
-        "home_team": "DAL",
-        "scheduled_tipoff_utc": "2026-12-20T01:00:00Z"
-      },
-      "isolated_context_path": "reports/automation/matchups/0022600398.json",
-      "knowledge": [
-        {
-          "applicability": [
-            "同队相似人员可用性；核验当前阵容",
-            "使用作候选对位线索，不直接加胜率"
-          ],
-          "claim": "本场DAL在Lively缺席背景下120:101获胜；Flagg 12助攻、Washington 14分6板，球队31助攻、13抢断、12失误、两分37/61，独立报道快攻35:7。仅限本场；助攻代理不能证明持球角色改变。下一场核验人员、使用率、触球、挡拆及转换。",
-          "entry_id": "dal-20261125-functional-role-observation",
-          "game_id": "0022600054",
-          "invalidation_triggers": [
-            "阵容或教练体系变化",
-            "后续相似比赛不重复该关系",
-            "直接追踪与代理矛盾"
-          ],
-          "missing_data": {
-            "/source_references/0/published_at_utc": "来源未提供明确发布时间或该项尚无证据；不推定。",
-            "/source_references/1/published_at_utc": "来源未提供明确发布时间或该项尚无证据；不推定。",
-            "/source_references/2/published_at_utc": "来源未提供明确发布时间或该项尚无证据；不推定。",
-            "/source_references/4/published_at_utc": "来源未提供明确发布时间或该项尚无证据；不推定。"
-          },
-          "observed_metrics": [
-            "Flagg assists=12",
-            "DAL assists=31",
-            "DAL turnovers=12",
-            "DAL 2PM/2PA=37/61"
-          ],
-          "prediction_id": "0022600054-v12-initial",
-          "recorded_at_utc": "2026-11-25T06:28:01Z",
-          "source_references": [
-            {
-              "applies_to": "0022600054",
-              "covers": [
-                "claim"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-25T06:25:14.642312Z",
-              "source_id": "BOX",
-              "title": "Archived NBA Final box observation 06790bc33afc854ddda56da5",
-              "url": "https://www.nba.com/game/dal-vs-den-0022600054/box-score"
-            },
-            {
-              "applies_to": "0022600054",
-              "covers": [
-                "claim"
-              ],
-              "grade": "single_source",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-25T06:28:01Z",
-              "source_id": "FROZEN",
-              "title": "Original immutable pregame prediction",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/5c485df34cf52322a11167d1a7e4f347a441071f/predictions/0022600054-v12-initial/data.json"
-            },
-            {
-              "applies_to": "0022600054",
-              "covers": [
-                "claim"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-25T06:28:01Z",
-              "source_id": "RESULT",
-              "title": "Admitted official result and exact jump; final upper bound explicitly marked",
-              "url": "https://github.com/jaykey15/NBA-Adaptive-Intelligence/blob/5c485df34cf52322a11167d1a7e4f347a441071f/results/0022600054/data.json"
-            },
-            {
-              "applies_to": "0022600054",
-              "covers": [
-                "claim"
-              ],
-              "grade": "single_source",
-              "published_at_utc": "2026-11-25T06:12:03Z",
-              "retrieved_at_utc": "2026-11-25T06:28:01Z",
-              "source_id": "WIRE",
-              "title": "Field Level Media recap via Reuters",
-              "url": "https://www.reuters.com/sports/basketball/cooper-flagg-mavericks-strong-start-downing-nuggets--flm-2026-11-25/"
-            },
-            {
-              "applies_to": "0022600054",
-              "covers": [
-                "claim"
-              ],
-              "grade": "single_source",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-25T06:28:01Z",
-              "source_id": "DENMEDIA",
-              "title": "Denver Sports recap",
-              "url": "https://denversports.com/nba/denver-nuggets/cupsetting-run-off-floor-mavs"
-            }
-          ],
-          "status": "observation",
-          "subject": "DAL",
-          "subject_type": "teams",
-          "synthetic": false,
-          "team": "DAL",
-          "topic": "functional_role_and_transition",
-          "valid_until_utc": "2026-12-25T06:28:01Z"
-        }
-      ],
-      "knowledge_entry_ids": [
-        "dal-20261125-functional-role-observation"
-      ],
-      "longitudinal_catalog": "reports/warehouse/longitudinal.json",
-      "match_packet": {
-        "generated_at_utc": "2026-12-19T22:25:12.768014Z",
-        "path": "match_packets/0022600398/6b77f0bb823eb5f08753542ac2ce4525fb2744778131d3e276ca0908c4ca4c24.json",
-        "sha256": "6b77f0bb823eb5f08753542ac2ce4525fb2744778131d3e276ca0908c4ca4c24",
-        "status": "repacked_existing_snapshot"
-      },
-      "note": "Recheck current roster/injuries; past observations are not universal rules.",
-      "prior_media_intelligence": [],
-      "prior_role_transitions": [],
-      "quantitative_shadow_current": [],
-      "quantitative_shadow_prior_feedback": [],
-      "recent_verified_games": [
-        {
-          "away_team": "IND",
-          "final_at_utc": "2026-11-29T04:19:40.943040Z",
-          "final_score": {
-            "away": 107,
-            "home": 108
-          },
-          "final_time_bounds": {
-            "lower_event_revision": "28f5d77ff78985c651f3c9df",
-            "lower_utc": "2026-11-29T02:58:39.692Z",
-            "observation_id": "62d65db70815f77f24948312",
-            "terminal_event_revision": "2e6207248c18cbbfac9d03c1",
-            "tipoff_event_revision": "927df409f55c008d1f3139cc",
-            "upper_utc": "2026-11-29T04:19:40.943040Z"
-          },
-          "game_id": "0022600299",
-          "home_team": "CHI",
-          "period_scores": [
-            {
-              "away": 32,
-              "home": 21
-            },
-            {
-              "away": 26,
-              "home": 29
-            },
-            {
-              "away": 26,
-              "home": 28
-            },
-            {
-              "away": 23,
-              "home": 30
-            }
-          ],
-          "result_recorded_at_utc": "2026-11-29T04:19:52.314323Z",
-          "scope": "verified single-game observation; not a general team rule",
-          "source_references": [
-            {
-              "applies_to": "0022600299",
-              "covers": [
-                "final_score",
-                "regulation_score",
-                "period_scores",
-                "overtime_periods",
-                "player_actuals",
-                "team_stats",
-                "final_at_utc",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T04:19:40.943040Z",
-              "source_id": "archive_final_box",
-              "title": "NBA Final box archived observation 62d65db70815f77f24948312; final_at_utc is verified upper bound, not buzzer time",
-              "url": "https://www.nba.com/game/ind-vs-chi-0022600299/box-score"
-            },
-            {
-              "applies_to": "0022600299",
-              "covers": [
-                "final_score",
-                "period_scores",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T04:19:43.687242Z",
-              "source_id": "archive_final_pbp",
-              "title": "NBA period-end cumulative score; terminal revision 2e6207248c18cbbfac9d03c1",
-              "url": "https://www.nba.com/game/ind-vs-chi-0022600299/play-by-play"
-            },
-            {
-              "applies_to": "0022600299",
-              "covers": [
-                "actual_tipoff_utc",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T02:59:20.716038Z",
-              "source_id": "archive_opening",
-              "title": "NBA exact opening jump archived revision 927df409f55c008d1f3139cc",
-              "url": "https://www.nba.com/game/ind-vs-chi-0022600299/play-by-play"
-            },
-            {
-              "applies_to": "0022600299",
-              "covers": [
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T02:59:20.716038Z",
-              "source_id": "archive_lower",
-              "title": "Last timestamped archived in-game action revision 28f5d77ff78985c651f3c9df",
-              "url": "https://www.nba.com/game/ind-vs-chi-0022600299/play-by-play"
-            },
-            {
-              "applies_to": "0022600299",
-              "covers": [
-                "player_actuals"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-29T02:59:18.311973Z",
-              "source_id": "archive_player_identity_0",
-              "title": "NBA player identity by stable person ID in archived observation e553e84fb122edf85e229e57",
-              "url": "https://www.nba.com/game/ind-vs-chi-0022600299/box-score"
-            }
-          ],
-          "team_stats": {
-            "away": {
-              "def_rating": null,
-              "free_throw_rate": 0.27586206896551724,
-              "net_rating": null,
-              "off_rating": null,
-              "pace": null,
-              "paint_points": null,
-              "rebound_rate": 0.5,
-              "three_pct": 0.3448275862068966,
-              "turnover_rate": null
-            },
-            "home": {
-              "def_rating": null,
-              "free_throw_rate": 0.26506024096385544,
-              "net_rating": null,
-              "off_rating": null,
-              "pace": null,
-              "paint_points": null,
-              "rebound_rate": 0.5,
-              "three_pct": 0.32432432432432434,
-              "turnover_rate": null
-            }
-          }
-        },
-        {
-          "away_team": "DAL",
-          "final_at_utc": "2026-11-25T06:25:14.642312Z",
-          "final_score": {
-            "away": 120,
-            "home": 101
-          },
-          "final_time_bounds": {
-            "lower_event_revision": "1ddd0ddde518b278289f741a",
-            "lower_utc": "2026-11-25T05:20:50.135Z",
-            "observation_id": "06790bc33afc854ddda56da5",
-            "terminal_event_revision": "a806c64e190799196280ded7",
-            "tipoff_event_revision": "a389343676d662a6e1b15832",
-            "upper_utc": "2026-11-25T06:25:14.642312Z"
-          },
-          "game_id": "0022600054",
-          "home_team": "DEN",
-          "period_scores": [
-            {
-              "away": 24,
-              "home": 17
-            },
-            {
-              "away": 34,
-              "home": 22
-            },
-            {
-              "away": 26,
-              "home": 38
-            },
-            {
-              "away": 36,
-              "home": 24
-            }
-          ],
-          "result_recorded_at_utc": "2026-11-25T06:25:18.098644Z",
-          "scope": "verified single-game observation; not a general team rule",
-          "source_references": [
-            {
-              "applies_to": "0022600054",
-              "covers": [
-                "final_score",
-                "regulation_score",
-                "period_scores",
-                "overtime_periods",
-                "player_actuals",
-                "team_stats",
-                "final_at_utc",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-25T06:25:14.642312Z",
-              "source_id": "archive_final_box",
-              "title": "NBA Final box archived observation 06790bc33afc854ddda56da5; final_at_utc is verified upper bound, not buzzer time",
-              "url": "https://www.nba.com/game/dal-vs-den-0022600054/box-score"
-            },
-            {
-              "applies_to": "0022600054",
-              "covers": [
-                "final_score",
-                "period_scores",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-25T06:25:16.605369Z",
-              "source_id": "archive_final_pbp",
-              "title": "NBA period-end cumulative score; terminal revision a806c64e190799196280ded7",
-              "url": "https://www.nba.com/game/dal-vs-den-0022600054/play-by-play"
-            },
-            {
-              "applies_to": "0022600054",
-              "covers": [
-                "actual_tipoff_utc",
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-25T04:07:44.604308Z",
-              "source_id": "archive_opening",
-              "title": "NBA exact opening jump archived revision a389343676d662a6e1b15832",
-              "url": "https://www.nba.com/game/dal-vs-den-0022600054/play-by-play"
-            },
-            {
-              "applies_to": "0022600054",
-              "covers": [
-                "final_time_bounds"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-25T05:21:12.092466Z",
-              "source_id": "archive_lower",
-              "title": "Last timestamped archived in-game action revision 1ddd0ddde518b278289f741a",
-              "url": "https://www.nba.com/game/dal-vs-den-0022600054/play-by-play"
-            },
-            {
-              "applies_to": "0022600054",
-              "covers": [
-                "player_actuals"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-25T02:51:16.926170Z",
-              "source_id": "archive_player_identity_0",
-              "title": "NBA player identity by stable person ID in archived observation 7d341d0f8f7b83374fe01eaf",
-              "url": "https://www.nba.com/game/dal-vs-den-0022600054/box-score"
-            },
-            {
-              "applies_to": "0022600054",
-              "covers": [
-                "player_actuals"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-25T04:07:42.552194Z",
-              "source_id": "archive_player_identity_1",
-              "title": "NBA player identity by stable person ID in archived observation 569fa5976d62e41f8f9fdee1",
-              "url": "https://www.nba.com/game/dal-vs-den-0022600054/box-score"
-            },
-            {
-              "applies_to": "0022600054",
-              "covers": [
-                "player_actuals"
-              ],
-              "grade": "official",
-              "published_at_utc": null,
-              "retrieved_at_utc": "2026-11-25T05:21:09.383155Z",
-              "source_id": "archive_player_identity_2",
-              "title": "NBA player identity by stable person ID in archived observation 5088037fdf65159272352877",
-              "url": "https://www.nba.com/game/dal-vs-den-0022600054/box-score"
-            }
-          ],
-          "team_stats": {
-            "away": {
-              "def_rating": null,
-              "free_throw_rate": 0.20408163265306123,
-              "net_rating": null,
-              "off_rating": null,
-              "pace": null,
-              "paint_points": null,
-              "rebound_rate": 0.5393258426966292,
-              "three_pct": 0.2972972972972973,
-              "turnover_rate": null
-            },
-            "home": {
-              "def_rating": null,
-              "free_throw_rate": 0.2823529411764706,
-              "net_rating": null,
-              "off_rating": null,
-              "pace": null,
-              "paint_points": null,
-              "rebound_rate": 0.4606741573033708,
-              "three_pct": 0.3076923076923077,
-              "turnover_rate": null
-            }
-          }
-        }
-      ],
-      "research_brief": {
-        "freshness": {
-          "age_hours": 0.227,
-          "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
-          "oldest_input_utc": "2026-12-19T22:24:22.819506Z",
-          "status": "within_age_limit"
-        },
-        "full_packet_status": "within_age_limit",
-        "matchup_quality_issues": {
-          "DAL": [
-            "offense shot coverage",
-            "defense shot coverage"
-          ]
-        },
-        "module_count": 9,
-        "packet": {
-          "generated_at_utc": "2026-12-19T22:25:12.768014Z",
-          "path": "match_packets/0022600398/6b77f0bb823eb5f08753542ac2ce4525fb2744778131d3e276ca0908c4ca4c24.json",
-          "sha256": "6b77f0bb823eb5f08753542ac2ce4525fb2744778131d3e276ca0908c4ca4c24",
-          "status": "repacked_existing_snapshot"
-        },
-        "path": "research_briefs/0022600398/6b77f0bb823eb5f08753542ac2ce4525fb2744778131d3e276ca0908c4ca4c24.json",
-        "populated_modules": 7,
-        "research_quality": "limited_shot_coverage",
-        "sha256": "9a9b78df58eca6c2b69332c6d3b41c7837525b936c474fad9df3bf6ec72d6128"
-      },
-      "review_learning_cases": [
-        {
-          "game_id": "0022600299",
-          "latest_reviewed_version": {
-            "correct": 0,
-            "dimension_verdicts": {
-              "injuries": "mixed",
-              "margin": "missed",
-              "players": "mixed",
-              "pressure": "mixed",
-              "quarters": "mixed",
-              "score": "mixed",
-              "tactics": "mixed",
-              "total": "mixed",
-              "winner": "missed"
-            },
-            "error_codes": [
-              "E14",
-              "E15"
-            ],
-            "evidence_verdict_counts": {
-              "missed": 4,
-              "mixed": 5,
-              "not_testable": 2,
-              "unknown": 5
-            },
-            "final_at_utc": "2026-11-29T04:19:40.943040Z",
-            "freeze_utc": "2026-11-29T00:16:30.684743Z",
-            "game_id": "0022600299",
-            "hypothesis_verdicts": {
-              "H1": "mixed",
-              "H2": "mixed",
-              "H3": "supported"
-            },
-            "knowledge_entry_ids": [
-              "K-0022600299-secondary-initiators-without-giddey"
-            ],
-            "margin_error": -4,
-            "prediction_id": "0022600299-v202-initial",
-            "prediction_path": "predictions/0022600299-v202-initial/data.json",
-            "result_path": "results/0022600299/data.json",
-            "result_receipt_utc": "2026-11-29T04:19:52.314323Z",
-            "review_path": "reviews/0022600299-v202-initial/data.json",
-            "review_receipt_utc": "2026-11-29T09:06:34.699865Z",
-            "status": "reviewed",
-            "status_note": "Single-game review, not a validated causal rule.",
-            "supported_findings": {},
-            "teams": [
-              "CHI",
-              "IND"
-            ],
-            "total_error": 6,
-            "unresolved_or_failed_findings": {
-              "injuries": "公牛吉迪赛前确认缺阵，正式球员行无出场。步行者麦康奈尔实际11.983分钟8分2助攻，二阵得到部分组织。琼斯、希尔德各8助攻表明公牛并非只剩一个发起口。",
-              "margin": "预测主队分差 -3，实际 +1，有符号误差 -4。",
-              "players": "Matas Buzelis 分钟 35.383 (预计 30–39，内)、分 22 (预计 17–29，内)、板 7 (预计 3–9，内)、助 0 (预计 1–5，外)。Tre Jones 分钟 35.817 (预计 28–37，内)、分 19 (预计 8–18，外)、板 2 (预计 1–6，内)、助 8 (预计 4–10，内)。Jalen Smith 分钟 30.217 (预计 22–34，内)、分 9 (预计 10–21，外)、板 12 (预计 4–12，内)、助 3 (预计 0–5，内)。Pascal Siakam 分钟 29.85 (预计 29–38，内)、分 14 (预计 16–28，外)、板 5 (预计 4–11，内)、助 4 (预计 2–7，内)。Andrew Nembhard 分钟 37.567 (预计 28–38，内)、分 9 (预计 11–23，外)、板 1 (预计 1–6，内)、助 9 (预计 4–10，内)。Ivica Zubac 分钟 34.017 (预计 24–34，外)、分 14 (预计 7–17，内)、板 16 (预计 7–16，内)、助 4 (预计 0–5，内)",
-              "pressure": "步行者预测客胜3，实际客负1，仍是单回合误差区。；步行者34.48%未触发≤30%。；无足够同场卡位/追踪判断。；布泽利斯35.383分钟22分并做出制胜动作，未见出场受限证据。；希尔德19分8助攻及关键突破，5记定量阈值未从箱分字段确认。；缺同口径回合估计。",
-              "quarters": "Q1实际IND32–21CHI，原文 27–28，检验两队临时持球体系和祖巴茨的第一掩护；Q2实际IND26–29CHI，原文 26–28，观察吉迪不在时公牛板凳与步行者备控；Q3实际IND26–28CHI，原文 28–29，看西亚卡姆错位和布泽利斯反跑；Q4实际IND23–30CHI，原文 28–27，步行者防背靠背掉速，公牛追分看前板和罚球",
-              "score": "主CHI109→108（+1），客IND112→107（+5），以预测减实际。",
-              "tactics": "步行者首节32–21，但第三节26–28、末节23–30。Nembhard在Q4 8:25助攻西亚卡姆三分，7:33送斯劳森反手上篮。公牛的备用得分从外线转向突破，1:31希尔德上篮反超，55.1秒布泽利斯突破上篮锁定108–107。两队总篮板率各50%，不足以归因卡位或祖巴茨顺下。",
-              "total": "总分 221→215，有符号误差 +6。分开核对双方，避免抵消掩盖误差。",
-              "winner": "IND 107–108 CHI。冻结主胜概率 40.70%，Brier 0.3516。冻结里面的同包描述性预览为主队 -1，人工净修正 -2 后主队 -3。本组未见冻结记录包含可独立计入的 V1.9.2.4 对照，不用赛后重算作配对。"
-            }
-          },
-          "other_reviewed_versions": []
-        },
-        {
-          "game_id": "0022600054",
-          "latest_reviewed_version": {
-            "correct": 0,
-            "dimension_verdicts": {
-              "injuries": "mixed",
-              "margin": "missed",
-              "players": "mixed",
-              "pressure": "mixed",
-              "quarters": "missed",
-              "score": "missed",
-              "tactics": "mixed",
-              "total": "mixed",
-              "winner": "missed"
-            },
-            "error_codes": [
-              "E02",
-              "E03",
-              "E04",
-              "E10",
-              "E13",
-              "E14",
-              "E15"
-            ],
-            "evidence_verdict_counts": {},
-            "final_at_utc": "2026-11-25T06:25:14.642312Z",
-            "freeze_utc": "2026-11-24T22:21:48.381766Z",
-            "game_id": "0022600054",
-            "hypothesis_verdicts": {
-              "H1": "missed",
-              "H2": "mixed"
-            },
-            "knowledge_entry_ids": [
-              "dal-20261125-functional-role-observation",
-              "den-20261125-structural-risk-observation"
-            ],
-            "margin_error": 24,
-            "prediction_id": "0022600054-v12-initial",
-            "prediction_path": "predictions/0022600054-v12-initial/data.json",
-            "result_path": "results/0022600054/data.json",
-            "result_receipt_utc": "2026-11-25T06:25:18.098644Z",
-            "review_path": "reviews/0022600054-v12-initial/data.json",
-            "review_receipt_utc": "2026-11-25T06:29:43.339377Z",
-            "status": "reviewed",
-            "status_note": "Single-game review, not a validated causal rule.",
-            "supported_findings": {},
-            "teams": [
-              "DEN",
-              "DAL"
-            ],
-            "total_error": 10,
-            "unresolved_or_failed_findings": {
-              "injuries": "Lively赛前out；Washington赛前questionable，实际24.617分钟14分6板；替代贡献存在。不能据此认定当时已能确定出战；临场版本缺失。",
-              "margin": "主队预计+5，实际−19，有符号误差+24。",
-              "players": "约基奇18分(22–35外)、11篮板(9–17内)、5助攻(6–13外)、32.5分钟(31–39内)；弗拉格24分(18–31内)、6篮板(4–11内)、12助攻(3–9外)、31.45分钟(30–39内)。名称Jokic/Jokić旧程序漏评，独立核对。",
-              "pressure": "赛前识别二次进攻风险但未量化多数条件胜率；实际ORB阈值触发、非三分爆发路径。原常规领先路径失败，其他机制证据不全。",
-              "quarters": "主队Q1 17:24、半场39:58而非59:56；Q3赢12分追至77:84，Q4再输12分。半场主队分差误差22。",
-              "score": "DEN 118→101，高估17；DAL 113→120，低估7。主队得分区间未覆盖。",
-              "tactics": "官方计数：DEN 34/85 FG、12/39三分、18失误、12 ORB、29 DRB；DAL 48/98 FG、11/37三分、12失误、14 ORB、34 DRB。两分22/46对37/61；DAL 31助攻/13抢断。报道快攻35:7、内线68:38；这些结果支持转换与内线差距，未证明具体防守轮换机制。",
-              "total": "231→221，高估10；仅是单场误差。",
-              "winner": "预测DEN胜率0.65，实际DAL胜120:101；Brier=0.4225，不代表长期校准。"
-            }
-          },
-          "other_reviewed_versions": []
-        }
-      ],
-      "reviewed_cases": [
-        {
-          "errors": [
-            {
-              "code": "E14",
-              "finding": "同包描述性预览主队−1，缺阵与体能修正把主队劣势加到−3。公牛实际两人各8助攻，需检验是否低估替代组织，不能从一分结局估计缺阵因果。",
-              "kind": "systematic_candidate",
-              "source_ids": [
-                "FROZEN",
-                "RESULT",
-                "PBP"
-              ]
-            },
-            {
-              "code": "E15",
-              "finding": "局部回合能确认球与得分如何转移；完整阵容时序、首发起点和防守策略仍不足以单独判定因果。",
-              "kind": "uncertain",
-              "source_ids": [
-                "PBP",
-                "RESULT"
-              ]
-            }
-          ],
-          "game_id": "0022600299",
-          "prediction": "predictions/0022600299-v202-initial",
-          "prediction_id": "0022600299-v202-initial",
-          "review": "reviews/0022600299-v202-initial",
-          "tactics": {
-            "finding": "步行者首节32–21，但第三节26–28、末节23–30。Nembhard在Q4 8:25助攻西亚卡姆三分，7:33送斯劳森反手上篮。公牛的备用得分从外线转向突破，1:31希尔德上篮反超，55.1秒布泽利斯突破上篮锁定108–107。两队总篮板率各50%，不足以归因卡位或祖巴茨顺下。",
-            "verdict": "mixed"
-          }
-        },
-        {
-          "errors": [
-            {
-              "code": "E02",
-              "finding": "未确认双方首发或240分钟分配；预测明确承认缺失，临场未形成新版本。",
-              "kind": "unavailable_pregame",
-              "source_ids": [
-                "FROZEN",
-                "RESULT"
-              ]
-            },
-            {
-              "code": "E03",
-              "finding": "赛前根据客队内线减员倾向主队；DAL两分37/61、DEN22/46，内线差距提示需核验剩余中锋与侧翼替代。因果未知。",
-              "kind": "systematic_candidate",
-              "source_ids": [
-                "FROZEN",
-                "BOX",
-                "DENMEDIA"
-              ]
-            },
-            {
-              "code": "E04",
-              "finding": "已提出篮板风险但未量化条件分差；14/43触发，须用二次机会数据区分贡献。",
-              "kind": "systematic_candidate",
-              "source_ids": [
-                "FROZEN",
-                "BOX"
-              ]
-            },
-            {
-              "code": "E10",
-              "finding": "DAL失误更少、两分效率及转换得分占优；弗拉格助攻超过区间。提议赛前检验失误—转换—替代组织交互，非已证实规律。",
-              "kind": "systematic_candidate",
-              "source_ids": [
-                "BOX",
-                "WIRE",
-                "DENMEDIA",
-                "FROZEN"
-              ]
-            },
-            {
-              "code": "E13",
-              "finding": "近5场高阶、完整轮换及旅行负荷缺失；未补临场冻结；不得以赛后数据填补。",
-              "kind": "unavailable_pregame",
-              "source_ids": [
-                "FROZEN",
-                "RESULT"
-              ]
-            },
-            {
-              "code": "E14",
-              "finding": "主客得失分交叉平均基础约DEN+0.95，主场和内线减员共主观净加约4分，标准差13未经校准；须以前瞻配对验证而不是因一场失利改变生产权重。",
-              "kind": "systematic_candidate",
-              "source_ids": [
-                "FROZEN",
-                "RESULT"
-              ]
-            },
-            {
-              "code": "E15",
-              "finding": "未确认具体挡拆、护筐、换防、体能机制和教练指令，不能把相关统计变成因果。",
-              "kind": "uncertain",
-              "source_ids": [
-                "BOX",
-                "PBP",
-                "DENMEDIA"
-              ]
-            }
-          ],
-          "game_id": "0022600054",
-          "prediction": "predictions/0022600054-v12-initial",
-          "prediction_id": "0022600054-v12-initial",
-          "review": "reviews/0022600054-v12-initial",
-          "tactics": {
-            "finding": "官方计数：DEN 34/85 FG、12/39三分、18失误、12 ORB、29 DRB；DAL 48/98 FG、11/37三分、12失误、14 ORB、34 DRB。两分22/46对37/61；DAL 31助攻/13抢断。报道快攻35:7、内线68:38；这些结果支持转换与内线差距，未证明具体防守轮换机制。",
-            "verdict": "mixed"
-          }
-        }
-      ],
-      "source_audits": [],
-      "teams": [
-        "DAL",
-        "CHI"
-      ]
-    },
     "0022600399": {
-      "as_of_utc": "2026-12-19T22:39:07.823171Z",
+      "as_of_utc": "2026-12-20T01:27:29.574889Z",
       "game_lock": {
         "away_team": "LAL",
         "game_id": "0022600399",
@@ -14064,7 +11403,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 0.227,
+          "age_hours": 3.038,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-12-19T22:24:22.819506Z",
           "status": "within_age_limit"
@@ -14426,7 +11765,7 @@
       ]
     },
     "0022600400": {
-      "as_of_utc": "2026-12-19T22:39:07.823171Z",
+      "as_of_utc": "2026-12-20T01:27:29.574889Z",
       "game_lock": {
         "away_team": "WAS",
         "game_id": "0022600400",
@@ -14989,7 +12328,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 0.227,
+          "age_hours": 3.038,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-12-19T22:24:22.819506Z",
           "status": "within_age_limit"
@@ -15404,7 +12743,7 @@
       ]
     },
     "0022600401": {
-      "as_of_utc": "2026-12-19T22:39:07.823171Z",
+      "as_of_utc": "2026-12-20T01:27:29.574889Z",
       "game_lock": {
         "away_team": "HOU",
         "game_id": "0022600401",
@@ -15698,7 +13037,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 0.227,
+          "age_hours": 3.038,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-12-19T22:24:22.819506Z",
           "status": "within_age_limit"
@@ -15923,7 +13262,7 @@
       ]
     },
     "0022600402": {
-      "as_of_utc": "2026-12-19T22:39:07.823171Z",
+      "as_of_utc": "2026-12-20T01:27:29.574889Z",
       "game_lock": {
         "away_team": "PHX",
         "game_id": "0022600402",
@@ -16172,7 +13511,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 0.227,
+          "age_hours": 3.038,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-12-19T22:24:22.819506Z",
           "status": "within_age_limit"
@@ -16392,7 +13731,7 @@
       ]
     },
     "0022600403": {
-      "as_of_utc": "2026-12-19T22:39:07.823171Z",
+      "as_of_utc": "2026-12-20T01:27:29.574889Z",
       "game_lock": {
         "away_team": "UTA",
         "game_id": "0022600403",
@@ -16641,7 +13980,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 0.227,
+          "age_hours": 3.038,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-12-19T22:24:22.819506Z",
           "status": "within_age_limit"
@@ -16861,7 +14200,7 @@
       ]
     },
     "0022600404": {
-      "as_of_utc": "2026-12-19T22:39:07.823171Z",
+      "as_of_utc": "2026-12-20T01:27:29.574889Z",
       "game_lock": {
         "away_team": "SAC",
         "game_id": "0022600404",
@@ -17289,7 +14628,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 0.227,
+          "age_hours": 3.038,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-12-19T22:24:22.819506Z",
           "status": "within_age_limit"
@@ -17613,7 +14952,7 @@
       ]
     },
     "0022600405": {
-      "as_of_utc": "2026-12-19T22:39:07.823171Z",
+      "as_of_utc": "2026-12-20T01:27:29.574889Z",
       "game_lock": {
         "away_team": "OKC",
         "game_id": "0022600405",
@@ -17907,7 +15246,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 0.227,
+          "age_hours": 3.038,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-12-19T22:24:22.819506Z",
           "status": "within_age_limit"
@@ -18126,7 +15465,7 @@
       ]
     },
     "0022600406": {
-      "as_of_utc": "2026-12-19T22:39:07.823171Z",
+      "as_of_utc": "2026-12-20T01:27:29.574889Z",
       "game_lock": {
         "away_team": "SAS",
         "game_id": "0022600406",
@@ -18554,7 +15893,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 0.227,
+          "age_hours": 3.038,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-12-19T22:24:22.819506Z",
           "status": "within_age_limit"
@@ -18885,7 +16224,7 @@
       ]
     },
     "0022600407": {
-      "as_of_utc": "2026-12-19T22:39:07.823171Z",
+      "as_of_utc": "2026-12-20T01:27:29.574889Z",
       "game_lock": {
         "away_team": "DET",
         "game_id": "0022600407",
@@ -19583,7 +16922,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 0.227,
+          "age_hours": 3.038,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-12-19T22:24:22.819506Z",
           "status": "within_age_limit"
@@ -20055,7 +17394,7 @@
       ]
     },
     "0022600408": {
-      "as_of_utc": "2026-12-19T22:39:07.823171Z",
+      "as_of_utc": "2026-12-20T01:27:29.574889Z",
       "game_lock": {
         "away_team": "GSW",
         "game_id": "0022600408",
@@ -20438,7 +17777,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 0.227,
+          "age_hours": 3.038,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-12-19T22:24:22.819506Z",
           "status": "within_age_limit"
@@ -20769,7 +18108,7 @@
       ]
     },
     "0022600409": {
-      "as_of_utc": "2026-12-19T22:39:07.823171Z",
+      "as_of_utc": "2026-12-20T01:27:29.574889Z",
       "game_lock": {
         "away_team": "IND",
         "game_id": "0022600409",
@@ -21018,7 +18357,7 @@
       ],
       "research_brief": {
         "freshness": {
-          "age_hours": 0.227,
+          "age_hours": 3.038,
           "note": "Age measures actual source retrieval, not latest game coverage. Repacking cannot reset it.",
           "oldest_input_utc": "2026-12-19T22:24:22.819506Z",
           "status": "within_age_limit"
@@ -21239,7 +18578,7 @@
     }
   },
   "quantitative_shadow": {
-    "as_of_utc": "2026-12-19T22:39:07.823171Z",
+    "as_of_utc": "2026-12-20T01:27:29.574889Z",
     "fixture_scope": [
       "0022600064"
     ],
@@ -22079,7 +19418,7 @@
     "status": "verification_projection"
   },
   "rolling_comparison": {
-    "as_of_utc": "2026-12-19T22:39:07.823171Z",
+    "as_of_utc": "2026-12-20T01:27:29.574889Z",
     "efficiency": {
       "eligibility_counts": {
         "efficiency_unavailable": 1,
@@ -22543,7 +19882,7 @@
     }
   },
   "supervision": {
-    "as_of_utc": "2026-12-19T22:39:07.823171Z",
+    "as_of_utc": "2026-12-20T01:27:29.574889Z",
     "items": [
       {
         "game_id": "0022600297",
@@ -23298,12 +20637,12 @@
     "0022600396-initial": {
       "due_utc": "2026-12-19T21:00:00Z",
       "game_id": "0022600396",
-      "last_change_utc": "2026-12-19T22:25:11.950526Z",
+      "last_change_utc": "2026-12-20T01:26:04.181579Z",
       "phase": "initial",
       "prediction_ids": [],
-      "reason": null,
+      "reason": "window closed without eligible freeze",
       "result_available": false,
-      "state": "due",
+      "state": "missed",
       "tipoff_utc": "2026-12-19T23:00:00Z"
     },
     "0022600396-injury": {
@@ -23320,12 +20659,12 @@
     "0022600396-lineup": {
       "due_utc": "2026-12-19T22:00:00Z",
       "game_id": "0022600396",
-      "last_change_utc": "2026-12-19T22:25:11.950526Z",
+      "last_change_utc": "2026-12-20T01:26:04.181579Z",
       "phase": "lineup",
       "prediction_ids": [],
-      "reason": null,
+      "reason": "window closed without eligible freeze",
       "result_available": false,
-      "state": "due",
+      "state": "missed",
       "tipoff_utc": "2026-12-19T23:00:00Z"
     },
     "0022600396-review": {
@@ -23342,34 +20681,34 @@
     "0022600397-initial": {
       "due_utc": "2026-12-19T22:00:00Z",
       "game_id": "0022600397",
-      "last_change_utc": "2026-12-19T22:25:11.950526Z",
+      "last_change_utc": "2026-12-20T01:26:04.181579Z",
       "phase": "initial",
       "prediction_ids": [],
-      "reason": null,
+      "reason": "window closed without eligible freeze",
       "result_available": false,
-      "state": "due",
+      "state": "missed",
       "tipoff_utc": "2026-12-20T00:00:00Z"
     },
     "0022600397-injury": {
       "due_utc": "2026-12-19T22:00:00Z",
       "game_id": "0022600397",
-      "last_change_utc": "2026-12-19T22:25:11.950526Z",
+      "last_change_utc": "2026-12-20T01:26:04.181579Z",
       "phase": "injury",
       "prediction_ids": [],
-      "reason": null,
+      "reason": "window closed without eligible freeze",
       "result_available": false,
-      "state": "due",
+      "state": "missed",
       "tipoff_utc": "2026-12-20T00:00:00Z"
     },
     "0022600397-lineup": {
       "due_utc": "2026-12-19T23:00:00Z",
       "game_id": "0022600397",
-      "last_change_utc": "2026-12-19T02:48:03.444552Z",
+      "last_change_utc": "2026-12-20T01:26:04.181579Z",
       "phase": "lineup",
       "prediction_ids": [],
-      "reason": null,
+      "reason": "window closed without eligible freeze",
       "result_available": false,
-      "state": "scheduled",
+      "state": "missed",
       "tipoff_utc": "2026-12-20T00:00:00Z"
     },
     "0022600397-review": {
@@ -23386,34 +20725,34 @@
     "0022600398-initial": {
       "due_utc": "2026-12-19T23:00:00Z",
       "game_id": "0022600398",
-      "last_change_utc": "2026-12-19T02:48:03.444552Z",
+      "last_change_utc": "2026-12-20T01:26:04.181579Z",
       "phase": "initial",
       "prediction_ids": [],
-      "reason": null,
+      "reason": "window closed without eligible freeze",
       "result_available": false,
-      "state": "scheduled",
+      "state": "missed",
       "tipoff_utc": "2026-12-20T01:00:00Z"
     },
     "0022600398-injury": {
       "due_utc": "2026-12-19T23:00:00Z",
       "game_id": "0022600398",
-      "last_change_utc": "2026-12-19T02:48:03.444552Z",
+      "last_change_utc": "2026-12-20T01:26:04.181579Z",
       "phase": "injury",
       "prediction_ids": [],
-      "reason": null,
+      "reason": "window closed without eligible freeze",
       "result_available": false,
-      "state": "scheduled",
+      "state": "missed",
       "tipoff_utc": "2026-12-20T01:00:00Z"
     },
     "0022600398-lineup": {
       "due_utc": "2026-12-20T00:00:00Z",
       "game_id": "0022600398",
-      "last_change_utc": "2026-12-19T02:48:03.444552Z",
+      "last_change_utc": "2026-12-20T01:26:04.181579Z",
       "phase": "lineup",
       "prediction_ids": [],
-      "reason": null,
+      "reason": "window closed without eligible freeze",
       "result_available": false,
-      "state": "scheduled",
+      "state": "missed",
       "tipoff_utc": "2026-12-20T01:00:00Z"
     },
     "0022600398-review": {
@@ -23430,34 +20769,34 @@
     "0022600399-initial": {
       "due_utc": "2026-12-20T00:00:00Z",
       "game_id": "0022600399",
-      "last_change_utc": "2026-12-19T02:48:03.444552Z",
+      "last_change_utc": "2026-12-20T01:26:04.181579Z",
       "phase": "initial",
       "prediction_ids": [],
       "reason": null,
       "result_available": false,
-      "state": "scheduled",
+      "state": "due",
       "tipoff_utc": "2026-12-20T02:00:00Z"
     },
     "0022600399-injury": {
       "due_utc": "2026-12-20T00:00:00Z",
       "game_id": "0022600399",
-      "last_change_utc": "2026-12-19T02:48:03.444552Z",
+      "last_change_utc": "2026-12-20T01:26:04.181579Z",
       "phase": "injury",
       "prediction_ids": [],
-      "reason": null,
+      "reason": "window closed without eligible freeze",
       "result_available": false,
-      "state": "scheduled",
+      "state": "missed",
       "tipoff_utc": "2026-12-20T02:00:00Z"
     },
     "0022600399-lineup": {
       "due_utc": "2026-12-20T01:00:00Z",
       "game_id": "0022600399",
-      "last_change_utc": "2026-12-19T02:48:03.444552Z",
+      "last_change_utc": "2026-12-20T01:26:04.181579Z",
       "phase": "lineup",
       "prediction_ids": [],
       "reason": null,
       "result_available": false,
-      "state": "scheduled",
+      "state": "due",
       "tipoff_utc": "2026-12-20T02:00:00Z"
     },
     "0022600399-review": {
