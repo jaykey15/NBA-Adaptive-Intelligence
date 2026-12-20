@@ -23,11 +23,11 @@
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
-| WAS @ BKN | 04:00 | — | — | 0–0 | pregame | — | not_archived |
-| HOU @ TOR | 04:30 | — | — | — | Scheduled | — | not_archived |
-| PHX @ MEM | 05:00 | — | — | — | Scheduled | — | not_archived |
-| UTA @ CLE | 07:00 | — | — | — | Scheduled | — | not_archived |
-| SAC @ MIA | 07:00 | — | — | — | Scheduled | — | not_archived |
+| WAS @ BKN | 04:00 | — | — | 105–102 | Final | — | not_archived |
+| HOU @ TOR | 04:30 | — | — | 108–106 | Final | — | not_archived |
+| PHX @ MEM | 05:00 | — | — | 96–105 | Final | — | not_archived |
+| UTA @ CLE | 07:00 | — | — | 8–18 | Q1 6:44 | — | not_archived |
+| SAC @ MIA | 07:00 | — | — | 23–13 | Q1 5:08 | — | not_archived |
 | OKC @ ATL | 08:00 | — | — | — | Scheduled | — | not_archived |
 | SAS @ NOP | 08:00 | — | — | — | Scheduled | — | not_archived |
 | DET @ BOS | 09:00 | — | — | — | Scheduled | — | not_archived |
