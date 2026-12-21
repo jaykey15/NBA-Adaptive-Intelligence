@@ -30,9 +30,9 @@
 | SAC @ MIA | 07:00 | — | — | 119–107 | Final | — | not_archived |
 | OKC @ ATL | 08:00 | — | — | 110–120 | Final | — | not_archived |
 | SAS @ NOP | 08:00 | — | — | 96–109 | Final | — | not_archived |
-| DET @ BOS | 09:00 | — | — | 80–80 | Q3 7:31 | — | not_archived |
-| GSW @ MIL | 09:00 | — | — | 60–65 | Q3 6:50 | — | not_archived |
-| IND @ LAC | 11:00 | — | — | — | Scheduled | — | not_archived |
+| DET @ BOS | 09:00 | — | — | 118–115 | Final | — | not_archived |
+| GSW @ MIL | 09:00 | — | — | 101–116 | Final | — | not_archived |
+| IND @ LAC | 11:00 | — | — | 124–132 | Final | — | not_archived |
 
 ## 2026-12-22 · 北京时间
 
