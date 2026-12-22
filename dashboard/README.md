@@ -37,8 +37,8 @@
 | PHX @ MIN | 09:00 | — | — | 113–119 | Final | — | not_archived |
 | MEM @ NOP | 09:00 | — | — | 90–102 | Final | — | not_archived |
 | MIL @ SAS | 09:00 | — | — | 118–103 | Final | — | not_archived |
-| IND @ LAL | 11:00 | — | — | 42–36 | Q2 6:15 | — | not_archived |
-| DEN @ LAC | 11:30 | — | — | 12–16 | Q1 5:46 | — | not_archived |
+| IND @ LAL | 11:00 | — | — | 109–108 | Final | — | not_archived |
+| DEN @ LAC | 11:30 | — | — | 88–126 | Final | — | not_archived |
 
 ## 2026-12-23 · 北京时间
 
