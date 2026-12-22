@@ -35,9 +35,24 @@
 
 ## 2026-12-24 · 北京时间
 
-覆盖 unknown，赛程 — 场，已冻结 0 场，复盘已入库 0 场，质量合格 0 场。
+覆盖 published，赛程 15 场，已冻结 0 场，复盘已入库 0 场，质量合格 0 场。
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
+| DET @ ATL | 08:00 | — | — | — | Scheduled | — | not_archived |
+| CHA @ ORL | 08:00 | — | — | — | Scheduled | — | not_archived |
+| CLE @ WAS | 08:00 | — | — | — | Scheduled | — | not_archived |
+| POR @ BOS | 08:30 | — | — | — | Scheduled | — | not_archived |
+| SAS @ BKN | 08:30 | — | — | — | Scheduled | — | not_archived |
+| CHI @ MIA | 08:30 | — | — | — | Scheduled | — | not_archived |
+| UTA @ NYK | 08:30 | — | — | — | Scheduled | — | not_archived |
+| HOU @ PHI | 08:30 | — | — | — | Scheduled | — | not_archived |
+| TOR @ MEM | 09:00 | — | — | — | Scheduled | — | not_archived |
+| MIN @ MIL | 09:00 | — | — | — | Scheduled | — | not_archived |
+| OKC @ NOP | 09:00 | — | — | — | Scheduled | — | not_archived |
+| IND @ PHX | 10:00 | — | — | — | Scheduled | — | not_archived |
+| DEN @ LAL | 11:00 | — | — | — | Scheduled | — | not_archived |
+| DAL @ SAC | 11:00 | — | — | — | Scheduled | — | not_archived |
+| GSW @ LAC | 11:30 | — | — | — | Scheduled | — | not_archived |
 
 [自动研究交接：待办、逐版数值复盘和知识回读](../reports/automation/handoff.json)
