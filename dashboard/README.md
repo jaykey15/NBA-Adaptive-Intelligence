@@ -29,16 +29,16 @@
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
-| PHI @ CHA | 08:00 | — | — | — | Scheduled | — | not_archived |
-| NYK @ CLE | 08:00 | — | — | — | Scheduled | — | not_archived |
-| SAC @ ORL | 08:00 | — | — | — | Scheduled | — | not_archived |
-| POR @ BKN | 08:30 | — | — | — | Scheduled | — | not_archived |
-| CHI @ MIA | 08:30 | — | — | — | Scheduled | — | not_archived |
-| PHX @ MIN | 09:00 | — | — | — | Scheduled | — | not_archived |
-| MEM @ NOP | 09:00 | — | — | — | Scheduled | — | not_archived |
-| MIL @ SAS | 09:00 | — | — | — | Scheduled | — | not_archived |
-| IND @ LAL | 11:00 | — | — | — | Scheduled | — | not_archived |
-| DEN @ LAC | 11:30 | — | — | — | Scheduled | — | not_archived |
+| PHI @ CHA | 08:00 | — | — | 107–96 | Final | — | not_archived |
+| NYK @ CLE | 08:00 | — | — | 107–100 | Final | — | not_archived |
+| SAC @ ORL | 08:00 | — | — | 136–103 | Final | — | not_archived |
+| POR @ BKN | 08:30 | — | — | 112–95 | Final | — | not_archived |
+| CHI @ MIA | 08:30 | — | — | 128–122 | Final | — | not_archived |
+| PHX @ MIN | 09:00 | — | — | 113–119 | Final | — | not_archived |
+| MEM @ NOP | 09:00 | — | — | 90–102 | Final | — | not_archived |
+| MIL @ SAS | 09:00 | — | — | 118–103 | Final | — | not_archived |
+| IND @ LAL | 11:00 | — | — | 42–36 | Q2 6:15 | — | not_archived |
+| DEN @ LAC | 11:30 | — | — | 12–16 | Q1 5:46 | — | not_archived |
 
 ## 2026-12-23 · 北京时间
 
