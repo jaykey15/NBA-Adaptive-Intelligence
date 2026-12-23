@@ -29,8 +29,8 @@
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
-| TOR @ WAS | 08:00 | — | — | — | Scheduled | — | not_archived |
-| DET @ OKC | 09:00 | — | — | — | Scheduled | — | not_archived |
+| TOR @ WAS | 08:00 | — | — | 63–68 | Q3 6:33 | — | not_archived |
+| DET @ OKC | 09:00 | — | — | 34–36 | Q2 10:40 | — | not_archived |
 | DAL @ GSW | 11:30 | — | — | — | Scheduled | — | not_archived |
 
 ## 2026-12-24 · 北京时间
