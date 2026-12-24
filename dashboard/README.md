@@ -22,21 +22,21 @@
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
-| DET @ ATL | 08:00 | — | — | 99–78 | Q3 3:31 | — | not_archived |
-| CHA @ ORL | 08:00 | — | — | 69–76 | Q3 5:37 | — | not_archived |
-| CLE @ WAS | 08:00 | — | — | 72–78 | Q3 7:20 | — | not_archived |
-| POR @ BOS | 08:30 | — | — | 40–51 | Half | — | not_archived |
-| SAS @ BKN | 08:30 | — | — | 32–40 | Q2 1:53 | — | not_archived |
-| CHI @ MIA | 08:30 | — | — | 52–62 | Q2 :47.9 | — | not_archived |
-| UTA @ NYK | 08:30 | — | — | 59–65 | Half | — | not_archived |
-| HOU @ PHI | 08:30 | — | — | 40–50 | Q2 4:33 | — | not_archived |
-| TOR @ MEM | 09:00 | — | — | 32–20 | Q1 2:03 | — | not_archived |
-| MIN @ MIL | 09:00 | — | — | 31–28 | Q1 :07.0 | — | not_archived |
-| OKC @ NOP | 09:00 | — | — | 28–30 | Q2 12:00 | — | not_archived |
-| IND @ PHX | 10:00 | — | — | — | Scheduled | — | not_archived |
-| DEN @ LAL | 11:00 | — | — | — | Scheduled | — | not_archived |
-| DAL @ SAC | 11:00 | — | — | — | Scheduled | — | not_archived |
-| GSW @ LAC | 11:30 | — | — | — | Scheduled | — | not_archived |
+| DET @ ATL | 08:00 | — | — | 129–102 | Final | — | not_archived |
+| CHA @ ORL | 08:00 | — | — | 114–129 | Final | — | not_archived |
+| CLE @ WAS | 08:00 | — | — | 112–125 | Final | — | not_archived |
+| POR @ BOS | 08:30 | — | — | 107–104 | Final/OT | — | not_archived |
+| SAS @ BKN | 08:30 | — | — | 90–94 | Final | — | not_archived |
+| CHI @ MIA | 08:30 | — | — | 110–143 | Final | — | not_archived |
+| UTA @ NYK | 08:30 | — | — | 114–127 | Final | — | not_archived |
+| HOU @ PHI | 08:30 | — | — | 97–124 | Final | — | not_archived |
+| TOR @ MEM | 09:00 | — | — | 141–104 | Final | — | not_archived |
+| MIN @ MIL | 09:00 | — | — | 96–104 | Final | — | not_archived |
+| OKC @ NOP | 09:00 | — | — | 98–108 | Final | — | not_archived |
+| IND @ PHX | 10:00 | — | — | 82–111 | Final | — | not_archived |
+| DEN @ LAL | 11:00 | — | — | 110–132 | Final | — | not_archived |
+| DAL @ SAC | 11:00 | — | — | 111–117 | Final | — | not_archived |
+| GSW @ LAC | 11:30 | — | — | 114–109 | Final | — | not_archived |
 
 ## 2026-12-25 · 北京时间
 
