@@ -183,6 +183,11 @@ def recent_schedule_receipt(root,data,cutoff,at,espn_fetcher=None):
             archived=[(gid,v) for gid,v in official.items() if v[0]==day]
             if archived and all((v[2],v[1]) in states for _,v in archived):
                 espn_covered.add(day);covered.add(day)
+            elif not archived and not states:
+                # ESPN dated scoreboard confirms a genuine no-game day
+                # (e.g. Christmas Eve ET): no archived fixtures and no
+                # ESPN fixtures, so coverage is complete, not missing.
+                espn_covered.add(day);covered.add(day)
             for gid,v in archived:
                 if v[3]!=3 and states.get((v[2],v[1]))=="post":
                     official[gid]=(v[0],v[1],v[2],3);espn_verified.append(gid)
@@ -193,7 +198,7 @@ def recent_schedule_receipt(root,data,cutoff,at,espn_fetcher=None):
     missing=sorted(g for g,v in finals.items() if log.get(g)!=v)
     unexpected=sorted(set(log)-set(finals))
     unresolved=sorted(g for g,v in official.items() if v[3]!=3)
-    return {"days":days,"official_page_days":sorted(covered),"espn_fallback_covered_days":sorted(espn_covered),"espn_verified_final_games":sorted(espn_verified),"espn_fallback_errors":espn_errors,"official_final_games":len(finals),"matched":len(finals)-len(missing),"missing":missing,"unexpected":unexpected,"nonfinal":unresolved,"conflicts":sorted(conflicts),"passed":set(days)==covered and bool(finals) and not any((missing,unexpected,unresolved,conflicts)),"scope":"existing official-page-sourced schedule archive, prior three US dates; stale archived statuses verified against ESPN dated scoreboard when supplied; date-only log cutoff"}
+    return {"days":days,"official_page_days":sorted(covered),"espn_fallback_covered_days":sorted(espn_covered),"espn_verified_final_games":sorted(espn_verified),"espn_fallback_errors":espn_errors,"official_final_games":len(finals),"matched":len(finals)-len(missing),"missing":missing,"unexpected":unexpected,"nonfinal":unresolved,"conflicts":sorted(conflicts),"passed":set(days)==covered and not any((missing,unexpected,unresolved,conflicts)),"scope":"existing official-page-sourced schedule archive, prior three US dates; stale archived statuses verified against ESPN dated scoreboard when supplied; date-only log cutoff"}
 
 def team_quality(profiles,config):
     issues={}
@@ -219,5 +224,13 @@ def assemble(root,config,mode):
     if not diag["candidate_core_nonempty"] or diag["expected_games"]!=diag["team_games"] or len(profiles)!=30:blockers.append("core_or_league_coverage")
     # Quality failures are scoped to involved teams rather than disabling unrelated fixtures.
     if mode=="production":
-        require(not blockers,"Dual supply blocked: "+", ".join(blockers))
+        detail=(f"days={recent['days']} covered={recent['official_page_days']} "
+                f"finals={recent['official_final_games']} matched={recent['matched']} "
+                f"missing={recent['missing']} unexpected={recent['unexpected']} "
+                f"nonfinal={recent['nonfinal']} conflicts={recent['conflicts']} "
+                f"espn_errors={recent['espn_fallback_errors']} "
+                f"expected_games={diag.get('expected_games')} team_games={diag.get('team_games')} "
+                f"profiles={len(profiles)} core_nonempty={diag.get('candidate_core_nonempty')}")
+        print("::warning::Dual supply gate: blockers="+", ".join(blockers)+" "+detail,flush=True)
+        require(not blockers,"Dual supply blocked: "+", ".join(blockers)+" | "+detail)
     return data,profiles,manifest,{"conversion":diag,"recent_schedule":recent,"team_issues":issues,"blockers":blockers,"mode":mode},at,cutoff

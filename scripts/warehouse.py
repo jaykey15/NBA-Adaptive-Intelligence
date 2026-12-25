@@ -446,7 +446,8 @@ def build(root=PROJECT,download=False,bootstrap=False):
             require(download,"Dual source refresh needs actual download")
             data,dual_profiles,manifest,dual_receipt,dual_at,dual_cutoff=assemble(root,dual_config,"production")
         except Exception as exc:
-            missing={k:"dual_source_refresh_blocked: "+str(exc)[:160] for k in reg["assets"]}
+            print("::warning::Core statistics refresh blocked: "+str(exc),flush=True)
+            missing={k:"dual_source_refresh_blocked: "+str(exc)[:600] for k in reg["assets"]}
             # Supplements are independent of the core gate: fetch and persist
             # them even though no new packet will be built this run.
             supplemental_context=fetch_supplemental(data,manifest,missing) if download else None
