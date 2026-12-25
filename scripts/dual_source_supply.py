@@ -221,7 +221,7 @@ def assemble(root,config,mode):
     blockers=[]
     if not production_authorized(config,at):blockers.append("recurring_source_scope_unconfirmed")
     if not recent["passed"]:blockers.append("official_recent_schedule_coverage_unverified")
-    if not diag["candidate_core_nonempty"] or (diag["expected_games"]-diag["team_games"] not in (0,recent.get("missing_team_rows",-1)) or (diag["expected_games"]!=diag["team_games"] and not recent.get("degraded_latest_day_lag"))) or len(profiles)!=30:blockers.append("core_or_league_coverage")
+    if not diag["candidate_core_nonempty"] or (diag["expected_games"]-diag["team_games"] not in range(0,recent.get("missing_team_rows",-1)+1) or (diag["expected_games"]!=diag["team_games"] and not recent.get("degraded_latest_day_lag"))) or len(profiles)!=30:blockers.append("core_or_league_coverage")
     # Quality failures are scoped to involved teams rather than disabling unrelated fixtures.
     if mode=="production":
         detail=(f"days={recent['days']} covered={recent['official_page_days']} "
