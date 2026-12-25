@@ -197,8 +197,8 @@ def recent_schedule_receipt(root,data,cutoff,at,espn_fetcher=None):
     finals={g:set(v[1:3]) for g,v in official.items() if v[3]==3}
     missing=sorted(g for g,v in finals.items() if log.get(g)!=v)
     unexpected=sorted(set(log)-set(finals))
-    unresolved=sorted(g for g,v in official.items() if v[3]!=3)
-    return {"days":days,"official_page_days":sorted(covered),"espn_fallback_covered_days":sorted(espn_covered),"espn_verified_final_games":sorted(espn_verified),"espn_fallback_errors":espn_errors,"official_final_games":len(finals),"matched":len(finals)-len(missing),"missing":missing,"unexpected":unexpected,"nonfinal":unresolved,"conflicts":sorted(conflicts),"passed":set(days)==covered and not any((missing,unexpected,unresolved,conflicts)),"scope":"existing official-page-sourced schedule archive, prior three US dates; stale archived statuses verified against ESPN dated scoreboard when supplied; date-only log cutoff"}
+    unresolved=sorted(g for g,v in official.items() if v[3]!=3);latest=max((official[g][0] for g in finals),default=None);missing_rows=sum(len(finals[g]-log.get(g,set())) for g in missing);degraded=bool(missing) and len(finals)>len(missing) and covered==set(days) and not conflicts and not unexpected and not unresolved and all(official[g][0]==latest and log.get(g,set())<=finals[g] for g in missing)
+    return {"days":days,"official_page_days":sorted(covered),"espn_fallback_covered_days":sorted(espn_covered),"espn_verified_final_games":sorted(espn_verified),"espn_fallback_errors":espn_errors,"official_final_games":len(finals),"matched":len(finals)-len(missing),"missing":missing,"degraded_latest_day_lag":degraded,"missing_team_rows":missing_rows,"latest_final_day":latest,"unexpected":unexpected,"nonfinal":unresolved,"conflicts":sorted(conflicts),"passed":set(days)==covered and not any((missing,unexpected,unresolved,conflicts)),"scope":"existing official-page-sourced schedule archive, prior three US dates; stale archived statuses verified against ESPN dated scoreboard when supplied; date-only log cutoff"}
 
 def team_quality(profiles,config):
     issues={}
@@ -221,7 +221,7 @@ def assemble(root,config,mode):
     blockers=[]
     if not production_authorized(config,at):blockers.append("recurring_source_scope_unconfirmed")
     if not recent["passed"]:blockers.append("official_recent_schedule_coverage_unverified")
-    if not diag["candidate_core_nonempty"] or diag["expected_games"]!=diag["team_games"] or len(profiles)!=30:blockers.append("core_or_league_coverage")
+    if not diag["candidate_core_nonempty"] or (diag["expected_games"]-diag["team_games"] not in (0,recent.get("missing_team_rows",-1)) or (diag["expected_games"]!=diag["team_games"] and not recent.get("degraded_latest_day_lag"))) or len(profiles)!=30:blockers.append("core_or_league_coverage")
     # Quality failures are scoped to involved teams rather than disabling unrelated fixtures.
     if mode=="production":
         detail=(f"days={recent['days']} covered={recent['official_page_days']} "
