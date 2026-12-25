@@ -61,4 +61,22 @@ class ScheduleFallbackTests(unittest.TestCase):
         r=recent_schedule_receipt(self.root,self.log,"2026-12-19","2026-12-19T12:00:00Z",espn_fetcher=fetch)
         self.assertFalse(r["passed"]);self.assertEqual(r["nonfinal"],["0022600368"])
 
+    def test_espn_confirmed_no_game_day_passes(self):
+        # Window 17/18/19 US; 19th is a genuine no-game day with no
+        # archived book. ESPN returning zero events confirms coverage.
+        log={"team_log":[r for r in self.log["team_log"] if r["game_date"]!="2026-12-16"]}
+        def fetch(day):
+            self.assertEqual(day,"2026-12-19")
+            return []
+        r=recent_schedule_receipt(self.root,log,"2026-12-20","2026-12-20T12:00:00Z",espn_fetcher=fetch)
+        self.assertTrue(r["passed"],r)
+        self.assertIn("2026-12-19",r["espn_fallback_covered_days"])
+
+    def test_no_game_day_with_espn_fixtures_still_blocks(self):
+        # Archived book missing but ESPN shows a fixture: not covered.
+        log={"team_log":[r for r in self.log["team_log"] if r["game_date"]!="2026-12-16"]}
+        def fetch(day):return [espn_event("BOS","NYK","2026-12-20T00:00:00Z","post")]
+        r=recent_schedule_receipt(self.root,log,"2026-12-20","2026-12-20T12:00:00Z",espn_fetcher=fetch)
+        self.assertFalse(r["passed"])
+
 if __name__=="__main__":unittest.main()
