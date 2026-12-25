@@ -79,4 +79,20 @@ class ScheduleFallbackTests(unittest.TestCase):
         r=recent_schedule_receipt(self.root,log,"2026-12-20","2026-12-20T12:00:00Z",espn_fetcher=fetch)
         self.assertFalse(r["passed"])
 
+
+    def test_latest_day_core_lag_degrades_not_blocks(self):
+        # Christmas-break shape: window 17/18/19, 19th no-game day
+        # confirmed by ESPN, coverage verified, but core team_log
+        # lags one row of the latest final (18th). Degraded pass
+        # with the deficit recorded, not unverified coverage.
+        log={"team_log":[r for r in self.log["team_log"] if r["game_date"]!="2026-12-16" and not (r["game_id"]=="0022600383" and r["team_abbreviation"]=="CHI")]}
+        r=recent_schedule_receipt(self.root,log,"2026-12-20","2026-12-20T12:00:00Z",espn_fetcher=lambda day:[])
+        self.assertTrue(r["passed"],r);self.assertTrue(r["degraded_latest_day_lag"])
+        self.assertEqual(r["missing"],["0022600383"]);self.assertEqual(r["missing_team_rows"],1)
+        self.assertEqual(r["latest_final_day"],"2026-12-18")
+    def test_older_day_missing_final_still_blocks(self):
+        log={"team_log":[r for r in self.log["team_log"] if r["game_date"]!="2026-12-16" and not (r["game_id"]=="0022600381" and r["team_abbreviation"]=="GSW")]}
+        r=recent_schedule_receipt(self.root,log,"2026-12-20","2026-12-20T12:00:00Z",espn_fetcher=lambda day:[])
+        self.assertFalse(r["passed"],r);self.assertFalse(r["degraded_latest_day_lag"])
+
 if __name__=="__main__":unittest.main()
