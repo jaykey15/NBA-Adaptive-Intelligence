@@ -1,0 +1,68 @@
+name: NBA research warehouse
+on:
+  workflow_dispatch:
+    inputs:
+      bootstrap:
+        description: Publish the initial attributed research summary only
+        type: boolean
+        default: false
+  schedule:
+    - cron: '25 8 * * *'
+    - cron: '25 9 * * *'
+    - cron: '25 19 * * *'
+  push:
+    paths:
+      - 'config/warehouse.json'
+      - 'config/dual_source_supply.json'
+      - 'scripts/dual_source_supply.py'
+      - 'scripts/warehouse.py'
+      - 'scripts/research_brief.py'
+      - 'scripts/quantitative.py'
+      - 'config/quantitative.json'
+      - 'config/research_pipeline.json'
+      - '.github/workflows/warehouse.yml'
+      - 'jobs/warehouse-requests/**'
+permissions:
+  contents: write
+concurrency:
+  group: nba-main-archive-writer-${{ github.ref_name }}
+  cancel-in-progress: false
+  queue: max
+jobs:
+  build:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt -r requirements-warehouse.txt
+      - run: python -m unittest discover -s tests -q
+      - name: Build validated private packets and publish
+        env:
+          WAREHOUSE_BOOTSTRAP: ${{ inputs.bootstrap == true || (github.event_name == 'push' && contains(github.event.head_commit.message, 'Import initial licensed snapshot')) }}
+          NBA_BDL_ENABLED: ${{ vars.NBA_BDL_ENABLED }}
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: bash scripts/cloud_warehouse.sh || (sleep 120 && bash scripts/cloud_warehouse.sh)
+      - name: Check formal packet quality
+        run: python scripts/packet_quality.py
+      - name: Require actual fresh core statistics, not merely successful workflow
+        run: |
+          git fetch -q origin "$GITHUB_REF_NAME"
+          git show FETCH_HEAD:reports/warehouse/source_attempt.json > /tmp/nba-source-attempt.json
+          python - <<'PY'
+          import json,sys
+          d=json.load(open('/tmp/nba-source-attempt.json'))
+          core=('team_log','player_log','team_advanced','team_fourfactors','player_advanced','lineups','shots')
+          for k in core:
+              print(k, d['sources'].get(k,{}).get('outcome'))
+          missing=[k for k in core if d['sources'].get(k,{}).get('outcome')!='downloaded']
+          if missing:
+              print('::error::CORE STATISTICS REFRESH BLOCKED: '+', '.join(missing))
+              sys.exit(1)
+          print('Seven core statistics sources actually retrieved; downstream packet gates still apply.')
+          PY
