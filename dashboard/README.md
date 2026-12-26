@@ -24,7 +24,7 @@
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
-| POR @ WAS | 02:00 | — | — | — | Scheduled | — | not_archived |
+| POR @ WAS | 02:00 | — | — | 47–38 | Q2 6:34 | — | not_archived |
 | CHA @ ATL | 04:30 | — | — | — | Scheduled | — | not_archived |
 | IND @ UTA | 06:00 | — | — | — | Scheduled | — | not_archived |
 | NOP @ BKN | 07:00 | — | — | — | Scheduled | — | not_archived |
