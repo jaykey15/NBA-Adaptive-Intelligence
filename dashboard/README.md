@@ -20,9 +20,9 @@
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
 | SAS @ NYK | 01:00 | — | — | 91–93 | Final | — | not_archived |
-| MIA @ BOS | 03:30 | — | — | 73–42 | Q3 6:57 | — | not_archived |
-| PHI @ LAL | 06:00 | — | — | — | Scheduled | — | not_archived |
-| OKC @ MIN | 09:00 | — | — | — | Scheduled | — | not_archived |
+| MIA @ BOS | 03:30 | — | — | 131–85 | Final | — | not_archived |
+| PHI @ LAL | 06:00 | — | — | 104–126 | Final | — | not_archived |
+| OKC @ MIN | 09:00 | — | — | 15–15 | Q1 5:57 | — | not_archived |
 | DEN @ GSW | 11:30 | — | — | — | Scheduled | — | not_archived |
 
 ## 2026-12-27 · 北京时间
