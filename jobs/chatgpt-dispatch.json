@@ -2,21 +2,21 @@
   "batch": [
     {
       "attempt": 1,
-      "away_team": "PHI",
-      "dispatch_key": "0022600012:pregame:2026-12-25T22:00:00Z",
-      "game_id": "0022600012",
-      "home_team": "LAL",
-      "outcome_path": "jobs/dispatch-outcomes/6188b380558cbe90622eea77.json",
+      "away_team": "CHA",
+      "dispatch_key": "0022600439:pregame:2026-12-26T20:30:00Z",
+      "game_id": "0022600439",
+      "home_team": "ATL",
+      "outcome_path": "jobs/dispatch-outcomes/ff75ba83ae8a1d9d3b469f3e.json",
       "phase": "pregame",
-      "scheduled_tipoff_utc": "2026-12-25T22:00:00Z",
-      "task_id": "0022600012-initial"
+      "scheduled_tipoff_utc": "2026-12-26T20:30:00Z",
+      "task_id": "0022600439-initial"
     }
   ],
   "capacity": {
     "dense_slate": false,
     "initial_window_minutes": 60,
     "trial_early_dispatch": false,
-    "unfrozen_next_120": 1
+    "unfrozen_next_120": 2
   },
   "dispatched": {
     "0022600012:pregame:2026-12-25T22:00:00Z": {
@@ -841,6 +841,16 @@
       "prediction_ids": [],
       "task_id": "0022600437-initial"
     },
+    "0022600439:pregame:2026-12-26T20:30:00Z": {
+      "attempt": 1,
+      "dispatched_at_utc": "2026-12-26T20:07:15.014074Z",
+      "game_id": "0022600439",
+      "history": [],
+      "outcome_path": "jobs/dispatch-outcomes/ff75ba83ae8a1d9d3b469f3e.json",
+      "phase": "pregame",
+      "prediction_ids": [],
+      "task_id": "0022600439-initial"
+    },
     "0022601202:pregame:2026-12-05T00:00:00Z": {
       "attempt": 1,
       "dispatched_at_utc": "2026-12-04T23:11:13.388352Z",
@@ -1076,22 +1086,28 @@
       "task_id": "0062600001-initial"
     }
   },
-  "generated_at_utc": "2026-12-25T21:20:37.498810Z",
+  "generated_at_utc": "2026-12-26T20:07:15.014074Z",
   "kind": "due_games",
-  "main_sha": "ed1365c45369d0987b1cd9a4631fd9249869428a",
+  "main_sha": "c2d7f71bf5b121b168c54f5932edbaa789b494cd",
   "reconciliation": {
     "daily": {
       "2026-12-26": {
         "frozen": 0,
-        "missed": 2,
-        "not_frozen_yet": 3,
+        "missed": 5,
+        "not_frozen_yet": 0,
         "scheduled": 5
       },
       "2026-12-27": {
         "frozen": 0,
-        "missed": 0,
-        "not_frozen_yet": 8,
+        "missed": 1,
+        "not_frozen_yet": 7,
         "scheduled": 8
+      },
+      "2026-12-28": {
+        "frozen": 0,
+        "missed": 0,
+        "not_frozen_yet": 12,
+        "scheduled": 12
       }
     },
     "fresh_schedule_books": 3,
@@ -1117,20 +1133,34 @@
         "status": "not_applicable_no_initial"
       },
       "0022600012:pregame": {
-        "attempt": 1,
         "game_id": "0022600012",
         "phase": "pregame",
-        "status": "dispatch_due"
+        "status": "missed"
+      },
+      "0022600012:pretip": {
+        "game_id": "0022600012",
+        "phase": "pretip",
+        "status": "not_applicable_no_initial"
       },
       "0022600013:pregame": {
         "game_id": "0022600013",
         "phase": "pregame",
-        "status": "scheduled"
+        "status": "missed"
+      },
+      "0022600013:pretip": {
+        "game_id": "0022600013",
+        "phase": "pretip",
+        "status": "not_applicable_no_initial"
       },
       "0022600014:pregame": {
         "game_id": "0022600014",
         "phase": "pregame",
-        "status": "scheduled"
+        "status": "missed"
+      },
+      "0022600014:pretip": {
+        "game_id": "0022600014",
+        "phase": "pretip",
+        "status": "not_applicable_no_initial"
       },
       "0022600052:postgame": {
         "game_id": "0022600052",
@@ -1240,12 +1270,18 @@
       "0022600438:pregame": {
         "game_id": "0022600438",
         "phase": "pregame",
-        "status": "scheduled"
+        "status": "missed"
+      },
+      "0022600438:pretip": {
+        "game_id": "0022600438",
+        "phase": "pretip",
+        "status": "not_applicable_no_initial"
       },
       "0022600439:pregame": {
+        "attempt": 1,
         "game_id": "0022600439",
         "phase": "pregame",
-        "status": "scheduled"
+        "status": "dispatch_due"
       },
       "0022600440:pregame": {
         "game_id": "0022600440",
@@ -1274,6 +1310,66 @@
       },
       "0022600445:pregame": {
         "game_id": "0022600445",
+        "phase": "pregame",
+        "status": "scheduled"
+      },
+      "0022600446:pregame": {
+        "game_id": "0022600446",
+        "phase": "pregame",
+        "status": "scheduled"
+      },
+      "0022600447:pregame": {
+        "game_id": "0022600447",
+        "phase": "pregame",
+        "status": "scheduled"
+      },
+      "0022600448:pregame": {
+        "game_id": "0022600448",
+        "phase": "pregame",
+        "status": "scheduled"
+      },
+      "0022600449:pregame": {
+        "game_id": "0022600449",
+        "phase": "pregame",
+        "status": "scheduled"
+      },
+      "0022600450:pregame": {
+        "game_id": "0022600450",
+        "phase": "pregame",
+        "status": "scheduled"
+      },
+      "0022600451:pregame": {
+        "game_id": "0022600451",
+        "phase": "pregame",
+        "status": "scheduled"
+      },
+      "0022600452:pregame": {
+        "game_id": "0022600452",
+        "phase": "pregame",
+        "status": "scheduled"
+      },
+      "0022600453:pregame": {
+        "game_id": "0022600453",
+        "phase": "pregame",
+        "status": "scheduled"
+      },
+      "0022600454:pregame": {
+        "game_id": "0022600454",
+        "phase": "pregame",
+        "status": "scheduled"
+      },
+      "0022600455:pregame": {
+        "game_id": "0022600455",
+        "phase": "pregame",
+        "status": "scheduled"
+      },
+      "0022600456:pregame": {
+        "game_id": "0022600456",
+        "phase": "pregame",
+        "status": "scheduled"
+      },
+      "0022600457:pregame": {
+        "game_id": "0022600457",
         "phase": "pregame",
         "status": "scheduled"
       }
