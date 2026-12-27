@@ -29,9 +29,9 @@
 | IND @ UTA | 06:00 | — | — | 114–118 | Final | — | not_archived |
 | NOP @ BKN | 07:00 | — | — | 113–110 | Final | — | not_archived |
 | TOR @ ORL | 08:00 | — | — | 94–84 | Final | — | not_archived |
-| DET @ CHI | 09:00 | — | — | 79–88 | Q3 2:05 | — | not_archived |
-| PHX @ DAL | 09:00 | — | — | 78–89 | Q3 1:38 | — | not_archived |
-| MEM @ LAC | 11:30 | — | — | — | Scheduled | — | not_archived |
+| DET @ CHI | 09:00 | — | — | 106–115 | Final | — | not_archived |
+| PHX @ DAL | 09:00 | — | — | 117–109 | Final | — | not_archived |
+| MEM @ LAC | 11:30 | — | — | 100–122 | Final | — | not_archived |
 
 ## 2026-12-28 · 北京时间
 
