@@ -28,17 +28,17 @@
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
 | OKC @ HOU | 04:30 | — | — | 102–119 | Final | — | not_archived |
-| WAS @ CLE | 07:00 | — | — | 53–52 | Q3 12:00 | — | not_archived |
-| CHA @ MIA | 07:00 | — | — | 68–64 | Q3 12:00 | — | not_archived |
-| BKN @ NYK | 07:00 | — | — | 56–58 | Q2 :25.7 | — | not_archived |
-| MIL @ ORL | 07:00 | — | — | 54–47 | Half | — | not_archived |
-| UTA @ SAC | 07:00 | — | — | 60–75 | Half | — | not_archived |
-| POR @ DET | 08:00 | — | — | 4–3 | Q1 9:16 | — | not_archived |
-| ATL @ SAS | 08:00 | — | — | 5–4 | Q1 7:52 | — | not_archived |
-| IND @ DEN | 09:00 | — | — | — | Scheduled | — | not_archived |
-| MIN @ GSW | 09:30 | — | — | — | Scheduled | — | not_archived |
-| PHI @ LAC | 10:00 | — | — | — | Scheduled | — | not_archived |
-| MEM @ LAL | 10:00 | — | — | — | Scheduled | — | not_archived |
+| WAS @ CLE | 07:00 | — | — | 123–104 | Final | — | not_archived |
+| CHA @ MIA | 07:00 | — | — | 123–129 | Final | — | not_archived |
+| BKN @ NYK | 07:00 | — | — | 115–106 | Final | — | not_archived |
+| MIL @ ORL | 07:00 | — | — | 113–92 | Final | — | not_archived |
+| UTA @ SAC | 07:00 | — | — | 117–122 | Final | — | not_archived |
+| POR @ DET | 08:00 | — | — | 104–97 | Final | — | not_archived |
+| ATL @ SAS | 08:00 | — | — | 132–96 | Final | — | not_archived |
+| IND @ DEN | 09:00 | — | — | 125–102 | Final | — | not_archived |
+| MIN @ GSW | 09:30 | — | — | 105–104 | Final | — | not_archived |
+| PHI @ LAC | 10:00 | — | — | 117–119 | Final | — | not_archived |
+| MEM @ LAL | 10:00 | — | — | 110–98 | Final | — | not_archived |
 
 ## 2026-12-29 · 北京时间
 
