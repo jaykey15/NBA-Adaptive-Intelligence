@@ -5,7 +5,7 @@ not authorize access or activate the warehouse.
 import json, math, re
 from collections import Counter, defaultdict
 from records import require
-from warehouse import FIELDS, pair_games, aggregate, profile, team, prepare_packet
+from warehouse import FIELDS, pair_games, aggregate, profile, team, prepare_packet, team_game_minutes
 from warehouse_features import shot_zones
 from public_data_audit import normalize_shot, check_rotations
 
@@ -98,7 +98,7 @@ def aggregate_lineup(stints):
         if off is None or de is None:continue
         out.append({"team_id":tid,"group_id":"-".join(pids),"group_quantity":5,"group_set":"Lineups","per_mode":"Totals","gp":len({gid(x["game_id"]) for x in rr}),"min":sum(x["secs_played"] for x in rr)/60,"poss":po,"off_rating":off,"def_rating":de,"net_rating":off-de,"defensive_possessions":pd,"definition":"Ramiro stint aggregates; separate offensive and defensive possessions; not official NBA lineup table"})
     return out
-def convert(raw,cutoff):
+def convert(raw,cutoff,*,final_duration=None):
     """Convert same contemporaneous season files to warehouse's seven layers.
     Explicit exclusions are layer-specific; never infer zero from an excluded game.
     """
@@ -109,6 +109,7 @@ def convert(raw,cutoff):
     players=groups(raw["billmill_player_game_logs"]);rot=groups(raw["billmill_game_rotations"])
     events=groups(raw["billmill_game_events"]);stints=groups(raw["ramiro_lineup_stats"]);poss=groups(raw["ramiro_possessions"])
     data={k:[] for k in CORE};excluded=defaultdict(dict);good={};paired=[];rosters={};neutral=[]
+    minute_repairs={}
     expected={g for g,rs in schedule.items() if g.startswith("002") and len(rs)==1 and str(rs[0]["status"]).lower()=="final" and str(rs[0]["game_date"])[:10]<cutoff}
     for g in sorted(expected):
         try:
@@ -122,9 +123,22 @@ def convert(raw,cutoff):
                 # Identical away labels deliberately cause warehouse.pair_games to retain counts but mark both venue splits unknown.
                 home=False if isneutral else r["home"]
                 a.append(dict(r,game_id=g,team_id=tid,team_abbreviation=labels[tid],game_date=str(r["game_date"])[:10],matchup=labels[tid]+(" vs. " if home else " @ ")+labels[opp],wl="W" if r["win"] else "L"))
+            invalid=[r for r in a if team_game_minutes(r.get("min")) is None]
+            repair=None
+            if invalid and final_duration is not None:
+                scores={r["team_id"]:r["pts"] for r in a}
+                repair=final_duration(g,scores[key(sc["home_team_id"])],scores[key(sc["away_team_id"])])
+                if repair is not None:
+                    minutes=repair["minutes"]
+                    require(all(team_game_minutes(r.get("min")) in (None,minutes) for r in a),
+                            "Team minutes conflict with archived final")
+                    for r in invalid:
+                        r["min"]=minutes
             pp=pair_games(a,cutoff);require(len(pp)==2,"Team pair rejected")
             if sc["neutral_site"] is True:neutral.append(g)
-            data["team_log"].extend(a);paired.extend(pp);good[g]=rr
+            data["team_log"].extend(a);paired.extend(pp);good[g]=a
+            if repair is not None:
+                minute_repairs[g]={**repair,"team_ids":sorted(r["team_id"] for r in invalid)}
         except (ValueError,KeyError,TypeError) as e:excluded["team_log"][g]=str(e)
     for g,rr in good.items():
         try:
@@ -188,7 +202,7 @@ def convert(raw,cutoff):
             require(g in rosters,"Missing validated player roster")
             ss=stints[g];require(ss,"Missing lineup stints")
             inverse={v:k for k,v in labels.items()};per=defaultdict(list)
-            dur=60*paired_duration(rr[0]["min"])
+            dur=60*team_game_minutes(rr[0]["min"])
             mapping=None
             try:
                 for x in ss:
@@ -251,6 +265,6 @@ def convert(raw,cutoff):
             p["derived_"+k.removeprefix("official_")]=p.pop(k)
         p["limitations"].extend(["Team aggregate is derived; not official season endpoint.","Lineups and shots exclude explicitly quarantined games; denominators must be checked."])
     receipt={"expected_games":len(expected),"team_games":len(good),"neutral":neutral,"core_rows":{k:len(v) for k,v in data.items()},"excluded":dict(excluded),"rotation_quarantined":rot_bad,"ramiro_possession_points_quarantined":pos_bad,"lineup_valid_games":raw_lineup_valid,"lineup_encoding_types":dict(encoding),"lineup_identity_methods":dict(identity_methods),"named_lineup_checks":{"games_checked":len(named_checks),"seconds_within_1":sum(x["max_seconds_delta"]<=1.00001 for x in named_checks),"plus_minus_exact":sum(x["plus_minus_mismatch_players"]==0 for x in named_checks),"exceptions":[x for x in named_checks if x["max_seconds_delta"]>1.00001 or x["plus_minus_mismatch_players"]>0]},"latest_game_date":max((r["day"] for r in paired),default=None),"profile_count":len(profiles),"candidate_core_nonempty":all(data[k] for k in CORE)}
+    if minute_repairs:
+        receipt["game_minute_repairs"]=minute_repairs
     return data,profiles,receipt
-def paired_duration(m):
-    return m/5 if m>=240 else m
