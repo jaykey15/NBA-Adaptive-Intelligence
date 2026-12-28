@@ -5,11 +5,14 @@ import io,json,urllib.request,hashlib
 from collections import defaultdict
 from datetime import datetime,timedelta
 from email.utils import parsedate_to_datetime
+from functools import cache
 from zoneinfo import ZoneInfo
 from records import read,require,now,utc
 from providers import instant
 from source_sample import bounded_public_payload,locate
 from dual_source_adapter import CORE,convert
+from archive_result_recovery import source as official_box_source
+from livegame import rows,seconds
 
 COLUMNS={"team_game_logs":["game_id","team_id","opp_team_id","game_date","home","win","min","pts","fgm","fga","fg3m","fg3a","ftm","fta","oreb","dreb","tov","poss"],
     "team_seasons":["team_id","nba_abbrev","is_nba"],"player_seasons":["player_id","name"],"player_game_logs":["game_id","team_id","player_id","game_date","min","pts","fgm","fga","fg3m","fg3a","ftm","fta","oreb","dreb","tov","reb","ast","plus_minus"],
@@ -85,6 +88,48 @@ def production_payload(scope,a,remaining,config):
     access=config["providers"][a["provider"]]
     return pf,{"id":a["id"],"source_url":url,"retrieved_at_utc":now(),"published_at_utc":published,"sha256":sha,"bytes":len(raw),"rows":pf.metadata.num_rows,"scope":access["scope"],"rights_status":access["status"],"permission_reference":access.get("permission_reference"),"access_reference":access.get("public_documentation"),"upstream_scope":access.get("upstream_scope"),"attribution":scope["attribution"]}
 
+def archived_final_durations(root,at):
+    """Return unambiguous NBA final durations keyed by game ID and oriented final scores."""
+    candidates=defaultdict(dict)
+    cutoff=instant(at)
+    for observation in rows(root/"live/observations"):
+        if observation.get("synthetic") or observation.get("game_status")!=3:
+            continue
+        try:
+            gid=observation["game_id"]
+            period=observation["period"]
+            require(type(period) is int and period>=4 and seconds(observation["game_clock"])==0,
+                    "Incomplete final clock")
+            require(set(observation["data_quality"])<={"unknown_or_stale_event_time"},
+                    "Final observation quality conflict")
+            box=official_box_source(observation,gid,"box")
+            require(instant(box["retrieved_at_utc"])<=instant(observation["retrieved_at_utc"])<=cutoff,
+                    "Final evidence after collection")
+            scores=[]
+            period_scores=[]
+            for side in ("home","away"):
+                side_data=observation["sides"][side]
+                lines=side_data["periods"]
+                require([line["period"] for line in lines]==list(range(1,period+1)), "Incomplete periods")
+                points=[line["score"] for line in lines]
+                final=side_data["score"]
+                require(all(type(v) is int and v>=0 for v in points+[final]) and sum(points)==final,
+                        "Final score does not reconcile")
+                scores.append(final)
+                period_scores.append(points)
+            home,away=period_scores
+            require(scores[0]!=scores[1] and all(sum(home[:i])==sum(away[:i]) for i in range(4,period)),
+                    "Final or overtime score conflict")
+            minutes=48+5*(period-4)
+            candidates[(gid,*scores)].setdefault(minutes, {
+                "minutes":minutes,"observation_id":observation["observation_id"],
+                "source_url":box["source_url"],"retrieved_at_utc":box["retrieved_at_utc"],
+            })
+        except (KeyError,TypeError,ValueError):
+            continue
+    return {key:next(iter(options.values())) for key,options in candidates.items() if len(options)==1}
+
+
 def collect(root,config,mode):
     require(mode in ("audit","production"),"Invalid execution mode")
     if mode=="production":require(production_authorized(config,now()),"Recurring source use is not admitted")
@@ -97,7 +142,11 @@ def collect(root,config,mode):
         remaining-=r["bytes"];receipts[a["id"]]=r
         raw[a["id"]]=pf.read(columns=COLUMNS[a["layer"]]).to_pylist()
     at=now();cutoff=utc(at).astimezone(ZoneInfo("America/New_York")).date().isoformat()
-    data,profiles,diag=convert(raw,cutoff)
+    @cache
+    def duration_index():
+        return archived_final_durations(root,at)
+
+    data,profiles,diag=convert(raw,cutoff,final_duration=lambda g,h,a:duration_index().get((g,h,a)))
     return data,profiles,diag,receipts,at,cutoff
 
 def manifest_for(data,receipts,config,mode):

@@ -56,6 +56,15 @@ def counts(row,keys):
     require(all(v is not None and v>=0 for v in vals.values()),"Missing/invalid count")
     return vals
 FIELDS=("pts","fgm","fga","fg3m","fg3a","ftm","fta","oreb","dreb","tov")
+def team_game_minutes(value):
+    minutes=number(value)
+    # NBA team logs use game minutes or aggregate player minutes.
+    if minutes is not None and minutes>=240:
+        minutes/=5
+    if minutes is not None and minutes>=48 and (minutes-48)%5==0:
+        return minutes
+    return None
+
 def pair_games(rows,cutoff_day):
     groups=defaultdict(list)
     seen=set()
@@ -79,10 +88,8 @@ def pair_games(rows,cutoff_day):
             require((c["pts"]>opp["pts"])==(x["wl"]=="W") and c["pts"]!=opp["pts"],"Win/loss conflict")
             matchup=str(x["matchup"]);home=" vs. " in matchup
             require(home or " @ " in matchup,"Unknown home/away")
-            m=number(x.get("min"))
-            # NBA team logs use game minutes or aggregate player minutes.
-            if m is not None and m>=240: m/=5
-            require(m is not None and m>=48 and (m-48)%5==0,"Invalid game minutes")
+            m=team_game_minutes(x.get("min"))
+            require(m is not None,"Invalid game minutes")
             out.append(dict(game_id=gid,day=str(x["game_date"])[:10],team=team(x["team_abbreviation"]),opponent=team(y["team_abbreviation"]),
                             home=home,win=x["wl"]=="W",minutes=m,stats=c,opponent_stats=opp))
         if out[-1]["home"]==out[-2]["home"]:
