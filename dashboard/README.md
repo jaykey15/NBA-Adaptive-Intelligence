@@ -31,7 +31,7 @@
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
-| NOP @ TOR | 08:30 | — | — | — | Scheduled | — | not_archived |
+| NOP @ TOR | 08:30 | — | — | 0–0 | pregame | — | not_archived |
 | CLE @ BOS | 09:00 | — | — | — | Scheduled | — | not_archived |
 | GSW @ PHX | 10:00 | — | — | — | Scheduled | — | not_archived |
 | MIN @ DEN | 11:30 | — | — | — | Scheduled | — | not_archived |
