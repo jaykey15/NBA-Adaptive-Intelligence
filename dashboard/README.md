@@ -26,12 +26,12 @@
 | CHI @ ATL | 08:00 | — | — | 112–111 | Final | — | not_archived |
 | ORL @ CHA | 08:00 | — | — | 102–79 | Final | — | not_archived |
 | LAC @ IND | 08:00 | — | — | 120–118 | Final | — | not_archived |
-| MIA @ DAL | 09:00 | — | — | 80–66 | Q3 5:06 | — | not_archived |
-| SAS @ MEM | 09:00 | — | — | 68–89 | Q3 2:15 | — | not_archived |
-| MIL @ OKC | 09:00 | — | — | 88–77 | Q4 12:00 | — | not_archived |
-| BKN @ POR | 11:00 | — | — | — | Scheduled | — | not_archived |
-| PHI @ SAC | 11:00 | — | — | — | Scheduled | — | not_archived |
-| HOU @ LAL | 11:30 | — | — | — | Scheduled | — | not_archived |
+| MIA @ DAL | 09:00 | — | — | 115–99 | Final | — | not_archived |
+| SAS @ MEM | 09:00 | — | — | 104–123 | Final | — | not_archived |
+| MIL @ OKC | 09:00 | — | — | 116–104 | Final | — | not_archived |
+| BKN @ POR | 11:00 | — | — | 132–118 | Final | — | not_archived |
+| PHI @ SAC | 11:00 | — | — | 85–128 | Final | — | not_archived |
+| HOU @ LAL | 11:30 | — | — | 131–113 | Final | — | not_archived |
 
 ## 2026-12-31 · 北京时间
 
