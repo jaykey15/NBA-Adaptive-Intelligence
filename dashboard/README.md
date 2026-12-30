@@ -23,12 +23,12 @@
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
-| CHI @ ATL | 08:00 | — | — | — | Scheduled | — | not_archived |
-| ORL @ CHA | 08:00 | — | — | — | Scheduled | — | not_archived |
-| LAC @ IND | 08:00 | — | — | — | Scheduled | — | not_archived |
-| MIA @ DAL | 09:00 | — | — | — | Scheduled | — | not_archived |
-| SAS @ MEM | 09:00 | — | — | — | Scheduled | — | not_archived |
-| MIL @ OKC | 09:00 | — | — | — | Scheduled | — | not_archived |
+| CHI @ ATL | 08:00 | — | — | 112–111 | Final | — | not_archived |
+| ORL @ CHA | 08:00 | — | — | 102–79 | Final | — | not_archived |
+| LAC @ IND | 08:00 | — | — | 120–118 | Final | — | not_archived |
+| MIA @ DAL | 09:00 | — | — | 80–66 | Q3 5:06 | — | not_archived |
+| SAS @ MEM | 09:00 | — | — | 68–89 | Q3 2:15 | — | not_archived |
+| MIL @ OKC | 09:00 | — | — | 88–77 | Q4 12:00 | — | not_archived |
 | BKN @ POR | 11:00 | — | — | — | Scheduled | — | not_archived |
 | PHI @ SAC | 11:00 | — | — | — | Scheduled | — | not_archived |
 | HOU @ LAL | 11:30 | — | — | — | Scheduled | — | not_archived |
