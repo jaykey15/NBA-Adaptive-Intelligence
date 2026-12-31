@@ -25,7 +25,7 @@
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
-| SAS @ CHA | 02:00 | — | — | — | Scheduled | — | not_archived |
+| SAS @ CHA | 02:00 | — | — | 0–0 | pregame | — | not_archived |
 | MIL @ ATL | 04:00 | — | — | — | Scheduled | — | not_archived |
 | LAC @ CLE | 04:00 | — | — | — | Scheduled | — | not_archived |
 | ORL @ IND | 04:00 | — | — | — | Scheduled | — | not_archived |
