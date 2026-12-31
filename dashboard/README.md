@@ -28,11 +28,11 @@
 
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
-| NOP @ DET | 08:00 | — | — | — | Scheduled | — | not_archived |
-| WAS @ TOR | 08:30 | — | — | — | Scheduled | — | not_archived |
-| BOS @ CHI | 09:00 | — | — | — | Scheduled | — | not_archived |
-| PHI @ PHX | 10:00 | — | — | — | Scheduled | — | not_archived |
-| NYK @ UTA | 10:00 | — | — | — | Scheduled | — | not_archived |
+| NOP @ DET | 08:00 | — | — | 110–90 | Q4 1:41 | — | not_archived |
+| WAS @ TOR | 08:30 | — | — | 88–72 | Q3 1:15 | — | not_archived |
+| BOS @ CHI | 09:00 | — | — | 67–66 | Q3 7:19 | — | not_archived |
+| PHI @ PHX | 10:00 | — | — | 18–21 | Q1 3:33 | — | not_archived |
+| NYK @ UTA | 10:00 | — | — | 21–28 | Q1 4:25 | — | not_archived |
 | HOU @ GSW | 11:00 | — | — | — | Scheduled | — | not_archived |
 
 ## 2027-01-01 · 北京时间
