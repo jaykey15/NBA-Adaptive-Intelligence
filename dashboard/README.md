@@ -26,14 +26,14 @@
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
 | SAS @ CHA | 02:00 | — | — | 93–115 | Final | — | not_archived |
-| MIL @ ATL | 04:00 | — | — | 100–85 | Q4 9:58 | — | not_archived |
-| LAC @ CLE | 04:00 | — | — | 101–85 | Q4 12:00 | — | not_archived |
-| ORL @ IND | 04:00 | — | — | 72–97 | END Q3 | — | not_archived |
-| DEN @ MIN | 05:00 | — | — | 33–38 | Q2 7:49 | — | not_archived |
-| BKN @ SAC | 07:00 | — | — | — | Scheduled | — | not_archived |
-| LAL @ NOP | 09:00 | — | — | — | Scheduled | — | not_archived |
-| MIA @ OKC | 09:00 | — | — | — | Scheduled | — | not_archived |
-| NYK @ PHX | 10:00 | — | — | — | Scheduled | — | not_archived |
+| MIL @ ATL | 04:00 | — | — | 128–111 | Final | — | not_archived |
+| LAC @ CLE | 04:00 | — | — | 135–123 | Final | — | not_archived |
+| ORL @ IND | 04:00 | — | — | 110–135 | Final | — | not_archived |
+| DEN @ MIN | 05:00 | — | — | 114–123 | Final | — | not_archived |
+| BKN @ SAC | 07:00 | — | — | 105–129 | Final | — | not_archived |
+| LAL @ NOP | 09:00 | — | — | 59–69 | Half | — | not_archived |
+| MIA @ OKC | 09:00 | — | — | 56–54 | Q3 12:00 | — | not_archived |
+| NYK @ PHX | 10:00 | — | — | 8–5 | Q1 8:39 | — | not_archived |
 
 ## 2027-01-02 · 北京时间
 
