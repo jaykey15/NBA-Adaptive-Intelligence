@@ -31,9 +31,9 @@
 | ORL @ IND | 04:00 | — | — | 110–135 | Final | — | not_archived |
 | DEN @ MIN | 05:00 | — | — | 114–123 | Final | — | not_archived |
 | BKN @ SAC | 07:00 | — | — | 105–129 | Final | — | not_archived |
-| LAL @ NOP | 09:00 | — | — | 59–69 | Half | — | not_archived |
-| MIA @ OKC | 09:00 | — | — | 56–54 | Q3 12:00 | — | not_archived |
-| NYK @ PHX | 10:00 | — | — | 8–5 | Q1 8:39 | — | not_archived |
+| LAL @ NOP | 09:00 | — | — | 111–116 | Final | — | not_archived |
+| MIA @ OKC | 09:00 | — | — | 114–109 | Final | — | not_archived |
+| NYK @ PHX | 10:00 | — | — | 121–102 | Final | — | not_archived |
 
 ## 2027-01-02 · 北京时间
 
