@@ -29,11 +29,11 @@
 | 比赛（客 @ 主） | 开球 | 赛前主胜率 | 赛前主–客 | 观测主–客 | 比赛状态 | 快照同点主胜率（探索） | 复盘 |
 |---|---|---:|---|---|---|---:|---|
 | SAS @ WAS | 06:00 | — | — | 101–120 | Final | — | not_archived |
-| ORL @ DET | 08:30 | — | — | 106–93 | Q4 6:30 | — | not_archived |
-| LAC @ TOR | 08:30 | — | — | 110–84 | Q4 5:38 | — | not_archived |
-| PHI @ MIL | 09:00 | — | — | 74–82 | Q3 1:32 | — | not_archived |
-| DAL @ HOU | 09:30 | — | — | 47–64 | Half | — | not_archived |
-| BOS @ UTA | 10:30 | — | — | 6–10 | Q1 9:05 | — | not_archived |
+| ORL @ DET | 08:30 | — | — | 119–104 | Final | — | not_archived |
+| LAC @ TOR | 08:30 | — | — | 130–95 | Final | — | not_archived |
+| PHI @ MIL | 09:00 | — | — | 101–113 | Final | — | not_archived |
+| DAL @ HOU | 09:30 | — | — | 104–114 | Final | — | not_archived |
+| BOS @ UTA | 10:30 | — | — | 107–121 | Final | — | not_archived |
 
 ## 2027-01-03 · 北京时间
 
